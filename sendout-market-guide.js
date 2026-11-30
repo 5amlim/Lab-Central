@@ -57,9 +57,7 @@ function pickupConfirmation(){
  return '<div class="lc-site-note lc-norcal-pickup" data-norcal-pickup="true"><strong>Front Desk · Pickup confirmation (NorCal only)</strong>'+
  '<p>After the Sendout Log is submitted, update each entry as pickup progresses:</p>'+
  '<ol><li>React with a ⏰ to each corresponding entry in the <strong>NoCal Sendout Log</strong> group chat once pickup has been scheduled.</li>'+
- '<li>React with a ✅ to each corresponding entry in the <strong>NoCal Sendout Log</strong> group chat for the specimens that were picked up.</li>'+
- '<li>Post a separate message in the same group chat confirming which receiving lab or courier picked up the specimens (e.g., “Quest has been picked up.” or “Labcorp has been picked up.”).</li></ol>'+
- '<p>Do not mark entries as picked up until pickup is confirmed.</p></div>';
+ '<li>React with a ✅ to each corresponding entry in the <strong>NoCal Sendout Log</strong> group chat for the specimens that were picked up.</li></ol></div>';
 }
 function guide(){
  const f=form(),l=markets[market].labs;
