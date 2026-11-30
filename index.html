@@ -288,7 +288,7 @@ html[data-lc-print=compact] .lc-compact-note strong{font-weight:840}
 <link rel="stylesheet" href="supply-vendor-reference.css?v=20261104" media="all">
 <script src="envi-ordering-guide.js?v=20261104"></script>
 <link rel="stylesheet" href="sop-print.css?v=20261104" media="all">
-<script src="sop-print.js?v=20261130-norcal-pickup-scheduling"></script>
+<script src="sop-print.js?v=20261130-norcal-pickup-streamlined"></script>
 <script src="ny-scheduled-workflow.js?v=20261106-market-layout"></script>
 <style id="lab-central-athena-icon-theme">
 /* Athena monogram uses the same tile and glyph dimensions as other sidebar icons. */
@@ -535,7 +535,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="biofire-step-refinement.js?v=20261104"></script>
 <script src="biofire-polished-steps.js?v=20261104"></script>
 <script src="biofire-reference-polish.js?v=20261125-biofire-qc-screen-priority"></script>
-<script src="sendout-market-guide.js?v=20261125-norcal-clinitek-refresh"></script>
+<script src="sendout-market-guide.js?v=20261130-norcal-pickup-streamlined"></script>
 <script src="assay-catalog.js?v=20261125-gip-sage"></script>
 <script src="instrument-troubleshooting.js?v=20261118-market-hiv"></script>
 <script src="triage-meterpro-visual.js?v=20261119-screen-review"></script>
@@ -2515,7 +2515,7 @@ function sendoutHandoffQuickActions(){
   ['sendout-handoff-process','Process, pack and verify paperwork','Lab Personnel'],
   ['sendout-handoff-log','Log and stage for pickup','Lab Personnel']
  ];
- if((window.LAB_MARKET?.get()||state.ordersRegion)==='norcal')actions.push(['sendout-handoff-schedule-pickup','Schedule lab pickups','Front Desk Coordinator'],['sendout-handoff-pickup','Confirm specimen pickup','Front Desk Coordinator']);
+ if((window.LAB_MARKET?.get()||state.ordersRegion)==='norcal')actions.push(['sendout-handoff-schedule-pickup','Schedule specimen pickup','Front Desk Coordinator'],['sendout-handoff-pickup','Confirm specimen pickup','Front Desk Coordinator']);
  return actions;
 }
 function sharedRequisitionQuickNavEnabled(){
@@ -2628,10 +2628,6 @@ function norcalPickupSchedulingPoints(){
     "Wyndly • USPS",
     "Sign in to USPS, select Quick Tools → Schedule a Pickup → Check Availability. Choose Reception and Pickup during regular mail delivery, then select the date. Enter the quantity by package type and estimated total weight (the reference specifies 1 lb for the usual kit). Make the hazardous-material declaration only if accurate, accept the terms and complete the request.",
     "https://www.usps.com/"
-  ],
-  [
-    "Document scheduling",
-    "Document in Navigator as directed in the NorCal procedure. Record the pickup confirmation number, ETA or shipment tracking as applicable in the approved Sendout Log workflow. Proceed to the pickup-confirmation step after the request is submitted."
   ]
 ];
 }
@@ -2670,11 +2666,9 @@ function collectionProcessingHandoff(immediate=false,startNumber=1){
   ]]
  ];
  const norcal=(window.LAB_MARKET?.get()||state.ordersRegion)==='norcal';
- if(norcal)items.push(['FRONT DESK COORDINATOR','truck','Schedule lab pickups',norcalPickupSchedulingPoints()],['FRONT DESK COORDINATOR','clipboard-check','Confirm specimen pickup',[
+ if(norcal)items.push(['FRONT DESK COORDINATOR','truck','Schedule specimen pickup',norcalPickupSchedulingPoints()],['FRONT DESK COORDINATOR','clipboard-check','Confirm specimen pickup',[
   ['React with ⏰','to each corresponding entry in the NoCal Sendout Log group chat once pickup has been scheduled.'],
-  ['React with ✅','to each corresponding entry in the NoCal Sendout Log group chat once those specimens have been picked up.'],
-  ['Post a pickup confirmation','in the same group chat identifying the receiving lab or courier, e.g., “Quest has been picked up.” or “Labcorp has been picked up.”'],
-  ['Confirm actual pickup','before marking any entries as picked up.']
+  ['React with ✅','to each corresponding entry in the NoCal Sendout Log group chat once those specimens have been picked up.']
  ]]);
  return '<section class="collection-handoff" aria-label="RN collection and lab personnel specimen handoff">'+
  '<div class="collection-handoff-heading"><span>'+(immediate?'IN CLINIC NOW · SENDOUT HANDOFF':'APPOINTMENT DAY · SENDOUT HANDOFF')+'</span><h2>RN collection → Lab personnel processing → Electronic log</h2><p>'+(immediate?'Patient already in clinic: continue with collection, processing, packing, billing paperwork and the Sendout Log now.':'Follow the role-based checklist after the chart and collection plan are ready.')+'</p></div>'+
@@ -2737,7 +2731,6 @@ function renderOrders(tab='external'){
  tab=['external','walk-in','in-house'].includes(tab)?tab:'external';el('currentCrumb').textContent='Sendout lab workflows';
  let h=toolHeader('SENDOUT LAB REQUESTS & HANDOFF','Sendout lab order workflows','For tests sent to Quest, Labcorp, Cedars and other reference labs. Choose a request type. The selected market determines the workflow.');
  h+=`<div class="workflow-main">${tab==='external'?externalFlow():tab==='walk-in'?walkinFlow():inhouseFlow()}</div>`;
- h+=`<p class="source-footnote">Navigator tasks, clinical orders, documents and appointments must be completed in Athena.</p>`;
  el('mainContent').innerHTML=h;
 }
 function orderSetsFor(sec){
