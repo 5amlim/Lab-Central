@@ -56,6 +56,7 @@ function pickupConfirmation(){
  return '<div class="lc-site-note lc-norcal-pickup" data-norcal-pickup="true"><strong>Front Desk · Pickup confirmation (NorCal only)</strong>'+
  '<p>After the Sendout Log is submitted, update each entry as pickup progresses:</p>'+
  '<ol><li>React with a ⏰ to each corresponding entry in the <strong>NoCal Sendout Log</strong> group chat once pickup has been scheduled.</li>'+
+ '<li>Reply to the bot with the tracking number or pickup confirmation number, if applicable.</li>'+
  '<li>React with a ✅ to each corresponding entry in the <strong>NoCal Sendout Log</strong> group chat for the specimens that were picked up.</li></ol></div>';
 }
 function guide(){
