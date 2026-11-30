@@ -376,5 +376,19 @@ document.addEventListener('labcentral:marketchange',event=>{
 });
 window.LAB_SOCAL_DAILY={render:()=>render('daily'),taskCount:socalTasks.length,tasks:socalTasks};
 window.LAB_MONTHLY_CHECKLIST={render:()=>render('monthly'),taskCount:monthlyQcTasks.length,binderCount:monthlyBinder.length};
-window.LAB_DAILY_CHECKLIST={render,markets:markets.map(m=>({id:m.id,name:m.name,clinics:m.clinics.map(c=>({...c}))}))};
+// Read-only snapshot for compact printing, using exactly the same market and clinic as render().
+function compactPrintData(page='daily'){
+ const monthly=page==='monthly';
+ const market=markets.find(m=>m.id===selectedMarket)||markets[0];
+ const clinic=market.clinics.find(c=>c.id===siteByMarket[market.id])||market.clinics[0];
+ const tasks=monthly?market.monthly||[]:market.tasks;
+ const groups=monthly?['Recurring QC & calibration','Routine instrument maintenance','Safety & Facilities']:groupOrder;
+ const records=monthly?market.monthlyBinder||monthlyBinder:market.binder;
+ const copy=t=>({...t,badges:t.badges?[...t.badges]:[],qcGuide:t.qcGuide?{...t.qcGuide}:undefined});
+ return {market:market.name,marketId:market.id,clinic:clinic.name,
+  groups:groups.map(title=>({title,items:tasks.filter(t=>t.group===title).map(copy)})).filter(g=>g.items.length),
+  binder:records.map(copy),
+  templates:templatesForMarket(market,monthly?'monthly':'daily').map(t=>({title:t.title,group:t.group}))};
+}
+window.LAB_DAILY_CHECKLIST={render,compactPrintData,markets:markets.map(m=>({id:m.id,name:m.name,clinics:m.clinics.map(c=>({...c}))}))};
 })();
