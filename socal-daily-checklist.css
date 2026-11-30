@@ -19,7 +19,7 @@
 .dqc-market-heading h2{font-size:22px;letter-spacing:-.03em;margin:4px 0 3px;color:#244961}
 .dqc-market-heading p{color:#6a8293;font-size:12px;line-height:1.6;margin:0}
 .dqc-check-count{flex:none;color:#678293;border:1px solid #dbe9ee;border-radius:99px;padding:6px 11px;font-size:11px;font-weight:760;background:#fff}
-.dqc-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:17px}
+.dqc-sections{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:17px}
 .dqc-section{border:1px solid #dce7ed;border-radius:14px;background:#fff;overflow:hidden;min-width:0}
 .dqc-section-head{display:flex;align-items:center;gap:11px;background:#f5f9fa;border-bottom:1px solid #e1eaee;padding:14px 16px}
 .dqc-section-number{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#e1f1ee;color:#177a77;font-size:11px;font-weight:900}
@@ -107,7 +107,7 @@
  .dqc-readonly,.dqc-market-picker{display:none!important}
  .dqc-market-heading{margin:10px 0}
  .dqc-section{break-inside:avoid}
- .dqc-sections{gap:10px}
+ .dqc-sections{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .dqc-section-head{padding:9px 11px}
  .dqc-item{padding:9px 0}
  .dqc-item p{font-size:10.5px}
