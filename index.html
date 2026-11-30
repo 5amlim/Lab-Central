@@ -288,7 +288,7 @@ html[data-lc-print=compact] .lc-compact-note strong{font-weight:840}
 <link rel="stylesheet" href="supply-vendor-reference.css?v=20261104" media="all">
 <script src="envi-ordering-guide.js?v=20261104"></script>
 <link rel="stylesheet" href="sop-print.css?v=20261104" media="all">
-<script src="sop-print.js?v=20261119-norcal-pickup-status"></script>
+<script src="sop-print.js?v=20261130-norcal-pickup-scheduling"></script>
 <script src="ny-scheduled-workflow.js?v=20261106-market-layout"></script>
 <style id="lab-central-athena-icon-theme">
 /* Athena monogram uses the same tile and glyph dimensions as other sidebar icons. */
@@ -2515,7 +2515,7 @@ function sendoutHandoffQuickActions(){
   ['sendout-handoff-process','Process, pack and verify paperwork','Lab Personnel'],
   ['sendout-handoff-log','Log and stage for pickup','Lab Personnel']
  ];
- if((window.LAB_MARKET?.get()||state.ordersRegion)==='norcal')actions.push(['sendout-handoff-pickup','Confirm specimen pickup','Front Desk Coordinator']);
+ if((window.LAB_MARKET?.get()||state.ordersRegion)==='norcal')actions.push(['sendout-handoff-schedule-pickup','Schedule lab pickups','Front Desk Coordinator'],['sendout-handoff-pickup','Confirm specimen pickup','Front Desk Coordinator']);
  return actions;
 }
 function sharedRequisitionQuickNavEnabled(){
@@ -2590,6 +2590,52 @@ function externalFlow(){
  return h;
 }
 
+// NorCal Specimen Pickup Workflow, updated 2026-05-26. Internal account and contact details remain in approved internal resources.
+function norcalPickupSchedulingPoints(){
+ return [
+  [
+    "Schedule the appropriate pickup",
+    "Review the NoCal Sendout Log for the receiving lab, urgency and temperature. Use the approved clinic account, confirm the correct location and keep specimens at the required temperature until handoff."
+  ],
+  [
+    "Quest Diagnostics • Routine",
+    "Sign in to Quanum, select Specimen Pickup → START A NEW REQUEST. Choose Ambient, Refrigerate or Frozen. Select In Office and set Office Closure Time to 8:00 PM, as listed in the NorCal procedure; confirm the selected clinic's actual closing time. Submit the request.",
+    "https://physician.quanum.questdiagnostics.com/home"
+  ],
+  [
+    "Quest Diagnostics • STAT",
+    "Call 866-697-8378 for a STAT pickup. Provide the correct SF or Palo Alto account number from the approved internal reference, pickup address, phone number and specimen temperature. Record the confirmation number and ETA."
+  ],
+  [
+    "Labcorp",
+    "Sign in to Labcorp Link, select Specimen Pickup and click Submit Request. Verify the selected clinic and pickup details.",
+    "https://link.labcorp.com/dashboard"
+  ],
+  [
+    "CPMC • San Francisco drop-off",
+    "This is a staff drop-off, not a scheduled courier. Verify the specimen bag, requisition and insurance information. For routine specimens, go to 1100 Van Ness Ave, first-floor inpatient lab registration; hand bags to staff. For STAT specimens, go to the ER at 1260 Franklin St, ask security for the clinical lab and use the designated drop-off bin."
+  ],
+  [
+    "HealthTrackRx • UPS",
+    "Prepare the UPS bag and shipping label according to the approved packaging procedure. At the applicable clinic, scan the UPS placard QR code at the front desk and select Request Pickup Service. Confirm the pickup request and ensure the package is properly sealed before courier handoff."
+  ],
+  [
+    "Galleri • FedEx",
+    "Sign in to FedEx, find Today's pickups and select SCHEDULE A PICKUP. Choose the approved clinic contact and address, then select the package type from the shipping label. Enter package count and weight (the reference specifies 1 for the usual kit). Select the pickup date, 8:00 AM ready time and verified staffed latest time; the reference lists 12:00 AM (midnight). Select Schedule pickup.",
+    "https://www.fedex.com/secure-login/#/credentials"
+  ],
+  [
+    "Wyndly • USPS",
+    "Sign in to USPS, select Quick Tools → Schedule a Pickup → Check Availability. Choose Reception and Pickup during regular mail delivery, then select the date. Enter the quantity by package type and estimated total weight (the reference specifies 1 lb for the usual kit). Make the hazardous-material declaration only if accurate, accept the terms and complete the request.",
+    "https://www.usps.com/"
+  ],
+  [
+    "Document scheduling",
+    "Document in Navigator as directed in the NorCal procedure. Record the pickup confirmation number, ETA or shipment tracking as applicable in the approved Sendout Log workflow. Proceed to the pickup-confirmation step after the request is submitted."
+  ]
+];
+}
+window.LAB_NORCAL_PICKUP_POINTS=norcalPickupSchedulingPoints;
 function collectionProcessingHandoff(immediate=false,startNumber=1){
  const items=[
   ['RN / COLLECTOR','test-tubes','Collect specimens',[
@@ -2624,7 +2670,7 @@ function collectionProcessingHandoff(immediate=false,startNumber=1){
   ]]
  ];
  const norcal=(window.LAB_MARKET?.get()||state.ordersRegion)==='norcal';
- if(norcal)items.push(['FRONT DESK COORDINATOR','clipboard-check','Confirm specimen pickup',[
+ if(norcal)items.push(['FRONT DESK COORDINATOR','calendar','Schedule lab pickups',norcalPickupSchedulingPoints()],['FRONT DESK COORDINATOR','clipboard-check','Confirm specimen pickup',[
   ['React with ⏰','to each corresponding entry in the NoCal Sendout Log group chat once pickup has been scheduled.'],
   ['React with ✅','to each corresponding entry in the NoCal Sendout Log group chat once those specimens have been picked up.'],
   ['Post a pickup confirmation','in the same group chat identifying the receiving lab or courier, e.g., “Quest has been picked up.” or “Labcorp has been picked up.”'],
@@ -2633,8 +2679,8 @@ function collectionProcessingHandoff(immediate=false,startNumber=1){
  return '<section class="collection-handoff" aria-label="RN collection and lab personnel specimen handoff">'+
  '<div class="collection-handoff-heading"><span>'+(immediate?'IN CLINIC NOW · SENDOUT HANDOFF':'APPOINTMENT DAY · SENDOUT HANDOFF')+'</span><h2>RN collection → Lab personnel processing → Electronic log</h2><p>'+(immediate?'Patient already in clinic: continue with collection, processing, packing, billing paperwork and the Sendout Log now.':'Follow the role-based checklist after the chart and collection plan are ready.')+'</p></div>'+
  '<div class="collection-handoff-grid">'+items.map((x,i)=>
-  '<article class="collection-handoff-card'+(i>=6?' collection-handoff-card--full':'')+'"'+({0:' id="sendout-handoff-collect" tabindex="-1"',2:' id="sendout-handoff-process" tabindex="-1"',5:' id="sendout-handoff-log" tabindex="-1"',7:' id="sendout-handoff-pickup" tabindex="-1"'}[i]||'')+(i===7?' data-norcal-pickup="true"':'')+'><span class="collection-handoff-icon">'+svg(x[1])+'</span><div class="collection-handoff-copy"><small>'+safeHtml(x[0])+'</small><h3><span>'+String(i+startNumber).padStart(2,'0')+'</span> '+safeHtml(x[2])+'</h3><ul class="collection-handoff-list">'+
-  x[3].map((point,j)=>'<li><strong>'+safeHtml(point[0])+'</strong> '+(i===7?safeHtml(point[1]).replace('NoCal Sendout Log','<strong>NoCal Sendout Log</strong>'):safeHtml(point[1]))+(i===5&&j===1?' <a class="collection-handoff-inline-guide" href="#sendout-log">See Sendout Log instructions <span aria-hidden="true">↗</span></a>':'')+'</li>').join('')+
+  '<article class="collection-handoff-card'+(i>=6?' collection-handoff-card--full':'')+'"'+({0:' id="sendout-handoff-collect" tabindex="-1"',2:' id="sendout-handoff-process" tabindex="-1"',5:' id="sendout-handoff-log" tabindex="-1"',7:' id="sendout-handoff-schedule-pickup" tabindex="-1"',8:' id="sendout-handoff-pickup" tabindex="-1"'}[i]||'')+(i===8?' data-norcal-pickup="true"':'')+'><span class="collection-handoff-icon">'+svg(x[1])+'</span><div class="collection-handoff-copy"><small>'+safeHtml(x[0])+'</small><h3><span>'+String(i+startNumber).padStart(2,'0')+'</span> '+safeHtml(x[2])+'</h3><ul class="collection-handoff-list">'+
+  x[3].map((point,j)=>'<li><strong>'+safeHtml(point[0])+'</strong> '+(i>=7?safeHtml(point[1]).replace('NoCal Sendout Log','<strong>NoCal Sendout Log</strong>'):safeHtml(point[1]))+(i===7&&point[2]?' <a class="collection-handoff-inline-guide" href="'+safeHtml(point[2])+'" target="_blank" rel="noopener noreferrer">Open portal <span aria-hidden="true">↗</span></a>':'')+(i===5&&j===1?' <a class="collection-handoff-inline-guide" href="#sendout-log">See Sendout Log instructions <span aria-hidden="true">↗</span></a>':'')+'</li>').join('')+
   '</ul>'+([0,2,3].includes(i)?'<span class="collection-handoff-tag collection-handoff-required-badge" role="note" aria-label="Required: use Lab Calculator printout"><span class="collection-handoff-required-kicker">REQUIRED</span><span>Use Lab Calculator printout</span></span>':'')+'</div></article>').join('')+'</div>'+
  '</section>';
 }
