@@ -2670,7 +2670,7 @@ function collectionProcessingHandoff(immediate=false,startNumber=1){
   ]]
  ];
  const norcal=(window.LAB_MARKET?.get()||state.ordersRegion)==='norcal';
- if(norcal)items.push(['FRONT DESK COORDINATOR','calendar','Schedule lab pickups',norcalPickupSchedulingPoints()],['FRONT DESK COORDINATOR','clipboard-check','Confirm specimen pickup',[
+ if(norcal)items.push(['FRONT DESK COORDINATOR','truck','Schedule lab pickups',norcalPickupSchedulingPoints()],['FRONT DESK COORDINATOR','clipboard-check','Confirm specimen pickup',[
   ['React with ⏰','to each corresponding entry in the NoCal Sendout Log group chat once pickup has been scheduled.'],
   ['React with ✅','to each corresponding entry in the NoCal Sendout Log group chat once those specimens have been picked up.'],
   ['Post a pickup confirmation','in the same group chat identifying the receiving lab or courier, e.g., “Quest has been picked up.” or “Labcorp has been picked up.”'],
