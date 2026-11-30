@@ -31,12 +31,10 @@ function handoff(start){
  const market=window.LAB_MARKET?.get()||document.querySelector('[data-orders-market-value]')?.dataset.ordersMarketValue||(document.querySelector('[data-norcal-pickup]')?'norcal':null);
  if(market==='norcal'){
   const pickupPoints=window.LAB_NORCAL_PICKUP_POINTS?.();
-  if(pickupPoints?.length)steps.push(['Schedule lab pickups','Front Desk Coordinator',bullet(...pickupPoints.map(([label,description])=>'<b>'+E(label)+'</b> '+E(description)))]);
+  if(pickupPoints?.length)steps.push(['Schedule specimen pickup','Front Desk Coordinator',bullet(...pickupPoints.map(([label,description])=>'<b>'+E(label)+'</b> '+E(description)))]);
   steps.push(['Confirm specimen pickup','Front Desk Coordinator',bullet(
   'Once pickup has been scheduled, react with a ⏰ to each corresponding entry in the <b>NoCal Sendout Log</b> group chat.',
-  'Once specimens have been picked up, react with a ✅ to each corresponding entry in the <b>NoCal Sendout Log</b> group chat.',
-  'Post a separate message in the same group chat confirming the receiving lab or courier pickup, e.g., “Quest has been picked up.” or “Labcorp has been picked up.”',
-  'Do not mark any entry as picked up until pickup is confirmed.'
+  'Once specimens have been picked up, react with a ✅ to each corresponding entry in the <b>NoCal Sendout Log</b> group chat.'
  )]);
  }
  return section('Specimen collection, processing and handoff','Required after the order and collection plan are ready.')+steps.map((v,i)=>step(v[0],v[2],v[1],i+(start||1))).join('');
