@@ -125,9 +125,9 @@ for(const [title,route] of [
 }
 const molecularSuggestions=quickSuggest('molecular panel',{
  panelResults:[],
- sendoutResults:[{name:'Molecular respiratory panel',lab:'htrx',id:'resp',labName:'HealthTrackRx'}]
+ sendoutResults:[{name:'Molecular respiratory panel',lab:'pathmd',id:'resp',labName:'PathMD'}]
 });
-assert.ok(molecularSuggestions.some(x=>x.action==='sendout-panel'&&x.lab==='htrx'&&x.query==='Molecular respiratory panel'),
+assert.ok(molecularSuggestions.some(x=>x.action==='sendout-panel'&&x.lab==='pathmd'&&x.query==='Molecular respiratory panel'),
  'Molecular typeahead must open the sendout panel menu');
 const documentLink=quickSuggest('clinitek control log',{
  panelResults:[],sendoutResults:[]
@@ -264,7 +264,7 @@ const toolResultAt=troponinOptions.indexOf('aria-label="Tools search results"');
 assert.ok(inHouseOptionAt>=0&&sendoutOptionAt>inHouseOptionAt&&toolResultAt>sendoutOptionAt,
  'Troponin search should show both testing options before the troponin pathway tool');
 const fluOptions=externalSearch.render({...renderArgs,query:'flu',panelResults:samplePanels,
- sendoutResults:[{lab:'htrx',name:'Flu molecular panel',labName:'HealthTrackRx',hits:[],targets:[],groups:{}}],
+ sendoutResults:[{lab:'pathmd',name:'Flu molecular panel',labName:'PathMD',hits:[],targets:[],groups:{}}],
  searchSendoutPanelCard:()=>'<article class="mock-molecular">Flu molecular option</article>'});
 const fluInHouseAt=fluOptions.indexOf('mock-flu-panel');
 const fluSendoutAt=fluOptions.indexOf('mock-molecular');
@@ -354,7 +354,7 @@ const molecularGroup=externalSearch.render({...renderArgs,query:'flu',panelResul
  {lab:'htrx',name:'Flu COVID RSV',labName:'HealthTrackRx',hits:[],targets:[],groups:{}},
  {lab:'pathmd',name:'Flu panel',labName:'PathMD',hits:[],targets:[],groups:{}}
  ],searchSendoutPanelCard:x=>'<article class="mock-molecular">'+x.name+'</article>'});
-assert.ok(molecularGroup.includes('lab-search-source-htrx'),'HealthTrackRx must have its own header');
+assert.ok(!molecularGroup.includes('lab-search-source-htrx')&&!molecularGroup.includes('Flu COVID RSV'),'Retired HealthTrackRx results must not be shown');
 assert.ok(molecularGroup.includes('lab-search-source-pathmd'),'PathMD must have its own header');
 for(const term of ['PathMD','HealthTrackRx','HTRX','home stool','home urine','sendout','supply']){
  const nyCtx={...ctx,market:'ny'};
