@@ -26,7 +26,6 @@ const PHRASES=[
  ['rsv',['respiratory syncytial virus']],
  ['strep',['streptococcus pyogenes','group a streptococcus']],
  ['pathmd',['path md']],
- ['healthtrackrx',['health track rx','health trackrx','htrx']],
  ['labcorp',['lab corp','laboratory corporation']],
  ['clinitek',['clini tek']],
  ['documents',['document','docs','pdfs']],
