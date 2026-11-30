@@ -129,6 +129,22 @@ const molecularSuggestions=quickSuggest('molecular panel',{
 });
 assert.ok(molecularSuggestions.some(x=>x.action==='sendout-panel'&&x.lab==='pathmd'&&x.query==='Molecular respiratory panel'),
  'Molecular typeahead must open the sendout panel menu');
+
+ // PathMD replaces the retired HTRX workflow. Exercise mixed stale/current
+ // results in every market, including NY where neither vendor is offered.
+for(const market of ['socal','norcal','fl','ny']){
+ const vendorResults=[
+  {name:'Molecular respiratory panel',lab:'pathmd',id:'resp',labName:'PathMD'},
+  {name:'Retired molecular respiratory panel',lab:'htrx',id:'old',labName:'HealthTrackRx'}
+ ];
+ const options=quickSuggest('molecular respiratory panel',{market,panelResults:[],sendoutResults:vendorResults});
+ assert.ok(!options.some(x=>x.lab==='htrx'||/HealthTrackRx|HTRX/i.test(x.title||'')),market+' exposed retired HTRX suggestions');
+ assert.equal(options.some(x=>x.action==='sendout-panel'&&x.lab==='pathmd'&&x.query==='Molecular respiratory panel'),market!=='ny',market+' PathMD typeahead routing is incorrect');
+ const markup=search.render({...renderArgs,market,query:'molecular respiratory panel',panelResults:[],sendoutResults:vendorResults,searchSendoutPanelCard:x=>'<article>'+x.name+'</article>'});
+ assert.ok(!markup.includes('lab-search-source-htrx')&&!markup.includes('Retired molecular respiratory panel'),market+' exposed retired HTRX search results');
+ assert.equal(markup.includes('lab-search-source-pathmd'),market!=='ny',market+' PathMD search visibility is incorrect');
+}
+
 const documentLink=quickSuggest('clinitek control log',{
  panelResults:[],sendoutResults:[]
 }).find(x=>x.title==='CLINITEK UA + hCG Control Log');
