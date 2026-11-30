@@ -329,6 +329,65 @@ html[data-lc-print=compact] .lc-compact-note strong{font-weight:840}
 .cl-lcd-card figcaption{color:#507083;font-size:12px;line-height:1.5}
 @media print{.cl-lcd-card{break-inside:avoid}.cl-lcd-bezel svg{max-width:260px;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
+<style id="norcal-pickup-layout">
+/* NorCal-only handoff redesign; existing navigation, numbering and role badges are retained. */
+.collection-handoff-card.nc-pickup-card{background:#fffbea;border:1px solid #efd27f;border-top:3px solid #e3a21a;box-shadow:0 2px 0 rgba(227,162,26,.12);padding:20px}
+.nc-pickup-card .collection-handoff-icon{background:#fcebb8;color:#9a6408}
+.nc-pickup-card .collection-handoff-copy,.nc-place-card .collection-handoff-copy{min-width:0}
+.nc-pickup-card .collection-handoff-copy>h3,.nc-place-card .collection-handoff-copy>h3{font-size:17px}
+.nc-pickup-card .collection-handoff-copy>h3 span{color:#9a6408}
+.nc-pickup-body{container-type:inline-size}
+.nc-pickup-lead{color:#6b5a2e;font-size:13px;line-height:1.5;margin:0 0 14px}
+.nc-pickup-layout{display:grid;grid-template-columns:minmax(180px,270px) minmax(0,1fr);gap:18px;align-items:start}
+.nc-pickup-labs{display:grid;gap:8px;min-width:0}
+.nc-pickup-cap{font-size:10.5px;letter-spacing:1.1px;font-weight:800;color:#8a6a1c;margin:0 0 0 2px}
+.nc-pickup-lab{display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;text-align:left;background:#fff;border:1px solid #ecdcae;border-radius:11px;padding:11px 12px;color:#263f57;cursor:pointer;font:inherit;min-width:0}
+.nc-pickup-lab:hover{border-color:#d9b24a}
+.nc-pickup-lab.is-selected{border-color:#c98a0b;box-shadow:0 0 0 1px #c98a0b,0 4px 12px rgba(201,138,11,.16)}
+.nc-pickup-dot{width:16px;height:16px;border:2px solid #cdb67a;border-radius:50%;margin-top:2px;position:relative}
+.nc-pickup-lab.is-selected .nc-pickup-dot{border-color:#c98a0b}
+.nc-pickup-lab.is-selected .nc-pickup-dot:after{content:"";position:absolute;inset:2px;border-radius:50%;background:#c98a0b}
+.nc-pickup-lab b{display:block;font-size:13.5px;line-height:1.25}
+.nc-pickup-lab small{display:block;font-size:11.5px;color:#7a6a46;letter-spacing:0;margin-top:3px;font-weight:500;text-transform:none}
+.nc-pickup-lab em,.nc-pickup-method{display:inline-block;font-style:normal;font-size:10.5px;font-weight:700;color:#7a5a12;background:#fcf0cc;border-radius:6px;padding:3px 7px;margin-top:5px}
+.nc-pickup-panel{background:#fff;border:1px solid #ecdcae;border-radius:14px;padding:18px 20px;min-width:0}
+.nc-pickup-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.nc-pickup-head h4{margin:0;font-size:16px;color:#263f57;line-height:1.3}
+.nc-pickup-seg{display:flex;background:#f6efd9;border-radius:10px;padding:3px;gap:2px}
+.nc-pickup-seg button{border:0;background:none;border-radius:8px;padding:7px 14px;font:inherit;font-weight:700;font-size:12.5px;color:#7a6a46;cursor:pointer}
+.nc-pickup-seg button[aria-pressed=true]{background:#fff;color:#7a4e0e;box-shadow:0 1px 3px #7a4e0e33}
+.nc-pickup-key{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fffbea;border:1px solid #efd9a0;border-radius:10px;padding:8px 12px;margin-bottom:10px;color:#3d3216}
+.nc-pickup-key small{font-size:10px;color:#8a6a1c;font-weight:800}
+.nc-pickup-key a{font-weight:800;color:#3d3216}
+.nc-pickup-key button{border:1px solid #d9b24a;background:#fff;border-radius:7px;padding:3px 9px;font:inherit;font-size:11px;color:#7a4e0e;cursor:pointer}
+.nc-pickup-status{font-size:11px}
+.nc-pickup-portal{display:inline-block;color:#1f6f8b;font-size:13px;font-weight:700;margin:0 0 12px}
+.nc-pickup-steps{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.nc-pickup-steps>li{display:flex;gap:12px;align-items:flex-start;padding:9px 4px;color:#33281a;font-size:13.5px;line-height:1.5}
+.nc-pickup-steps>li>span{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #cdb67a;display:grid;place-items:center;color:#7a5a12;font-weight:800;font-size:12px}
+.nc-pickup-steps>li>div{min-width:0;overflow-wrap:anywhere}
+.nc-pickup-cue{display:grid;gap:7px;border:1px solid #d9e4ea;border-radius:10px;padding:10px 12px;background:#f8fafc;margin-top:10px;max-width:390px;color:#38566b;font-size:12px}
+.nc-pickup-cue small{font-size:9px!important;letter-spacing:.5px!important;color:#648396}
+.nc-cue-target{display:inline-block;justify-self:start;border:2px solid #bd8c23;border-radius:5px;background:#fff;padding:3px 8px;font-weight:700}
+.nc-place-flow{display:grid;gap:12px;margin-top:6px}
+.nc-place-cold,.nc-place-tiles>div{display:flex;gap:12px;align-items:flex-start;padding:14px 15px;border-radius:12px;border:1px solid #cbe3f0;background:#eaf5fb}
+.nc-place-cold>span,.nc-place-tiles>div>span{display:grid;place-items:center;flex:none;width:36px;height:36px;background:#fff;border:1px solid #cbe3f0;border-radius:10px;color:#2a7fa8}
+.nc-place-flow b{color:#254f67;font-size:14px}
+.nc-place-flow p{font-size:13px;color:#55707f;margin:4px 0 0;line-height:1.5}
+.nc-place-flow .nc-place-then{display:flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.8px;font-weight:800;color:#547488;margin:0}
+.nc-place-then:after{content:"";flex:1;height:1px;background:#dce8ed}
+.nc-place-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.nc-place-tiles>div{background:white;border-color:#dce8ed}
+.nc-place-tiles>div>span{background:#e3f2ef;color:#1f7a6d;border-color:#cfe8e2}
+.nc-place-tiles dl{display:grid;grid-template-columns:auto 1fr;gap:5px 8px;margin:8px 0;font-size:12px}
+.nc-place-tiles dt{color:#55707f}.nc-place-tiles dd{margin:0;color:#1f6f8b;font-weight:800;background:#e8f3f8;border-radius:5px;padding:2px 7px;justify-self:start}
+.nc-pickup-lab:focus-visible,.nc-pickup-seg button:focus-visible,.nc-pickup-key button:focus-visible{outline:3px solid #1f7a6d;outline-offset:2px}
+.nc-pickup-print-all{display:none}
+@container (max-width:650px){.nc-pickup-layout{grid-template-columns:1fr;gap:12px}.nc-pickup-labs{grid-template-columns:repeat(2,minmax(0,1fr))}.nc-pickup-cap{grid-column:1/-1}.nc-pickup-panel{padding:14px}}
+@media(max-width:760px){.nc-place-tiles{grid-template-columns:1fr}.collection-handoff-card.nc-pickup-card{padding:14px}.nc-pickup-layout{grid-template-columns:1fr}.nc-pickup-labs{grid-template-columns:repeat(2,minmax(0,1fr))}.nc-pickup-cap{grid-column:1/-1}}
+@media(max-width:450px){.nc-pickup-labs{grid-template-columns:1fr}.nc-place-cold,.nc-place-tiles>div{padding:10px}.nc-pickup-card,.nc-place-card{flex-direction:column}.nc-pickup-panel{padding:12px}}
+@media print{.nc-pickup-layout{display:none!important}.nc-pickup-print-all{display:block!important}.nc-pickup-card{break-inside:auto!important}}
+</style>
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -2589,47 +2648,95 @@ function externalFlow(){
 }
 
 // NorCal Specimen Pickup Workflow, updated 2026-05-26. Internal account and contact details remain in approved internal resources.
-function norcalPickupSchedulingPoints(){
- return [
-  [
-    "Schedule the appropriate pickup",
-    "Review the NoCal Sendout Log for the receiving lab, urgency and temperature. Use the approved clinic account, confirm the correct location and keep specimens at the required temperature until handoff."
-  ],
-  [
-    "Quest Diagnostics • Routine",
-    "Sign in to Quanum, select Specimen Pickup → START A NEW REQUEST. Choose Ambient, Refrigerate or Frozen. Select In Office and set Office Closure Time to 8:00 PM, as listed in the NorCal procedure; confirm the selected clinic's actual closing time. Submit the request.",
-    "https://physician.quanum.questdiagnostics.com/home"
-  ],
-  [
-    "Quest Diagnostics • STAT",
-    "Call 866-697-8378 for a STAT pickup. Provide the correct SF or Palo Alto account number from the approved internal reference, pickup address, phone number and specimen temperature. Record the confirmation number and ETA."
-  ],
-  [
-    "Labcorp",
-    "Sign in to Labcorp Link, select Specimen Pickup and click Submit Request. Verify the selected clinic and pickup details.",
-    "https://link.labcorp.com/dashboard"
-  ],
-  [
-    "CPMC • San Francisco drop-off",
-    "This is a staff drop-off, not a scheduled courier. Verify the specimen bag, requisition and insurance information. For routine specimens, go to 1100 Van Ness Ave, first-floor inpatient lab registration; hand bags to staff. For STAT specimens, go to the ER at 1260 Franklin St, ask security for the clinical lab and use the designated drop-off bin."
-  ],
-  [
-    "PathMD • Local courier (if applicable)",
-    "For clinics with active PathMD service, confirm the clinic-specific courier contact, pickup time and approved handoff location. Request pickup if required by the local procedure. Use the approved PathMD collection and packaging instructions; do not assume another laboratory’s UPS process applies."
-  ],
-  [
-    "Galleri • FedEx",
-    "Sign in to FedEx, find Today's pickups and select SCHEDULE A PICKUP. Choose the approved clinic contact and address, then select the package type from the shipping label. Enter package count and weight (the reference specifies 1 for the usual kit). Select the pickup date, 8:00 AM ready time and verified staffed latest time; the reference lists 12:00 AM (midnight). Select Schedule pickup.",
-    "https://www.fedex.com/secure-login/#/credentials"
-  ],
-  [
-    "Wyndly • USPS",
-    "Sign in to USPS, select Quick Tools → Schedule a Pickup → Check Availability. Choose Reception and Pickup during regular mail delivery, then select the date. Enter the quantity by package type and estimated total weight (the reference specifies 1 lb for the usual kit). Make the hazardous-material declaration only if accurate, accept the terms and complete the request.",
-    "https://www.usps.com/"
-  ]
+// NorCal pickup workflow: shared source for interactive portal and all compact print variants.
+const norcalPickupLabs=[
+ {id:'quest',name:'Quest Diagnostics',sub:'Routine and STAT pickups',method:'Online or phone',modes:{
+  routine:{label:'Routine',method:'Online request',url:'https://physician.quanum.questdiagnostics.com/home',steps:[
+   'Sign in to Quanum using the approved clinic account.',
+   'Click Specimen Pickup on the left, then START A NEW REQUEST.',
+   'Select Ambient, Refrigerate or Frozen.',
+   'Under Pickup Location, select In Office. Set Office Closure Time to 8:00 PM if appropriate; confirm actual staffed closing time.',
+   'Click SUBMIT and confirm the request.']},
+  stat:{label:'STAT',method:'Phone call',phone:'866-697-8378',steps:[
+   'Call 866-697-8378 and request a STAT pickup.',
+   'Provide the correct SF or Palo Alto account number from the approved internal reference, pickup address, phone number and specimen temperature.',
+   'Record the confirmation number and ETA.']}}},
+ {id:'cpmc',name:'CPMC',sub:'Walk samples over · San Francisco',method:'Staff drop-off',modes:{
+  routine:{label:'Routine',method:'Walk-in drop-off',address:'1100 Van Ness Ave',steps:[
+   'Place the specimens in the appropriate specimen bag.',
+   'Include the lab requisition with insurance information; include a copy of the insurance card if the information is missing.',
+   'Walk to CPMC at 1100 Van Ness Ave. Enter the main doors and go to first-floor inpatient lab registration.',
+   'Hand the specimen bags to staff for registration and Sutter patient labels.']},
+  stat:{label:'STAT',method:'Walk-in drop-off',address:'ER · 1260 Franklin St',steps:[
+   'Place specimens in the appropriate specimen bag and include the requisition and insurance information. Include a copy of the insurance card if needed.',
+   'Walk to the ER at 1260 Franklin St. Ask security for directions to the clinical lab.',
+   'Place specimen bags in the designated drop-off bin.']}}},
+ {id:'labcorp',name:'Labcorp',sub:'Online pickup request',method:'Online request',modes:{
+  main:{method:'Online request',url:'https://link.labcorp.com/dashboard',steps:['Sign in to Labcorp Link using the approved clinic account.','Click Specimen Pickup.','Verify the pickup location and details, then click Submit Request.']}}},
+ {id:'pathmd',name:'PathMD',sub:'Local courier · if applicable',method:'Site-specific courier',modes:{
+  main:{method:'Confirm service activation',steps:['Confirm PathMD service is active at the clinic and use its approved collection and packaging instructions.','Confirm the local courier contact, pickup time and designated handoff location.','Request pickup if required by the local procedure. Do not assume another laboratory’s UPS process applies.']}}},
+ {id:'galleri',name:'Galleri (FedEx)',sub:'Multi-cancer early detection tests',method:'Online request',modes:{
+  main:{method:'FedEx online request',url:'https://www.fedex.com/secure-login/#/credentials',steps:[
+   'Sign in to FedEx using the approved clinic account.',
+   'Find Today’s pickups and select SCHEDULE A PICKUP.',
+   'Under Step 1, choose the approved clinic contact and pickup address.',
+   'Under Step 2, select the package type shown on the shipping label.',
+   'Enter the total number of packages and their actual weight (the reference specifies 1 for the usual kit).',
+   'Select the appropriate pickup date.',
+   'Select 8:00 AM for Ready time and verify the staffed latest pickup time; the reference lists 12:00 AM (midnight).',
+   'Click Schedule pickup and confirm the request.'],cues:{1:['Today’s pickups','VIEW MY PICKUPS','SCHEDULE A PICKUP'],2:['1. Pickup Address','Contact name: approved clinic contact','Pickup address: selected clinic'],7:['FedEx pickup','Schedule pickup']}}}},
+ {id:'wyndly',name:'Wyndly Allergy (USPS)',sub:'Allergy tests',method:'Online request',modes:{
+  main:{method:'USPS online request',url:'https://www.usps.com/',steps:[
+   'Sign in to USPS using the approved clinic account.',
+   'Under Quick Tools, click Schedule a Pickup.',
+   'Click Check Availability.',
+   'Under Step 2, select Reception.',
+   'Under Step 3, select Pickup during regular mail delivery and choose the date.',
+   'Under Step 4, enter the quantity for each package type listed on the label.',
+   'Enter the estimated total weight (the reference specifies 1 lb for the usual kit).',
+   'Make the hazardous-material declaration only if accurate.',
+   'Read and accept the Terms & Conditions, then complete the request.'],cues:{1:['Quick Tools','Track a Package · Find USPS Locations','Schedule a Pickup'],6:['Package details','Estimate the total weight (lbs)']}}}}
 ];
+const norcalPickupSelection={lab:'quest',modes:{quest:'routine',cpmc:'routine'}};
+const norcalPickupLead='Review the NoCal Sendout Log for the receiving lab, urgency and temperature. Use the approved clinic account and keep specimens at the required temperature until handoff.';
+function norcalPickupSchedulingPoints(){
+ return [['Schedule the appropriate pickup',norcalPickupLead],...norcalPickupLabs.flatMap(l=>Object.values(l.modes).map(m=>[l.name+(m.label?' · '+m.label:''),m.steps.join(' '),m.url]))];
 }
 window.LAB_NORCAL_PICKUP_POINTS=norcalPickupSchedulingPoints;
+function norcalPickupPanel(){
+ const l=norcalPickupLabs.find(x=>x.id===norcalPickupSelection.lab)||norcalPickupLabs[0];
+ const keys=Object.keys(l.modes),mid=keys.includes(norcalPickupSelection.modes[l.id])?norcalPickupSelection.modes[l.id]:keys[0],m=l.modes[mid];
+ const cue=(lines)=>'<div class="nc-pickup-cue"><small>PORTAL SCREEN CUE · ILLUSTRATION</small><b>'+safeHtml(lines[0])+'</b>'+lines.slice(1).map((t,i,a)=>'<span'+(i===a.length-1?' class="nc-cue-target"':'')+'>'+safeHtml(t)+'</span>').join('')+'</div>';
+ return '<p class="nc-pickup-lead">Choose the receiving lab, then follow its steps. '+safeHtml(norcalPickupLead)+'</p>'+
+ '<div class="nc-pickup-layout"><div class="nc-pickup-labs" role="radiogroup" aria-label="Receiving lab"><span class="nc-pickup-cap">RECEIVING LAB</span>'+norcalPickupLabs.map(x=>'<button type="button" role="radio" aria-checked="'+(x.id===l.id)+'" tabindex="'+(x.id===l.id?0:-1)+'" class="nc-pickup-lab'+(x.id===l.id?' is-selected':'')+'" data-nc-pickup-lab="'+x.id+'"><span class="nc-pickup-dot" aria-hidden="true"></span><span><b>'+safeHtml(x.name)+'</b><small>'+safeHtml(x.sub)+'</small><em>'+safeHtml(x.method)+'</em></span></button>').join('')+'</div>'+
+ '<section class="nc-pickup-panel" aria-live="polite" aria-label="Pickup instructions"><header class="nc-pickup-head"><div><h4>'+safeHtml(l.name+(m.label?' · '+m.label:''))+'</h4><span class="nc-pickup-method">'+safeHtml(m.method)+'</span></div>'+
+ (keys.length>1?'<div class="nc-pickup-seg" role="group" aria-label="Pickup type">'+keys.map(k=>'<button type="button" aria-pressed="'+(k===mid)+'" data-nc-pickup-mode="'+k+'">'+safeHtml(l.modes[k].label)+'</button>').join('')+'</div>':'')+'</header>'+
+ (m.phone?'<div class="nc-pickup-key"><small>PHONE</small><a href="tel:'+m.phone+'">'+m.phone+'</a> <button type="button" data-nc-pickup-copy="'+m.phone+'">Copy</button><span role="status" class="nc-pickup-status"></span></div>':'')+
+ (m.address?'<div class="nc-pickup-key"><small>GO TO</small><b>'+safeHtml(m.address)+'</b></div>':'')+
+ (m.url?'<a class="nc-pickup-portal" href="'+safeHtml(m.url)+'" target="_blank" rel="noopener noreferrer">Open '+safeHtml(l.name)+' portal ↗</a>':'')+
+ '<ol class="nc-pickup-steps">'+m.steps.map((t,i)=>'<li><span aria-hidden="true">'+(i+1)+'</span><div>'+safeHtml(t)+(m.cues?.[i]?cue(m.cues[i]):'')+'</div></li>').join('')+'</ol></section></div>'+
+ '<div class="nc-pickup-print-all"><ul class="collection-handoff-list">'+norcalPickupSchedulingPoints().map(p=>'<li><strong>'+safeHtml(p[0])+'</strong> '+safeHtml(p[1])+'</li>').join('')+'</ul></div>';
+}
+function norcalPlaceBags(points){
+ return '<div class="nc-place-flow"><div class="nc-place-cold"><span aria-hidden="true">'+svg('thermometer-sun')+'</span><div><b>'+safeHtml(points[0][0])+'</b><p>'+safeHtml(points[0][1])+'</p></div></div><p class="nc-place-then">THEN PLACE SEALED BAGS AT THE APPROVED PICKUP LOCATION</p><div class="nc-place-tiles"><div><span aria-hidden="true">'+svg('archive')+'</span><div><b>'+safeHtml(points[1][0])+'</b><p>'+safeHtml(points[1][1])+'</p></div></div><div><span aria-hidden="true">'+svg('package')+'</span><div><b>'+safeHtml(points[2][0])+'</b><p>Place sealed bags in the appropriate receiving-lab collection bin.</p><dl><dt>Refrigerated bags</dt><dd>Refrigerator</dd><dt>Frozen bags</dt><dd>Freezer</dd></dl><p>As needed; maintain the required temperature.</p></div></div></div></div>';
+}
+function refreshNorcalPickup(root,selector){
+ root.innerHTML=norcalPickupPanel();
+ root.querySelector(selector)?.focus({preventScroll:true});
+}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest?.('[data-nc-pickup-lab],[data-nc-pickup-mode],[data-nc-pickup-copy]');
+ const root=b?.closest('.nc-pickup-body');if(!root)return;
+ if(b.dataset.ncPickupLab&&norcalPickupLabs.some(x=>x.id===b.dataset.ncPickupLab)){norcalPickupSelection.lab=b.dataset.ncPickupLab;refreshNorcalPickup(root,'[aria-checked="true"]');}
+ else if(b.dataset.ncPickupMode){const l=norcalPickupLabs.find(x=>x.id===norcalPickupSelection.lab);if(l?.modes[b.dataset.ncPickupMode]){norcalPickupSelection.modes[l.id]=b.dataset.ncPickupMode;refreshNorcalPickup(root,'[aria-pressed="true"]');}}
+ else if(b.dataset.ncPickupCopy){const status=root.querySelector('.nc-pickup-status');try{await navigator.clipboard.writeText(b.dataset.ncPickupCopy);if(status)status.textContent='Copied';}catch(_){if(status)status.textContent='Copy unavailable; select the phone number manually.';}}
+});
+document.addEventListener('keydown',e=>{
+ const b=e.target.closest?.('[data-nc-pickup-lab]');if(!b||!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+ const root=b.closest('.nc-pickup-body');if(!root)return;e.preventDefault();
+ const ids=norcalPickupLabs.map(x=>x.id),i=ids.indexOf(b.dataset.ncPickupLab),delta=['ArrowDown','ArrowRight'].includes(e.key)?1:-1;
+ norcalPickupSelection.lab=ids[e.key==='Home'?0:e.key==='End'?ids.length-1:(i+delta+ids.length)%ids.length];refreshNorcalPickup(root,'[aria-checked="true"]');
+});
 function collectionProcessingHandoff(immediate=false,startNumber=1){
  const items=[
   ['RN / COLLECTOR','test-tubes','Collect specimens',[
@@ -2666,14 +2773,15 @@ function collectionProcessingHandoff(immediate=false,startNumber=1){
  const norcal=(window.LAB_MARKET?.get()||state.ordersRegion)==='norcal';
  if(norcal)items.push(['FRONT DESK COORDINATOR','truck','Schedule specimen pickup',norcalPickupSchedulingPoints()],['FRONT DESK COORDINATOR','clipboard-check','Confirm specimen pickup',[
   ['React with ⏰','to each corresponding entry in the NoCal Sendout Log group chat once pickup has been scheduled.'],
+  ['Reply to the bot','with the tracking number or pickup confirmation number, if applicable.'],
   ['React with ✅','to each corresponding entry in the NoCal Sendout Log group chat once those specimens have been picked up.']
  ]]);
  return '<section class="collection-handoff" aria-label="RN collection and lab personnel specimen handoff">'+
  '<div class="collection-handoff-heading"><span>'+(immediate?'IN CLINIC NOW · SENDOUT HANDOFF':'APPOINTMENT DAY · SENDOUT HANDOFF')+'</span><h2>RN collection → Lab personnel processing → Electronic log</h2><p>'+(immediate?'Patient already in clinic: continue with collection, processing, packing, billing paperwork and the Sendout Log now.':'Follow the role-based checklist after the chart and collection plan are ready.')+'</p></div>'+
  '<div class="collection-handoff-grid">'+items.map((x,i)=>
-  '<article class="collection-handoff-card'+(i>=6?' collection-handoff-card--full':'')+'"'+({0:' id="sendout-handoff-collect" tabindex="-1"',2:' id="sendout-handoff-process" tabindex="-1"',5:' id="sendout-handoff-log" tabindex="-1"',7:' id="sendout-handoff-schedule-pickup" tabindex="-1"',8:' id="sendout-handoff-pickup" tabindex="-1"'}[i]||'')+(i===8?' data-norcal-pickup="true"':'')+'><span class="collection-handoff-icon">'+svg(x[1])+'</span><div class="collection-handoff-copy"><small>'+safeHtml(x[0])+'</small><h3><span>'+String(i+startNumber).padStart(2,'0')+'</span> '+safeHtml(x[2])+'</h3><ul class="collection-handoff-list">'+
+  '<article class="collection-handoff-card'+(i>=6?' collection-handoff-card--full':'')+(norcal&&i===7?' nc-pickup-card':'')+(norcal&&i===6?' nc-place-card':'')+'"'+({0:' id="sendout-handoff-collect" tabindex="-1"',2:' id="sendout-handoff-process" tabindex="-1"',5:' id="sendout-handoff-log" tabindex="-1"',7:' id="sendout-handoff-schedule-pickup" tabindex="-1"',8:' id="sendout-handoff-pickup" tabindex="-1"'}[i]||'')+(i===8?' data-norcal-pickup="true"':'')+'><span class="collection-handoff-icon">'+svg(x[1])+'</span><div class="collection-handoff-copy"><small>'+safeHtml(x[0])+'</small><h3><span>'+String(i+startNumber).padStart(2,'0')+'</span> '+safeHtml(x[2])+'</h3>'+(norcal&&i===6?norcalPlaceBags(x[3]):norcal&&i===7?'<div class="nc-pickup-body">'+norcalPickupPanel()+'</div>':'<ul class="collection-handoff-list">'+
   x[3].map((point,j)=>'<li><strong>'+safeHtml(point[0])+'</strong> '+(i>=7?safeHtml(point[1]).replace('NoCal Sendout Log','<strong>NoCal Sendout Log</strong>'):safeHtml(point[1]))+(i===7&&point[2]?' <a class="collection-handoff-inline-guide" href="'+safeHtml(point[2])+'" target="_blank" rel="noopener noreferrer">Open portal <span aria-hidden="true">↗</span></a>':'')+(i===5&&j===1?' <a class="collection-handoff-inline-guide" href="#sendout-log">See Sendout Log instructions <span aria-hidden="true">↗</span></a>':'')+'</li>').join('')+
-  '</ul>'+([0,2,3].includes(i)?'<span class="collection-handoff-tag collection-handoff-required-badge" role="note" aria-label="Required: use Lab Calculator printout"><span class="collection-handoff-required-kicker">REQUIRED</span><span>Use Lab Calculator printout</span></span>':'')+'</div></article>').join('')+'</div>'+
+  '</ul>')+([0,2,3].includes(i)?'<span class="collection-handoff-tag collection-handoff-required-badge" role="note" aria-label="Required: use Lab Calculator printout"><span class="collection-handoff-required-kicker">REQUIRED</span><span>Use Lab Calculator printout</span></span>':'')+'</div></article>').join('')+'</div>'+
  '</section>';
 }
 
