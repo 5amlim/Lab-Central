@@ -33,7 +33,7 @@ const items=[
  ['Workflows','Athena specimen label printing','Print patient specimen labels from Quickview Registration Single Label','athena print patient labels tube sticker specimen container single label registration quickview dymo printer software','\x23athena-ehr/labels'],
  ['Workflows','Athena upload lab requisition','Upload and classify a lab requisition as Clinical Document LAB REQUISITION','athena add document import fax requisition classification lab req internal note 1 of 1','\x23athena-ehr/documents'],
  ['Workflows','Athena upload Lab Calculator PDF','Classify the laboratory collection calculator as Clinical Document LAB FLOWSHEET','athena lab calculator flowsheet classification document upload pdf quest labcorp cedars','\x23athena-ehr/documents'],
- ['Workflows','Lab sendout and courier tracking','Receiving labs, lockboxes, pickup schedules, manifests and specimens','courier htrx ups quest labcorp cedars pickup shipping track bag log transportation','\x23sendout'],
+ ['Workflows','Lab sendout and courier tracking','Receiving labs, lockboxes (if applicable), pickup schedules and specimens','courier pathmd ups quest labcorp cedars pickup shipping track bag log transportation','\x23sendout'],
  ['Workflows','Sendout log submission','Submit a regional specimen sendout tracking log','forms sendout bag confirmation tracking number photo manifest courier','\x23sendout-log'],
  ['Workflows','Daily lab checklist','Daily laboratory checks, QC, maintenance and printable records','daily daily tasks checklist printouts binder logs','\x23socal-daily'],
  ['Workflows','Monthly lab checklist','Monthly QC, instrument maintenance and printable records','monthly tasks checklist qc logs compliance','\x23lab-monthly-checklist'],
@@ -50,7 +50,7 @@ const items=[
  ['Documents','Patient printout · Cedars urine culture','Gray-top C&S culture tube, protected transfer and return','cedars urine culture gray top grey cap c and s 364951 urine transport handout print','collection-handouts.html?guide=cedars-urine-culture&v=20261113-urine-kit',['socal']],
  ['Documents','Patient printout · Cedars urinalysis (UA)','Red/yellow swirl-top UA tube and 8–10 inversions','cedars ua urinalysis red yellow swirl top preservative 364992 urine handout print','collection-handouts.html?guide=cedars-urine-ua&v=20261113-urine-kit',['socal']],
  ['Documents','Patient printout · Specimen drop-off','Illustrated labeling, biohazard bagging and clinic handoff','specimen dropoff drop off clinic collection return patient print','collection-handouts.html?guide=dropoff'],
- ['Workflows','Quest lockbox','Lockbox storage, collection and handoff instructions','quest lockbox evening pickup sendout courier','\x23sendout/lockbox'],
+ ['Workflows','Quest lockbox','Lockbox storage, collection and handoff instructions (if applicable)','quest lockbox evening pickup sendout courier','\x23sendout/lockbox'],
  ['Workflows','Market-specific sendout requirements','Receiving labs and market-specific pickup instructions','socal norcal new york florida laboratory courier logistics','\x23sendout/clinics'],
  ['Quality & compliance','Training and competency','Initial, six-month, annual and ongoing staff competency records','competency 6 month annual training evaluation staff checklist','\x23training-competency'],
  ['Quality & compliance','Proficiency testing (API)','American Proficiency Institute proficiency testing and submission','pt testing api proficiency quality control event vial attestation','\x23api'],
@@ -85,9 +85,8 @@ const quickGuideRoutes=[
  ['Workflows','McKesson mononucleosis external QC','Positive and negative controls for mono cassette','mckesson 5012 mono qc controls','#mono/external-qc'],
  ['Tools','McKesson mononucleosis result interpretation','C/T lines, positive, negative and invalid results','mono monospot heterophile result interpretation','#mono/result-interpretation'],
  ['Workflows','Sendout lab market and courier guide','Choose receiving labs and find local shipping instructions','sendout quest labcorp cedars courier pickup packaging','#sendout/clinics'],
- ['Workflows','Sendout specimen collection and packaging','Sendout tubes, requisitions, specimen conditions','sendout collection specimen packaging htrx pathmd quest','#sendout/collection'],
+ ['Workflows','Sendout specimen collection and packaging','Sendout tubes, requisitions, specimen conditions','sendout collection specimen packaging pathmd quest','#sendout/collection'],
  ['Tools','PathMD molecular test menu','PathMD PCR panels, collection and ordering','pathmd molecular pcr test menu swab white top','#calculators/pathmd'],
- ['Tools','HealthTrackRx molecular menu','HTRX molecular PCR panels and collection guidance','healthtrackrx htrx molecular swabs white green tube','#calculators/htrx',['norcal','fl'],true]
 ];
 const templates=[
  ['temperature','Daily Temperature and Humidity Log','fridge freezer ambient temperature humidity daily'],
@@ -127,8 +126,6 @@ const checklists=[
  ['Sysmex_pocH_100i_Training.pdf','Sysmex pocH-100i Training Checklist','pochi cbc competency']
 ];
 const referenceDocs=[
- ['healthtrackrx-collection-reference.pdf','HealthTrackRx Collection Reference','htrx swab urine molecular sendout collecting'],
- ['healthtrackrx-menu-reference.pdf','HealthTrackRx Test Menu','htrx pathogen panel organisms molecular sendout'],
  ['pathmd-cash-pay-cap-reference.pdf','PathMD Cash-Pay Reference','pathmd price cost 150 dollar cap'],
  ['pathmd-order-shipping-reference.pdf','PathMD Ordering and Shipping Reference','pathmd courier pickup instructions specimen'],
  ['pathmd-test-menu-index.pdf','PathMD Test Menu Index','pathmd pathogens limited respiratory molecular tests']
@@ -208,7 +205,7 @@ function baseIndex(ctx){
  items.concat(quickGuideRoutes).forEach(x=>add(out,{category:x[0],title:x[1],description:x[2],keywords:x[3],href:x[4],markets:x[5]||null,requireMarket:Boolean(x[6])}));
  templates.forEach(x=>add(out,{category:'Documents',title:x[1],description:'Printable laboratory template · QC, maintenance or tracking record',keywords:'pdf document form template log '+x[2],href:'lab-templates.html?template='+encodeURIComponent(x[0])}));
  checklists.forEach(x=>add(out,{category:'Documents',title:x[1],description:'PDF training and competency record',keywords:'pdf training competency document template form checklist '+x[2],href:'assets/training-checklists/'+x[0]}));
- referenceDocs.forEach(x=>add(out,{category:'Documents',title:x[1],description:'Reference PDF',keywords:'pdf document reference '+x[2],href:'assets/reference-pdfs/'+x[0],markets:/^healthtrackrx/.test(x[0])?['norcal']:/^pathmd/.test(x[0])?['socal','norcal']:null}));
+ referenceDocs.forEach(x=>add(out,{category:'Documents',title:x[1],description:'Reference PDF',keywords:'pdf document reference '+x[2],href:'assets/reference-pdfs/'+x[0],markets:/^pathmd/.test(x[0])?['socal','norcal','fl']:null}));
  (window.CEDARS_TESTS||[]).filter(t=>t&&t.id&&!t.hold).forEach(t=>add(out,{
   category:'Sendout testing',title:'Cedars · '+t.name,
   description:'Cedars test reference'+(t.code?' · '+t.code:'')+(t.specimen?' · '+t.specimen:''),
@@ -233,7 +230,8 @@ function baseIndex(ctx){
    if(!g.id||g.id==='overview'||sec.id==='sendout')return; // Sendouts use market-specific tabs indexed separately.
    const text=(g.blocks||[]).map(b=>b.text||'').join(' ').slice(0,10000);
    const isHtrx=/(?:htrx|healthtrackrx)/i.test(g.id+' '+g.title);
-   const markets=isHtrx&&(sec.id==='supplies'||sec.id==='calculators')?['norcal','fl']:null;
+   if(isHtrx)return;
+   const markets=null;
    add(out,{category,title:sec.title+' · '+(g.title||g.id),description:'Open '+(g.title||g.id)+' section',keywords:sec.title+' '+sec.subtitle+' '+g.id+' '+text,href:'#'+sec.id+'/'+g.id,archived,markets});
   });
   if(category==='In-house testing'&&!archived){
@@ -409,7 +407,6 @@ const SENDOUT_SOURCES=[
  {id:'quest',name:'Quest',description:'Quest Diagnostics · Test codes and specimen references'},
  {id:'labcorp',name:'Labcorp',description:'Labcorp · Test codes and specimen references'},
  {id:'cedars',name:'Cedars-Sinai',description:'Cedars · Curated local sendout test menu'},
- {id:'htrx',name:'HealthTrackRx',description:'Molecular sendout panels and pathogen targets'},
  {id:'pathmd',name:'PathMD',description:'Molecular sendout panels and pathogen targets'}
 ];
 function renderSendoutSources(tests,sendouts,q,arg){
@@ -440,7 +437,7 @@ function render(arg){
  const q=arg.query||'',filter=CATEGORIES.includes(arg.filter)?arg.filter:'All';
  ensureExternalCatalog(q);
  const records=find(q,arg);
- const panels=(arg.panelResults||[]).filter(x=>allowsHiv(arg.market)||x.section?.id!=='hiv'),sendouts=(arg.sendoutResults||[]).filter(x=>arg.market!=='ny'||!['htrx','pathmd'].includes(x.lab));
+ const panels=(arg.panelResults||[]).filter(x=>allowsHiv(arg.market)||x.section?.id!=='hiv'),sendouts=(arg.sendoutResults||[]).filter(x=>x.lab!=='htrx'&&(arg.market!=='ny'||x.lab!=='pathmd'));
  const directSendoutTests=records.filter(x=>x.kind==='sendout-test');
  const groups=CATEGORIES.map(category=>{
   const rows=records.filter(x=>x.category===category);
@@ -526,7 +523,7 @@ function suggestions(query,ctx){
  ensureExternalCatalog(query);
  const records=find(query,ctx);
  const featured=directDestination(query,records,ctx);
- const panels=(ctx.panelResults||[]).filter(x=>allowsHiv(ctx.market)||x.section?.id!=='hiv'),sendouts=(ctx.sendoutResults||[]).filter(x=>ctx.market!=='ny'||!['htrx','pathmd'].includes(x.lab));
+ const panels=(ctx.panelResults||[]).filter(x=>allowsHiv(ctx.market)||x.section?.id!=='hiv'),sendouts=(ctx.sendoutResults||[]).filter(x=>x.lab!=='htrx'&&(ctx.market!=='ny'||x.lab!=='pathmd'));
  const resourceIntent=/\b(?:template|templates|log|logs|form|forms|document|documents|pdf|checklist|checklists|training|competency|calibration|maintenance|qc|quality|workflow|workflows|calculator|pathway|order|orders|ordering|shipping|courier)\b/.test(q);
  const testFirst=Boolean((panels.length||sendouts.length||records.some(item=>item.kind==='sendout-test'))&&!resourceIntent);
  const results=[],seen=new Set();
