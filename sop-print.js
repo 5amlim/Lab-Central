@@ -309,15 +309,42 @@ function market(root){
  }));
  return h+finish(note('Site verification required','Receiving laboratory services, courier cutoffs and approved labs can change. Confirm clinic activation and current pickup instructions.',true));
 }
+function checklist(route){
+ const monthly=route.id==='lab-monthly-checklist';
+ const data=window.LAB_DAILY_CHECKLIST?.compactPrintData?.(monthly?'monthly':'daily');
+ if(!data||!data.groups.length)return null;
+ let h=header(monthly?'Lab Monthly Checklist':'Lab Daily Checklist',monthly?'Recurring QC, calibration, maintenance and binder documentation.':'Daily opening, readiness, QC and binder documentation.',data.market+' · '+data.clinic,'Lab personnel / RN · authorized trained personnel');
+ h+=note('Reference only','Use the approved site SOP and perform only checks applicable to installed equipment and required or due tasks. Record actual results, exceptions and operator initials in the approved log. This printout is not a signed QC record.');
+ const clinitek=data.marketId==='socal'?'SoCal: UA and hCG external QC is monthly and event-triggered, not routine daily QC.':'UA and hCG external QC is required daily in this market; file its printouts in the daily binder.';
+ h+=note('QC schedule',E(monthly?'Follow actual due dates and stated frequencies. PATHFAST calibration and QC is every 28 days; weekly and monthly maintenance are separate. '+clinitek:clinitek+' Readiness checks do not replace required external QC.'));
+ function row(t){
+  const meta=[t.frequency,t.role,...(t.badges||[])].filter(Boolean).map(E).join(' · ');
+  return '<b>'+E(t.title)+'</b>'+(meta?' <small>('+meta+')</small>':'')+'<br>'+E(t.desc)+(t.note?'<br><b>Note:</b> '+E(t.note):'');
+ }
+ for(const group of data.groups){
+  h+=section(group.title,group.items.length+' checks');
+  h+=bullet(...group.items.map(row));
+ }
+ h+=section(monthly?'Monthly Binder Documentation':'Daily Binder Documentation',data.binder.length+' record groups');
+ h+=bullet(...data.binder.map(row));
+ if(monthly)h+=note('Filing instructions','File required QC/calibration printouts and signed records in the monthly binder. Sofia 2 calibration and QC do not require a printout. As-needed logs are completed only when an event occurs. Verify existing Facilities inspection records before duplicating them.');
+ else h+=note('Filing instructions','File daily QC records, cleaning logs and event-based controls required by site SOP. Use the monthly binder for recurring 28-day or 30-day QC and calibration records.');
+ if(data.templates.length){
+  h+=section('Lab templates','Use the original approved logs in Lab Central; this SOP does not replace them.');
+  h+=bullet(...data.templates.map(t=>E(t.title)));
+ }
+ return h+finish();
+}
 function supports(route,procedure){
  if(procedure)return true;
- if(['orders','calculators','specimen-dropoff','sendout-log','outside','envi-ordering'].includes(route.id))return true;
+ if(['orders','calculators','specimen-dropoff','sendout-log','outside','envi-ordering','socal-daily','lab-monthly-checklist'].includes(route.id))return true;
  if(route.id==='order-sets'&&route.tab==='sendout')return true;
  if(route.id==='sendout'&&route.tab==='overview')return true;
  return false;
 }
 function build(route,root){
  if(route.id==='orders')return orders(route.tab);
+ if(['socal-daily','lab-monthly-checklist'].includes(route.id))return checklist(route);
  if(!root)return null;
  if(route.id==='calculators')return calculators(root);
   if(route.id==='envi-ordering')return window.LAB_ENVI_ORDERING?.compactSop?.()||null;
