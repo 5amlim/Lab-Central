@@ -46,7 +46,6 @@ function molecular(){
  if(activeMarket==="ny")return '';
  const {market:m,clinic:c}=current();
  const entries=[
-  {id:"htrx",name:"HealthTrackRx",tag:"HEALTHTRACKRX",title:"Molecular testing guide",tone:"htrx",desc:"Molecular sendout specimen collection, kit selection, manifest and handoff.",tips:["Check the ordered panel, specimen source and HTRX-approved kit.","Match patient identifiers, requisition and specimen collection date/time.","Confirm the site’s current UPS or courier schedule and manifest process."]},
   {id:"pathmd",name:"PathMD",tag:"PATHMD",title:"Molecular testing guide",tone:"pathmd",desc:"White-top tube collection, illustrated panel instructions and courier routing. Site activation may still be pending.",tips:["Use one PathMD white-top tube for the ordered panel and confirm the approved specimen source.","For urine, mix the thick swab in a sterile cup 10 times; for GI, collect stool on the thick swab. No transfer pipette for urine.","Label tubes with patient identifiers, date and time, specimen source, and collector initials."]}
  ].filter(v=>availableLabs().includes(v.id));
  return '<section class="calc2-molecular-section" aria-labelledby="calc2-molecular-heading">'+
@@ -66,8 +65,8 @@ function molecular(){
 /* Focused laboratory tabs. One lab's instructions are visible at a time. */
 const labOrder={
  socal:["quest","cedars","labcorp","pathmd"],
- norcal:["quest","labcorp","htrx","pathmd"],
- fl:["quest","labcorp","htrx","pathmd"],
+ norcal:["quest","labcorp","pathmd"],
+ fl:["quest","labcorp","pathmd"],
  ny:["quest","labcorp"]
 };
 const rememberedLab={socal:"quest",norcal:"quest",fl:"quest",ny:"quest"};
@@ -294,7 +293,7 @@ function panel(calculators,logo){
  const cedarsContent=id==="cedars"&&m.id==="socal"?window.LAB_CEDARS_DIRECTORY?.render()||"":"";
  const pickup=(id==="pathmd"&&m.id==="socal")?
   '<section class="calc2-pickup-note" aria-label="PathMD pickup details"><span class="calc-guide-eyebrow">SOCAL LOCAL COURIER</span><strong>'+(c[0]==="sm"?"Santa Monica · Monday through Friday":"Local courier pickup · Daily")+'</strong>'+
-  (c[0]==="sm"?'<p>11:00–11:30 PM · Place sealed, labeled specimens in the <strong>lockbox</strong> for pickup.</p>':'<p>Local courier pickup is arranged daily. Confirm the exact time and handoff location with the clinic.</p>')+'</section>':'';
+  (c[0]==="sm"?'<p>11:00–11:30 PM · Use the designated <strong>lockbox (if applicable)</strong> for sealed, labeled specimens; otherwise confirm the approved pickup location.</p>':'<p>Local courier pickup is arranged daily. Confirm the exact time and handoff location with the clinic.</p>')+'</section>':'';
 
  const action=molecular?
   '<button type="button" class="calc2-primary-action" data-calc2-open-menu="'+id+'">Open '+E(names[id])+' test menu <span aria-hidden="true">↓</span></button>':
