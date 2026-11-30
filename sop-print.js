@@ -29,12 +29,16 @@ function handoff(start){
  ['Place bags for pickup','Lab personnel',bullet('Use the appropriate cold or frozen sleeve as needed, following the Lab Calculator printout and receiving-lab requirements.','For lockbox pickup, place sealed bags in the designated lockbox.','For pickup inside the lab, place sealed bags in the correct receiving-lab collection bin. Place refrigerated bags in the refrigerator and frozen bags in the freezer as needed.','For special courier pickups and UPS/FedEx kits, follow the site-specific approved handoff procedure.')]
  ];
  const market=window.LAB_MARKET?.get()||document.querySelector('[data-orders-market-value]')?.dataset.ordersMarketValue||(document.querySelector('[data-norcal-pickup]')?'norcal':null);
- if(market==='norcal')steps.push(['Confirm specimen pickup','Front Desk Coordinator',bullet(
+ if(market==='norcal'){
+  const pickupPoints=window.LAB_NORCAL_PICKUP_POINTS?.();
+  if(pickupPoints?.length)steps.push(['Schedule lab pickups','Front Desk Coordinator',bullet(...pickupPoints.map(([label,description])=>'<b>'+E(label)+'</b> '+E(description)))]);
+  steps.push(['Confirm specimen pickup','Front Desk Coordinator',bullet(
   'Once pickup has been scheduled, react with a ⏰ to each corresponding entry in the <b>NoCal Sendout Log</b> group chat.',
   'Once specimens have been picked up, react with a ✅ to each corresponding entry in the <b>NoCal Sendout Log</b> group chat.',
   'Post a separate message in the same group chat confirming the receiving lab or courier pickup, e.g., “Quest has been picked up.” or “Labcorp has been picked up.”',
   'Do not mark any entry as picked up until pickup is confirmed.'
  )]);
+ }
  return section('Specimen collection, processing and handoff','Required after the order and collection plan are ready.')+steps.map((v,i)=>step(v[0],v[2],v[1],i+(start||1))).join('');
 }
 function scheduled(){
