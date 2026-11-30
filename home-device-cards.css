@@ -1,8 +1,8 @@
-/* Homepage instrument thumbnail layout. Keep the existing directory card dimensions
+/* Homepage instrument thumbnail layout. Keep the existing directory card minimum height
    and the existing PATHFAST blue feature gradient unchanged. */
 .grid-cards .item-card.has-device-art{
  position:relative;isolation:isolate;overflow:hidden;
- height:147px;min-height:147px;max-height:147px;
+ min-height:147px;height:auto;max-height:none;
 }
 .grid-cards .item-card.has-device-art .card-head,
 .grid-cards .item-card.has-device-art > strong,
@@ -84,9 +84,8 @@
  .feature-primary.has-featured-art{break-inside:avoid}
 }
 
-/* Fit the complete Piccolo and FebriDx devices inside existing home cards. */
-/* The card and art viewport remain exactly the same size. Scale just the
-   illustrated SVG, keeping the viewBox fully visible and centered. */
+/* Fit the complete Piccolo and FebriDx devices inside existing home cards.
+   Scale just the illustrated SVG, keeping the viewBox fully visible and centered. */
 .grid-cards .item-card.has-device-art[data-go="piccolo"] .card-device-art,
 .grid-cards .item-card.has-device-art[data-go="febridx"] .card-device-art{
  align-items:center;
@@ -112,7 +111,7 @@
 }
 
 /* Whole-device thumbnails: never crop tall SPOTFIRE or accessory-equipped pocH.
-   Keep the existing card dimensions and text content. */
+   Keep the existing card minimum height and text content. */
 .grid-cards .item-card.has-device-art[data-go="spotfire"] .card-device-art,
 .grid-cards .item-card.has-device-art[data-go="sysmex"] .card-device-art{
  right:6px;bottom:8px;width:46%;height:calc(100% - 18px);max-height:130px;
@@ -133,10 +132,10 @@
 
 /* Directory icon watermarks for entries without an equipment illustration.
    Reuse the same source SVG as the small icon to maintain a cohesive visual
-   language. Keep the existing white cards, blue top borders, and dimensions. */
+   language. Keep the existing white cards, blue top borders, and minimum height. */
 .grid-cards .item-card.has-symbol-art{
  position:relative;isolation:isolate;overflow:hidden;
- height:147px;min-height:147px;max-height:147px;
+ min-height:147px;height:auto;max-height:none;
 }
 .grid-cards .item-card.has-symbol-art .card-head,
 .grid-cards .item-card.has-symbol-art > strong,
@@ -184,4 +183,11 @@
 }
 @media print{
  .grid-cards .item-card.has-symbol-art{break-inside:avoid}
+}
+
+/* Let directory cards grow for wrapped text while retaining the normal bottom padding.
+   Keep the guide action in the flex flow and aligned at the bottom of each grid row. */
+.grid-cards .item-card.has-device-art .card-trailing,
+.grid-cards .item-card.has-symbol-art .card-trailing{
+ flex-shrink:0;
 }
