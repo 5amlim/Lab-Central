@@ -34,10 +34,11 @@ function handoff(start){
   if(pickupPoints?.length)steps.push(['Schedule specimen pickup','Front Desk Coordinator',bullet(...pickupPoints.map(([label,description])=>'<b>'+E(label)+'</b> '+E(description)))]);
   steps.push(['Confirm specimen pickup','Front Desk Coordinator',bullet(
   'Once pickup has been scheduled, react with a ⏰ to each corresponding entry in the <b>NoCal Sendout Log</b> group chat.',
+  'Reply to the bot with the tracking number or pickup confirmation number, if applicable.',
   'Once specimens have been picked up, react with a ✅ to each corresponding entry in the <b>NoCal Sendout Log</b> group chat.'
  )]);
  }
- return section('Specimen collection, processing and handoff','Required after the order and collection plan are ready.')+steps.map((v,i)=>step(v[0],v[2],v[1],i+(start||1))).join('');
+ return section('Specimen collection, processing and handoff','Required after the order and collection plan are ready.')+steps.map((v,i)=>{const html=step(v[0],v[2],v[1],i+(start||1));return v[0]==='Schedule specimen pickup'?html.replace('class="lc-sop-step"','class="lc-sop-step lc-sop-pickup-all"'):html;}).join('');
 }
 function scheduled(){
  let h=header('External requisition · Scheduled','Compact workflow for outside requisitions, Athena documentation, scheduling, specimen collection and sendout.','Scheduled external laboratory requests','Front Desk Coordinator · Lab Personnel / RN · Triage Provider');
