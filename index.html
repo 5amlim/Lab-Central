@@ -330,7 +330,36 @@ html[data-lc-print=compact] .lc-compact-note strong{font-weight:840}
 @media print{.cl-lcd-card{break-inside:avoid}.cl-lcd-bezel svg{max-width:260px;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 <style id="common-market-reference">
-.lc-common-overview{margin:16px 0;padding:18px;border:1px solid #dce7ed;border-radius:14px;background:#fff;color:#38566b}.lc-common-overview h2{font-size:17px;color:#263f57;margin:0 0 12px}.lc-common-overview ol{padding-left:22px;margin:0;line-height:1.65;font-size:14px}.lc-common-overview li{margin:6px 0}.lc-common-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.lc-common-resource{border:1px solid #dce7ed;border-radius:10px;padding:13px;display:grid;gap:6px;align-content:start}.lc-common-resource strong{font-size:15px;color:#263f57}.lc-common-resource p{margin:0;font-size:13px;color:#506b7b}.lc-market-tag{display:inline-block;justify-self:start;align-self:start;width:fit-content;background:#eaf3f5;color:#3c6575;border-radius:5px;font-size:11px;font-weight:700;padding:3px 7px}.lc-common-actions{display:flex;flex-wrap:wrap;gap:6px}.lc-common-actions a,.lc-common-actions button{background:#f7fafb;border:1px solid #dce7ed;border-radius:7px;color:#286b77;font:inherit;font-size:12px;padding:7px 9px;cursor:pointer}.lc-common-actions button:hover{border-color:#378b91}.lc-common-actions button:focus-visible{outline:2px solid #378b91;outline-offset:2px}
+.lc-common-overview{margin:20px 0;color:#38566b;min-width:0}
+.lc-common-overview h2{font-size:18px;letter-spacing:-.025em;color:#263f57;margin:0 0 10px}
+.lc-common-overview ol{padding:12px 16px 12px 34px;margin:0;line-height:1.65;font-size:13px;border:1px solid #dce7ed;border-radius:12px;background:#fff}
+.lc-common-overview li{margin:4px 0}
+.lc-common-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lc-common-resource{border:1px solid #dce7ed;border-radius:12px;padding:15px;background:#fff;display:flex;flex-direction:column;gap:8px;min-width:0}
+.lc-common-resource-head{display:flex;align-items:flex-start;gap:11px;min-width:0}
+.lc-common-resource-icon{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:9px;background:#edf5f6;color:#397582}
+.lc-common-resource-icon svg{width:19px;height:19px}
+.lc-common-resource-copy{display:grid;gap:3px;min-width:0}
+.lc-common-resource strong{font-size:17px;letter-spacing:-.02em;line-height:1.25;color:#263f57}
+.lc-common-market{font-size:11px;line-height:1.4;color:#647d8d;font-weight:500}
+.lc-common-resource p{margin:0;font-size:13px;line-height:1.5;color:#506b7b}
+.lc-market-tag{display:inline-block;justify-self:start;align-self:start;width:fit-content;background:#eaf3f5;color:#3c6575;border-radius:5px;font-size:11px;font-weight:700;padding:3px 7px}
+.lc-common-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lc-common-actions a,.lc-common-actions button,.lc-common-actions summary{background:#f7fafb;border:1px solid #dce7ed;border-radius:8px;color:#286b77;font:inherit;font-size:12px;font-weight:600;padding:8px 10px;cursor:pointer;text-decoration:none}
+.lc-common-resource .lc-common-actions{margin-top:auto;padding-top:4px}
+.lc-common-actions a.lc-common-link{background:#edf5f6;border-color:#d4e6e8}
+.lc-common-actions :is(a,button,summary):hover{border-color:#378b91;background:#eaf3f5}
+.lc-common-actions :is(a,button,summary):focus-visible{outline:2px solid #378b91;outline-offset:2px}
+.lc-common-details{min-width:0}
+.lc-common-details summary{list-style:none;display:inline-flex;align-items:center;gap:7px}
+.lc-common-details summary::-webkit-details-marker{display:none}
+.lc-common-details summary:after{content:"⌄";font-size:14px;line-height:1}
+.lc-common-details[open] summary:after{content:"⌃"}
+.lc-common-details .lc-common-actions{padding-top:8px}
+.lc-common-market-panel{border-top:1px solid #dce7ed;padding-top:15px}
+.lc-common-market-panel p{font-size:13px;color:#647d8d;margin:0 0 10px}
+@media(max-width:600px){.lc-common-grid{grid-template-columns:1fr}.lc-common-resource{padding:13px;gap:7px}.lc-common-overview{margin:16px 0}.lc-common-resource strong{font-size:17px}}
+@media print{.lc-common-actions{display:none!important}.lc-common-resource{break-inside:avoid}}
 </style>
 <style id="norcal-pickup-layout">
 /* Shared pickup workflow: neutral surfaces and subtle blue/teal accents. */
@@ -3564,18 +3593,27 @@ function sharedMarketView(route){
  quest:['Quest Diagnostics','Test directory and collection calculator'],labcorp:['Labcorp','Test directory and collection calculator'],cedars:['Cedars-Sinai','Test and specimen collection reference'],pathmd:['PathMD','Molecular testing reference'],cpmc:['CPMC','Local receiving laboratory'],galleri:['Galleri (FedEx)','Front Desk pickup scheduling'],wyndly:['Wyndly (USPS)','Front Desk pickup scheduling'],mckesson:['McKesson','Supply ordering reference']
  };
  const ids=route.id==='calculators'?['quest','labcorp','cedars','pathmd']:route.id==='supplies'?['mckesson','quest','labcorp','cedars','pathmd']:['sendout','sendout-log','orders','order-sets','outside'].includes(route.id)?['quest','labcorp','cedars','pathmd','cpmc','galleri','wyndly']:[];
- const buttons=ids.map(id=>{const r=resources[id],markets=window.LAB_MARKET.availability[id];const calc=route.id==='calculators'&&['quest','labcorp'].includes(id)?calculators.find(c=>c.accent===id):null;return '<article class="lc-common-resource"><strong>'+safeHtml(r[0])+'</strong><span class="lc-market-tag">'+safeHtml(window.LAB_MARKET.marketTag(id))+'</span><p>'+safeHtml(r[1])+'</p><div class="lc-common-actions">'+(calc?'<a class="lc-common-link" href="'+safeHtml(calc.url)+'" target="_blank" rel="noopener noreferrer">Open calculator ↗</a>':'')+markets.map(m=>'<button type="button" data-common-market="'+m+'"'+(route.id==='calculators'?' data-common-lab="'+id+'"':'')+'>'+safeHtml(window.LAB_MARKET.markets.find(x=>x.id===m).short)+'</button>').join('')+'</div></article>';}).join('');
+ const head=(name,market,icon)=>'<div class="lc-common-resource-head"><span class="lc-common-resource-icon" aria-hidden="true">'+svg(icon)+'</span><div class="lc-common-resource-copy"><strong>'+safeHtml(name)+'</strong><span class="lc-common-market">'+safeHtml(market)+'</span></div></div>';
+ const marketButton=(m,lab,label)=>'<button type="button" data-common-market="'+m+'"'+(lab?' data-common-lab="'+lab+'"':'')+'>'+safeHtml(label||window.LAB_MARKET.markets.find(x=>x.id===m).short)+'</button>';
+ const buttons=ids.map(id=>{
+  const r=resources[id],markets=window.LAB_MARKET.availability[id],calc=route.id==='calculators'&&['quest','labcorp'].includes(id)?calculators.find(c=>c.accent===id):null;
+  const lab=route.id==='calculators'?id:null;
+  const action=calc?'<a class="lc-common-link" href="'+safeHtml(calc.url)+'" target="_blank" rel="noopener noreferrer">Open calculator ↗</a>':
+   markets.length===1?marketButton(markets[0],lab,'View '+window.LAB_MARKET.markets.find(x=>x.id===markets[0]).short+' guide ›'):
+   markets.length<4?'<details class="lc-common-details"><summary>View guide</summary><div class="lc-common-actions">'+markets.map(m=>marketButton(m,lab)).join('')+'</div></details>':'';
+  return '<article class="lc-common-resource">'+head(r[0],window.LAB_MARKET.marketTag(id),['galleri','wyndly'].includes(id)?'package':id==='mckesson'?'package':'test-tube-2')+'<p>'+safeHtml(r[1])+'</p>'+(action?'<div class="lc-common-actions">'+action+'</div>':'')+'</article>';
+ }).join('');
  const carrier=(['sendout','sendout-log','orders'].includes(route.id))?'<section class="lc-common-overview"><h2>Common pickup options</h2><div class="lc-common-grid">'+[
  ['Quest Diagnostics','866-697-8378','https://physician.quanum.questdiagnostics.com/home','Verify existing pickup or request one; select a market to identify the responsible role and local schedule.'],
  ['Labcorp','800-859-7001','https://link.labcorp.com/dashboard','Verify existing pickup or request one; select a market for the local procedure.'],
  ['Galleri (FedEx)','800-463-3339','https://www.fedex.com/secure-login/#/credentials','Front Desk: have the prepaid label, tracking number, pickup details and ready time; record confirmation.'],
  ['Wyndly (USPS)','','https://www.usps.com/','Front Desk: schedule a pickup with the prepaid label and record confirmation.']
- ].map(([name,phone,url,desc])=>'<article class="lc-common-resource"><strong>'+safeHtml(name)+'</strong><span class="lc-market-tag">All markets</span><p>'+safeHtml(desc)+'</p><div class="lc-common-actions">'+(phone?'<a href="tel:'+phone+'">'+phone+'</a>':'')+'<a href="'+safeHtml(url)+'" target="_blank" rel="noopener noreferrer">Open portal ↗</a></div></article>').join('')+'</div></section>':'';
+ ].map(([name,phone,url,desc])=>'<article class="lc-common-resource">'+head(name,'All markets','truck')+'<p>'+safeHtml(desc)+'</p><div class="lc-common-actions">'+(phone?'<a href="tel:'+phone+'">'+phone+'</a>':'')+'<a href="'+safeHtml(url)+'" target="_blank" rel="noopener noreferrer">Open portal ↗</a></div></article>').join('')+'</div></section>':'';
  const steps=common[route.id]||['Use the current approved procedure and confirm the assigned test or program.','Select a market for local ordering, enrollment or specimen requirements.'];
  return toolHeader('ALL MARKETS · SHARED REFERENCE',title,'Common reference only. Select a market to view local procedures, pickup schedules, account details and forms.')+
  '<section class="lc-common-overview"><h2>Shared workflow</h2><ol>'+steps.map(t=>'<li>'+safeHtml(t)+'</li>').join('')+'</ol></section>'+
  carrier+(buttons?'<section class="lc-common-overview"><h2>Available laboratories and services</h2><div class="lc-common-grid">'+buttons+'</div></section>':'')+
- '<section class="lc-common-overview"><h2>View market-specific details</h2><div class="lc-common-actions">'+window.LAB_MARKET.markets.map(m=>'<button type="button" data-common-market="'+m.id+'">'+safeHtml(m.name)+'</button>').join('')+'</div></section>';
+ '<section class="lc-common-overview lc-common-market-panel"><h2>Market-specific details</h2><p>Choose a market for local guides, pickup schedules and forms.</p><div class="lc-common-actions">'+window.LAB_MARKET.markets.map(m=>'<button type="button" data-common-market="'+m.id+'">'+safeHtml(m.name)+'</button>').join('')+'</div></section>';
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-common-market]');if(!b)return;
