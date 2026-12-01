@@ -110,7 +110,7 @@ function tabs(){
  const active=selectedLab(),labs=availableLabs();
  return '<div class="calc2-tab-heading"><div><span class="calc-guide-eyebrow">RECEIVING LAB</span><h2>Choose a laboratory</h2><p>Select one lab to see its tools and instructions.</p></div><span class="calc2-tab-count">'+labs.length+' labs</span></div>'+
  '<div class="calc2-tabs" role="tablist" aria-label="Receiving laboratories">'+
- labs.map(id=>'<button type="button" role="tab" id="calc2-tab-'+id+'" data-calc2-lab="'+id+'" aria-controls="calc2-lab-panel" aria-selected="'+(id===active)+'" tabindex="'+(id===active?'0':'-1')+'" class="calc2-tab calc2-tab-'+id+(id===active?' is-selected':'')+'"><span class="calc2-tab-mark" aria-hidden="true"></span>'+E(names[id])+(window.LAB_MARKET?.marketTag?.(id)?'<span class="lc-market-tag">'+E(window.LAB_MARKET.marketTag(id))+'</span>':'')+'</button>').join('')+
+ labs.map(id=>'<button type="button" role="tab" id="calc2-tab-'+id+'" data-calc2-lab="'+id+'" aria-controls="calc2-lab-panel" aria-selected="'+(id===active)+'" tabindex="'+(id===active?'0':'-1')+'" class="calc2-tab calc2-tab-'+id+(id===active?' is-selected':'')+'"><span class="calc2-tab-mark" aria-hidden="true"></span>'+'<span class="calc2-tab-copy"><span class="calc2-tab-name">'+E(names[id])+'</span>'+(window.LAB_MARKET?.marketTag?.(id)?'<span class="calc2-tab-market">'+E(window.LAB_MARKET.marketTag(id))+'</span>':'')+'</span></button>').join('')+
  '</div>';
 }
 /* HTRX is intentionally restricted to the two clinic-approved transport tube types. */
