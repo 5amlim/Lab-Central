@@ -18,7 +18,7 @@ function header(title,subtitle,scope,owner){
 function finish(extra){
  return (extra||'')+'<footer class="lc-sop-footer">Internal lab operations reference. Follow the current approved SOP, manufacturer instructions, receiving-lab requirements, and site-specific procedures. For decisions, complete only the applicable pathway.</footer>';
 }
-function handoff(start){
+function handoff(start,pickupOnly=false){
  const steps=[
  ['Collect specimens', 'RN / Collector',bullet('Use the LAB FLOWSHEET for <b>tubes, volumes and order of draw</b>.','Label every tube with patient identifiers, collection <b>date, time and collector initials</b>.','Collect all required specimen types.')],
  ['Document and hand off','RN',bullet('Document in Athena using the approved <b>.rn</b> workflow.','Hand off labeled specimens, requisition and LAB FLOWSHEET to lab personnel.')],
@@ -26,19 +26,20 @@ function handoff(start){
  ['Separate transport bags','Lab personnel',bullet('Use <b>separate bags by receiving lab and temperature</b>: room temperature, refrigerated and frozen.','Keep STAT and routine or special-handling requests separated when required; include appropriate paperwork in the bag sleeve.')],
  ['Check billing paperwork','Lab personnel',bullet('Confirm insurance information is included with the requisition.','<b>If insurance information is missing,</b> attach the patient facesheet.')],
  ['Complete the Sendout Log','Lab personnel',bullet('Photograph labeled specimens, requisition and each transport bag as required.','Scan the QR code for the correct regional Microsoft Form and complete the Sendout Log, including pickup confirmation or UPS/FedEx tracking when applicable.')],
- ['Place bags for pickup','Lab personnel',bullet('Use the appropriate cold or frozen sleeve as needed, following the Lab Calculator printout and receiving-lab requirements.','Lockbox pickup (if applicable): use the designated lockbox only when authorized for the receiving lab, clinic and specimen temperature. Otherwise use the approved pickup area.','For pickup inside the lab, place sealed bags in the correct receiving-lab collection bin. Place refrigerated bags in the refrigerator and frozen bags in the freezer as needed.','For special courier pickups and UPS/FedEx kits, follow the site-specific approved handoff procedure.')]
+ ['Place bags for pickup','Lab personnel',bullet('After pickup arrangements are confirmed, use the appropriate cold or frozen sleeve as needed, following the Lab Calculator printout and receiving-lab requirements.','Lockbox pickup (if applicable): use the designated lockbox only when authorized for the receiving lab, clinic and specimen temperature. Otherwise use the approved pickup area.','For pickup inside the lab, place sealed bags in the correct receiving-lab collection bin. Place refrigerated bags in the refrigerator and frozen bags in the freezer as needed.','For special courier pickups and UPS/FedEx kits, follow the site-specific approved handoff procedure.')]
  ];
  const market=window.LAB_MARKET?.get()||document.querySelector('[data-orders-market-value]')?.dataset.ordersMarketValue||(document.querySelector('[data-norcal-pickup]')?'norcal':null);
+ const pickupPoints=market==='norcal'?window.LAB_NORCAL_PICKUP_POINTS?.():window.LAB_SENDOUT_MARKETS?.pickupSchedulingPoints(market);
+ if(pickupPoints?.length)steps.splice(6,0,['Schedule specimen pickup','Front Desk Coordinator',bullet(...pickupPoints.map(([label,description])=>'<b>'+E(label)+'</b> '+E(description)))]);
  if(market==='norcal'){
-  const pickupPoints=window.LAB_NORCAL_PICKUP_POINTS?.();
-  if(pickupPoints?.length)steps.push(['Schedule specimen pickup','Front Desk Coordinator',bullet(...pickupPoints.map(([label,description])=>'<b>'+E(label)+'</b> '+E(description)))]);
   steps.push(['Confirm specimen pickup','Front Desk Coordinator',bullet(
   'Once pickup has been scheduled, react with a ⏰ to each corresponding entry in the <b>NoCal Sendout Log</b> group chat.',
   'Reply to the bot with the tracking number or pickup confirmation number, if applicable.',
   'Once specimens have been picked up, react with a ✅ to each corresponding entry in the <b>NoCal Sendout Log</b> group chat.'
  )]);
  }
- return section('Specimen collection, processing and handoff','Required after the order and collection plan are ready.')+steps.map((v,i)=>{const html=step(v[0],v[2],v[1],i+(start||1));return v[0]==='Schedule specimen pickup'?html.replace('class="lc-sop-step"','class="lc-sop-step lc-sop-pickup-all"'):html;}).join('');
+ if(pickupOnly)steps.splice(0,5);
+ return section(pickupOnly?'Specimen pickup and handoff':'Specimen collection, processing and handoff',pickupOnly?'Complete the pickup arrangements before staging processed specimens.':'Required after the order and collection plan are ready.')+steps.map((v,i)=>{const html=step(v[0],v[2],v[1],i+(start||1));return v[0]==='Schedule specimen pickup'?html.replace('class="lc-sop-step"','class="lc-sop-step lc-sop-pickup-all"'):html;}).join('');
 }
 function scheduled(){
  let h=header('External requisition · Scheduled','Compact workflow for outside requisitions, Athena documentation, scheduling, specimen collection and sendout.','Scheduled external laboratory requests','Front Desk Coordinator · Lab Personnel / RN · Triage Provider');
@@ -152,8 +153,9 @@ function nyScheduled(){
  h+=step('Verify requisition details before bagging',bullet(
   'Confirm ordering physician name, address, fax, NPI and lab account number.',
   'Confirm tests, diagnosis codes and insurance information are attached.',
-  'Submit to Quest or LabCorp using approved NY site handling and courier procedures.'
+  'Prepare specimens for Quest or LabCorp using approved NY site handling and courier procedures. Complete the pickup steps below before staging.'
  ),'Lab personnel / RN',5);
+ h+=handoff(6,true);
  h+=note('Results and follow-up','Reconfirm with the member: <b>Sollis will not receive or discuss outside results.</b> The ordering physician receives results and handles questions and follow-up.',true);
  return h+finish();
 }
