@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const E=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-function labList(useOrdersMarket=false){const market=window.LAB_MARKET?.get()||(useOrdersMarket?document.querySelector('[data-orders-market-value]')?.dataset.ordersMarketValue:null);return market==='ny'?'Quest Diagnostics or LabCorp':market==='socal'?'Quest Diagnostics, LabCorp, Cedars or PathMD':'Quest Diagnostics, LabCorp or PathMD (where active)';}
+function labList(useOrdersMarket=false){const market=window.LAB_MARKET?.get()||(useOrdersMarket?document.querySelector('[data-orders-market-value]')?.dataset.ordersMarketValue:null);return ['ny','fl'].includes(market)?'Quest Diagnostics or LabCorp':market==='socal'?'Quest Diagnostics, LabCorp, Cedars or PathMD':'Quest Diagnostics, LabCorp or PathMD (where active)';}
 function section(title,subtitle){return '<div class="lc-sop-section"><h2>'+E(title)+'</h2>'+(subtitle?'<p>'+E(subtitle)+'</p>':'')+'</div>';}
 function step(title,body,role,num){
  return '<article class="lc-sop-step"><div class="lc-sop-step-top"><span class="lc-sop-index">'+String(num||'').padStart(2,'0')+'</span><h3>'+E(title)+'</h3>'+(role?'<span class="lc-sop-owner">'+E(role)+'</span>':'')+'</div><div class="lc-sop-step-body">'+body+'</div></article>';
