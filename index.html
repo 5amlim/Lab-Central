@@ -337,7 +337,7 @@ html[data-lc-print=compact] .lc-compact-note strong{font-weight:840}
 .nc-pickup-card .collection-handoff-copy>h3,.nc-place-card .collection-handoff-copy>h3{font-size:17px}
 .nc-pickup-card .collection-handoff-copy>h3 span{color:#9a6408}
 .nc-pickup-body{container-type:inline-size}
-.nc-pickup-lead{color:#6b5a2e;font-size:13px;line-height:1.5;margin:0 0 14px}
+.nc-pickup-schedules{margin-top:16px;border-top:1px solid #e5dac0;padding-top:12px;font-size:13px;line-height:1.5}.nc-pickup-schedules>strong{color:#70561f}.nc-pickup-schedules dl{margin:8px 0 0}.nc-pickup-schedules dl>div{padding:9px 0;border-bottom:1px solid #eee6d1}.nc-pickup-schedules dt{font-weight:700;color:#294a5e}.nc-pickup-schedules dd{margin:2px 0 0;color:#506b7b}.nc-pickup-lead{color:#6b5a2e;font-size:13px;line-height:1.5;margin:0 0 14px}
 .nc-pickup-layout{display:grid;grid-template-columns:minmax(180px,270px) minmax(0,1fr);gap:18px;align-items:start}
 .nc-pickup-labs{display:grid;gap:8px;min-width:0}
 .nc-pickup-cap{font-size:10.5px;letter-spacing:1.1px;font-weight:800;color:#8a6a1c;margin:0 0 0 2px}
@@ -594,7 +594,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="biofire-step-refinement.js?v=20261104"></script>
 <script src="biofire-polished-steps.js?v=20261104"></script>
 <script src="biofire-reference-polish.js?v=20261125-biofire-qc-screen-priority"></script>
-<script src="sendout-market-guide.js?v=20261130-pickup-screens"></script>
+<script src="sendout-market-guide.js?v=20261130-pickup-owners"></script>
 <script src="assay-catalog.js?v=20261125-gip-sage"></script>
 <script src="instrument-troubleshooting.js?v=20261118-market-hiv"></script>
 <script src="triage-meterpro-visual.js?v=20261119-screen-review"></script>
@@ -2572,7 +2572,7 @@ function sendoutHandoffQuickActions(){
   ['sendout-handoff-collect','Collect and document','RN / Collector'],
   ['sendout-handoff-process','Process, pack and verify paperwork','Lab Personnel'],
   ['sendout-handoff-log','Complete the Sendout Log','Lab Personnel'],
-  ['sendout-handoff-schedule-pickup','Schedule specimen pickup','Front Desk Coordinator'],
+  ['sendout-handoff-schedule-pickup','Schedule specimen pickup',(window.LAB_MARKET?.get()||state.ordersRegion)==='norcal'?'Front Desk Coordinator':'Lab Personnel / RN'],
   ['sendout-handoff-stage','Place bags for pickup','Lab Personnel']
  ];
  if((window.LAB_MARKET?.get()||state.ordersRegion)==='norcal')actions.push(['sendout-handoff-pickup','Confirm specimen pickup','Front Desk Coordinator']);
@@ -2694,6 +2694,8 @@ function regionalPickupPanel(region){
  const l=labs.find(x=>x.id===selection.lab)||labs[0];
  const keys=Object.keys(l.modes),mid=keys.includes(selection.modes[l.id])?selection.modes[l.id]:keys[0],m=l.modes[mid];
  const lead=region==='norcal'?norcalPickupLead:window.LAB_SENDOUT_MARKETS.pickupSchedulingLead(region);
+ const schedule=region==='socal'?window.LAB_SENDOUT_MARKETS.socalPickupSchedule(l.id):[];
+ const scheduleHtml=schedule.length?'<div class="nc-pickup-schedules"><strong>Pickup by clinic</strong><dl>'+schedule.map(r=>'<div><dt>'+safeHtml(r[1])+'</dt><dd>'+safeHtml(r[2])+'</dd></div>').join('')+'</dl></div>':'';
  const screenshots={galleri:{1:['fedex-todays-pickups.webp','FedEx Today’s pickups and Schedule a pickup'],2:['fedex-pickup-address.png','FedEx pickup address form (prefilled details removed)'],7:['fedex-schedule-pickup.webp','FedEx Schedule pickup button']},wyndly:{1:['usps-quick-tools.webp','USPS Quick Tools: Schedule a Pickup'],6:['usps-package-weight.webp','USPS estimated total weight field']}};
  const cue=(i)=>{const shot=screenshots[l.id]?.[i];if(!shot)return '';const src='assets/pickup-screens/'+shot[0];return '<div class="nc-pickup-cue"><small>ACTUAL PORTAL SCREEN · MAY 2026</small><a href="'+src+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="'+src+'" alt="'+safeHtml(shot[1])+'" style="display:block;max-width:100%;height:auto"></a></div>';};
  return '<p class="nc-pickup-lead">Choose the receiving lab, then follow its steps. '+safeHtml(lead)+'</p>'+
@@ -2703,7 +2705,7 @@ function regionalPickupPanel(region){
  (m.phone?'<div class="nc-pickup-key"><small>PHONE</small><a href="tel:'+m.phone+'">'+m.phone+'</a> <button type="button" data-nc-pickup-copy="'+m.phone+'">Copy</button><span role="status" class="nc-pickup-status"></span></div>':'')+
  (m.address?'<div class="nc-pickup-key"><small>GO TO</small><b>'+safeHtml(m.address)+'</b></div>':'')+
  (m.url?'<a class="nc-pickup-portal" href="'+safeHtml(m.url)+'" target="_blank" rel="noopener noreferrer">Open '+safeHtml(l.name)+' portal ↗</a>':'')+
- '<ol class="nc-pickup-steps">'+m.steps.map((t,i)=>'<li><span aria-hidden="true">'+(i+1)+'</span><div>'+safeHtml(t)+(m.cues?.[i]?cue(i):'')+'</div></li>').join('')+'</ol></section></div>'+
+ '<ol class="nc-pickup-steps">'+m.steps.map((t,i)=>'<li><span aria-hidden="true">'+(i+1)+'</span><div>'+safeHtml(t)+(m.cues?.[i]?cue(i):'')+'</div></li>').join('')+'</ol>'+scheduleHtml+'</section></div>'+
  '<div class="nc-pickup-print-all"><ul class="collection-handoff-list">' +pickupPointsFor(region).map(p=>'<li><strong>'+safeHtml(p[0])+'</strong> '+safeHtml(p[1])+'</li>').join('')+'</ul></div>';
 }
 function norcalPlaceBags(points){
@@ -2763,7 +2765,7 @@ function collectionProcessingHandoff(immediate=false,startNumber=1,pickupOnly=fa
  ];
  const region=window.LAB_MARKET?.get()||state.ordersRegion,norcal=region==='norcal';
  const points=pickupPointsFor(region);
- if(points.length)items.splice(6,0,['FRONT DESK COORDINATOR','truck','Schedule specimen pickup',points]);
+ if(points.length)items.splice(6,0,[norcal?'FRONT DESK COORDINATOR':'LAB PERSONNEL / RN','truck','Schedule specimen pickup',points]);
  if(norcal)items.push(['FRONT DESK COORDINATOR','clipboard-check','Confirm specimen pickup',[
   ['React with ⏰','to each corresponding entry in the NoCal Sendout Log group chat once pickup has been scheduled.'],
   ['Reply to the bot','with the tracking number or pickup confirmation number, if applicable.'],

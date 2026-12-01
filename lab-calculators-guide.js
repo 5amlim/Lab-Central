@@ -292,8 +292,7 @@ function panel(calculators,logo){
  const htrxContent=id==="htrx"?htrxReference():"";
  const cedarsContent=id==="cedars"&&m.id==="socal"?window.LAB_CEDARS_DIRECTORY?.render()||"":"";
  const pickup=(id==="pathmd"&&m.id==="socal")?
-  '<section class="calc2-pickup-note" aria-label="PathMD pickup details"><span class="calc-guide-eyebrow">SOCAL LOCAL COURIER</span><strong>'+(c[0]==="sm"?"Santa Monica · Monday through Friday":"Local courier pickup · Daily")+'</strong>'+
-  (c[0]==="sm"?'<p>11:00–11:30 PM · Use the designated <strong>lockbox (if applicable)</strong> for sealed, labeled specimens; otherwise confirm the approved pickup location.</p>':'<p>Local courier pickup is arranged daily. Confirm the exact time and handoff location with the clinic.</p>')+'</section>':'';
+  '<section class="calc2-pickup-note" aria-label="PathMD pickup details"><span class="calc-guide-eyebrow">SOCAL LOCAL COURIER</span><strong>Clinic pickup schedule</strong><p>'+E(window.LAB_SENDOUT_MARKETS?.socalPickupText("pathmd",c[0])||"Confirm the clinic’s approved pickup schedule.")+'</p>' +'</section>':'';
 
  const action=molecular?
   '<button type="button" class="calc2-primary-action" data-calc2-open-menu="'+id+'">Open '+E(names[id])+' test menu <span aria-hidden="true">↓</span></button>':

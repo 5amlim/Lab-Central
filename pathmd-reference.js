@@ -215,7 +215,7 @@ function shipping(){
  ];
  const steps=local?base.concat([
   ["Use the local courier","SoCal PathMD specimens use the clinic's local courier pickup, not an assumed FedEx handoff."],
-  ["Confirm clinic pickup",selectedClinic==="sm"?"Santa Monica: Monday-Friday, 11:00-11:30 PM. Use the designated lockbox if applicable; otherwise confirm the approved handoff location.":"The local courier is scheduled daily. Verify the exact pickup time and handoff location at this clinic."],
+  ["Confirm clinic pickup",window.LAB_SENDOUT_MARKETS?.socalPickupText("pathmd",selectedClinic)||"Confirm the clinic’s approved pickup schedule."],
   ["Document transfer","Log the receiving lab, specimen bag and pickup confirmation under the Lab Sendout Log."]
  ]):base.concat([
   ["Verify service activation","Confirm whether PathMD and the courier service are activated at this clinic."],
