@@ -5,7 +5,7 @@ const E=s=>String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g
 const markets={
  socal:{name:"Southern California",sites:[["bh","Beverly Hills Flagship"],["annex","Beverly Hills Annex"],["sm","Santa Monica"],["mb","Manhattan Beach"]],labs:["quest","labcorp","cedars","pathmd"]},
  norcal:{name:"Northern California",sites:[["sf","San Francisco"],["pa","Palo Alto"]],labs:["quest","labcorp","pathmd"]},
- fl:{name:"Florida",sites:[["boca","Boca Raton"],["palm","Palm Beach"],["coral","Coral Gables"]],labs:["quest","labcorp","pathmd"]},
+ fl:{name:"Florida",sites:[["boca","Boca Raton"],["palm","Palm Beach"],["coral","Coral Gables"]],labs:["quest","labcorp"]},
  ny:{name:"New York",sites:[["ues","Upper East Side"],["tribeca","Tribeca"],["hamptons","Hamptons"],["fifth","5th Avenue"],["gramercy","Gramercy"]],labs:["quest","labcorp"]}
 };
 const labs={
@@ -54,23 +54,57 @@ function labInfo(l){
 // Scheduling is required before moving prepared bags into a pickup bin or lockbox.
 // Standing courier routes are verified, not booked a second time.
 const pickupLead="Lab personnel notify Front Desk when specimens are processed, packed and logged. Front Desk reviews the receiving laboratory, clinic, priority and specimen temperature. Verify an existing standing pickup or request a courier if needed; record confirmation/tracking through the approved site workflow when applicable. Notify lab personnel once pickup arrangements are confirmed. Until then, keep specimens at the required temperature and do not place bags in the pickup bin or lockbox. Escalate an unconfirmed or missed pickup through the local procedure.";
-function pickupSchedulingPoints(region){
- const shared=[
-  ["Quest Diagnostics · Routine","Confirm the clinic's standing Quest pickup and staffed handoff time. If there is no confirmed standing pickup, sign in to Quanum, select Specimen Pickup, start a new request, select specimen temperature and the correct pickup location, confirm the staffed closing time and submit.","https://physician.quanum.questdiagnostics.com/home"],
-  ["Quest Diagnostics · STAT","Request a STAT courier by calling Quest at 866-697-8378; confirm the correct clinic account, pickup address, specimen temperature, confirmation number and ETA. Keep STAT bags separate from routine pickup."],
-  ["Labcorp","Confirm the standing courier if one is established. Otherwise use Labcorp Link → Specimen Pickup → Submit Request or call the approved local dispatch contact. For STAT, request a dedicated STAT pickup through the approved local STAT process; confirm ETA and temperature.","https://link.labcorp.com/dashboard"]
+function pickupSchedulingLead(region){
+ return pickupLead+(region==="fl"||region==="ny"?" Use the current local courier procedure; clinic-specific pickup windows and dispatch arrangements are not confirmed here.":"");
+}
+function pickupSchedulingLabs(region){
+ if(!["socal","fl","ny"].includes(region))return [];
+ const socal=region==="socal";
+ const labs=[
+ {id:"quest",name:"Quest Diagnostics",sub:"Routine and STAT pickups",method:"Online or phone",modes:{
+  routine:{label:"Routine",method:"Verify standing pickup or request online",url:"https://physician.quanum.questdiagnostics.com/home",steps:[
+   "Confirm the clinic's standing Quest pickup and staffed handoff time. Do not submit a duplicate request.",
+   ...(socal?["Beverly Hills and Santa Monica: verify evening pickup. Manhattan Beach may require a call; Annex: confirm courier and account readiness."]:[]),
+   "If no standing pickup is confirmed, sign in to Quanum using the approved clinic account.",
+   "Select Specimen Pickup, then start a new request.",
+   "Select the specimen temperature and correct pickup location.",
+   "Confirm the staffed closing time, submit and record confirmation."]},
+  stat:{label:"STAT",method:"Phone call",phone:"866-697-8378",steps:[
+   "Call Quest at 866-697-8378 to request a STAT courier.",
+   "Provide the correct clinic account, pickup address, phone number and specimen temperature.",
+   "Confirm the pickup number and ETA. Keep STAT bags separate from routine pickup."]}}},
+ {id:"labcorp",name:"Labcorp",sub:"Routine and STAT pickups",method:"Online or local dispatch",modes:{
+  routine:{label:"Routine",method:"Verify standing pickup or request online",url:"https://link.labcorp.com/dashboard",steps:[
+   "Confirm the standing courier if one is established; do not request duplicate pickup.",
+   ...(socal?["Confirm pickup before 5 PM or the current clinic-specific cutoff."]:[]),
+   "If pickup is not confirmed, sign in to Labcorp Link with the approved clinic account.",
+   "Select Specimen Pickup, verify the clinic and request details, then click Submit Request. Alternatively, use the approved local dispatch contact.",
+   "Confirm the pickup arrangement and notify lab personnel."]},
+  stat:{label:"STAT",method:"Approved local STAT dispatch",steps:[
+   "Request a dedicated STAT courier through the approved clinic-specific Labcorp STAT process.",
+   "Provide the clinic account, pickup address, specimen temperature and contact details.",
+   "Confirm ETA and pickup confirmation; do not rely on routine pickup."]}}}
  ];
- const pathmd=["PathMD · If applicable","Only use at clinics with active PathMD service. Verify the approved local courier, pickup time and handoff location; request pickup if not already arranged. Do not use another laboratory's shipping process."];
- const kits=["Special test kits · If applicable","Follow the specific kit's approved carrier and pickup procedure. Request pickup if required, verify the clinic address, package count, ready time and tracking or confirmation number before handoff."];
- if(region==="socal")return [["Verify or request pickup",pickupLead],...shared.map((p,i)=>i===0?[p[0],p[1]+" Beverly Hills and Santa Monica: verify evening pickup. Manhattan Beach may require a call; Annex: confirm courier/account readiness.",p[2]]:i===2?[p[0],p[1]+" Schedule routine pickup before 5 PM or the current clinic-specific cutoff.",p[2]]:p),
-  ["Cedars-Sinai","Call to arrange weekday pickup before noon. For additional or weekend pickups use the approved Apollo process before 4 PM. Confirm the clinic-specific cutoff, courier availability and specimen temperature before staging."],
-  [pathmd[0],pathmd[1]+" Beverly Hills Flagship: verify the established daily pickup. Santa Monica: confirm the Monday–Friday 11:00–11:30 PM pickup and approved handoff location. Manhattan Beach: request pickup as needed; do not assume an automatic route. Annex: confirm activation before use."],kits];
- if(region==="fl"||region==="ny")return [["Verify or request pickup",pickupLead+" Use the current local courier procedure; clinic-specific pickup windows and dispatch arrangements are not confirmed here."],...shared,...(region==="fl"?[pathmd]:[]),kits];
- return [];
+ if(socal)labs.push(
+ {id:"cedars",name:"Cedars-Sinai",sub:"Weekday and weekend courier",method:"Local courier or Apollo",modes:{
+  weekday:{label:"Weekday",method:"Approved local courier",steps:["Arrange weekday pickup before noon using the approved site courier.","Confirm courier availability, clinic cutoff and specimen temperature before staging."]},
+  weekend:{label:"Weekend / additional",method:"Approved Apollo procedure",steps:["Arrange additional or weekend pickup using the approved Apollo process before 4 PM.","Confirm the clinic-specific cutoff, courier availability and specimen temperature before staging."]}}},
+ {id:"pathmd",name:"PathMD",sub:"Local courier · if applicable",method:"Site-specific courier",modes:{main:{method:"Verify active service and local courier",steps:[
+  "Only use at clinics with active PathMD service. Confirm approved collection and packaging.",
+  "Beverly Hills Flagship: verify the established daily pickup.",
+  "Santa Monica: confirm Monday–Friday, 11:00–11:30 PM pickup and approved handoff location.",
+  "Manhattan Beach: request pickup as needed. Annex: confirm activation before use.",
+  "Confirm local courier, pickup time and handoff location; request pickup if not already arranged. Do not use another laboratory's shipping process."]}}},
+ {id:"kits",name:"Special test kits",sub:"If applicable",method:"Kit-specific carrier",modes:{main:{method:"Approved carrier procedure",steps:["Follow the specific kit's approved carrier and pickup procedure.","Request pickup if required and verify clinic address, package count, ready time, and tracking or confirmation number before handoff."]}}}
+ );
+ return labs;
+}
+function pickupSchedulingPoints(region){
+ const available=pickupSchedulingLabs(region);
+ return available.length?[["Verify or request pickup",pickupSchedulingLead(region)],...available.flatMap(l=>Object.values(l.modes).map(m=>[l.name+(m.label?" · "+m.label:""),m.steps.join(" "),m.url]))]:[];
 }
 function pickupSchedulingHtml(region){
- const points=pickupSchedulingPoints(region);
- return '<ul class="collection-handoff-list">'+points.map(([title,desc,url])=>'<li><strong>'+E(title)+'</strong> '+E(desc)+(url?' <a class="collection-handoff-inline-guide" href="'+E(url)+'" target="_blank" rel="noopener noreferrer">Open portal ↗</a>':'')+'</li>').join('')+'</ul>';
+ return '<ul class="collection-handoff-list">'+pickupSchedulingPoints(region).map(([title,desc,url])=>'<li><strong>'+E(title)+'</strong> '+E(desc)+(url?' <a class="collection-handoff-inline-guide" href="'+E(url)+'" target="_blank" rel="noopener noreferrer">Open portal ↗</a>':'')+'</li>').join('')+'</ul>';
 }
 function pickupConfirmation(){
  if(market!=="norcal")return "";
@@ -136,5 +170,5 @@ document.addEventListener('labcentral:marketchange',event=>{
  open='';
  focusedLab=null;
 });
-window.LAB_SENDOUT_MARKETS={render,select,pickupConfirmation,pickupSchedulingPoints,pickupSchedulingHtml};
+window.LAB_SENDOUT_MARKETS={render,select,pickupConfirmation,pickupSchedulingPoints,pickupSchedulingHtml,pickupSchedulingLabs,pickupSchedulingLead};
 })();
