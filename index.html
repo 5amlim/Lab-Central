@@ -287,8 +287,8 @@ html[data-lc-print=compact] .lc-compact-note strong{font-weight:840}
 <link rel="stylesheet" href="lab-container-reference.css?v=20261104" media="all">
 <link rel="stylesheet" href="supply-vendor-reference.css?v=20261104" media="all">
 <script src="envi-ordering-guide.js?v=20261104"></script>
-<link rel="stylesheet" href="sop-print.css?v=20261130-role-layout" media="all">
-<script src="sop-print.js?v=20261130-role-layout"></script>
+<link rel="stylesheet" href="sop-print.css?v=20261130-paper-flow" media="all">
+<script src="sop-print.js?v=20261130-paper-flow"></script>
 <script src="ny-scheduled-workflow.js?v=20261130-regional-pickup-order"></script>
 <style id="lab-central-athena-icon-theme">
 /* Athena monogram uses the same tile and glyph dimensions as other sidebar icons. */
@@ -4444,7 +4444,7 @@ function ensureCompactPrint(){
  node.className='lc-print-compact-document';
  node.setAttribute('aria-label','Compact procedure steps for printing');
  node.innerHTML=html.startsWith('<div class="lc-sop-document')?html:'<div class="lc-sop-document lc-sop-instrument">'+html+'</div>';
- window.LAB_SOP_PRINT?.decorateOwners(node);
+ window.LAB_SOP_PRINT?.preparePaper(node);
  document.body.appendChild(node);
  document.documentElement.setAttribute('data-lc-print','compact');
  return true;
@@ -4492,11 +4492,11 @@ function restorePrintState(){
 function previewDocument(type){
  const compact=type==='compact';
  const base=document.baseURI;
- const styles=Array.from(document.querySelectorAll('head style,head link[rel="stylesheet"]')).map(x=>x.outerHTML).join('');
+ const styles=Array.from(document.querySelectorAll(compact?'head link[href*="sop-print.css"]':'head style,head link[rel="stylesheet"]')).map(x=>x.outerHTML).join('');
  let content;
  if(compact){
   const html=buildCompactPrint();if(!html)return null;
-  const temp=document.createElement('div');temp.innerHTML=html;window.LAB_SOP_PRINT?.decorateOwners(temp);
+  const temp=document.createElement('div');temp.innerHTML=html;window.LAB_SOP_PRINT?.preparePaper(temp);
   content='<section id="lcCompactPrintDocument" class="lc-print-compact-document">'+(html.startsWith('<div class="lc-sop-document')?temp.innerHTML:'<div class="lc-sop-document lc-sop-instrument">'+temp.innerHTML+'</div>')+'</section>';
  }else{
   prepareGuidePrint();

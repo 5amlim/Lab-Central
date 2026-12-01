@@ -240,3 +240,62 @@
  .lc-sop-pickup-head{break-after:avoid-page}
  .lc-sop-pickup-content p{orphans:2;widows:2}
 }
+
+/* Paper-flow compact SOP. Applies equally to operational and instrument templates,
+   in the preview and on paper. No application tiles, button styling or columns. */
+.lc-sop-document{font:11px/1.58 Arial,Helvetica,sans-serif;color:#273742;cursor:auto}
+.lc-sop-document *{box-sizing:border-box;box-shadow:none!important;animation:none!important;transition:none!important;cursor:inherit}
+.lc-sop-document h1,.lc-sop-document h2,.lc-sop-document h3,.lc-sop-document h4{break-after:avoid-page}
+.lc-sop-document p,.lc-sop-document li{orphans:2;widows:2}
+.lc-sop-document .lc-sop-header,.lc-sop-document .lc-compact-head{padding:0 0 12px;border-bottom:1.5px solid #8194a0;margin:0 0 14px}
+.lc-sop-document .lc-sop-header h1,.lc-sop-document .lc-compact-head h1{font-size:21px;line-height:1.23;color:#203744;margin:5px 0 6px}
+.lc-sop-document .lc-sop-meta,.lc-sop-document .lc-compact-meta{display:block;background:none;border:0;border-radius:0;padding:0;margin:10px 0 0;font-size:10px;line-height:1.55;color:#526570}
+.lc-sop-document .lc-sop-meta>span,.lc-sop-document .lc-compact-meta>span{display:block;margin:2px 0}
+.lc-sop-document .lc-sop-meta b{min-width:70px}
+.lc-sop-document .lc-sop-section{display:block;margin:17px 0 6px;border-bottom:1px solid #c6d1d7;padding-bottom:4px}
+.lc-sop-document .lc-sop-section h2{font-size:13px;margin:0;color:#233f50}
+.lc-sop-document .lc-sop-section p{margin:2px 0 0;color:#5b6b74}
+.lc-sop-document .lc-sop-step,.lc-sop-document .lc-compact-step{border:0;border-bottom:1px solid #e3e8eb;border-radius:0;background:transparent;margin:0;padding:9px 0 10px;break-inside:auto}
+.lc-sop-document .lc-sop-step-top,.lc-sop-document .lc-compact-step-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:0 0 4px;break-after:avoid-page}
+.lc-sop-document .lc-sop-index,.lc-sop-document .lc-compact-step-number{display:inline-block;width:auto;min-width:22px;height:auto;flex:0 0 22px;background:none;border:0;border-radius:0;padding:0;color:#536d7d;font-size:11px;font-weight:750;text-align:left}
+.lc-sop-document .lc-sop-step h3,.lc-sop-document .lc-compact-step h2{flex:1;min-width:100px;font-size:12px;line-height:1.4;color:#203744;margin:0;padding:0}
+.lc-sop-document .lc-sop-step-body,.lc-sop-document .lc-compact-step p{padding:0;margin:0 0 0 30px;color:#364b58;font-size:10.5px;line-height:1.55}
+.lc-sop-document .lc-compact-step ul{margin:3px 0 4px 30px;padding-left:16px}
+.lc-sop-document .lc-sop-step-body p{margin:3px 0 6px}
+.lc-sop-document .lc-sop-bullets{margin:3px 0 5px;padding-left:16px}
+.lc-sop-document .lc-sop-bullets li{margin:3px 0;break-inside:avoid-page}
+.lc-sop-document .lc-sop-owner-group{max-width:none;gap:4px;align-items:baseline}
+.lc-sop-document .lc-sop-owner{display:inline;color:var(--sop-role-ink,#485d69);background:none;border:0;border-bottom:1.5px solid var(--sop-role-line,#d6e0e6);border-radius:0;padding:0 1px 1px;font-size:9px;font-weight:750;line-height:1.45}
+.lc-sop-document .lc-sop-decision{background:none;border:0;border-left:2px solid #b8c7cf;border-radius:0;padding:2px 0 3px 11px;margin:9px 0 11px;break-inside:auto}
+.lc-sop-document .lc-sop-decision-title{display:block;line-height:1.4;margin:0 0 5px;break-after:avoid-page}
+.lc-sop-document .lc-sop-decision-title strong{font-size:11px;color:#344b59}
+.lc-sop-document .lc-sop-decision-title>span:last-child{display:block;font-size:9px;font-weight:400;color:#62747e;letter-spacing:0;margin-top:2px}
+.lc-sop-document .lc-sop-branches{display:block!important}
+.lc-sop-document .lc-sop-branch{display:block;border:0;border-radius:0;background:none;padding:5px 0 4px;font-size:10.5px;break-inside:auto}
+.lc-sop-document .lc-sop-branch+.lc-sop-branch{border-top:1px solid #e3e8eb}
+.lc-sop-document .lc-sop-branch-label{display:block;color:#344b59;border:0;padding:0;margin:0 0 3px;font-size:10.5px;break-after:avoid-page}
+.lc-sop-document .lc-sop-branch ul{margin:2px 0 4px}
+.lc-sop-document .lc-sop-note,.lc-sop-document .lc-compact-note{background:none;border:0;border-left:2px solid #aabcc6;border-radius:0;padding:3px 0 3px 9px;margin:8px 0 9px;color:#3e515d;break-inside:auto}
+.lc-sop-document .lc-sop-note strong,.lc-sop-document .lc-compact-note strong{color:#344b59}
+.lc-sop-document .lc-sop-note.lc-sop-urgent,.lc-sop-document .lc-compact-note.urgent{background:none;border-left-color:#ba9561}
+.lc-sop-document .lc-sop-volume-routing{background:none;border:0;border-left:2px solid #aabcc6;border-radius:0;padding:4px 0 4px 11px;margin:8px 0 10px}
+.lc-sop-document .lc-sop-volume-heading{font-size:9px;color:#526570;letter-spacing:0;margin:0 0 4px}
+.lc-sop-document .lc-sop-volume-grid{display:block!important}
+.lc-sop-document .lc-sop-volume-card{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;border:0;border-radius:0;background:none;padding:4px 0}
+.lc-sop-document .lc-sop-volume-card+.lc-sop-volume-card{border-top:1px solid #e3e8eb}
+.lc-sop-document .lc-sop-volume-count{font-size:12px;letter-spacing:0;line-height:1.4;margin:0;min-width:76px}
+.lc-sop-document .lc-sop-volume-count span{font-size:9px;letter-spacing:0}
+.lc-sop-document .lc-sop-pickup-lead,.lc-sop-document .lc-sop-call-script{background:none;border-left:2px solid #c1cdd4;padding:3px 0 3px 9px}
+.lc-sop-document .lc-sop-pickup-head{justify-content:flex-start;gap:5px 12px}
+.lc-sop-document .lc-sop-pickup-mode+.lc-sop-pickup-mode{border-top:1px solid #e3e8eb}
+.lc-sop-document .lc-sop-pickup-schedules dl>div{grid-template-columns:minmax(90px,28%) 1fr}
+.lc-sop-document .lc-sop-static-text{color:inherit;overflow-wrap:anywhere}
+.lc-sop-document .lc-sop-static-section h4{font-size:11px;margin:6px 0 3px}
+@media screen and (max-width:520px){.lc-sop-document .lc-sop-owner-group{flex:1 0 calc(100% - 30px);margin-left:30px;justify-content:flex-start}.lc-sop-document .lc-sop-step-body{margin-left:30px}}
+@media print{
+ html[data-lc-print=compact] .lc-sop-document .lc-sop-step,html[data-lc-print=compact] .lc-sop-document .lc-compact-step{padding:7px 0 8px;border:0;border-bottom:1px solid #e3e8eb;break-inside:auto}
+ html[data-lc-print=compact] .lc-sop-document .lc-sop-branches,html[data-lc-print=compact] .lc-sop-document .lc-sop-volume-grid{display:block!important}
+ html[data-lc-print=compact] .lc-sop-document .lc-sop-decision{padding:2px 0 3px 11px;break-inside:auto}
+ html[data-lc-print=compact] .lc-sop-document .lc-sop-step-body{padding:0}
+ .lc-sop-document .lc-sop-owner{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}

@@ -30,6 +30,30 @@ function decorateOwners(root){
   if(!el.hasAttribute('data-sop-role'))el.setAttribute('data-sop-role',roleTone(el.textContent));
  });
 }
+// Normalize every compact template into a read-only paper document.
+function preparePaper(root){
+ if(!root)return;
+ decorateOwners(root);
+ root.querySelectorAll('details').forEach(d=>{
+  const section=document.createElement('section');section.className='lc-sop-static-section';
+  for(const child of Array.from(d.childNodes)){
+   if(child.nodeName==='SUMMARY'){const title=document.createElement('h4');title.textContent=child.textContent.trim();section.appendChild(title);}
+   else section.appendChild(child);
+  }
+  d.replaceWith(section);
+ });
+ root.querySelectorAll('button,a,input,select,textarea,[role="button"],[role="tab"],[role="checkbox"],[role="radio"],[contenteditable]').forEach(el=>{
+  const span=document.createElement('span');span.className='lc-sop-static-text';
+  span.textContent=el.tagName==='SELECT'?el.selectedOptions[0]?.textContent||'':el.tagName==='INPUT'||el.tagName==='TEXTAREA'?el.value||el.getAttribute('aria-label')||'':el.textContent.trim();
+  const href=el.getAttribute('href');
+  if(href&&/^https?:\/\//i.test(href)&&!span.textContent.includes(href))span.append(' ('+href+')');
+  el.replaceWith(span);
+ });
+ root.querySelectorAll('svg,script,iframe,video,dialog,[role="tablist"],[role="listbox"]').forEach(el=>el.remove());
+ root.querySelectorAll('.lc-sop-diamond').forEach(el=>el.remove());
+ root.querySelectorAll('.lc-sop-decision-title>span:last-child').forEach(el=>{el.textContent=el.textContent.trim().toLowerCase().replace(/^./,c=>c.toUpperCase());});
+ root.querySelectorAll('[tabindex],[onclick],[onchange],[onkeydown]').forEach(el=>{for(const attr of ['tabindex','onclick','onchange','onkeydown'])el.removeAttribute(attr);});
+}
 function step(title,body,role,num){
  return '<article class="lc-sop-step"><div class="lc-sop-step-top"><span class="lc-sop-index">'+String(num||'').padStart(2,'0')+'</span><h3>'+E(title)+'</h3>'+(role?'<div class="lc-sop-owner-group">'+ownerBadges(role)+'</div>':'')+'</div><div class="lc-sop-step-body">'+body+'</div></article>';
 }
@@ -434,5 +458,5 @@ function build(route,root){
  if(route.id==='sendout'&&route.tab==='clinics')return market(root);
  return null;
 }
-window.LAB_SOP_PRINT={supports:supports,build:build,pickupBody,decorateOwners};
+window.LAB_SOP_PRINT={supports:supports,build:build,pickupBody,decorateOwners,preparePaper};
 })();
