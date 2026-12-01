@@ -85,3 +85,11 @@
     transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
   }
 }
+
+/* Shared resource controls: quick, restrained press feedback. */
+@media screen and (prefers-reduced-motion: no-preference) {
+ :is(.lc-common-actions a,.lc-common-actions button,.lc-common-details summary,.lc-orders-market-grid button,.lc-market-confirm .dialog-actions button) {
+  transition: background-color 150ms ease,border-color 150ms ease,box-shadow 150ms ease,scale 110ms ease;
+ }
+ :is(.lc-common-actions a,.lc-common-actions button,.lc-common-details summary,.lc-orders-market-grid button,.lc-market-confirm .dialog-actions button):active{scale:.985}
+}

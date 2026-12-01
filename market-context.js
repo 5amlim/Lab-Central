@@ -55,7 +55,37 @@
   if(changed)document.dispatchEvent(new CustomEvent('labcentral:marketchange',{detail:{market:id}}));
   return changed;
  }
+ // Indirect navigation must disclose portal-wide market changes before applying them.
+ // Explicit market selectors continue to call set() directly.
+ let pendingMarketChange=null;
+ function requestChange(id,afterChange,source){
+  if(!valid(id))return false;
+  if(id===selected){if(typeof afterChange==='function')afterChange();return true;}
+  const dialog=dom('lcMarketConfirm');
+  if(!dialog||typeof dialog.showModal!=='function')return false;
+  if(dialog.open)return false;
+  pendingMarketChange={id,afterChange,source:source||document.activeElement};
+  dom('lcMarketConfirmFrom').textContent=label();
+  dom('lcMarketConfirmTo').textContent=markets.find(m=>m.id===id)?.name||'All markets';
+  dialog.returnValue='cancel';
+  dialog.showModal();
+  dom('lcMarketConfirmCancel').focus({preventScroll:true});
+  return true;
+ }
+ function mountConfirmation(){
+  const dialog=dom('lcMarketConfirm');if(!dialog)return;
+  dialog.addEventListener('close',()=>{
+   const pending=pendingMarketChange;pendingMarketChange=null;
+   if(!pending)return;
+   if(dialog.returnValue==='confirm'){
+    set(pending.id);
+    if(typeof pending.afterChange==='function')pending.afterChange();
+   }else if(pending.source?.isConnected)pending.source.focus({preventScroll:true});
+  });
+  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close('cancel');}});
+ }
  function mount(){
+  mountConfirmation();
   const trigger=dom('labCentralMarket');
   const list=dom('labCentralMarketOptions');
   if(!trigger||!list)return;
@@ -93,7 +123,7 @@
  const marketTag=id=>availabilityLabel(availability[id]);
  const allowsHiv=(market=get())=>!['ny','fl'].includes(market);
  const allowsSection=(id,market=get())=>id!=='hiv'||allowsHiv(market);
- window.LAB_MARKET={get,set,label,markets,allowsHiv,allowsSection,availability,availabilityLabel,marketTag};
+ window.LAB_MARKET={get,set,requestChange,label,markets,allowsHiv,allowsSection,availability,availabilityLabel,marketTag};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});
  else mount();
 })();

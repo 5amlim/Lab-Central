@@ -314,10 +314,10 @@ html[data-lc-print=compact] .lc-compact-note strong{font-weight:840}
 </style>
 <link rel="stylesheet" href="market-context.css?v=20261107-market-spacing" media="all">
 <link rel="stylesheet" href="lab-search.css?v=20261117-lab-suggestion-groups" media="all">
-<script src="market-context.js?v=20261130-common"></script>
+<script src="market-context.js?v=20261130-market-confirm"></script>
 <link rel="stylesheet" href="athena-ehr-guides.css?v=20261112-dymo-print" media="all">
 <link rel="stylesheet" href="guide-howto-navigation.css?v=20261112-athena-inline-tabs-v2" media="all">
-  <link rel="stylesheet" href="interaction-motion.css?v=20261125-4" media="screen">
+  <link rel="stylesheet" href="interaction-motion.css?v=20261130-shared-actions" media="screen">
   <link rel="stylesheet" href="sysmex-insight-visual.css?v=20261125-1">
   <style>.sx-realistic-screen .qc-poch-qc-main svg{display:block;width:100%;height:auto;max-width:440px;margin:auto}.lc-poc-art svg[viewBox="0 0 424 324"]{max-width:470px;margin:auto;display:block;width:100%;height:auto}</style>
 <style>
@@ -353,8 +353,7 @@ html[data-lc-print=compact] .lc-compact-note strong{font-weight:840}
 .lc-common-details{min-width:0}
 .lc-common-details summary{list-style:none;display:inline-flex;align-items:center;gap:7px}
 .lc-common-details summary::-webkit-details-marker{display:none}
-.lc-common-details summary:after{content:"⌄";font-size:14px;line-height:1}
-.lc-common-details[open] summary:after{content:"⌃"}
+.lc-common-details[open]>summary .lab-shared-chevron{transform:rotate(180deg)!important}
 .lc-common-details .lc-common-actions{padding-top:8px}
 .lc-common-market-panel{border-top:1px solid #dce7ed;padding-top:15px}
 .lc-common-market-panel p{font-size:13px;color:#647d8d;margin:0 0 10px}
@@ -367,13 +366,42 @@ html[data-lc-print=compact] .lc-compact-note strong{font-weight:840}
 .lc-orders-market-grid button{display:flex;align-items:center;gap:10px;min-height:74px;text-align:left;padding:14px 13px;border:1px solid #cbdde3;border-radius:11px;background:#f5f9fa;color:#263f57;font:inherit;font-size:15px;font-weight:700;line-height:1.25;cursor:pointer;min-width:0}
 .lc-orders-market-grid button>svg{color:#397582;flex:none;width:20px;height:20px}
 .lc-orders-market-grid button>span{flex:1;min-width:0;overflow-wrap:normal}
-.lc-orders-market-grid button>b{font-size:20px;color:#397582;font-weight:500}
+.lc-orders-market-grid button>.lc-common-forward{flex:0 0 20px;transform:rotate(-90deg)}
 .lc-orders-market-grid button:hover{background:#eaf3f5;border-color:#378b91}
 .lc-orders-market-grid button:focus-visible{outline:2px solid #378b91;outline-offset:2px}
 @media(max-width:1100px){.lc-orders-market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.lc-orders-market-prompt{padding:14px}.lc-orders-market-grid button{min-height:78px;padding:12px 10px;gap:6px;font-size:15px}.lc-orders-market-grid button>svg{width:17px;height:17px}}
 @media(max-width:330px){.lc-orders-market-grid{grid-template-columns:1fr}}
 @media print{.lc-orders-market-prompt{display:none!important}}
+/* Refined shared cards use a thin accent and tinted icon, not filled card backgrounds. */
+.lc-common-resource{--lc-accent:#477f8c;--lc-accent-soft:#edf5f6;--lc-accent-line:#c5dce0;position:relative;overflow:hidden;border-color:#dce6eb;padding:16px 16px 14px;box-shadow:0 2px 5px rgba(38,63,87,.035)}
+.lc-common-resource:before{content:"";position:absolute;left:0;top:15px;bottom:15px;width:3px;border-radius:0 3px 3px 0;background:var(--lc-accent-line)}
+.lc-common-resource[data-common-resource="quest"]{--lc-accent:#526d42;--lc-accent-soft:#f0f5ec;--lc-accent-line:#cdddc4}
+.lc-common-resource[data-common-resource="labcorp"]{--lc-accent:#356488;--lc-accent-soft:#edf4fa;--lc-accent-line:#c6d9e9}
+.lc-common-resource[data-common-resource="cedars"]{--lc-accent:#98636a;--lc-accent-soft:#faf1f2;--lc-accent-line:#e3cdd0}
+.lc-common-resource[data-common-resource="pathmd"]{--lc-accent:#74668f;--lc-accent-soft:#f3f0f8;--lc-accent-line:#d9d0e7}
+.lc-common-resource-icon{background:var(--lc-accent-soft);color:var(--lc-accent);width:40px;height:40px;border:1px solid var(--lc-accent-line)}
+.lc-common-lettermark{font-size:15px;font-weight:800;letter-spacing:-.055em;line-height:1;font-variant-numeric:normal}.lc-common-lettermark[data-mark="quest"]{font-size:23px}.lc-common-lettermark[data-mark="pathmd"]{font-size:13px}.lc-common-lettermark[data-mark="labcorp"]{font-size:18px}
+.lc-common-resource .lc-common-actions :is(a,button,summary){display:inline-flex;align-items:center;justify-content:space-between;gap:8px;min-height:39px;max-width:100%}
+.lc-common-resource .lc-common-actions a.lc-common-link{background:var(--lc-accent-soft);border-color:var(--lc-accent-line);color:var(--lc-accent)}
+.lc-common-forward.lab-shared-chevron{transform:rotate(-90deg)}
+.lc-common-action-icon{width:16px;height:16px;flex:none}
+.lc-common-details summary{width:fit-content}
+.lc-common-details .lc-common-actions{padding-top:9px}
+.lc-market-confirm{border:1px solid #dce7ed;border-radius:17px;width:min(420px,calc(100vw - 32px));padding:0;color:#263f57;box-shadow:0 20px 65px rgba(23,42,63,.24);background:#fff}
+.lc-market-confirm::backdrop{background:rgba(23,42,63,.42)}
+.lc-market-confirm form{padding:22px;margin:0}
+.lc-market-confirm h2{font-size:21px;letter-spacing:-.025em;margin:0 0 7px}
+.lc-market-confirm p{font-size:13px;line-height:1.55;color:#506b7b;margin:0 0 15px}
+.lc-market-confirm-route{display:flex;align-items:center;gap:9px;background:#f5f9fa;border:1px solid #dce7ed;border-radius:10px;padding:12px;margin:0 0 17px}
+.lc-market-confirm-route>div{display:grid;gap:3px;flex:1;min-width:0}
+.lc-market-confirm-route small{font-size:10px;color:#647d8d}
+.lc-market-confirm-route strong{font-size:13px;line-height:1.3}
+.lc-market-confirm-route>svg{flex:none;color:#397582}
+.lc-market-confirm .dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin:0}
+.lc-market-confirm .dialog-actions button{min-height:42px}
+@media(max-width:600px){.lc-common-resource{padding:14px 14px 13px}}
+@media print{.lc-market-confirm{display:none!important}}
 @media print{.lc-common-actions{display:none!important}.lc-common-resource{break-inside:avoid}}
 </style>
 <style id="norcal-pickup-layout">
@@ -501,6 +529,14 @@ html[data-lc-print=compact] .lc-compact-note strong{font-weight:840}
       <footer class="global-footer"><span>Lab Central · Staff reference</span><span>Clinical instructions require confirmation against approved SOPs and current manufacturer instructions.</span></footer>
     </div>
   </div>
+  <dialog id="lcMarketConfirm" class="lc-market-confirm" aria-labelledby="lcMarketConfirmTitle" aria-describedby="lcMarketConfirmDescription">
+    <form method="dialog">
+      <h2 id="lcMarketConfirmTitle">Change portal market?</h2>
+      <p id="lcMarketConfirmDescription">This changes the market filter across Lab Central, including guides, search results and workflows.</p>
+      <div class="lc-market-confirm-route"><div><small>Current market</small><strong id="lcMarketConfirmFrom"></strong></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><div><small>Switch to</small><strong id="lcMarketConfirmTo"></strong></div></div>
+      <div class="dialog-actions"><button type="submit" value="cancel" id="lcMarketConfirmCancel" class="soft-button">Cancel</button><button type="submit" value="confirm" class="primary-button">Change market</button></div>
+    </form>
+  </dialog>
   <dialog id="videoEditor" class="video-dialog" aria-labelledby="dialogTitle">
     <form method="dialog" id="videoForm"><div class="dialog-top"><div><span class="eyebrow">VIDEO LIBRARY</span><h2 id="dialogTitle">Edit training video</h2></div><button class="icon-button dialog-close" value="cancel" type="button" id="closeVideoDialog" aria-label="Close">✕</button></div>
       <p class="dialog-help">Paste a YouTube link, a SharePoint/Stream URL, or a direct MP4 link. You can also use a relative path such as <code>assets/videos/pathfast-qc.mp4</code>.</p>
@@ -3608,35 +3644,39 @@ function sharedMarketView(route){
  quest:['Quest Diagnostics','Test directory and collection calculator'],labcorp:['Labcorp','Test directory and collection calculator'],cedars:['Cedars-Sinai','Test and specimen collection reference'],pathmd:['PathMD','Molecular testing reference'],cpmc:['CPMC','Local receiving laboratory'],galleri:['Galleri (FedEx)','Front Desk pickup scheduling'],wyndly:['Wyndly (USPS)','Front Desk pickup scheduling'],mckesson:['McKesson','Supply ordering reference']
  };
  const ids=route.id==='calculators'?['quest','labcorp','cedars','pathmd']:route.id==='supplies'?['mckesson','quest','labcorp','cedars','pathmd']:['sendout','sendout-log','orders','order-sets','outside'].includes(route.id)?['quest','labcorp','cedars','pathmd','cpmc','galleri','wyndly']:[];
- const head=(name,market,icon)=>'<div class="lc-common-resource-head"><span class="lc-common-resource-icon" aria-hidden="true">'+svg(icon)+'</span><div class="lc-common-resource-copy"><strong>'+safeHtml(name)+'</strong><span class="lc-common-market">'+safeHtml(market)+'</span></div></div>';
- const marketButton=(m,lab,label)=>'<button type="button" data-common-market="'+m+'"'+(lab?' data-common-lab="'+lab+'"':'')+'>'+safeHtml(label||window.LAB_MARKET.markets.find(x=>x.id===m).short)+'</button>';
+ const lettermarks={quest:'Q',labcorp:'Lc',cedars:'CS',pathmd:'PMD',cpmc:'CP',galleri:'G',wyndly:'W',mckesson:'M'};
+ const head=(name,market,icon,id)=>'<div class="lc-common-resource-head"><span class="lc-common-resource-icon" aria-hidden="true">'+(lettermarks[id]?'<span class="lc-common-lettermark" data-mark="'+safeHtml(id)+'">'+lettermarks[id]+'</span>':svg(icon))+'</span><div class="lc-common-resource-copy"><strong>'+safeHtml(name)+'</strong><span class="lc-common-market">'+safeHtml(market)+'</span></div></div>';
+ const forward='<span class="lab-shared-chevron lc-common-forward" aria-hidden="true"></span>';
+ const external='<svg class="lc-common-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
+ const marketButton=(m,lab,label)=>'<button type="button" data-common-market="'+m+'"'+(lab?' data-common-lab="'+lab+'"':'')+'>'+safeHtml(label||window.LAB_MARKET.markets.find(x=>x.id===m).short)+forward+'</button>';
  const buttons=ids.map(id=>{
   const r=resources[id],markets=window.LAB_MARKET.availability[id],calc=route.id==='calculators'&&['quest','labcorp'].includes(id)?calculators.find(c=>c.accent===id):null;
   const lab=route.id==='calculators'?id:null;
-  const action=calc?'<a class="lc-common-link" href="'+safeHtml(calc.url)+'" target="_blank" rel="noopener noreferrer">Open calculator ↗</a>':
-   markets.length===1?marketButton(markets[0],lab,'View '+window.LAB_MARKET.markets.find(x=>x.id===markets[0]).short+' guide ›'):
-   markets.length<4?'<details class="lc-common-details"><summary>View guide</summary><div class="lc-common-actions">'+markets.map(m=>marketButton(m,lab)).join('')+'</div></details>':'';
-  return '<article class="lc-common-resource">'+head(r[0],window.LAB_MARKET.marketTag(id),['galleri','wyndly'].includes(id)?'package':id==='mckesson'?'package':'test-tube-2')+'<p>'+safeHtml(r[1])+'</p>'+(action?'<div class="lc-common-actions">'+action+'</div>':'')+'</article>';
+  const action=calc?'<a class="lc-common-link" href="'+safeHtml(calc.url)+'" target="_blank" rel="noopener noreferrer">Open calculator '+external+'</a>':
+   markets.length===1?marketButton(markets[0],lab,'View '+window.LAB_MARKET.markets.find(x=>x.id===markets[0]).short+' guide'):
+   markets.length<4?'<details class="lc-common-details"><summary>View guide <span class="lab-shared-chevron" aria-hidden="true"></span></summary><div class="lc-common-actions">'+markets.map(m=>marketButton(m,lab)).join('')+'</div></details>':'';
+  return '<article class="lc-common-resource" data-common-resource="'+id+'">'+head(r[0],window.LAB_MARKET.marketTag(id),['galleri','wyndly'].includes(id)?'package':id==='mckesson'?'package':'test-tube-2',id)+'<p>'+safeHtml(r[1])+'</p>'+(action?'<div class="lc-common-actions">'+action+'</div>':'')+'</article>';
  }).join('');
  const carrier=(['sendout','sendout-log','orders'].includes(route.id))?'<section class="lc-common-overview"><h2>Common pickup options</h2><div class="lc-common-grid">'+[
  ['Quest Diagnostics','866-697-8378','https://physician.quanum.questdiagnostics.com/home','Verify existing pickup or request one; select a market to identify the responsible role and local schedule.'],
  ['Labcorp','800-859-7001','https://link.labcorp.com/dashboard','Verify existing pickup or request one; select a market for the local procedure.'],
  ['Galleri (FedEx)','800-463-3339','https://www.fedex.com/secure-login/#/credentials','Front Desk: have the prepaid label, tracking number, pickup details and ready time; record confirmation.'],
  ['Wyndly (USPS)','','https://www.usps.com/','Front Desk: schedule a pickup with the prepaid label and record confirmation.']
- ].map(([name,phone,url,desc])=>'<article class="lc-common-resource">'+head(name,'All markets','truck')+'<p>'+safeHtml(desc)+'</p><div class="lc-common-actions">'+(phone?'<a href="tel:'+phone+'">'+phone+'</a>':'')+'<a href="'+safeHtml(url)+'" target="_blank" rel="noopener noreferrer">Open portal ↗</a></div></article>').join('')+'</div></section>':'';
+ ].map(([name,phone,url,desc])=>'<article class="lc-common-resource">'+head(name,'All markets','truck')+'<p>'+safeHtml(desc)+'</p><div class="lc-common-actions">'+(phone?'<a href="tel:'+phone+'">'+phone+'</a>':'')+'<a href="'+safeHtml(url)+'" target="_blank" rel="noopener noreferrer">Open portal '+external+'</a></div></article>').join('')+'</div></section>':'';
  const steps=common[route.id]||['Use the current approved procedure and confirm the assigned test or program.','Select a market for local ordering, enrollment or specimen requirements.'];
- const ordersMarketPrompt=route.id==='orders'?'<section class="lc-common-overview lc-orders-market-prompt" aria-labelledby="lc-orders-market-prompt-title"><h2 id="lc-orders-market-prompt-title">Select your market</h2><p>Choose your market to open the appropriate laboratory ordering and specimen handoff workflow.</p><div class="lc-orders-market-grid">'+window.LAB_MARKET.markets.map(m=>'<button type="button" data-common-market="'+m.id+'">'+svg('map-pin')+'<span>'+safeHtml(m.name)+'</span><b aria-hidden="true">›</b></button>').join('')+'</div></section>':'';
+ const ordersMarketPrompt=route.id==='orders'?'<section class="lc-common-overview lc-orders-market-prompt" aria-labelledby="lc-orders-market-prompt-title"><h2 id="lc-orders-market-prompt-title">Select your market</h2><p>Choose your market to open the appropriate laboratory ordering and specimen handoff workflow.</p><div class="lc-orders-market-grid">'+window.LAB_MARKET.markets.map(m=>'<button type="button" data-common-market="'+m.id+'" data-market-direct>'+svg('map-pin')+'<span>'+safeHtml(m.name)+'</span>'+forward+'</button>').join('')+'</div></section>':'';
  return toolHeader('ALL MARKETS · SHARED REFERENCE',title,'Common reference only. Select a market to view local procedures, pickup schedules, account details and forms.')+
  ordersMarketPrompt+
  '<section class="lc-common-overview"><h2>Shared workflow</h2><ol>'+steps.map(t=>'<li>'+safeHtml(t)+'</li>').join('')+'</ol></section>'+
  carrier+(buttons?'<section class="lc-common-overview"><h2>Available laboratories and services</h2><div class="lc-common-grid">'+buttons+'</div></section>':'')+
- (route.id==='orders'?'':'<section class="lc-common-overview lc-common-market-panel"><h2>Market-specific details</h2><p>Choose a market for local guides, pickup schedules and forms.</p><div class="lc-common-actions">'+window.LAB_MARKET.markets.map(m=>'<button type="button" data-common-market="'+m.id+'">'+safeHtml(m.name)+'</button>').join('')+'</div></section>');
+ (route.id==='orders'?'':'<section class="lc-common-overview lc-common-market-panel"><h2>Market-specific details</h2><p>Choose a market for local guides, pickup schedules and forms.</p><div class="lc-common-actions">'+window.LAB_MARKET.markets.map(m=>'<button type="button" data-common-market="'+m.id+'" data-market-direct>'+safeHtml(m.name)+'</button>').join('')+'</div></section>');
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-common-market]');if(!b)return;
  const lab=b.dataset.commonLab;
- window.LAB_MARKET.set(b.dataset.commonMarket);
- if(lab)navigate('calculators',lab);
+ const openGuide=()=>{if(lab)navigate('calculators',lab);};
+ if(b.hasAttribute('data-market-direct')){window.LAB_MARKET.set(b.dataset.commonMarket);openGuide();}
+ else window.LAB_MARKET.requestChange(b.dataset.commonMarket,openGuide,b);
 });
 function render(){
  const route=sectionFromHash();const sec=all.find(s=>s.id===route.id);
