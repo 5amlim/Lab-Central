@@ -594,7 +594,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="biofire-step-refinement.js?v=20261104"></script>
 <script src="biofire-polished-steps.js?v=20261104"></script>
 <script src="biofire-reference-polish.js?v=20261125-biofire-qc-screen-priority"></script>
-<script src="sendout-market-guide.js?v=20261130-regional-pickup-confirm"></script>
+<script src="sendout-market-guide.js?v=20261130-regional-pickup-toggles"></script>
 <script src="assay-catalog.js?v=20261125-gip-sage"></script>
 <script src="instrument-troubleshooting.js?v=20261118-market-hiv"></script>
 <script src="triage-meterpro-visual.js?v=20261119-screen-review"></script>
@@ -2700,45 +2700,52 @@ const norcalPickupLabs=[
    'Make the hazardous-material declaration only if accurate.',
    'Read and accept the Terms & Conditions, then complete the request.'],cues:{1:['Quick Tools','Track a Package · Find USPS Locations','Schedule a Pickup'],6:['Package details','Estimate the total weight (lbs)']}}}}
 ];
-const norcalPickupSelection={lab:'quest',modes:{quest:'routine',cpmc:'routine'}};
+const regionalPickupSelections=Object.fromEntries(['socal','norcal','fl','ny'].map(region=>[region,{lab:'quest',modes:{quest:'routine',cpmc:'routine',labcorp:'routine',cedars:'weekday'}}]));
+function pickupLabsFor(region){return region==='norcal'?norcalPickupLabs:window.LAB_SENDOUT_MARKETS?.pickupSchedulingLabs(region)||[];}
+function pickupPointsFor(region){return region==='norcal'?norcalPickupSchedulingPoints():window.LAB_SENDOUT_MARKETS?.pickupSchedulingPoints(region)||[];}
 const norcalPickupLead='Lab personnel notify Front Desk when specimens are processed, packed and logged. Review the NoCal Sendout Log for the receiving lab, urgency and temperature. Use the approved clinic account, confirm pickup arrangements and notify lab personnel before staging. Keep specimens at the required temperature until handoff; escalate any unconfirmed or missed pickup.';
 function norcalPickupSchedulingPoints(){
  return [['Schedule the appropriate pickup',norcalPickupLead],...norcalPickupLabs.flatMap(l=>Object.values(l.modes).map(m=>[l.name+(m.label?' · '+m.label:''),m.steps.join(' '),m.url]))];
 }
 window.LAB_NORCAL_PICKUP_POINTS=norcalPickupSchedulingPoints;
-function norcalPickupPanel(){
- const l=norcalPickupLabs.find(x=>x.id===norcalPickupSelection.lab)||norcalPickupLabs[0];
- const keys=Object.keys(l.modes),mid=keys.includes(norcalPickupSelection.modes[l.id])?norcalPickupSelection.modes[l.id]:keys[0],m=l.modes[mid];
+function regionalPickupPanel(region){
+ const labs=pickupLabsFor(region),selection=regionalPickupSelections[region];
+ if(!labs.length||!selection)return '';
+ const l=labs.find(x=>x.id===selection.lab)||labs[0];
+ const keys=Object.keys(l.modes),mid=keys.includes(selection.modes[l.id])?selection.modes[l.id]:keys[0],m=l.modes[mid];
+ const lead=region==='norcal'?norcalPickupLead:window.LAB_SENDOUT_MARKETS.pickupSchedulingLead(region);
  const cue=(lines)=>'<div class="nc-pickup-cue"><small>PORTAL SCREEN CUE · ILLUSTRATION</small><b>'+safeHtml(lines[0])+'</b>'+lines.slice(1).map((t,i,a)=>'<span'+(i===a.length-1?' class="nc-cue-target"':'')+'>'+safeHtml(t)+'</span>').join('')+'</div>';
- return '<p class="nc-pickup-lead">Choose the receiving lab, then follow its steps. '+safeHtml(norcalPickupLead)+'</p>'+
- '<div class="nc-pickup-layout"><div class="nc-pickup-labs" role="radiogroup" aria-label="Receiving lab"><span class="nc-pickup-cap">RECEIVING LAB</span>'+norcalPickupLabs.map(x=>'<button type="button" role="radio" aria-checked="'+(x.id===l.id)+'" tabindex="'+(x.id===l.id?0:-1)+'" class="nc-pickup-lab'+(x.id===l.id?' is-selected':'')+'" data-nc-pickup-lab="'+x.id+'"><span class="nc-pickup-dot" aria-hidden="true"></span><span><b>'+safeHtml(x.name)+'</b><small>'+safeHtml(x.sub)+'</small><em>'+safeHtml(x.method)+'</em></span></button>').join('')+'</div>'+
+ return '<p class="nc-pickup-lead">Choose the receiving lab, then follow its steps. '+safeHtml(lead)+'</p>'+
+ '<div class="nc-pickup-layout"><div class="nc-pickup-labs" role="radiogroup" aria-label="Receiving lab"><span class="nc-pickup-cap">RECEIVING LAB</span>'+labs.map(x=>'<button type="button" role="radio" aria-checked="'+(x.id===l.id)+'" tabindex="'+(x.id===l.id?0:-1)+'" class="nc-pickup-lab'+(x.id===l.id?' is-selected':'')+'" data-nc-pickup-lab="'+x.id+'"><span class="nc-pickup-dot" aria-hidden="true"></span><span><b>'+safeHtml(x.name)+'</b><small>'+safeHtml(x.sub)+'</small><em>'+safeHtml(x.method)+'</em></span></button>').join('')+'</div>'+
  '<section class="nc-pickup-panel" aria-live="polite" aria-label="Pickup instructions"><header class="nc-pickup-head"><div><h4>'+safeHtml(l.name+(m.label?' · '+m.label:''))+'</h4><span class="nc-pickup-method">'+safeHtml(m.method)+'</span></div>'+
  (keys.length>1?'<div class="nc-pickup-seg" role="group" aria-label="Pickup type">'+keys.map(k=>'<button type="button" aria-pressed="'+(k===mid)+'" data-nc-pickup-mode="'+k+'">'+safeHtml(l.modes[k].label)+'</button>').join('')+'</div>':'')+'</header>'+
  (m.phone?'<div class="nc-pickup-key"><small>PHONE</small><a href="tel:'+m.phone+'">'+m.phone+'</a> <button type="button" data-nc-pickup-copy="'+m.phone+'">Copy</button><span role="status" class="nc-pickup-status"></span></div>':'')+
  (m.address?'<div class="nc-pickup-key"><small>GO TO</small><b>'+safeHtml(m.address)+'</b></div>':'')+
  (m.url?'<a class="nc-pickup-portal" href="'+safeHtml(m.url)+'" target="_blank" rel="noopener noreferrer">Open '+safeHtml(l.name)+' portal ↗</a>':'')+
  '<ol class="nc-pickup-steps">'+m.steps.map((t,i)=>'<li><span aria-hidden="true">'+(i+1)+'</span><div>'+safeHtml(t)+(m.cues?.[i]?cue(m.cues[i]):'')+'</div></li>').join('')+'</ol></section></div>'+
- '<div class="nc-pickup-print-all"><ul class="collection-handoff-list">'+norcalPickupSchedulingPoints().map(p=>'<li><strong>'+safeHtml(p[0])+'</strong> '+safeHtml(p[1])+'</li>').join('')+'</ul></div>';
+ '<div class="nc-pickup-print-all"><ul class="collection-handoff-list">' +pickupPointsFor(region).map(p=>'<li><strong>'+safeHtml(p[0])+'</strong> '+safeHtml(p[1])+'</li>').join('')+'</ul></div>';
 }
 function norcalPlaceBags(points){
  return '<div class="nc-place-flow"><div class="nc-place-cold"><span aria-hidden="true">'+svg('thermometer-sun')+'</span><div><b>'+safeHtml(points[0][0])+'</b><p>'+safeHtml(points[0][1])+'</p></div></div><p class="nc-place-then">THEN PLACE SEALED BAGS AT THE APPROVED PICKUP LOCATION</p><div class="nc-place-tiles"><div><span aria-hidden="true">'+svg('archive')+'</span><div><b>'+safeHtml(points[1][0])+'</b><p>'+safeHtml(points[1][1])+'</p></div></div><div><span aria-hidden="true">'+svg('package')+'</span><div><b>'+safeHtml(points[2][0])+'</b><p>Place sealed bags in the appropriate receiving-lab collection bin.</p><dl><dt>Refrigerated bags</dt><dd>Refrigerator</dd><dt>Frozen bags</dt><dd>Freezer</dd></dl><p>As needed; maintain the required temperature.</p></div></div></div></div>';
 }
 function refreshNorcalPickup(root,selector){
- root.innerHTML=norcalPickupPanel();
+ root.innerHTML=regionalPickupPanel(root.dataset.pickupRegion);
  root.querySelector(selector)?.focus({preventScroll:true});
 }
 document.addEventListener('click',async e=>{
  const b=e.target.closest?.('[data-nc-pickup-lab],[data-nc-pickup-mode],[data-nc-pickup-copy]');
  const root=b?.closest('.nc-pickup-body');if(!root)return;
- if(b.dataset.ncPickupLab&&norcalPickupLabs.some(x=>x.id===b.dataset.ncPickupLab)){norcalPickupSelection.lab=b.dataset.ncPickupLab;refreshNorcalPickup(root,'[aria-checked="true"]');}
- else if(b.dataset.ncPickupMode){const l=norcalPickupLabs.find(x=>x.id===norcalPickupSelection.lab);if(l?.modes[b.dataset.ncPickupMode]){norcalPickupSelection.modes[l.id]=b.dataset.ncPickupMode;refreshNorcalPickup(root,'[aria-pressed="true"]');}}
+ const labs=pickupLabsFor(root.dataset.pickupRegion),selection=regionalPickupSelections[root.dataset.pickupRegion];if(!selection)return;
+ if(b.dataset.ncPickupLab&&labs.some(x=>x.id===b.dataset.ncPickupLab)){selection.lab=b.dataset.ncPickupLab;refreshNorcalPickup(root,'[aria-checked="true"]');}
+ else if(b.dataset.ncPickupMode){const l=labs.find(x=>x.id===selection.lab);if(l?.modes[b.dataset.ncPickupMode]){selection.modes[l.id]=b.dataset.ncPickupMode;refreshNorcalPickup(root,'[aria-pressed="true"]');}}
  else if(b.dataset.ncPickupCopy){const status=root.querySelector('.nc-pickup-status');try{await navigator.clipboard.writeText(b.dataset.ncPickupCopy);if(status)status.textContent='Copied';}catch(_){if(status)status.textContent='Copy unavailable; select the phone number manually.';}}
 });
 document.addEventListener('keydown',e=>{
  const b=e.target.closest?.('[data-nc-pickup-lab]');if(!b||!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
  const root=b.closest('.nc-pickup-body');if(!root)return;e.preventDefault();
- const ids=norcalPickupLabs.map(x=>x.id),i=ids.indexOf(b.dataset.ncPickupLab),delta=['ArrowDown','ArrowRight'].includes(e.key)?1:-1;
- norcalPickupSelection.lab=ids[e.key==='Home'?0:e.key==='End'?ids.length-1:(i+delta+ids.length)%ids.length];refreshNorcalPickup(root,'[aria-checked="true"]');
+ const selection=regionalPickupSelections[root.dataset.pickupRegion],ids=pickupLabsFor(root.dataset.pickupRegion).map(x=>x.id),i=ids.indexOf(b.dataset.ncPickupLab),delta=['ArrowDown','ArrowRight'].includes(e.key)?1:-1;
+ if(!selection||i<0||!ids.length)return;
+ selection.lab=ids[e.key==='Home'?0:e.key==='End'?ids.length-1:(i+delta+ids.length)%ids.length];refreshNorcalPickup(root,'[aria-checked="true"]');
 });
 function collectionProcessingHandoff(immediate=false,startNumber=1,pickupOnly=false){
  const items=[
@@ -2774,7 +2781,7 @@ function collectionProcessingHandoff(immediate=false,startNumber=1,pickupOnly=fa
   ]]
  ];
  const region=window.LAB_MARKET?.get()||state.ordersRegion,norcal=region==='norcal';
- const points=norcal?norcalPickupSchedulingPoints():window.LAB_SENDOUT_MARKETS?.pickupSchedulingPoints(region)||[];
+ const points=pickupPointsFor(region);
  if(points.length)items.splice(6,0,['FRONT DESK COORDINATOR','truck','Schedule specimen pickup',points]);
  if(norcal)items.push(['FRONT DESK COORDINATOR','clipboard-check','Confirm specimen pickup',[
   ['React with ⏰','to each corresponding entry in the NoCal Sendout Log group chat once pickup has been scheduled.'],
@@ -2785,7 +2792,7 @@ function collectionProcessingHandoff(immediate=false,startNumber=1,pickupOnly=fa
  return '<section class="collection-handoff" aria-label="RN collection and lab personnel specimen handoff">'+
  '<div class="collection-handoff-heading"><span>'+(immediate?'IN CLINIC NOW · SENDOUT HANDOFF':'APPOINTMENT DAY · SENDOUT HANDOFF')+'</span><h2>'+(pickupOnly?'Specimen pickup and handoff':'RN collection → Lab personnel processing → Electronic log')+'</h2><p>'+(pickupOnly?'After verifying the requisition and processing the specimens, complete the log and confirm pickup arrangements before staging.':immediate?'Patient already in clinic: continue with collection, processing, packing, billing paperwork and the Sendout Log now.':'Follow the role-based checklist after the chart and collection plan are ready.')+'</p></div>'+
  '<div class="collection-handoff-grid">'+items.map((x,i)=>
-  '<article class="collection-handoff-card'+(['Schedule specimen pickup','Place bags for pickup','Confirm specimen pickup'].includes(x[2])?' collection-handoff-card--full':'')+(x[2]==='Schedule specimen pickup'?' nc-pickup-card':'')+(norcal&&x[2]==='Place bags for pickup'?' nc-place-card':'')+'"'+({'Collect specimens':' id="sendout-handoff-collect" tabindex="-1"','Process specimens':' id="sendout-handoff-process" tabindex="-1"','Complete the Sendout Log':' id="sendout-handoff-log" tabindex="-1"','Schedule specimen pickup':' id="sendout-handoff-schedule-pickup" tabindex="-1"','Place bags for pickup':' id="sendout-handoff-stage" tabindex="-1"','Confirm specimen pickup':' id="sendout-handoff-pickup" tabindex="-1"'}[x[2]]||'')+(norcal&&x[2]==='Confirm specimen pickup'?' data-norcal-pickup="true"':'')+'><span class="collection-handoff-icon">'+svg(x[1])+'</span><div class="collection-handoff-copy"><small>'+safeHtml(x[0])+'</small><h3><span>'+String(i+startNumber).padStart(2,'0')+'</span> '+safeHtml(x[2])+'</h3>'+(norcal&&x[2]==='Place bags for pickup'?norcalPlaceBags(x[3]):x[2]==='Schedule specimen pickup'?(norcal?'<div class="nc-pickup-body">'+norcalPickupPanel()+'</div>':window.LAB_SENDOUT_MARKETS.pickupSchedulingHtml(region)):'<ul class="collection-handoff-list">'+
+  '<article class="collection-handoff-card'+(['Schedule specimen pickup','Place bags for pickup','Confirm specimen pickup'].includes(x[2])?' collection-handoff-card--full':'')+(x[2]==='Schedule specimen pickup'?' nc-pickup-card':'')+(norcal&&x[2]==='Place bags for pickup'?' nc-place-card':'')+'"'+({'Collect specimens':' id="sendout-handoff-collect" tabindex="-1"','Process specimens':' id="sendout-handoff-process" tabindex="-1"','Complete the Sendout Log':' id="sendout-handoff-log" tabindex="-1"','Schedule specimen pickup':' id="sendout-handoff-schedule-pickup" tabindex="-1"','Place bags for pickup':' id="sendout-handoff-stage" tabindex="-1"','Confirm specimen pickup':' id="sendout-handoff-pickup" tabindex="-1"'}[x[2]]||'')+(norcal&&x[2]==='Confirm specimen pickup'?' data-norcal-pickup="true"':'')+'><span class="collection-handoff-icon">'+svg(x[1])+'</span><div class="collection-handoff-copy"><small>'+safeHtml(x[0])+'</small><h3><span>'+String(i+startNumber).padStart(2,'0')+'</span> '+safeHtml(x[2])+'</h3>'+(norcal&&x[2]==='Place bags for pickup'?norcalPlaceBags(x[3]):x[2]==='Schedule specimen pickup'?('<div class="nc-pickup-body" data-pickup-region="'+safeHtml(region)+'">'+regionalPickupPanel(region)+'</div>'):'<ul class="collection-handoff-list">'+
   x[3].map((point,j)=>'<li><strong>'+safeHtml(point[0])+'</strong> '+(x[2]==='Confirm specimen pickup'?safeHtml(point[1]).replace('NoCal Sendout Log','<strong>NoCal Sendout Log</strong>'):safeHtml(point[1]))+(x[2]==='Schedule specimen pickup'&&point[2]?' <a class="collection-handoff-inline-guide" href="'+safeHtml(point[2])+'" target="_blank" rel="noopener noreferrer">Open portal <span aria-hidden="true">↗</span></a>':'')+(x[2]==='Complete the Sendout Log'&&j===1?' <a class="collection-handoff-inline-guide" href="#sendout-log">See Sendout Log instructions <span aria-hidden="true">↗</span></a>':'')+'</li>').join('')+
   '</ul>')+(['Collect specimens','Process specimens','Prepare transport bags'].includes(x[2])?'<span class="collection-handoff-tag collection-handoff-required-badge" role="note" aria-label="Required: use Lab Calculator printout"><span class="collection-handoff-required-kicker">REQUIRED</span><span>Use Lab Calculator printout</span></span>':'')+'</div></article>').join('')+'</div>'+
  '</section>';
@@ -2860,7 +2867,7 @@ function marketAllowsVendor(id){
  if(!market)return true;
  if(id==='cedars')return market==='socal';
  if(id==='healthtrackrx')return false;
- if(market==='ny'&&id==='pathmd')return false;
+ if(['ny','fl'].includes(market)&&id==='pathmd')return false;
  return true;
 }
 function athenaOrderName(x){
