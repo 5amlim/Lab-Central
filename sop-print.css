@@ -359,3 +359,42 @@
  html[data-lc-print=compact] .lc-sop-document .lc-sop-step-body,html[data-lc-print=compact] .lc-sop-document .lc-compact-step p{padding:0;font-size:12.5px;line-height:1.5}
  html[data-lc-print=compact] .lc-sop-document .lc-sop-appendix{break-before:page}
 }
+
+/* Role labels are static print annotations, not controls. Reserve tint for
+   ownership and important cautions; keep the actual instructions on white. */
+.lc-sop-document .lc-sop-owner{
+ display:inline-block;vertical-align:baseline;max-width:100%;
+ background:var(--sop-role-bg,#f3f6f8);color:var(--sop-role-ink,#485d69);
+ border:1px solid var(--sop-role-line,#d6e0e6);border-radius:4px;
+ padding:2px 7px;font-size:10px;font-weight:700;line-height:1.4;
+ text-align:left;white-space:normal;overflow-wrap:anywhere;
+ cursor:inherit;box-shadow:none!important;
+ -webkit-print-color-adjust:exact;print-color-adjust:exact;
+ break-inside:avoid;
+}
+.lc-sop-document .lc-sop-owner-group{gap:4px;align-items:center}
+.lc-sop-document .lc-sop-step-top{align-items:center;row-gap:5px;margin-bottom:6px}
+.lc-sop-document .lc-sop-index,.lc-sop-document .lc-compact-step-number{font-variant-numeric:tabular-nums;align-self:baseline}
+.lc-sop-document .lc-sop-section{border-color:#d1dce2}
+.lc-sop-document .lc-sop-section h2{color:#294d5b}
+.lc-sop-document .lc-sop-step,.lc-sop-document .lc-compact-step{border-bottom-color:#e8ecef}
+.lc-sop-document .lc-sop-step-body .lc-sop-bullets>li::marker,
+.lc-sop-document .lc-compact-step li::marker{color:#8296a1}
+.lc-sop-document .lc-sop-note,.lc-sop-document .lc-compact-note{
+ border-left:2px solid #c3d0d7;background:none;
+}
+.lc-sop-document .lc-sop-note.lc-sop-urgent,
+.lc-sop-document .lc-compact-note.urgent{
+ background:#faf6ed;border-left:2px solid #c8ab7b;
+ padding:6px 9px 6px 10px;
+ -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.lc-sop-document .lc-sop-branch+.lc-sop-branch{border-top-color:#edf0f2}
+.lc-sop-document .lc-sop-pickup-schedules dt{color:#344e5b}
+.lc-sop-document .lc-sop-lab-heading{border-bottom-color:#d1dce2}
+.lc-sop-document .lc-sop-check-meta{align-items:center;gap:4px 8px}
+@media print{
+ html[data-lc-print=compact] .lc-sop-document .lc-sop-step,
+ html[data-lc-print=compact] .lc-sop-document .lc-compact-step{border-bottom-color:#e8ecef}
+ .lc-sop-document .lc-sop-owner{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
