@@ -398,3 +398,52 @@
  html[data-lc-print=compact] .lc-sop-document .lc-compact-step{border-bottom-color:#e8ecef}
  .lc-sop-document .lc-sop-owner{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* Document hierarchy: consistent hanging indents, aligned substeps and
+   lightweight guides for conditional paths. Keep narrow screens readable. */
+.lc-sop-document{--sop-indent:32px;--sop-nest:18px}
+.lc-sop-document .lc-sop-step-top,.lc-sop-document .lc-compact-step-head{
+ display:grid;grid-template-columns:23px minmax(0,1fr) auto;
+ align-items:baseline;column-gap:9px;row-gap:5px;
+}
+.lc-sop-document .lc-sop-step h3,.lc-sop-document .lc-compact-step h2{min-width:0}
+.lc-sop-document .lc-sop-owner-group{max-width:215px;justify-content:flex-end}
+.lc-sop-document .lc-sop-step-body,.lc-sop-document .lc-compact-step>p{margin-left:var(--sop-indent)}
+.lc-sop-document .lc-compact-step>ul{margin:5px 0 5px var(--sop-indent);padding-left:var(--sop-nest)}
+.lc-sop-document .lc-sop-bullets,.lc-sop-document .lc-sop-step-body ul,.lc-sop-document .lc-sop-step-body ol{padding-left:var(--sop-nest)}
+.lc-sop-document li>ul,.lc-sop-document li>ol{
+ margin:5px 0 6px;padding-left:var(--sop-nest);
+ border-left:1px solid #e1e8eb;
+}
+.lc-sop-document li>ul{list-style-type:circle}
+.lc-sop-document li>ul li>ul{list-style-type:square}
+.lc-sop-document .lc-compact-step li>p{margin-left:0}
+.lc-sop-document .lc-sop-followup{margin-left:var(--sop-indent)}
+.lc-sop-document .lc-sop-decision .lc-sop-branches{padding-left:12px}
+.lc-sop-document .lc-sop-branch>div{margin-left:12px}
+.lc-sop-document .lc-sop-branch>div>p{margin:3px 0 5px}
+.lc-sop-document .lc-sop-branch-label{margin-bottom:3px}
+.lc-sop-document .lc-sop-conditional>strong:first-child,
+.lc-sop-document .lc-sop-conditional>b:first-child{color:#355a69}
+.lc-sop-document .lc-compact-step>.lc-compact-note{margin-left:var(--sop-indent)}
+.lc-sop-document .lc-compact-note-row{list-style:none;margin-left:calc(-1 * var(--sop-nest))}
+.lc-sop-document .lc-compact-note-row>.lc-compact-note{margin:6px 0}
+.lc-sop-document .lc-sop-volume-card{padding-left:12px}
+.lc-sop-document .lc-sop-pickup-mode{padding-left:14px}
+.lc-sop-document .lc-sop-pickup-part{margin-left:10px}
+.lc-sop-document .lc-sop-pickup-schedules{margin-left:14px}
+.lc-sop-document .lc-sop-pickup-sequence{padding-left:var(--sop-nest)}
+.lc-sop-document .lc-sop-pickup-schedules dd{padding-left:4px}
+.lc-sop-document .lc-sop-check-meta,.lc-sop-document .lc-sop-check-desc{margin-left:0}
+@media screen and (max-width:620px){
+ .lc-sop-document{--sop-indent:24px;--sop-nest:14px}
+ .lc-sop-document .lc-sop-step-top,.lc-sop-document .lc-compact-step-head{grid-template-columns:17px minmax(0,1fr);column-gap:7px}
+ .lc-sop-document .lc-sop-owner-group,.lc-sop-document .lc-sop-step-top>.lc-sop-owner{grid-column:2;justify-content:flex-start;max-width:none;margin-left:0;justify-self:start}
+ .lc-sop-document .lc-sop-decision .lc-sop-branches,.lc-sop-document .lc-sop-branch>div{padding-left:0;margin-left:6px}
+ .lc-sop-document .lc-sop-pickup-mode,.lc-sop-document .lc-sop-pickup-schedules{padding-left:5px;margin-left:0}
+}
+@media print{
+ html[data-lc-print=compact] .lc-sop-document .lc-sop-followup{margin-left:var(--sop-indent)}
+ html[data-lc-print=compact] .lc-sop-document .lc-sop-step-body{padding-left:0;margin-left:var(--sop-indent)}
+ html[data-lc-print=compact] .lc-sop-document .lc-sop-decision{padding-left:12px}
+}

@@ -109,6 +109,19 @@ function preparePaper(root){
  root.querySelectorAll('.lc-sop-decision-title>span:last-child').forEach(el=>{el.textContent=el.textContent.trim().toLowerCase().replace(/^./,c=>c.toUpperCase());});
  root.querySelectorAll('[tabindex],[onclick],[onchange],[onkeydown]').forEach(el=>{for(const attr of ['tabindex','onclick','onchange','onkeydown'])el.removeAttribute(attr);});
  organizePaper(root);
+ const doc=root.querySelector('.lc-sop-document')||root;
+ let previousStep=false;
+ for(const block of Array.from(doc.children)){
+  if(block.matches('.lc-sop-step,.lc-compact-step')){previousStep=true;continue;}
+  if(block.matches('.lc-sop-section,.lc-sop-header,.lc-compact-head,.lc-sop-appendix,.lc-sop-footer,.lc-compact-footer')){previousStep=false;continue;}
+  if(previousStep&&block.matches('.lc-sop-decision,.lc-sop-volume-routing,.lc-sop-note,.lc-compact-note'))block.classList.add('lc-sop-followup');
+ }
+ // Nested lists retain their original hierarchy. Only explicit conditional
+ // labels are emphasized, so no clinical meaning is inferred from prose.
+ doc.querySelectorAll('.lc-sop-bullets li,.lc-compact-step li').forEach(li=>{
+  const lead=li.firstElementChild;
+  if(lead?.matches('b,strong')&&/^(?:if\b|when\b|unless\b|otherwise\b)/i.test(lead.textContent.trim()))li.classList.add('lc-sop-conditional');
+ });
 }
 function step(title,body,role,num){
  return '<article class="lc-sop-step"><div class="lc-sop-step-top"><span class="lc-sop-index">'+String(num||'').padStart(2,'0')+'</span><h3>'+E(title)+'</h3>'+(role?'<div class="lc-sop-owner-group">'+ownerBadges(role)+'</div>':'')+'</div><div class="lc-sop-step-body">'+body+'</div></article>';
