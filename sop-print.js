@@ -30,7 +30,7 @@ function handoff(start,pickupOnly=false){
  ];
  const market=window.LAB_MARKET?.get()||document.querySelector('[data-orders-market-value]')?.dataset.ordersMarketValue||(document.querySelector('[data-norcal-pickup]')?'norcal':null);
  const pickupPoints=market==='norcal'?window.LAB_NORCAL_PICKUP_POINTS?.():window.LAB_SENDOUT_MARKETS?.pickupSchedulingPoints(market);
- if(pickupPoints?.length)steps.splice(6,0,['Schedule specimen pickup',market==='norcal'?'Front Desk Coordinator':'Lab Personnel / RN',bullet(...pickupPoints.map(([label,description])=>'<b>'+E(label)+'</b> '+E(description)))]);
+ if(pickupPoints?.length)steps.splice(6,0,['Schedule specimen pickup',market==='norcal'?'Front Desk Coordinator':'Lab Personnel / RN · Front Desk (Galleri / Wyndly)',bullet(...pickupPoints.map(([label,description])=>'<b>'+E(label)+'</b> '+E(description)))]);
  if(market==='norcal'){
   steps.push(['Confirm specimen pickup','Front Desk Coordinator',bullet(
   'Once pickup has been scheduled, react with a ⏰ to each corresponding entry in the <b>NoCal Sendout Log</b> group chat.',
