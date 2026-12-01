@@ -473,6 +473,21 @@ html[data-lc-print=compact] .lc-compact-note strong{font-weight:840}
 @media print{.nc-pickup-layout,.nc-pickup-lead{display:none!important}.nc-pickup-print-all{display:block!important}.nc-pickup-card,.lc-sop-pickup-all{break-inside:auto!important}.lc-sop-pickup-all li{break-inside:avoid-page}}
 </style>
 <script>try{if(localStorage.getItem('labCentralSidebarCollapsed')==='1')document.documentElement.classList.add('lc-sidebar-collapsed')}catch(_){}</script>
+<style id="lc-print-preview-style">
+.lc-print-preview{width:min(960px,calc(100vw - 28px));height:min(90dvh,1000px);max-height:90dvh;border:1px solid #dce7ed;border-radius:15px;padding:0;background:#fff;color:#263f57;box-shadow:0 20px 60px #17354c33;overflow:hidden}
+.lc-print-preview::backdrop{background:#17354c66}
+.lc-print-preview[open]{display:flex;flex-direction:column}
+.lc-print-preview-head{padding:14px 18px;display:flex;align-items:center;gap:10px;justify-content:space-between;border-bottom:1px solid #dce7ed}
+.lc-print-preview-head h2{font-size:17px;margin:0 0 3px}
+.lc-print-preview-head p{font-size:12px;color:#647d8d;margin:0}
+.lc-print-preview-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.lc-print-preview-actions button,.lc-print-preview-actions a{min-height:38px;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid #dce7ed;border-radius:8px;background:#f7fafb;color:#38566b;font:inherit;font-size:12px;font-weight:650;cursor:pointer}
+.lc-print-preview-actions button:disabled{opacity:.5;cursor:not-allowed}.lc-print-preview-actions button:first-child{background:#286b77;border-color:#286b77;color:white}
+.lc-print-preview iframe{flex:1;width:100%;min-height:0;border:0;background:#f4f7f8}
+.lc-print-preview-status{margin:0;padding:8px 18px;border-top:1px solid #dce7ed;color:#647d8d;font-size:11px;line-height:1.4}
+@media(max-width:600px){.lc-print-preview{width:calc(100vw - 16px);height:92dvh;max-height:92dvh}.lc-print-preview-head{align-items:flex-start;flex-direction:column;padding:12px}.lc-print-preview-status{padding:8px 12px}}
+@media print{.lc-print-preview{display:none!important}}
+</style>
 <style id="lc-collapsible-sidebar">
 .lc-sidebar-toggle-glyph{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 @media screen and (min-width:861px){
@@ -548,6 +563,11 @@ html[data-lc-print=compact] .lc-compact-note strong{font-weight:840}
       <footer class="global-footer"><span>Lab Central · Staff reference</span><span>Clinical instructions require confirmation against approved SOPs and current manufacturer instructions.</span></footer>
     </div>
   </div>
+  <dialog id="lcPrintPreview" class="lc-print-preview" aria-labelledby="lcPrintPreviewTitle">
+    <header class="lc-print-preview-head"><div><h2 id="lcPrintPreviewTitle">Print preview</h2><p id="lcPrintPreviewFormat"></p></div><div class="lc-print-preview-actions"><button type="button" id="lcPrintPreviewPrint">Print / Save PDF</button><a id="lcPrintPreviewOpen" target="_blank" rel="noopener noreferrer">Open in new tab</a><button type="button" id="lcPrintPreviewClose">Close</button></div></header>
+    <iframe id="lcPrintPreviewFrame" title="Printable document"></iframe>
+    <p class="lc-print-preview-status" id="lcPrintPreviewStatus" role="status">If your browser does not open a print dialog, open the document in a new tab and use the browser’s Print or Share menu.</p>
+  </dialog>
   <dialog id="lcMarketConfirm" class="lc-market-confirm" aria-labelledby="lcMarketConfirmTitle" aria-describedby="lcMarketConfirmDescription">
     <form method="dialog">
       <h2 id="lcMarketConfirmTitle">Change portal market?</h2>
@@ -4456,14 +4476,69 @@ function prepareGuidePrint(){
   render();
  }
 }
+let previewURL=null;
+function restorePrintState(){
+ removeCompactPrint();
+ labPrintMode=null;
+ if(specialFullPrintRestore){
+  const target=document.querySelector(specialFullPrintRestore.selector);
+  if(target)target.outerHTML=specialFullPrintRestore.html;
+  specialFullPrintRestore=null;
+ }
+ if(guidePrintRestore!==null){
+  state.guideMode=guidePrintRestore;guidePrintRestore=null;render();
+ }
+}
+function previewDocument(type){
+ const compact=type==='compact';
+ const base=document.baseURI;
+ const styles=Array.from(document.querySelectorAll('head style,head link[rel="stylesheet"]')).map(x=>x.outerHTML).join('');
+ let content;
+ if(compact){
+  const html=buildCompactPrint();if(!html)return null;
+  const temp=document.createElement('div');temp.innerHTML=html;window.LAB_SOP_PRINT?.decorateOwners(temp);
+  content='<section id="lcCompactPrintDocument" class="lc-print-compact-document">'+(html.startsWith('<div class="lc-sop-document')?temp.innerHTML:'<div class="lc-sop-document lc-sop-instrument">'+temp.innerHTML+'</div>')+'</section>';
+ }else{
+  prepareGuidePrint();
+  const clone=el('mainContent').cloneNode(true);
+  // Expand explanatory accordions; keep active workflow branches unchanged.
+  clone.querySelectorAll('details').forEach(d=>d.open=true);
+  clone.querySelectorAll('script,iframe,video,dialog').forEach(n=>n.remove());
+  window.LAB_SOP_PRINT?.decorateOwners(clone);
+  content=clone.outerHTML;
+  restorePrintState();
+ }
+ const previewCSS='html,body{margin:0;background:#eef2f5;color:#263f57}body{padding:16px;overflow:auto}#lcCompactPrintDocument,#mainContent{display:block!important;box-sizing:border-box;background:#fff;max-width:850px;width:100%;margin:0 auto;padding:24px;min-height:0}#mainContent{font-size:13px}.nc-pickup-layout,.nc-pickup-lead{display:none!important}.nc-pickup-print-all{display:block!important}.sidebar,.topbar,.global-footer,.back-link,.tab-strip,.step-toggle,.detail-actions,.lc-common-actions,.lc-orders-market-prompt{display:none!important}img{max-width:100%;height:auto}@media(max-width:600px){body{padding:6px}#lcCompactPrintDocument,#mainContent{padding:12px}}@media print{body{padding:0;background:white}#lcCompactPrintDocument,#mainContent{max-width:none!important;padding:0!important;margin:0!important;min-height:0!important}.lc-standalone-print{display:none!important}}.lc-standalone-print{display:none}';
+ const standalone='<style>body.lc-standalone .lc-standalone-print{display:block;position:sticky;top:0;z-index:100;background:#fff;padding:10px;text-align:center;border-bottom:1px solid #dce7ed} .lc-standalone-print button{font:inherit;padding:8px 16px;background:#286b77;color:white;border:0;border-radius:7px;cursor:pointer}@media print{body.lc-standalone .lc-standalone-print{display:none!important}}</style>';
+ return '<!doctype html><html lang="en"'+(compact?' data-lc-print="compact"':'')+'><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base href="'+safeHtml(base)+'"><title>Lab Central · '+(compact?'Compact SOP':'Full page')+'</title>'+styles+'<style>'+previewCSS+'</style>'+standalone+'</head><body><div class="lc-standalone-print"><button type="button" onclick="window.print()">Print / Save PDF</button></div>'+content+'<script>if(window.top===window.self)document.body.classList.add("lc-standalone");<\/script></body></html>';
+}
 function printSelection(type){
  closePrintOptions();
  if(type==='compact'&&!canPrintCompactSOP())return;
- labPrintMode=type==='compact'?'compact':'full';
- if(labPrintMode==='compact'){if(!ensureCompactPrint()){labPrintMode=null;return}}
- else prepareGuidePrint();
- window.print();
+ restorePrintState();
+ const html=previewDocument(type);
+ const dialog=el('lcPrintPreview');
+ el('lcPrintPreviewFormat').textContent=type==='compact'?'Compact SOP · review before printing':'Full page · review before printing';
+ el('lcPrintPreviewStatus').textContent=html?'If your browser does not open a print dialog, open the document in a new tab and use the browser’s Print or Share menu.':'This page does not have a compact SOP. Choose Full page instead.';
+ el('lcPrintPreviewPrint').disabled=true;
+ el('lcPrintPreviewOpen').hidden=!html;
+ if(previewURL)URL.revokeObjectURL(previewURL);
+ previewURL=html?URL.createObjectURL(new Blob([html],{type:'text/html'})):null;
+ el('lcPrintPreviewOpen').href=previewURL||'#';
+ el('lcPrintPreviewFrame').src=previewURL||'about:blank';
+ if(!dialog.open)dialog.showModal();
 }
+el('lcPrintPreviewFrame').addEventListener('load',()=>{el('lcPrintPreviewPrint').disabled=!previewURL||el('lcPrintPreviewFrame').src!==previewURL||!el('lcPrintPreviewFrame').contentDocument?.querySelector('#lcCompactPrintDocument,#mainContent');});
+el('lcPrintPreviewPrint').addEventListener('click',()=>{
+ try{el('lcPrintPreviewFrame').contentWindow.focus();el('lcPrintPreviewFrame').contentWindow.print();}
+ catch(_){el('lcPrintPreviewStatus').textContent='Print is unavailable in this browser. Open in a new tab and use the browser’s Print or Share menu.';}
+});
+el('lcPrintPreviewClose').addEventListener('click',()=>el('lcPrintPreview').close());
+el('lcPrintPreview').addEventListener('close',()=>{
+ el('lcPrintPreviewFrame').src='about:blank';
+ // Keep the most recent Blob URL valid for a newly opened tab.
+ el('printBtn').focus({preventScroll:true});
+});
 el('printBtn').addEventListener('click',togglePrintOptions);
 el('printOptions').addEventListener('click',e=>{
  const choice=e.target.closest('[data-lc-print]');
@@ -4477,20 +4552,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&!el('printOptions').hidden){closePrintOptions();el('printBtn').focus()}
 });
 window.addEventListener('beforeprint',prepareGuidePrint);
-window.addEventListener('afterprint',()=>{
- removeCompactPrint();
- labPrintMode=null;
- if(specialFullPrintRestore){
-  const target=document.querySelector(specialFullPrintRestore.selector);
-  if(target)target.outerHTML=specialFullPrintRestore.html;
-  specialFullPrintRestore=null;
- }
- if(guidePrintRestore!==null){
-  state.guideMode=guidePrintRestore;
-  guidePrintRestore=null;
-  render();
- }
-});
+window.addEventListener('afterprint',restorePrintState);
 el('calibrationVideoPlayer').addEventListener('close',()=>{el('calibrationVideoStage').innerHTML='';});
 el('closeVideoDialog').addEventListener('click',closeEditor);
 el('saveVideo').addEventListener('click',()=>saveEditor());
