@@ -57,6 +57,30 @@ const pickupLead="Lab personnel notify Front Desk when specimens are processed, 
 function pickupSchedulingLead(region){
  return pickupLead+(region==="fl"||region==="ny"?" Use the current local courier procedure; clinic-specific pickup windows and dispatch arrangements are not confirmed here.":"");
 }
+// Kit-specific carrier instructions shared across all markets.
+function kitPickupLabs(region){return [
+ {id:'galleri',name:'Galleri (FedEx)',sub:'Multi-cancer early detection tests',method:'Online request',modes:{
+  main:{method:'FedEx online request',url:'https://www.fedex.com/secure-login/#/credentials',steps:[
+   'Sign in to FedEx using the approved clinic account.',
+   'Find Today’s pickups and select SCHEDULE A PICKUP.',
+   'Under Step 1, choose the approved clinic contact and pickup address.',
+   'Under Step 2, select the package type shown on the shipping label.',
+   'Enter the total number of packages and their actual weight (the reference specifies 1 for the usual kit).',
+   'Select the appropriate pickup date.',
+   region==='norcal'?'Select 8:00 AM for Ready time and verify the staffed latest pickup time; the reference lists 12:00 AM (midnight).':'Select the actual ready time and latest staffed pickup time for the selected clinic. Confirm the kit shipping deadline.',
+   'Click Schedule pickup and confirm the request. Record the confirmation or tracking number and notify lab personnel.'],cues:{1:['Today’s pickups','VIEW MY PICKUPS','SCHEDULE A PICKUP'],2:['1. Pickup Address','Contact name: approved clinic contact','Pickup address: selected clinic'],7:['FedEx pickup','Schedule pickup']}}}},
+ {id:'wyndly',name:'Wyndly Allergy (USPS)',sub:'Allergy tests',method:'Online request',modes:{
+  main:{method:'USPS online request',url:'https://www.usps.com/',steps:[
+   'Sign in to USPS using the approved clinic account.',
+   'Under Quick Tools, click Schedule a Pickup.',
+   'Click Check Availability.',
+   'Under Step 2, select Reception.',
+   'Under Step 3, select Pickup during regular mail delivery and choose the date.',
+   'Under Step 4, enter the quantity for each package type listed on the label.',
+   'Enter the estimated total weight (the reference specifies 1 lb for the usual kit).',
+   'Make the hazardous-material declaration only if accurate.',
+   'Read and accept the Terms & Conditions, then complete the request. Record the confirmation or tracking number and notify lab personnel.'],cues:{1:['Quick Tools','Track a Package · Find USPS Locations','Schedule a Pickup'],6:['Package details','Estimate the total weight (lbs)']}}}}
+];}
 function pickupSchedulingLabs(region){
  if(!["socal","fl","ny"].includes(region))return [];
  const socal=region==="socal";
@@ -97,6 +121,7 @@ function pickupSchedulingLabs(region){
   "Confirm local courier, pickup time and handoff location; request pickup if not already arranged. Do not use another laboratory's shipping process."]}}},
  {id:"kits",name:"Special test kits",sub:"If applicable",method:"Kit-specific carrier",modes:{main:{method:"Approved carrier procedure",steps:["Follow the specific kit's approved carrier and pickup procedure.","Request pickup if required and verify clinic address, package count, ready time, and tracking or confirmation number before handoff."]}}}
  );
+ labs.push(...kitPickupLabs(region));
  return labs;
 }
 function pickupSchedulingPoints(region){
@@ -170,5 +195,5 @@ document.addEventListener('labcentral:marketchange',event=>{
  open='';
  focusedLab=null;
 });
-window.LAB_SENDOUT_MARKETS={render,select,pickupConfirmation,pickupSchedulingPoints,pickupSchedulingHtml,pickupSchedulingLabs,pickupSchedulingLead};
+window.LAB_SENDOUT_MARKETS={render,select,pickupConfirmation,pickupSchedulingPoints,pickupSchedulingHtml,pickupSchedulingLabs,pickupSchedulingLead,kitPickupLabs};
 })();
