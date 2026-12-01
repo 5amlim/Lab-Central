@@ -594,7 +594,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="biofire-step-refinement.js?v=20261104"></script>
 <script src="biofire-polished-steps.js?v=20261104"></script>
 <script src="biofire-reference-polish.js?v=20261125-biofire-qc-screen-priority"></script>
-<script src="sendout-market-guide.js?v=20261130-regional-pickup-toggles"></script>
+<script src="sendout-market-guide.js?v=20261130-all-market-carriers"></script>
 <script src="assay-catalog.js?v=20261125-gip-sage"></script>
 <script src="instrument-troubleshooting.js?v=20261118-market-hiv"></script>
 <script src="triage-meterpro-visual.js?v=20261119-screen-review"></script>
@@ -2678,27 +2678,7 @@ const norcalPickupLabs=[
   main:{method:'Online request',url:'https://link.labcorp.com/dashboard',steps:['Sign in to Labcorp Link using the approved clinic account.','Click Specimen Pickup.','Verify the pickup location and details, then click Submit Request.']}}},
  {id:'pathmd',name:'PathMD',sub:'Local courier · if applicable',method:'Site-specific courier',modes:{
   main:{method:'Confirm service activation',steps:['Confirm PathMD service is active at the clinic and use its approved collection and packaging instructions.','Confirm the local courier contact, pickup time and designated handoff location.','Request pickup if required by the local procedure. Do not assume another laboratory’s UPS process applies.']}}},
- {id:'galleri',name:'Galleri (FedEx)',sub:'Multi-cancer early detection tests',method:'Online request',modes:{
-  main:{method:'FedEx online request',url:'https://www.fedex.com/secure-login/#/credentials',steps:[
-   'Sign in to FedEx using the approved clinic account.',
-   'Find Today’s pickups and select SCHEDULE A PICKUP.',
-   'Under Step 1, choose the approved clinic contact and pickup address.',
-   'Under Step 2, select the package type shown on the shipping label.',
-   'Enter the total number of packages and their actual weight (the reference specifies 1 for the usual kit).',
-   'Select the appropriate pickup date.',
-   'Select 8:00 AM for Ready time and verify the staffed latest pickup time; the reference lists 12:00 AM (midnight).',
-   'Click Schedule pickup and confirm the request.'],cues:{1:['Today’s pickups','VIEW MY PICKUPS','SCHEDULE A PICKUP'],2:['1. Pickup Address','Contact name: approved clinic contact','Pickup address: selected clinic'],7:['FedEx pickup','Schedule pickup']}}}},
- {id:'wyndly',name:'Wyndly Allergy (USPS)',sub:'Allergy tests',method:'Online request',modes:{
-  main:{method:'USPS online request',url:'https://www.usps.com/',steps:[
-   'Sign in to USPS using the approved clinic account.',
-   'Under Quick Tools, click Schedule a Pickup.',
-   'Click Check Availability.',
-   'Under Step 2, select Reception.',
-   'Under Step 3, select Pickup during regular mail delivery and choose the date.',
-   'Under Step 4, enter the quantity for each package type listed on the label.',
-   'Enter the estimated total weight (the reference specifies 1 lb for the usual kit).',
-   'Make the hazardous-material declaration only if accurate.',
-   'Read and accept the Terms & Conditions, then complete the request.'],cues:{1:['Quick Tools','Track a Package · Find USPS Locations','Schedule a Pickup'],6:['Package details','Estimate the total weight (lbs)']}}}}
+ ...window.LAB_SENDOUT_MARKETS.kitPickupLabs('norcal')
 ];
 const regionalPickupSelections=Object.fromEntries(['socal','norcal','fl','ny'].map(region=>[region,{lab:'quest',modes:{quest:'routine',cpmc:'routine',labcorp:'routine',cedars:'weekday'}}]));
 function pickupLabsFor(region){return region==='norcal'?norcalPickupLabs:window.LAB_SENDOUT_MARKETS?.pickupSchedulingLabs(region)||[];}
