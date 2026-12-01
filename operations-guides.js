@@ -136,7 +136,7 @@ function sendout(){
  h+=accordion('How do I group and store multiple bags?', 'Follow the Lab Calculator printout: separate specimens by receiving lab, temperature (room temperature, refrigerated or frozen), and routine versus STAT or special handling when required. Use the designated secure pickup, storage or temperature-controlled area and follow the receiving lab directory.');
  h+=accordion('Does the log include special courier pickups and shipped kits?', 'Yes. Complete the regional Sendout Log for routine send-outs, STAT or special pickups, and special test kits shipped using UPS or FedEx. Enter pickup confirmation or reference information when applicable, or carrier and tracking number for shipped kits. Use the approved handoff process and secure documentation.');
  h+=notice('<strong>Before submitting:</strong> Match every bag to the requisition and Lab Calculator. Include photos of each bag (up to 10 total) and any applicable pickup confirmation or UPS/FedEx tracking information.','amber');
- h+='<div class="ops-link-card"><div><strong>Need specific receiving-lab or courier instructions?</strong><p>'+(isNY()?'Open Lab send-outs for Quest and Labcorp.':'Open Lab send-outs for Quest, Cedars, PathMD, Labcorp and HealthTrackRx in markets where still active.')+'</p></div><button type="button" data-go="sendout">Receiving lab guidance →</button></div>';
+ h+='<div class="ops-link-card"><div><strong>Need specific receiving-lab or courier instructions?</strong><p>'+(isNY()?'Open Lab send-outs for Quest and Labcorp.':'Open Lab send-outs for the receiving laboratories available in your market.')+'</p></div><button type="button" data-go="sendout">Receiving lab guidance →</button></div>';
  return h+'</section>';
 }
 

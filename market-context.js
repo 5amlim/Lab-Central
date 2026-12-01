@@ -22,7 +22,7 @@
   const reset=dom('labCentralMarketReset');
   if(reset)reset.hidden=!selected;
   const hint=dom('lcMarketHint');
-  if(hint)hint.textContent=selected?'Regional filter active across the portal':'Individual page filters are available';
+  if(hint)hint.textContent=selected?'Regional filter active across the portal':'Shared reference only · choose a market for local details';
   const list=dom('labCentralMarketOptions');
   if(list)list.querySelectorAll('[data-lc-market-option]').forEach(option=>{
    const chosen=(option.dataset.lcMarketOption==='all'?null:option.dataset.lcMarketOption)===selected;
@@ -83,9 +83,17 @@
    }
   });
  }
+ const availability={
+  quest:['socal','norcal','fl','ny'],labcorp:['socal','norcal','fl','ny'],
+  cedars:['socal'],pathmd:['socal','norcal'],cpmc:['norcal'],
+  galleri:['socal','norcal','fl','ny'],wyndly:['socal','norcal','fl','ny'],
+  hiv:['socal','norcal'],hemocue:['socal'],mckesson:['socal','norcal','fl','ny']
+ };
+ const availabilityLabel=ids=>Array.isArray(ids)&&ids.length?ids.length===markets.length?'All markets':ids.map(id=>markets.find(m=>m.id===id)?.short||id).join(' · '):'';
+ const marketTag=id=>availabilityLabel(availability[id]);
  const allowsHiv=(market=get())=>!['ny','fl'].includes(market);
  const allowsSection=(id,market=get())=>id!=='hiv'||allowsHiv(market);
- window.LAB_MARKET={get,set,label,markets,allowsHiv,allowsSection};
+ window.LAB_MARKET={get,set,label,markets,allowsHiv,allowsSection,availability,availabilityLabel,marketTag};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});
  else mount();
 })();

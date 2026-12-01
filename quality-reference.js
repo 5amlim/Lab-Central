@@ -24,8 +24,8 @@ const map=[
  ]}
 ];
 function activeMap(){
- const market=window.LAB_MARKET?.get()||window.LAB_API_SUBMISSION?.market?.();
- return ['ny','fl'].includes(market)?map.map(category=>category.id==='immunology'?{...category,badge:'CRP',machines:category.machines.filter(m=>m[1]!=='hiv'),items:category.items.filter(item=>item.code!=='HV')}:category):map;
+ const market=window.LAB_MARKET?.get();
+ return (!market||['ny','fl'].includes(market))?map.map(category=>category.id==='immunology'?{...category,badge:'CRP',machines:category.machines.filter(m=>m[1]!=='hiv'),items:category.items.filter(item=>item.code!=='HV')}:category):map;
 }
 function apiInstrumentLink(name,route){
  return '<a class="quality-api-instrument-link" href="#'+esc(route)+'/pt-testing" title="Open '+esc(name)+' PT testing instructions" aria-label="Open '+esc(name)+' PT testing instructions">'+esc(name)+' <span aria-hidden="true">↗</span></a>';

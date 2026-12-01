@@ -314,7 +314,7 @@ html[data-lc-print=compact] .lc-compact-note strong{font-weight:840}
 </style>
 <link rel="stylesheet" href="market-context.css?v=20261107-market-spacing" media="all">
 <link rel="stylesheet" href="lab-search.css?v=20261117-lab-suggestion-groups" media="all">
-<script src="market-context.js?v=20261118-market-hiv"></script>
+<script src="market-context.js?v=20261130-common"></script>
 <link rel="stylesheet" href="athena-ehr-guides.css?v=20261112-dymo-print" media="all">
 <link rel="stylesheet" href="guide-howto-navigation.css?v=20261112-athena-inline-tabs-v2" media="all">
   <link rel="stylesheet" href="interaction-motion.css?v=20261125-4" media="screen">
@@ -328,6 +328,9 @@ html[data-lc-print=compact] .lc-compact-note strong{font-weight:840}
 .cl-lcd-bezel svg{width:100%;height:auto;max-width:400px;display:block;margin:0 auto;border:6px solid #abb6b8;border-radius:6px;box-sizing:border-box}
 .cl-lcd-card figcaption{color:#507083;font-size:12px;line-height:1.5}
 @media print{.cl-lcd-card{break-inside:avoid}.cl-lcd-bezel svg{max-width:260px;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+<style id="common-market-reference">
+.lc-common-overview{margin:16px 0;padding:18px;border:1px solid #dce7ed;border-radius:14px;background:#fff;color:#38566b}.lc-common-overview h2{font-size:17px;color:#263f57;margin:0 0 12px}.lc-common-overview ol{padding-left:22px;margin:0;line-height:1.65;font-size:14px}.lc-common-overview li{margin:6px 0}.lc-common-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.lc-common-resource{border:1px solid #dce7ed;border-radius:10px;padding:13px;display:grid;gap:6px;align-content:start}.lc-common-resource strong{font-size:15px;color:#263f57}.lc-common-resource p{margin:0;font-size:13px;color:#506b7b}.lc-market-tag{display:inline-block;justify-self:start;align-self:start;width:fit-content;background:#eaf3f5;color:#3c6575;border-radius:5px;font-size:11px;font-weight:700;padding:3px 7px}.lc-common-actions{display:flex;flex-wrap:wrap;gap:6px}.lc-common-actions a,.lc-common-actions button{background:#f7fafb;border:1px solid #dce7ed;border-radius:7px;color:#286b77;font:inherit;font-size:12px;padding:7px 9px;cursor:pointer}.lc-common-actions button:hover{border-color:#378b91}.lc-common-actions button:focus-visible{outline:2px solid #378b91;outline-offset:2px}
 </style>
 <style id="norcal-pickup-layout">
 /* Shared pickup workflow: neutral surfaces and subtle blue/teal accents. */
@@ -432,7 +435,7 @@ html[data-lc-print=compact] .lc-compact-note strong{font-weight:840}
           <span class="lc-global-market-caret" aria-hidden="true"></span>
         </button>
         <div id="labCentralMarketOptions" class="lc-global-market-options" role="listbox" aria-label="Choose a market" hidden>
-          <button type="button" role="option" class="lc-global-market-option is-selected" data-lc-market-option="all" aria-selected="true">All markets · Use page filters<span class="lc-market-check" aria-hidden="true">✓</span></button>
+          <button type="button" role="option" class="lc-global-market-option is-selected" data-lc-market-option="all" aria-selected="true">All markets · Shared reference<span class="lc-market-check" aria-hidden="true">✓</span></button>
           <button type="button" role="option" class="lc-global-market-option" data-lc-market-option="socal" aria-selected="false">Southern California<span class="lc-market-check" aria-hidden="true">✓</span></button>
           <button type="button" role="option" class="lc-global-market-option" data-lc-market-option="norcal" aria-selected="false">Northern California<span class="lc-market-check" aria-hidden="true">✓</span></button>
           <button type="button" role="option" class="lc-global-market-option" data-lc-market-option="ny" aria-selected="false">New York<span class="lc-market-check" aria-hidden="true">✓</span></button>
@@ -562,14 +565,14 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 </script>
 <script src="sendout-form-config.js?v=20261104"></script>
 <script src="sendout-visual.js?v=20261104"></script>
-<script src="quality-reference.js?v=20261118-market-hiv"></script>
+<script src="quality-reference.js?v=20261130-common-market"></script>
 <script src="pt-testing-guide.js?v=20261118-market-hiv"></script>
 <script src="api-submission.js?v=20261118-market-hiv"></script>
 <script src="cedars-test-data.js?v=20261109-cedars-v1"></script>
   <script src="cedars-test-directory.js?v=20261109-cedars-v1"></script>
-  <script src="lab-calculators-guide.js?v=20261130-regional-pickup-toggles"></script>
+  <script src="lab-calculators-guide.js?v=20261130-common-market"></script>
 <script src="pathmd-reference.js?v=20261130-pathmd-lockbox"></script>
-<script src="operations-guides.js?v=20261125-norcal-clinitek-refresh"></script>
+<script src="operations-guides.js?v=20261130-common-market"></script>
 <script src="socal-daily-checklist.js?v=20261130-pathmd-lockbox"></script>
 <script src="training-competency.js?v=20261118-market-hiv"></script>
 <script src="instrument-qc-overview.js?v=20261104"></script>
@@ -602,19 +605,19 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="biofire-step-refinement.js?v=20261104"></script>
 <script src="biofire-polished-steps.js?v=20261104"></script>
 <script src="biofire-reference-polish.js?v=20261125-biofire-qc-screen-priority"></script>
-<script src="sendout-market-guide.js?v=20261130-pickup-neutral"></script>
+<script src="sendout-market-guide.js?v=20261130-common-market"></script>
 <script src="assay-catalog.js?v=20261125-gip-sage"></script>
 <script src="instrument-troubleshooting.js?v=20261118-market-hiv"></script>
 <script src="triage-meterpro-visual.js?v=20261119-screen-review"></script>
 <script src="lab-container-art.js?v=20261104"></script>
 <script src="lab-container-photos.js?v=20261104"></script>
 <script src="lab-container-photo-updates.js?v=20261104"></script>
-<script src="lab-container-reference.js?v=20261113-cedars-urine-culture-v2"></script>
+<script src="lab-container-reference.js?v=20261130-common"></script>
 <script src="collection-photo-preview.js?v=20261104"></script>
 <script src="analyzer-icons.js?v=20261104"></script>
 <script src="sidebar-icons.js?v=20261104"></script>
 <script src="lab-smart-search.js?v=20261130-pathmd-lockbox"></script>
-<script src="lab-search.js?v=20261130-regional-pickup-toggles"></script>
+<script src="lab-search.js?v=20261130-common"></script>
 <script>
 (()=>{
 'use strict';
@@ -1230,7 +1233,7 @@ function homeSymbolArt(section){
 function card(s){
  const illustration=homepageEquipmentArt(s);
  const symbol=illustration?'':homeSymbolArt(s);
- return '<button type="button" class="item-card'+(illustration?' has-device-art':' has-symbol-art')+'" data-go="'+safeHtml(s.id)+'"><div class="card-head"><span class="card-icon">'+sectionSvg(s)+'</span><span class="card-category">'+safeHtml(s.category)+'</span></div><strong>'+safeHtml(s.title)+'</strong><p>'+safeHtml(s.subtitle)+'</p><span class="card-trailing">Open guide &nbsp;›</span>'+illustration+symbol+'</button>';
+ return '<button type="button" class="item-card'+(illustration?' has-device-art':' has-symbol-art')+'" data-go="'+safeHtml(s.id)+'"><div class="card-head"><span class="card-icon">'+sectionSvg(s)+'</span><span class="card-category">'+safeHtml(s.category)+'</span></div><strong>'+safeHtml(s.title)+'</strong><p>'+safeHtml(s.subtitle)+'</p>'+(!window.LAB_MARKET?.get()&&window.LAB_MARKET.marketTag(s.id)?'<span class="lc-market-tag">'+safeHtml(window.LAB_MARKET.marketTag(s.id))+'</span>':'')+'<span class="card-trailing">Open guide &nbsp;›</span>'+illustration+symbol+'</button>';
 }
 function noticeText(){return `<div class="notice"><span class="notice-icon">!</span><div><strong>Reference guide, not a substitute for an approved procedure.</strong> Confirm the current approved SOP, manufacturer IFU, specimen requirements and site-specific procedures before testing or sending specimens.</div></div>`}
 function renderHome(mode='home'){
@@ -1430,6 +1433,7 @@ if(hivSection)hivSection.blocks=HIV_GUIDE.groups().flatMap(group=>[
 ]);
 
 function buildGroups(section){
+ if(section.id==='hemocue'&&!window.LAB_MARKET?.get()){const blocks=section.blocks.filter(b=>! /^(Available Locations|Santa Monica|Manhattan Beach)$/i.test(b.text||''));section={...section,blocks};}
  if(section.id==='hiv')return HIV_GUIDE.groups();
  const qualityGroups=window.LAB_QUALITY_GUIDE?.groups?.(section);
  if(qualityGroups)return qualityGroups;
@@ -2855,7 +2859,7 @@ function orderSetsFor(sec){
  return Array.isArray(sets)?sets.filter(x=>{
   if(!x?.name)return false;
   const note=String(x.note||'')+' '+x.name;
-  return !market||!/\b(?:NY ONLY|New York only)\b/i.test(note)||market==='ny';
+  return !/\b(?:NY ONLY|New York only)\b/i.test(note)||market==='ny';
  }):[];
 }
 function marketAllowsVendor(id){
@@ -3126,12 +3130,12 @@ const operationalGuideMeta={
   ['Recordkeeping','Save order confirmations and follow market tracking requirements']
  ],
  sendout:[
-  ['Receiving labs','Quest · Cedars (SoCal) · Labcorp · PathMD (where active)'],
+  ['Receiving labs','Quest · Labcorp · Cedars (SoCal) · PathMD (SoCal / NorCal)'],
   ['What this covers','Packaging, order forms and pickups'],
   ['Verify','Current test directory and site pickup schedule']
  ],
  tubes:[
-  ['Reference','Quest · Labcorp · Cedars specimen containers'],
+  ['Reference','Quest · Labcorp · Cedars (SoCal) specimen containers'],
   ['Browse','Blood, urine, stool, transport, swabs and cultures'],
   ['Verify','Current test-specific container and storage requirements']
  ],
@@ -3406,7 +3410,7 @@ function sectionRender(sec,tab){
  const guideComplexities=new Set(guideAssays.map(assay=>assay.complexity||'unspecified'));
  const guideClia=guideAssays.length===0?'':guideComplexities.size===1&&guideComplexities.has('waived')?'waived':guideComplexities.size===1&&guideComplexities.has('moderate')?'moderate':'conditional';
  const guideCliaBadge=guideClia?'<span class="ac-complex ac-'+(guideClia==='conditional'?'conditional':guideClia)+' ac-header-badge"'+(guideClia==='conditional'?' title="Complexity depends on the assay, panel or specimen. Refer to the assay-specific IFU."':'')+'>'+(guideClia==='waived'?'CLIA WAIVED':guideClia==='moderate'?'CLIA MODERATE':'CLIA VARIES')+'</span>':'';
- let h=`<div class="detail-header ${sec.id==='pathfast'?'pfux-header':sec.id==='sendout'?'sendout-detail-header':''}"><div><button type="button" class="back-link" data-go="home">‹ &nbsp;Back to all references</button><div class="eyebrow" style="margin-top:20px">${safeHtml(sec.category)} / ${guideHeaderType(sec)}</div><h1 class="detail-title">${safeHtml(sec.title)}</h1><p class="detail-subtitle">${safeHtml(sec.subtitle)}</p>${guideCliaBadge}${sec.id==='mono'?'<p class="hiv-clia-context">Sollis patient testing: CLIA waived using whole blood (25 µL, red-line pipette). Serum and plasma methods are CLIA moderate and are not used in this workflow.</p>':''}</div><div class="detail-actions"><button type="button" class="round-action ${favs.includes(sec.id)?'selected':''}" data-favorite="${safeHtml(sec.id)}" aria-label="${favs.includes(sec.id)?'Remove favorite':'Add favorite'}" title="Bookmark this guide">${favs.includes(sec.id)?'★':'☆'}</button></div></div>`;
+ let h=`<div class="detail-header ${sec.id==='pathfast'?'pfux-header':sec.id==='sendout'?'sendout-detail-header':''}"><div><button type="button" class="back-link" data-go="home">‹ &nbsp;Back to all references</button><div class="eyebrow" style="margin-top:20px">${safeHtml(sec.category)} / ${guideHeaderType(sec)}</div><h1 class="detail-title">${safeHtml(sec.title)}</h1><p class="detail-subtitle">${safeHtml(sec.subtitle)}</p>${guideCliaBadge}${window.LAB_MARKET.marketTag(sec.id)?'<span class="lc-market-tag">'+safeHtml(window.LAB_MARKET.marketTag(sec.id))+'</span>':''}${sec.id==='mono'?'<p class="hiv-clia-context">Sollis patient testing: CLIA waived using whole blood (25 µL, red-line pipette). Serum and plasma methods are CLIA moderate and are not used in this workflow.</p>':''}</div><div class="detail-actions"><button type="button" class="round-action ${favs.includes(sec.id)?'selected':''}" data-favorite="${safeHtml(sec.id)}" aria-label="${favs.includes(sec.id)?'Remove favorite':'Add favorite'}" title="Bookmark this guide">${favs.includes(sec.id)?'★':'☆'}</button></div></div>`;
  if(sec.id==='sendout')h+='<div class="sendout-reference-layout">';
  else if(sec.id!=='pathfast')h+=metaForGuide(sec);
  if(sec.id==='api')h+=window.LAB_API_SUBMISSION.marketSelector();
@@ -3535,12 +3539,57 @@ function renderContainerGallery(tab='overview'){
  el('currentCrumb').textContent='Lab Container Gallery';
  el('mainContent').innerHTML='<div class="lab-container-gallery-page"><button type="button" class="back-link" data-go="sendout">‹ &nbsp;Back to Lab Sendout Logistics</button>'+tubeGallery()+'</div>';
 }
+const sharedMarketRoutes=new Set(['calculators','orders','order-sets','socal-daily','lab-monthly-checklist','training-competency','envi-ordering','sendout-log','outside','supplies','api','calver']);
+function isSharedMarketRoute(route){
+ return !window.LAB_MARKET?.get()&&(sharedMarketRoutes.has(route.id)||(route.id==='sendout'&&['clinics','resources'].includes(route.tab))||(route.id==='api'&&['submit-results','units-reporting','pt-exceptions'].includes(route.tab))||(route.id==='hemocue'&&route.tab==='available-locations')||route.tab==='order-sets'||route.tab==='pt-testing'||(route.id==='lab-container-gallery'&&route.tab==='cedars-urine'));
+}
+function sharedMarketView(route){
+ const title=({calculators:'Lab calculators/guides',orders:'Laboratory ordering workflows','order-sets':'Athena order directory','socal-daily':'Lab Daily Checklist','lab-monthly-checklist':'Lab Monthly Checklist','training-competency':'Training & Competency','envi-ordering':'Envi Ordering','sendout-log':'Lab Sendout Log',outside:'Home specimen collection',supplies:'Supply ordering',api:'Proficiency testing (API)',calver:'Calibration verification',sendout:'Receiving labs and send-outs','lab-container-gallery':'Lab Container Gallery'})[route.id]||all.find(x=>x.id===route.id)?.title||'Laboratory reference';
+ const common={
+ calculators:['Use the exact receiving-lab test code and verify specimen requirements.','Review collection tubes, processing, temperature and bag separation.','Save the final Lab Calculator printout as a LAB FLOWSHEET.'],
+ orders:['Review the order, patient identifiers and receiving laboratory.','Prepare and upload the requisition and Lab Calculator as applicable.','Collect, process, pack, document and confirm pickup before staging specimens.'],
+ 'order-sets':['Verify the exact Athena order name and approved local test menu.','Use the correct instrument or receiving laboratory for the order.'],
+ 'socal-daily':['Check storage temperatures and document out-of-range readings.','Perform and document required QC and maintenance on installed equipment before patient testing.','Review pending specimens and resolve issues before handoff.'],
+ 'lab-monthly-checklist':['Complete due QC, maintenance and binder records for installed equipment.','Review documentation and resolve discrepancies.'],
+ 'training-competency':['Complete initial training and required competency assessments.','Use the approved instrument-specific checklist and retain signed records.'],
+ 'envi-ordering':['Confirm exact items, quantities and units.','Review the purchase order and document submission according to the local workflow.'],
+ 'sendout-log':['Process and separate bags by receiving lab, temperature and priority.','Photograph labeled specimens, bags and matching requisitions.','Complete the approved Sendout Log and record pickup or tracking information.','Keep specimens at required temperatures until pickup is confirmed.'],
+ outside:['Use the collection kit and transport medium approved for the ordered test.','Provide the matching patient instructions, confirm stability and label specimens.','Document returned specimens through the approved drop-off workflow.'],
+ supplies:['Verify item, quantity and receiving laboratory before ordering.','Retain the order confirmation and follow local inventory tracking.'],
+ api:['Use the assigned proficiency testing event and current instructions.','Run assigned samples on the applicable patient method and document results.','Review submission and follow-up requirements.'],
+ calver:['Verify the reportable range using approved verification materials and protocol.','Document results and resolve discrepancies before reporting affected patient results.'],
+ sendout:['Verify receiving laboratory and specimen requirements.','Separate specimens by temperature and priority.','Confirm pickup arrangements before staging bags.','Galleri and Wyndly: Front Desk schedules pickups in all markets.']
+ };
+ const resources={
+ quest:['Quest Diagnostics','Test directory and collection calculator'],labcorp:['Labcorp','Test directory and collection calculator'],cedars:['Cedars-Sinai','Test and specimen collection reference'],pathmd:['PathMD','Molecular testing reference'],cpmc:['CPMC','Local receiving laboratory'],galleri:['Galleri (FedEx)','Front Desk pickup scheduling'],wyndly:['Wyndly (USPS)','Front Desk pickup scheduling'],mckesson:['McKesson','Supply ordering reference']
+ };
+ const ids=route.id==='calculators'?['quest','labcorp','cedars','pathmd']:route.id==='supplies'?['mckesson','quest','labcorp','cedars','pathmd']:['sendout','sendout-log','orders','order-sets','outside'].includes(route.id)?['quest','labcorp','cedars','pathmd','cpmc','galleri','wyndly']:[];
+ const buttons=ids.map(id=>{const r=resources[id],markets=window.LAB_MARKET.availability[id];const calc=route.id==='calculators'&&['quest','labcorp'].includes(id)?calculators.find(c=>c.accent===id):null;return '<article class="lc-common-resource"><strong>'+safeHtml(r[0])+'</strong><span class="lc-market-tag">'+safeHtml(window.LAB_MARKET.marketTag(id))+'</span><p>'+safeHtml(r[1])+'</p><div class="lc-common-actions">'+(calc?'<a class="lc-common-link" href="'+safeHtml(calc.url)+'" target="_blank" rel="noopener noreferrer">Open calculator ↗</a>':'')+markets.map(m=>'<button type="button" data-common-market="'+m+'"'+(route.id==='calculators'?' data-common-lab="'+id+'"':'')+'>'+safeHtml(window.LAB_MARKET.markets.find(x=>x.id===m).short)+'</button>').join('')+'</div></article>';}).join('');
+ const carrier=(['sendout','sendout-log','orders'].includes(route.id))?'<section class="lc-common-overview"><h2>Common pickup options</h2><div class="lc-common-grid">'+[
+ ['Quest Diagnostics','866-697-8378','https://physician.quanum.questdiagnostics.com/home','Verify existing pickup or request one; select a market to identify the responsible role and local schedule.'],
+ ['Labcorp','800-859-7001','https://link.labcorp.com/dashboard','Verify existing pickup or request one; select a market for the local procedure.'],
+ ['Galleri (FedEx)','800-463-3339','https://www.fedex.com/secure-login/#/credentials','Front Desk: have the prepaid label, tracking number, pickup details and ready time; record confirmation.'],
+ ['Wyndly (USPS)','','https://www.usps.com/','Front Desk: schedule a pickup with the prepaid label and record confirmation.']
+ ].map(([name,phone,url,desc])=>'<article class="lc-common-resource"><strong>'+safeHtml(name)+'</strong><span class="lc-market-tag">All markets</span><p>'+safeHtml(desc)+'</p><div class="lc-common-actions">'+(phone?'<a href="tel:'+phone+'">'+phone+'</a>':'')+'<a href="'+safeHtml(url)+'" target="_blank" rel="noopener noreferrer">Open portal ↗</a></div></article>').join('')+'</div></section>':'';
+ const steps=common[route.id]||['Use the current approved procedure and confirm the assigned test or program.','Select a market for local ordering, enrollment or specimen requirements.'];
+ return toolHeader('ALL MARKETS · SHARED REFERENCE',title,'Common reference only. Select a market to view local procedures, pickup schedules, account details and forms.')+
+ '<section class="lc-common-overview"><h2>Shared workflow</h2><ol>'+steps.map(t=>'<li>'+safeHtml(t)+'</li>').join('')+'</ol></section>'+
+ carrier+(buttons?'<section class="lc-common-overview"><h2>Available laboratories and services</h2><div class="lc-common-grid">'+buttons+'</div></section>':'')+
+ '<section class="lc-common-overview"><h2>View market-specific details</h2><div class="lc-common-actions">'+window.LAB_MARKET.markets.map(m=>'<button type="button" data-common-market="'+m.id+'">'+safeHtml(m.name)+'</button>').join('')+'</div></section>';
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-common-market]');if(!b)return;
+ const lab=b.dataset.commonLab;
+ window.LAB_MARKET.set(b.dataset.commonMarket);
+ if(lab)navigate('calculators',lab);
+});
 function render(){
  const route=sectionFromHash();const sec=all.find(s=>s.id===route.id);
  state.section=sec||null;
  el('mainContent').classList.toggle('sendout-wide',route.id==='orders');
  showNav();
  if(state.search)renderHome('search');
+ else if(isSharedMarketRoute(route)){el('currentCrumb').textContent='Shared reference';el('mainContent').innerHTML=sharedMarketView(route);}
  else if(route.id==='outside'||route.id==='specimen-dropoff'||route.id==='sendout-log'||route.id==='socal-daily'){
    el('currentCrumb').textContent=route.id==='socal-daily'?'Lab Daily Checklist':window.LAB_OPS.titles[route.id]||'Lab operations';
    el('mainContent').innerHTML=route.id==='socal-daily'?window.LAB_SOCAL_DAILY.render():window.LAB_OPS.render(route.id,route.tab);
@@ -3793,7 +3842,7 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('labcentral:marketchange',e=>{
  const next=e.detail?.market;
- if(orderMarkets.some(m=>m.id===next))state.ordersRegion=next;
+ state.ordersRegion=orderMarkets.some(m=>m.id===next)?next:'socal';
  if(window.LAB_MARKET?.allowsSection?.(decodeURIComponent(location.hash.replace(/^#/,'' )).split('/')[0])===false){navigate('home');return;}
  render();refreshSearchSuggestions();
 });
@@ -3905,7 +3954,7 @@ function renderSearchSuggestion(entry,i,child=false){
  const external=linked&&/^https?:\/\//i.test(entry.href);
  const tag=linked?'a':'button';
  const attrs=linked?' href="'+safeHtml(entry.href)+'" target="_blank" rel="noopener noreferrer"':' type="button"';
- const description=entry.detail||entry.category||'Reference';
+ const description=(entry.detail||entry.category||'Reference')+(entry.marketLabel?' · '+entry.marketLabel:'');
  const kind=entry.category==='In-house testing'
   ?(entry.detail==='Equipment guide'?'equipment':'inhouse'):
   entry.category==='Sendout testing'?'sendout':
@@ -4061,6 +4110,7 @@ function procedurePrintGroup(){
 }
 function canPrintCompactSOP(){
  const route=sectionFromHash();
+ if(isSharedMarketRoute(route))return false;
  return Boolean(procedurePrintGroup()||window.LAB_SOP_PRINT?.supports(route,false));
 }
 function updatePrintChoices(){
@@ -4154,6 +4204,7 @@ function compactPathfastRN(sec){
  return head+out+'<div class="lc-compact-footer">Record the actual collection time. Verify timing windows in the current clinical pathway and obtain provider authorization for any fallback. The Full page printout includes the serial clock and specimen illustrations.</div>';
 }
 function buildCompactPrint(){
+ if(isSharedMarketRoute(sectionFromHash()))return null;
  const selected=procedurePrintGroup();
  if(!selected)return window.LAB_SOP_PRINT?.build(sectionFromHash(),el('mainContent'))||null;
  const {sec,group}=selected;

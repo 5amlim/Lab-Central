@@ -294,13 +294,37 @@ function restrictedIndex(ctx,market){
  cachedRestricted[market]=out;
  return out;
 }
+function sharedEntry(item){
+ const title=item.title||'',href=item.href||'';
+ if(/healthtrackrx|health.track.rx|\bhtrx\b/i.test(title+' '+href))return null;
+ let ids=Array.isArray(item.markets)?item.markets:typeof item.markets==='string'?[item.markets]:null;
+ const vendor=/pathmd/i.test(title+' '+href)?'pathmd':/cedars/i.test(title+' '+href)?'cedars':isHivReference(item)?'hiv':/hemocue/i.test(title+' '+href)?'hemocue':null;
+ if(vendor)ids=window.LAB_MARKET?.availability?.[vendor]||ids;
+ if(item.kind==='sendout-test'&&item.lab==='cedars')return null;
+ if(title==='Cedars specimen calculator'){return {...item,href:'#calculators/cedars',marketLabel:window.LAB_MARKET?.marketTag?.('cedars')||'SoCal',description:'Cedars collection reference; select SoCal for local details.'};}
+ if(ids&&ids.length<4&&(!href.startsWith('#')||/available.locations/i.test(href))) {
+  // Regional PDFs and external destinations are reachable only from a selected market.
+  if(vendor==='pathmd'||vendor==='cedars')return null;
+  if(isHivReference(item))return null;
+  return null;
+ }
+ if(/available.locations|available-locations/i.test(href))return null;
+ const copy={...item,markets:ids};
+ if(ids&&ids.length<4)copy.marketLabel=window.LAB_MARKET?.availabilityLabel(ids)||ids.map(x=>({socal:'SoCal',norcal:'NorCal',ny:'New York',fl:'Florida'})[x]||x).join(' · ');
+ if(vendor==='pathmd'&&href.startsWith('#calculators'))copy.description='Molecular testing reference; select an available market.';
+ if(/market-specific|regional/i.test(copy.description||'')&&href.startsWith('#'))copy.description='Shared reference; select a market for local details.';
+ return copy;
+}
 function find(q,ctx){
- const term=norm(q),words=term.split(' ').filter(x=>x&&!['and','or','the','for','of','to','with','in','at','a','an'].includes(x));
+ const term=norm(q);
+ if(!ctx.market&&/\b(?:beverly hills|santa monica|manhattan beach|la cienega|palo alto|san francisco|upper east side|tribeca|hamptons|gramercy|hudson yards|boca raton|palm beach|coral gables)\b/.test(term))return [];
+ const words=term.split(' ').filter(x=>x&&!['and','or','the','for','of','to','with','in','at','a','an'].includes(x));
  if(!words.length)return [];
  const smart=window.LAB_SMART_SEARCH,smartQuery=smart?smart.queryWords(q):words;
  if(!smartQuery.length)return [];
  const market=ctx.market||null;
- const scoped=(['ny','fl'].includes(market)?restrictedIndex(ctx,market):baseIndex(ctx)).filter(x=>allowsReference(x,market)&&(!x.requireMarket||Boolean(market))&&(!x.markets||!market||x.markets.includes(market))&&
+ const source=['ny','fl'].includes(market)?restrictedIndex(ctx,market):baseIndex(ctx);
+ const scoped=(market?source:source.map(sharedEntry).filter(Boolean)).filter(x=>allowsReference(x,market)&&(!x.requireMarket||Boolean(market))&&(!x.markets||!market||x.markets.includes(market))&&
   !(x.kind==='sendout-test'&&term===x.lab));
  const exact=scoped.map((item,i)=>({item,score:relevance(item,term,words,smartQuery,false),i}))
   .filter(x=>x.score>=0)
@@ -361,7 +385,7 @@ function directDestination(q,records,ctx){
   });
   if(!named)continue;
   const hit=records.find(item=>item.href==='#'+sec.id&&!item.approximate)||
-   baseIndex(ctx).find(item=>item.href==='#'+sec.id&&!item.archived);
+   (ctx.market?baseIndex(ctx):baseIndex(ctx).map(sharedEntry).filter(Boolean)).find(item=>item.href==='#'+sec.id&&!item.archived);
   if(hit)return hit;
  }
  // Exact full titles of indexed resources deserve the same direct navigation treatment.
@@ -369,7 +393,7 @@ function directDestination(q,records,ctx){
 }
 function itemCard(x){
  const route=x.href.charAt(0)==='#';
- const label='<span class="gs-result-type">'+E(x.category)+(x.archived?' · Archived':'')+'</span><strong>'+E(x.title)+'</strong>'+(x.approximate?'<span class="gs-approx-match">Possible spelling match</span>':'')+'<small>'+E(x.description||'Open reference')+'</small><span class="gs-result-open">'+(route?'Open section':'Open document')+' <span aria-hidden="true">→</span></span>';
+ const label='<span class="gs-result-type">'+E(x.category)+(x.archived?' · Archived':'')+'</span><strong>'+E(x.title)+'</strong>'+(x.marketLabel?'<span class="lc-market-tag">'+E(x.marketLabel)+'</span>':'')+(x.approximate?'<span class="gs-approx-match">Possible spelling match</span>':'')+'<small>'+E(x.description||'Open reference')+'</small><span class="gs-result-open">'+(route?'Open section':'Open document')+' <span aria-hidden="true">→</span></span>';
  if(route){
   const bits=x.href.slice(1).split('/');
   return '<button type="button" class="gs-result" data-go="'+E(bits[0])+'"'+(bits.length>1?' data-target-tab="'+E(bits.slice(1).join('/'))+'"':'')+'>'+label+'</button>';
@@ -437,7 +461,7 @@ function render(arg){
  const q=arg.query||'',filter=CATEGORIES.includes(arg.filter)?arg.filter:'All';
  ensureExternalCatalog(q);
  const records=find(q,arg);
- const panels=(arg.panelResults||[]).filter(x=>allowsHiv(arg.market)||x.section?.id!=='hiv'),sendouts=(arg.sendoutResults||[]).filter(x=>x.lab!=='htrx'&&(!['ny','fl'].includes(arg.market)||x.lab!=='pathmd'));
+ const panels=(arg.panelResults||[]).filter(x=>allowsHiv(arg.market)||x.section?.id!=='hiv'),sendouts=(arg.sendoutResults||[]).filter(x=>(arg.market||x.lab!=='pathmd')&&x.lab!=='htrx'&&(!['ny','fl'].includes(arg.market)||x.lab!=='pathmd'));
  const directSendoutTests=records.filter(x=>x.kind==='sendout-test');
  const groups=CATEGORIES.map(category=>{
   const rows=records.filter(x=>x.category===category);
@@ -523,7 +547,7 @@ function suggestions(query,ctx){
  ensureExternalCatalog(query);
  const records=find(query,ctx);
  const featured=directDestination(query,records,ctx);
- const panels=(ctx.panelResults||[]).filter(x=>allowsHiv(ctx.market)||x.section?.id!=='hiv'),sendouts=(ctx.sendoutResults||[]).filter(x=>x.lab!=='htrx'&&(!['ny','fl'].includes(ctx.market)||x.lab!=='pathmd'));
+ const panels=(ctx.panelResults||[]).filter(x=>allowsHiv(ctx.market)||x.section?.id!=='hiv'),sendouts=(ctx.sendoutResults||[]).filter(x=>(ctx.market||x.lab!=='pathmd')&&x.lab!=='htrx'&&(!['ny','fl'].includes(ctx.market)||x.lab!=='pathmd'));
  const resourceIntent=/\b(?:template|templates|log|logs|form|forms|document|documents|pdf|checklist|checklists|training|competency|calibration|maintenance|qc|quality|workflow|workflows|calculator|pathway|order|orders|ordering|shipping|courier)\b/.test(q);
  const testFirst=Boolean((panels.length||sendouts.length||records.some(item=>item.kind==='sendout-test'))&&!resourceIntent);
  const results=[],seen=new Set();
@@ -545,7 +569,7 @@ function suggestions(query,ctx){
    item.category==='Tools'?'Tool or calculator':
    item.category==='Quality & compliance'?'Quality reference':'Open reference',
   action:'open',
-  href:item.href,lab:item.lab,code:item.code,approximate:Boolean(item.approximate)
+  href:item.href,lab:item.lab,code:item.code,marketLabel:item.marketLabel,approximate:Boolean(item.approximate)
  });
  if(featured&&!isGrouped(featured))add(resource(featured));
  // A bare receiving-lab name means navigation, not a flood of test names.

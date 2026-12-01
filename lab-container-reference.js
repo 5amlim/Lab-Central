@@ -449,8 +449,9 @@ function svg(item){
   '<pattern id="lcr-tiger-'+id+'" width="23" height="23" patternUnits="userSpaceOnUse" patternTransform="rotate(27)"><rect width="23" height="23" fill="#c85442"/><rect width="11" height="23" fill="#34373b"/></pattern></defs>';
  return svgTop+ELL(130,143,83,3,'#e4edf1')+out+T(130,148,'NOT TO SCALE',6.4,'#9baab3',600)+'</svg>';
 }
-function belongs(x){return (selectedLab==='all'||x.labs.includes(selectedLab))&&(selectedCat==='all'||x.category===selectedCat)&&(!query||[x.name,x.label,x.category,x.desc,x.labs.map(l=>labText[l]).join(' ')].join(' ').toLowerCase().includes(query));}
-function labsFor(x){return x.labs.map(l=>'<span class="lcr-lab lcr-'+l+'">'+labText[l]+'</span>').join('');}
+function allowedLab(l){const m=window.LAB_MARKET?.get();return l!=='C'||!m||m==='socal';}
+function belongs(x){return x.labs.some(allowedLab)&&(selectedLab==='all'||x.labs.includes(selectedLab))&&(selectedCat==='all'||x.category===selectedCat)&&(!query||[x.name,x.label,x.category,x.desc,x.labs.map(l=>labText[l]).join(' ')].join(' ').toLowerCase().includes(query));}
+function labsFor(x){return x.labs.filter(allowedLab).map(l=>'<span class="lcr-lab lcr-'+l+'">'+labText[l]+(l==='C'?' · SoCal':'')+'</span>').join('');}
 function card(x){
  const picture=photo(x),safe=E(x.name);
  const preview=picture?'<img src="'+E(picture)+'" alt="Representative reference photo of '+safe+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><span class="lcr-no-photo" style="display:none">Photo could not be loaded. Open the reference source.</span>':
@@ -477,10 +478,11 @@ function cardsFor(items){
  return items.map(card).join('');
 }
 function categories(){
- const relevant=list.filter(x=>selectedLab==='all'||x.labs.includes(selectedLab));
+ const relevant=list.filter(x=>x.labs.some(allowedLab)&&(selectedLab==='all'||x.labs.includes(selectedLab)));
  return commonCats.filter(c=>relevant.some(x=>x.category===c));
 }
 function render(){
+ if(selectedLab==='C'&&!allowedLab('C'))selectedLab='all';
  const opts=categories();
  if(selectedCat!=='all'&&!opts.includes(selectedCat))selectedCat='all';
  const matches=visible();
@@ -488,7 +490,7 @@ function render(){
  '<div class="lcr-hero"><div><span class="lcr-eyebrow">LAB CENTRAL / SPECIMEN REFERENCE</span><h2 id="lcrTitle">Lab Container Gallery</h2>'+
  '<p>Illustrated blood tubes, urine containers, stool kits, transport vials and swab systems. Choose the receiving laboratory, then a container category.</p></div>'+
  '<span class="lcr-summary">'+list.length+' container types</span></div>'+
- '<div class="lcr-filter-bar"><div class="lcr-filter-label">RECEIVING LAB</div><div class="lcr-filter-buttons" role="group" aria-label="Filter by receiving lab">'+labs.map(l=>'<button type="button" class="'+(selectedLab===l.id?'active':'')+'" data-lcr-lab="'+l.id+'" aria-pressed="'+(selectedLab===l.id)+'">'+l.name+'</button>').join('')+'</div>'+
+ '<div class="lcr-filter-bar"><div class="lcr-filter-label">RECEIVING LAB</div><div class="lcr-filter-buttons" role="group" aria-label="Filter by receiving lab">'+labs.filter(l=>allowedLab(l.id)).map(l=>'<button type="button" class="'+(selectedLab===l.id?'active':'')+'" data-lcr-lab="'+l.id+'" aria-pressed="'+(selectedLab===l.id)+'">'+l.name+(l.id==='C'?' <span class="lc-market-tag">SoCal</span>':'')+'</button>').join('')+'</div>'+
  '<div class="lcr-search-wrap"><label class="lcr-filter-label" for="lcrSearch">FIND A CONTAINER</label><input id="lcrSearch" type="search" value="'+E(query)+'" placeholder="Search name, cap, use…" autocomplete="off"></div></div>'+
  '<div class="lcr-categories"><span class="lcr-filter-label">CATEGORY</span><div class="lcr-filter-buttons" role="group" aria-label="Filter by container type">'+
  ['all',...opts].map(c=>'<button type="button" class="'+(selectedCat===c?'active':'')+'" data-lcr-cat="'+E(c)+'" aria-pressed="'+(selectedCat===c)+'">'+(c==='all'?'All containers':E(c))+'</button>').join('')+'</div></div>'+
@@ -497,7 +499,7 @@ function render(){
  '<div class="lcr-disclaimer"><strong>Use the approved test-specific directory.</strong> Cap colors, additives, collection volumes, transport conditions and accepting laboratories can differ by assay, product lot and region. A shared lab badge means the container family appears in its workflow, not that every test accepts that container. In particular, confirm Labcorp acceptance before substituting Total-Fix.</div>'+
  '<div class="lcr-links"><a href="https://testdirectory.questdiagnostics.com/test/home" target="_blank" rel="noopener noreferrer">Quest Test Directory ↗</a>'+
  '<a href="https://www.labcorp.com/test-menu/search" target="_blank" rel="noopener noreferrer">Labcorp Test Menu ↗</a>'+
- '<a href="https://5amlim.github.io/Lab-Calculator/cedars-container-guide.html" target="_blank" rel="noopener noreferrer">Cedars container guide ↗</a>'+
+ (allowedLab('C')?'<a href="https://5amlim.github.io/Lab-Calculator/cedars-container-guide.html" target="_blank" rel="noopener noreferrer">Cedars container guide (SoCal) ↗</a>':'')+
  '<a href="https://5amlim.github.io/Lab-Calculator/?containers=1" target="_blank" rel="noopener noreferrer">Open in Quest Calculator ↗</a>'+
  '<a href="https://5amlim.github.io/Lab-Calculator/labcorp.html?containers=1" target="_blank" rel="noopener noreferrer">Open in Labcorp Calculator ↗</a></div>'+
  '<dialog class="lcr-dialog" id="lcrDialog" aria-label="Container photo and details"><div id="lcrDialogBody"></div><button type="button" data-lcr-close aria-label="Close photo viewer" class="lcr-dialog-close">✕</button></dialog>'+
