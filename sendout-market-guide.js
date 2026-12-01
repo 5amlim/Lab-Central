@@ -53,7 +53,7 @@ function labInfo(l){
 }
 // Scheduling is required before moving prepared bags into a pickup bin or lockbox.
 // Standing courier routes are verified, not booked a second time.
-const pickupLead="Review the receiving laboratory, clinic, priority, specimen temperature and current Sendout Log. Confirm an existing standing pickup or request a courier if needed; record confirmation/tracking when applicable. Maintain the required specimen temperature while arranging pickup.";
+const pickupLead="Lab personnel notify Front Desk when specimens are processed, packed and logged. Front Desk reviews the receiving laboratory, clinic, priority and specimen temperature. Verify an existing standing pickup or request a courier if needed; record confirmation/tracking through the approved site workflow when applicable. Notify lab personnel once pickup arrangements are confirmed. Until then, keep specimens at the required temperature and do not place bags in the pickup bin or lockbox. Escalate an unconfirmed or missed pickup through the local procedure.";
 function pickupSchedulingPoints(region){
  const shared=[
   ["Quest Diagnostics · Routine","Confirm the clinic's standing Quest pickup and staffed handoff time. If there is no confirmed standing pickup, sign in to Quanum, select Specimen Pickup, start a new request, select specimen temperature and the correct pickup location, confirm the staffed closing time and submit.","https://physician.quanum.questdiagnostics.com/home"],
