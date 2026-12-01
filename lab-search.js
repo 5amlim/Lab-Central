@@ -130,7 +130,7 @@ const referenceDocs=[
  ['pathmd-order-shipping-reference.pdf','PathMD Ordering and Shipping Reference','pathmd courier pickup instructions specimen'],
  ['pathmd-test-menu-index.pdf','PathMD Test Menu Index','pathmd pathogens limited respiratory molecular tests']
 ];
-let cached=null, cachedNY=null;
+let cached=null, cachedRestricted={};
  const allowsHiv=market=>!['ny','fl'].includes(market);
  const isHivReference=item=>/^#hiv(?:\/|$)/i.test(item.href||'')||/Abbott_HIV_Combo_Training\.pdf$/i.test(item.href||'');
  const allowsReference=(item,market)=>allowsHiv(market)||!isHivReference(item);
@@ -170,7 +170,7 @@ function ensureExternalCatalog(query){
   });
   externalCatalog=[...rows.values()];
   catalogFailed=results.some(result=>result.status!=='fulfilled');
-  cached=null;cachedNY=null;
+  cached=null;cachedRestricted={};
   window.dispatchEvent(new Event('labcentral:searchindexready'));
  }).catch(()=>{
   catalogFailed=true;
@@ -205,7 +205,7 @@ function baseIndex(ctx){
  items.concat(quickGuideRoutes).forEach(x=>add(out,{category:x[0],title:x[1],description:x[2],keywords:x[3],href:x[4],markets:x[5]||null,requireMarket:Boolean(x[6])}));
  templates.forEach(x=>add(out,{category:'Documents',title:x[1],description:'Printable laboratory template · QC, maintenance or tracking record',keywords:'pdf document form template log '+x[2],href:'lab-templates.html?template='+encodeURIComponent(x[0])}));
  checklists.forEach(x=>add(out,{category:'Documents',title:x[1],description:'PDF training and competency record',keywords:'pdf training competency document template form checklist '+x[2],href:'assets/training-checklists/'+x[0]}));
- referenceDocs.forEach(x=>add(out,{category:'Documents',title:x[1],description:'Reference PDF',keywords:'pdf document reference '+x[2],href:'assets/reference-pdfs/'+x[0],markets:/^pathmd/.test(x[0])?['socal','norcal','fl']:null}));
+ referenceDocs.forEach(x=>add(out,{category:'Documents',title:x[1],description:'Reference PDF',keywords:'pdf document reference '+x[2],href:'assets/reference-pdfs/'+x[0],markets:/^pathmd/.test(x[0])?['socal','norcal']:null}));
  (window.CEDARS_TESTS||[]).filter(t=>t&&t.id&&!t.hold).forEach(t=>add(out,{
   category:'Sendout testing',title:'Cedars · '+t.name,
   description:'Cedars test reference'+(t.code?' · '+t.code:'')+(t.specimen?' · '+t.specimen:''),
@@ -273,9 +273,9 @@ function relevance(item,q,terms,smartQuery,allowFuzzy=false){
  if(item.archived)score-=22;
  return score;
 }
-function nyIndex(ctx){
+function restrictedIndex(ctx,market){
  const all=baseIndex(ctx);
- if(cachedNY)return cachedNY;
+ if(cachedRestricted[market])return cachedRestricted[market];
  const vendor=/path[\s-]?md|health[\s-]?track[\s-]?rx|\bhtrx\b/i;
  const out=[];
  all.forEach(item=>{
@@ -283,7 +283,7 @@ function nyIndex(ctx){
   const copy={...item};
   if(copy.href==='#outside/stool')copy.description='BioFire GI and approved receiving-laboratory collection';
   if(copy.href==='#outside/urine')copy.description='Order-specific urine collection';
-  if(copy.href.startsWith('collection-handouts.html?'))copy.href+='&market=ny';
+  if(copy.href.startsWith('collection-handouts.html?'))copy.href+='&market='+market;
   if(copy.href==='#sendout'||copy.href==='#supplies'||copy.href.startsWith('#supplies/')){
    copy.keywords=[copy.title,copy.description,copy.category].join(' ');
   }
@@ -291,7 +291,7 @@ function nyIndex(ctx){
   copy.keywords=String(copy.keywords||'').replace(/path[\s-]?md|health[\s-]?track[\s-]?rx|\bhtrx\b/ig,'');
   add(out,copy);
  });
- cachedNY=out;
+ cachedRestricted[market]=out;
  return out;
 }
 function find(q,ctx){
@@ -300,7 +300,7 @@ function find(q,ctx){
  const smart=window.LAB_SMART_SEARCH,smartQuery=smart?smart.queryWords(q):words;
  if(!smartQuery.length)return [];
  const market=ctx.market||null;
- const scoped=(market==='ny'?nyIndex(ctx):baseIndex(ctx)).filter(x=>allowsReference(x,market)&&(!x.requireMarket||Boolean(market))&&(!x.markets||!market||x.markets.includes(market))&&
+ const scoped=(['ny','fl'].includes(market)?restrictedIndex(ctx,market):baseIndex(ctx)).filter(x=>allowsReference(x,market)&&(!x.requireMarket||Boolean(market))&&(!x.markets||!market||x.markets.includes(market))&&
   !(x.kind==='sendout-test'&&term===x.lab));
  const exact=scoped.map((item,i)=>({item,score:relevance(item,term,words,smartQuery,false),i}))
   .filter(x=>x.score>=0)
@@ -437,7 +437,7 @@ function render(arg){
  const q=arg.query||'',filter=CATEGORIES.includes(arg.filter)?arg.filter:'All';
  ensureExternalCatalog(q);
  const records=find(q,arg);
- const panels=(arg.panelResults||[]).filter(x=>allowsHiv(arg.market)||x.section?.id!=='hiv'),sendouts=(arg.sendoutResults||[]).filter(x=>x.lab!=='htrx'&&(arg.market!=='ny'||x.lab!=='pathmd'));
+ const panels=(arg.panelResults||[]).filter(x=>allowsHiv(arg.market)||x.section?.id!=='hiv'),sendouts=(arg.sendoutResults||[]).filter(x=>x.lab!=='htrx'&&(!['ny','fl'].includes(arg.market)||x.lab!=='pathmd'));
  const directSendoutTests=records.filter(x=>x.kind==='sendout-test');
  const groups=CATEGORIES.map(category=>{
   const rows=records.filter(x=>x.category===category);
@@ -523,7 +523,7 @@ function suggestions(query,ctx){
  ensureExternalCatalog(query);
  const records=find(query,ctx);
  const featured=directDestination(query,records,ctx);
- const panels=(ctx.panelResults||[]).filter(x=>allowsHiv(ctx.market)||x.section?.id!=='hiv'),sendouts=(ctx.sendoutResults||[]).filter(x=>x.lab!=='htrx'&&(ctx.market!=='ny'||x.lab!=='pathmd'));
+ const panels=(ctx.panelResults||[]).filter(x=>allowsHiv(ctx.market)||x.section?.id!=='hiv'),sendouts=(ctx.sendoutResults||[]).filter(x=>x.lab!=='htrx'&&(!['ny','fl'].includes(ctx.market)||x.lab!=='pathmd'));
  const resourceIntent=/\b(?:template|templates|log|logs|form|forms|document|documents|pdf|checklist|checklists|training|competency|calibration|maintenance|qc|quality|workflow|workflows|calculator|pathway|order|orders|ordering|shipping|courier)\b/.test(q);
  const testFirst=Boolean((panels.length||sendouts.length||records.some(item=>item.kind==='sendout-test'))&&!resourceIntent);
  const results=[],seen=new Set();
