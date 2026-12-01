@@ -299,3 +299,63 @@
  html[data-lc-print=compact] .lc-sop-document .lc-sop-step-body{padding:0}
  .lc-sop-document .lc-sop-owner{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* Readable procedure-first edition. Keep a restrained, uniform text hierarchy. */
+.lc-sop-document{font:13px/1.52 Arial,Helvetica,sans-serif;color:#25343e}
+.lc-sop-document .lc-sop-header,.lc-sop-document .lc-compact-head{margin-bottom:17px;padding-bottom:12px}
+.lc-sop-document .lc-sop-header h1,.lc-sop-document .lc-compact-head h1{font-size:23px;line-height:1.22}
+.lc-sop-document .lc-sop-header>p,.lc-sop-document .lc-compact-head p{font-size:12px;line-height:1.45;color:#4b5c67}
+.lc-sop-document .lc-sop-meta,.lc-sop-document .lc-compact-meta{font-size:11px;line-height:1.45;margin-top:9px}
+.lc-sop-document .lc-sop-section{margin:21px 0 9px;border-bottom:1px solid #c6d1d7;padding-bottom:5px}
+.lc-sop-document .lc-sop-section h2{font-size:15px;line-height:1.35}
+.lc-sop-document .lc-sop-section p{font-size:11.5px}
+.lc-sop-document .lc-sop-step,.lc-sop-document .lc-compact-step{padding:12px 0;border-bottom:1px solid #e5eaed}
+.lc-sop-document .lc-sop-step-top,.lc-sop-document .lc-compact-step-head{gap:4px 9px;margin-bottom:5px}
+.lc-sop-document .lc-sop-index,.lc-sop-document .lc-compact-step-number{font-size:12px;min-width:23px;flex-basis:23px;color:#526b7a}
+.lc-sop-document .lc-sop-step h3,.lc-sop-document .lc-compact-step h2{font-size:14px;line-height:1.35;flex:1 1 220px}
+.lc-sop-document .lc-sop-step-body,.lc-sop-document .lc-compact-step p,.lc-sop-document .lc-compact-step li{font-size:12.5px;line-height:1.52;color:#30414c}
+.lc-sop-document .lc-sop-step-body,.lc-sop-document .lc-compact-step p{margin-left:32px}
+.lc-sop-document .lc-sop-bullets,.lc-sop-document .lc-compact-step ul{padding-left:17px}
+.lc-sop-document .lc-sop-bullets li,.lc-sop-document .lc-compact-step li{margin:5px 0}
+.lc-sop-document .lc-sop-owner{font-size:10.5px;line-height:1.4;border-bottom:0;padding:0;font-weight:700}
+.lc-sop-document .lc-sop-owner-group{gap:4px 8px;max-width:40%;justify-content:flex-end}
+.lc-sop-document .lc-sop-decision{margin:10px 0 14px;padding-left:12px}
+.lc-sop-document .lc-sop-decision-title strong,.lc-sop-document .lc-sop-branch-label{font-size:12.5px}
+.lc-sop-document .lc-sop-decision-title>span:last-child{font-size:10.5px}
+.lc-sop-document .lc-sop-branch{font-size:12.5px;line-height:1.5;padding:6px 0}
+.lc-sop-document .lc-sop-note,.lc-sop-document .lc-compact-note{font-size:12px;line-height:1.5;margin:12px 0;padding:3px 0 3px 10px}
+.lc-sop-document .lc-sop-note strong{font-size:12px;margin-bottom:4px}
+.lc-sop-document .lc-sop-note p{font-size:12px;line-height:1.5;margin:3px 0 6px}
+.lc-sop-document .lc-sop-volume-heading{font-size:10.5px}
+.lc-sop-document .lc-sop-volume-card>strong{font-size:12px}
+.lc-sop-document .lc-sop-volume-count{font-size:13px}
+.lc-sop-document .lc-sop-pickup-content{font-size:12px;line-height:1.5}
+.lc-sop-document .lc-sop-pickup-head h4{font-size:12px;color:#344b59}
+.lc-sop-document .lc-sop-pickup-contact,.lc-sop-document .lc-sop-pickup-part>strong{font-size:12px}
+.lc-sop-document .lc-sop-pickup-url{font-size:10.5px}
+.lc-sop-document .lc-sop-pickup-sequence li{margin:4px 0}
+.lc-sop-document .lc-sop-appendix{border-top:2px solid #a8bac5;margin:26px 0 0;padding-top:14px;break-before:page}
+.lc-sop-document .lc-sop-appendix>h2{font-size:19px;margin:0 0 4px;color:#253e50}
+.lc-sop-document .lc-sop-appendix-intro{font-size:12px;margin:0 0 12px;color:#526570}
+.lc-sop-document .lc-sop-appendix .lc-sop-pickup-lead{background:none;border:0;padding:0}
+.lc-sop-document .lc-sop-lab-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 12px;border-bottom:1px solid #c6d1d7;padding:8px 0 5px;margin:0 0 6px;break-after:avoid-page}
+.lc-sop-document .lc-sop-lab-heading h3{font-size:15px;line-height:1.3;margin:0}
+.lc-sop-document .lc-sop-pickup-lab{border:0;margin:0 0 14px;padding:0}
+.lc-sop-document .lc-sop-pickup-mode{padding:7px 0}
+.lc-sop-document .lc-sop-inline-reference{color:#344b59}
+.lc-sop-document .lc-sop-check-title{font-size:13px;font-weight:700}
+.lc-sop-document .lc-sop-check-meta{display:flex;gap:5px 9px;flex-wrap:wrap;align-items:baseline;margin:2px 0 4px;color:#5a6d79}
+.lc-sop-document .lc-sop-check-meta small{font-size:10.5px}
+.lc-sop-document .lc-sop-check-desc{font-size:12.5px;line-height:1.5;margin-bottom:7px}
+.lc-sop-document .lc-sop-footer,.lc-sop-document .lc-compact-footer{font-size:10px;line-height:1.45;margin-top:18px}
+@media screen and (max-width:520px){
+ .lc-sop-document .lc-sop-step h3,.lc-sop-document .lc-compact-step h2{flex:1;min-width:0}
+ .lc-sop-document .lc-sop-owner-group{max-width:none;margin-left:32px;justify-content:flex-start;flex:1 0 calc(100% - 32px)}
+ .lc-sop-document .lc-sop-step-body,.lc-sop-document .lc-compact-step p{margin-left:32px}
+}
+@media print{
+ html[data-lc-print=compact] .lc-sop-document{font-size:12.5px;line-height:1.5}
+ html[data-lc-print=compact] .lc-sop-document .lc-sop-step,html[data-lc-print=compact] .lc-sop-document .lc-compact-step{padding:10px 0 11px;break-inside:auto}
+ html[data-lc-print=compact] .lc-sop-document .lc-sop-step-body,html[data-lc-print=compact] .lc-sop-document .lc-compact-step p{padding:0;font-size:12.5px;line-height:1.5}
+ html[data-lc-print=compact] .lc-sop-document .lc-sop-appendix{break-before:page}
+}

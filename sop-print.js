@@ -30,6 +30,61 @@ function decorateOwners(root){
   if(!el.hasAttribute('data-sop-role'))el.setAttribute('data-sop-role',roleTone(el.textContent));
  });
 }
+// Keep the workflow uninterrupted. Detailed carrier procedures are a reference
+// appendix, not a multi-page interruption between scheduling and staging.
+function organizePaper(root){
+ const doc=root.querySelector('.lc-sop-document')||root;
+ const pickup=Array.from(doc.querySelectorAll('.lc-sop-step-body > .lc-sop-pickup-content'));
+ if(pickup.length){
+  const appendix=document.createElement('section');appendix.className='lc-sop-appendix';
+  const title=document.createElement('h2');title.textContent='Pickup reference';appendix.append(title);
+  const intro=document.createElement('p');intro.className='lc-sop-appendix-intro';intro.textContent='Use only the receiving laboratory and pickup method that apply to this specimen.';appendix.append(intro);
+  pickup.forEach(content=>{
+   const ref=document.createElement('p');
+   ref.className='lc-sop-inline-reference';
+   ref.textContent='Confirm the standing pickup or schedule the applicable courier before staging specimens. Use the Pickup reference at the end of this SOP for laboratory-specific instructions, contact details and clinic schedules.';
+   content.before(ref);
+   appendix.append(content);
+   content.querySelectorAll('.lc-sop-pickup-lab').forEach(lab=>{
+    const modes=Array.from(lab.querySelectorAll('.lc-sop-pickup-mode'));
+    if(!modes.length)return;
+    const headings=modes.map(m=>m.querySelector('.lc-sop-pickup-head h4'));
+    const first=headings[0]?.textContent||'';
+    const name=first.split(' · ')[0];
+    const owners=modes.map(m=>m.querySelector('.lc-sop-pickup-head .lc-sop-owner'));
+    const head=document.createElement('div');head.className='lc-sop-lab-heading';
+    const heading=document.createElement('h3');heading.textContent=name;head.append(heading);
+    if(owners.every(o=>o&&o.textContent===owners[0].textContent)){head.append(owners[0].cloneNode(true));owners.forEach(o=>o.remove());}
+    lab.prepend(head);
+    headings.forEach(h=>{if(h)h.textContent=h.textContent.startsWith(name+' · ')?h.textContent.slice(name.length+3):'Pickup instructions';});
+    // Identical follow-up and deadline language only needs to appear once.
+    const common=Array.from(modes[0].querySelectorAll('.lc-sop-pickup-part')).filter(x=>['After scheduling','Shipping deadline'].includes(x.querySelector('strong')?.textContent));
+    common.forEach(part=>{
+     const matches=modes.map(m=>Array.from(m.querySelectorAll('.lc-sop-pickup-part')).find(x=>x.textContent===part.textContent));
+     if(modes.length>1&&matches.every(Boolean)){
+      const copy=part.cloneNode(true);matches.forEach(x=>x.remove());modes[modes.length-1].append(copy);
+     }
+    });
+   });
+  });
+  const footer=doc.querySelector('.lc-sop-footer,.lc-compact-footer');
+  if(footer)footer.before(appendix);else doc.append(appendix);
+ }
+ // Keep short owner labels as text, and give repeated checklist entries
+ // a consistent reading order without extra UI-like styling.
+ doc.querySelectorAll('.lc-sop-step-body > p,.lc-sop-note > p').forEach(p=>{
+  if(p.querySelector('ul,ol'))return;
+  if(p.querySelector('br')){
+   const parts=[];let group=document.createElement('p');
+   for(const node of Array.from(p.childNodes)){
+    if(node.nodeName==='BR'){if(group.textContent.trim())parts.push(group);group=document.createElement('p');}
+    else group.append(node);
+   }
+   if(group.textContent.trim())parts.push(group);
+   if(parts.length)p.replaceWith(...parts);
+  }
+ });
+}
 // Normalize every compact template into a read-only paper document.
 function preparePaper(root){
  if(!root)return;
@@ -53,6 +108,7 @@ function preparePaper(root){
  root.querySelectorAll('.lc-sop-diamond').forEach(el=>el.remove());
  root.querySelectorAll('.lc-sop-decision-title>span:last-child').forEach(el=>{el.textContent=el.textContent.trim().toLowerCase().replace(/^./,c=>c.toUpperCase());});
  root.querySelectorAll('[tabindex],[onclick],[onchange],[onkeydown]').forEach(el=>{for(const attr of ['tabindex','onclick','onchange','onkeydown'])el.removeAttribute(attr);});
+ organizePaper(root);
 }
 function step(title,body,role,num){
  return '<article class="lc-sop-step"><div class="lc-sop-step-top"><span class="lc-sop-index">'+String(num||'').padStart(2,'0')+'</span><h3>'+E(title)+'</h3>'+(role?'<div class="lc-sop-owner-group">'+ownerBadges(role)+'</div>':'')+'</div><div class="lc-sop-step-body">'+body+'</div></article>';
@@ -63,7 +119,8 @@ function fork(question,choices){
  return '<div class="lc-sop-decision"><div class="lc-sop-decision-title"><span class="lc-sop-diamond">◇</span><strong>'+E(question)+'</strong><span>SELECT ONE PATH</span></div><div class="lc-sop-branches">'+choices.map(c=>'<div class="lc-sop-branch"><span class="lc-sop-branch-label">'+E(c[0])+'</span><div>'+c[1]+'</div></div>').join('')+'</div></div>';
 }
 function header(title,subtitle,scope,owner){
- return '<header class="lc-sop-header"><div class="lc-sop-eyebrow">LAB CENTRAL <span> / </span> LAB OPERATIONS</div><h1>'+E(title)+'</h1><p>'+E(subtitle)+'</p><div class="lc-sop-meta"><span><b>Applies to</b> '+E(marketName()+' · '+scope)+'</span><span><b>Roles</b> '+E(owner)+'</span><span><b>Document</b> Procedure reference</span></div></header>';
+ const market=marketName();const applies=scope.toLowerCase().includes(market.toLowerCase())?scope:market+' · '+scope;
+ return '<header class="lc-sop-header"><div class="lc-sop-eyebrow">LAB CENTRAL <span> / </span> LAB OPERATIONS</div><h1>'+E(title)+'</h1><p>'+E(subtitle)+'</p><div class="lc-sop-meta"><span><b>Applies to</b> '+E(applies)+'</span><span><b>Roles</b> '+E(owner)+'</span><span><b>Document</b> Procedure reference</span></div></header>';
 }
 function finish(extra){
  return (extra||'')+'<footer class="lc-sop-footer">Internal lab operations reference. Follow the current approved SOP, manufacturer instructions, receiving-lab requirements, and site-specific procedures. For decisions, complete only the applicable pathway.</footer>';
@@ -189,8 +246,8 @@ function scheduled(){
   'Open the Lab Calculator using <b>View Original Image</b> to preserve color-coded tube and bag instructions.'
  ),'Lab Personnel / RN',5);
 
- h+=handoff(6);
  h+=note('Collection gate','Do not collect until the required Athena orders, active requisitions and LAB FLOWSHEET are complete and verified.',true);
+ h+=handoff(6);
  return h+finish();
 }
 function nyScheduled(){
@@ -291,7 +348,11 @@ function pathmd(root){
  let h=header('PathMD · Ordering, collection and handoff','Use the approved test-specific collection device and courier route.','PathMD · '+nodeText(root.querySelector('.calc2-selected-site')),'Lab personnel / RN · Provider');
  const orders=Array.from(content.querySelectorAll('.pmd-ordering-card'));
  let n=1;
- for(const card of orders)h+=step(nodeText(card.querySelector('h5')), '<p>'+htmlText(card)+'</p>','Lab personnel / RN',n++);
+ for(const card of orders){
+  const copy=card.cloneNode(true);copy.querySelector('.pmd-order-card-top')?.remove();
+  const body=Array.from(copy.children).map(el=>el.matches('ul,ol')?bullet(...Array.from(el.querySelectorAll('li')).map(li=>Array.from(li.childNodes).map(c=>c.nodeType===1?c.outerHTML:E(c.textContent)).join(' '))):'<p>'+htmlText(el)+'</p>').join('');
+  h+=step(nodeText(card.querySelector('h5')),body,'Lab personnel / RN',n++);
+ }
  for(const item of content.querySelectorAll('.pmd-steps > li'))h+=step(nodeText(item.querySelector('strong')),'<p>'+htmlText(item.querySelector('p'))+'</p>','Lab personnel / RN',n++);
  for(const item of content.querySelectorAll('.pmd-critical,.pmd-inline-note,.pmd-aftercare-note'))h+=note(nodeText(item.querySelector('strong'))||'Important',htmlText(item),item.classList.contains('pmd-critical'));
  for(const item of content.querySelectorAll('.pmd-aftercare-card'))h+=step(nodeText(item.querySelector('h5')),'<p>'+htmlText(item.querySelector('p'))+'</p>','Lab personnel / RN',n++);
@@ -424,7 +485,7 @@ function checklist(route){
  h+=note('QC schedule',E(monthly?'Follow actual due dates and stated frequencies. PATHFAST calibration and QC is every 28 days; weekly and monthly maintenance are separate. '+clinitek:clinitek+' Readiness checks do not replace required external QC.'));
  function row(t){
   const meta=[t.frequency,...(t.badges||[])].filter(Boolean).map(E).join(' · ');
-  return '<b>'+E(t.title)+'</b>'+(t.role?' '+ownerBadges(t.role):'')+(meta?' <small>('+meta+')</small>':'')+'<br>'+E(t.desc)+(t.note?'<br><b>Note:</b> '+E(t.note):'');
+  return '<div class="lc-sop-check-title"><b>'+E(t.title)+'</b></div><div class="lc-sop-check-meta">'+(t.role?ownerBadges(t.role):'')+(meta?' <small>'+meta+'</small>':'')+'</div><div class="lc-sop-check-desc">'+E(t.desc)+(t.note?'<br><b>Note:</b> '+E(t.note):'')+'</div>';
  }
  for(const group of data.groups){
   h+=section(group.title,group.items.length+' checks');
