@@ -360,6 +360,7 @@ html[data-lc-print=compact] .lc-compact-note strong{font-weight:840}
 @media(max-width:600px){.lc-common-grid{grid-template-columns:1fr}.lc-common-resource{padding:13px;gap:7px}.lc-common-overview{margin:16px 0}.lc-common-resource strong{font-size:17px}}
 /* Prioritize the market choice before any ordering workflow. */
 .lc-orders-market-prompt{padding:18px;border:1px solid #dce7ed;border-radius:14px;background:#fff;margin:16px 0 24px}
+.lc-orders-lab-section{margin-top:24px}.lc-orders-lab-intro{color:#647d8d;font-size:13px;line-height:1.5;margin:0 0 12px}.lc-orders-lab-section+.lc-orders-lab-section{border-top:1px solid #dce7ed;padding-top:20px}
 .lc-orders-market-prompt h2{font-size:22px;line-height:1.2;margin:0 0 6px}
 .lc-orders-market-prompt p{font-size:13px;color:#647d8d;margin:0 0 14px;line-height:1.5}
 .lc-orders-market-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -3649,22 +3650,38 @@ function sharedMarketView(route){
  const forward='<span class="lab-shared-chevron lc-common-forward" aria-hidden="true"></span>';
  const external='<svg class="lc-common-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
  const marketButton=(m,lab,label)=>'<button type="button" data-common-market="'+m+'"'+(lab?' data-common-lab="'+lab+'"':'')+'>'+safeHtml(label||window.LAB_MARKET.markets.find(x=>x.id===m).short)+forward+'</button>';
- const buttons=ids.map(id=>{
+ const resourceCard=id=>{
   const r=resources[id],markets=window.LAB_MARKET.availability[id],calc=route.id==='calculators'&&['quest','labcorp'].includes(id)?calculators.find(c=>c.accent===id):null;
   const lab=route.id==='calculators'?id:null;
   const action=calc?'<a class="lc-common-link" href="'+safeHtml(calc.url)+'" target="_blank" rel="noopener noreferrer">Open calculator '+external+'</a>':
    markets.length===1?marketButton(markets[0],lab,'View '+window.LAB_MARKET.markets.find(x=>x.id===markets[0]).short+' guide'):
    markets.length<4?'<details class="lc-common-details"><summary>View guide <span class="lab-shared-chevron" aria-hidden="true"></span></summary><div class="lc-common-actions">'+markets.map(m=>marketButton(m,lab)).join('')+'</div></details>':'';
   return '<article class="lc-common-resource" data-common-resource="'+id+'">'+head(r[0],window.LAB_MARKET.marketTag(id),['galleri','wyndly'].includes(id)?'package':id==='mckesson'?'package':'test-tube-2',id)+'<p>'+safeHtml(r[1])+'</p>'+(action?'<div class="lc-common-actions">'+action+'</div>':'')+'</article>';
- }).join('');
- const carrier=(['sendout','sendout-log','orders'].includes(route.id))?'<section class="lc-common-overview"><h2>Common pickup options</h2><div class="lc-common-grid">'+[
+ };
+ const buttons=ids.map(resourceCard).join('');
+ const pickupDirectory=[
  ['Quest Diagnostics','866-697-8378','https://physician.quanum.questdiagnostics.com/home','Verify existing pickup or request one; select a market to identify the responsible role and local schedule.'],
  ['Labcorp','800-859-7001','https://link.labcorp.com/dashboard','Verify existing pickup or request one; select a market for the local procedure.'],
  ['Galleri (FedEx)','800-463-3339','https://www.fedex.com/secure-login/#/credentials','Front Desk: have the prepaid label, tracking number, pickup details and ready time; record confirmation.'],
  ['Wyndly (USPS)','','https://www.usps.com/','Front Desk: schedule a pickup with the prepaid label and record confirmation.']
- ].map(([name,phone,url,desc])=>'<article class="lc-common-resource">'+head(name,'All markets','truck')+'<p>'+safeHtml(desc)+'</p><div class="lc-common-actions">'+(phone?'<a href="tel:'+phone+'">'+phone+'</a>':'')+'<a href="'+safeHtml(url)+'" target="_blank" rel="noopener noreferrer">Open portal '+external+'</a></div></article>').join('')+'</div></section>':'';
+ ];
+ const carrierCard=([name,phone,url,desc],id)=>'<article class="lc-common-resource"'+(id?' data-common-resource="'+id+'"':'')+'>'+head(name,'All markets','truck',id)+'<p>'+safeHtml(desc)+'</p><div class="lc-common-actions">'+(phone?'<a href="tel:'+phone+'">'+phone+'</a>':'')+'<a href="'+safeHtml(url)+'" target="_blank" rel="noopener noreferrer">Open portal '+external+'</a></div></article>';
+ const carrier=['sendout','sendout-log'].includes(route.id)?'<section class="lc-common-overview"><h2>Common pickup options</h2><div class="lc-common-grid">'+pickupDirectory.map(x=>carrierCard(x)).join('')+'</div></section>':'';
  const steps=common[route.id]||['Use the current approved procedure and confirm the assigned test or program.','Select a market for local ordering, enrollment or specimen requirements.'];
- const ordersMarketPrompt=route.id==='orders'?'<section class="lc-common-overview lc-orders-market-prompt" aria-labelledby="lc-orders-market-prompt-title"><h2 id="lc-orders-market-prompt-title">Select your market</h2><p>Choose your market to open the appropriate laboratory ordering and specimen handoff workflow.</p><div class="lc-orders-market-grid">'+window.LAB_MARKET.markets.map(m=>'<button type="button" data-common-market="'+m.id+'" data-market-direct>'+svg('map-pin')+'<span>'+safeHtml(m.name)+'</span>'+forward+'</button>').join('')+'</div></section>':'';
+ const ordersMarketPrompt=route.id==='orders'?'<section class="lc-common-overview lc-orders-market-prompt" aria-labelledby="lc-orders-market-prompt-title"><h2 id="lc-orders-market-prompt-title">Select your market</h2><p>Choose your market to open the appropriate laboratory ordering and specimen handoff workflow.</p><div class="lc-orders-market-grid">'+window.LAB_MARKET.markets.map(m=>'<button type="button" data-common-market="'+m.id+'" data-market-direct>'+ '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>'+'<span>'+safeHtml(m.name)+'</span>'+forward+'</button>').join('')+'</div></section>':'';
+ if(route.id==='orders'){
+  const universal=ids.filter(id=>window.LAB_MARKET.availability[id].length===window.LAB_MARKET.markets.length);
+  const regional=ids.filter(id=>!universal.includes(id));
+  const pickupIds=['quest','labcorp','galleri','wyndly'];
+  const groups=(title,description,items)=>'<section class="lc-common-overview lc-orders-lab-section"><h2>'+safeHtml(title)+'</h2><p class="lc-orders-lab-intro">'+safeHtml(description)+'</p><div class="lc-common-grid">'+items.join('')+'</div></section>';
+  return toolHeader('ALL MARKETS · SHARED REFERENCE',title,'Select a market for the full ordering and specimen handoff workflow.')+
+   ordersMarketPrompt+
+   groups('Common labs and services','Available in all four markets. Local courier schedules and responsibilities may differ.',universal.map(id=>{
+    const pickup=pickupDirectory[pickupIds.indexOf(id)];
+    return pickup?carrierCard(pickup,id):resourceCard(id);
+   }))+
+   groups('Market-specific labs','Available only in the markets shown. Select a guide to view local instructions.',regional.map(resourceCard));
+ }
  return toolHeader('ALL MARKETS · SHARED REFERENCE',title,'Common reference only. Select a market to view local procedures, pickup schedules, account details and forms.')+
  ordersMarketPrompt+
  '<section class="lc-common-overview"><h2>Shared workflow</h2><ol>'+steps.map(t=>'<li>'+safeHtml(t)+'</li>').join('')+'</ol></section>'+
