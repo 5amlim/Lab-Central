@@ -2,7 +2,8 @@
 (function(){
 'use strict';
 const E=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-function labList(useOrdersMarket=false){const market=window.LAB_MARKET?.get()||(useOrdersMarket?document.querySelector('[data-orders-market-value]')?.dataset.ordersMarketValue:null);return ['ny','fl'].includes(market)?'Quest Diagnostics or LabCorp':market==='socal'?'Quest Diagnostics, LabCorp, Cedars or PathMD':'Quest Diagnostics, LabCorp or PathMD (where active)';}
+function marketName(){return window.LAB_MARKET?.label?.()||'All markets';}
+function labList(useOrdersMarket=false){const market=window.LAB_MARKET?.get()||(useOrdersMarket?document.querySelector('[data-orders-market-value]')?.dataset.ordersMarketValue:null);return ['ny','fl'].includes(market)?'Quest Diagnostics or LabCorp':market==='socal'?'Quest Diagnostics, Labcorp, Cedars or PathMD':market==='norcal'?'Quest Diagnostics, Labcorp or PathMD (where active)':'Quest Diagnostics or Labcorp';}
 function section(title,subtitle){return '<div class="lc-sop-section"><h2>'+E(title)+'</h2>'+(subtitle?'<p>'+E(subtitle)+'</p>':'')+'</div>';}
 function step(title,body,role,num){
  return '<article class="lc-sop-step"><div class="lc-sop-step-top"><span class="lc-sop-index">'+String(num||'').padStart(2,'0')+'</span><h3>'+E(title)+'</h3>'+(role?'<span class="lc-sop-owner">'+E(role)+'</span>':'')+'</div><div class="lc-sop-step-body">'+body+'</div></article>';
@@ -13,10 +14,22 @@ function fork(question,choices){
  return '<div class="lc-sop-decision"><div class="lc-sop-decision-title"><span class="lc-sop-diamond">◇</span><strong>'+E(question)+'</strong><span>SELECT ONE PATH</span></div><div class="lc-sop-branches">'+choices.map(c=>'<div class="lc-sop-branch"><span class="lc-sop-branch-label">'+E(c[0])+'</span><div>'+c[1]+'</div></div>').join('')+'</div></div>';
 }
 function header(title,subtitle,scope,owner){
- return '<header class="lc-sop-header"><div class="lc-sop-eyebrow">LAB CENTRAL <span> / </span> LAB OPERATIONS</div><h1>'+E(title)+'</h1><p>'+E(subtitle)+'</p><div class="lc-sop-meta"><span><b>Applies to</b> '+E(scope)+'</span><span><b>Roles</b> '+E(owner)+'</span><span><b>Document</b> Procedure reference</span></div></header>';
+ return '<header class="lc-sop-header"><div class="lc-sop-eyebrow">LAB CENTRAL <span> / </span> LAB OPERATIONS</div><h1>'+E(title)+'</h1><p>'+E(subtitle)+'</p><div class="lc-sop-meta"><span><b>Applies to</b> '+E(marketName()+' · '+scope)+'</span><span><b>Roles</b> '+E(owner)+'</span><span><b>Document</b> Procedure reference</span></div></header>';
 }
 function finish(extra){
  return (extra||'')+'<footer class="lc-sop-footer">Internal lab operations reference. Follow the current approved SOP, manufacturer instructions, receiving-lab requirements, and site-specific procedures. For decisions, complete only the applicable pathway.</footer>';
+}
+function pickupPoints(market){
+ return market==='norcal'?window.LAB_NORCAL_PICKUP_POINTS?.()||[]:window.LAB_SENDOUT_MARKETS?.pickupSchedulingPoints(market)||[];
+}
+function pickupBody(market){
+ const points=pickupPoints(market);
+ if(!points.length)return '<p>Select a market for the approved pickup procedure.</p>';
+ return '<p>Confirm pickup before staging specimens. Follow only the applicable receiving lab and pickup type.</p>'+bullet(...points.map(([label,description,url])=>'<b>'+E(label)+'</b><br>'+E(description)+(url?'<br><small>Portal: '+E(url)+'</small>':'')));
+}
+function pickupRole(market){return market==='norcal'?'Front Desk Coordinator':'Lab Personnel / RN · Front Desk (Galleri / Wyndly)';}
+function norcalConfirmation(){
+ return bullet('React with a ⏰ to each corresponding entry in the <b>NoCal Sendout Log</b> group chat once pickup is scheduled.','Reply to the bot with the tracking number or pickup confirmation number, if applicable.','React with a ✅ to each corresponding entry once specimens are picked up.');
 }
 function handoff(start,pickupOnly=false){
  const steps=[
@@ -25,12 +38,11 @@ function handoff(start,pickupOnly=false){
  ['Process specimens','Lab personnel',bullet('Verify all labels against the requisition and chart.','Follow the LAB FLOWSHEET for centrifugation, aliquoting, temperature and special handling; confirm using the current lab directory.')],
  ['Separate transport bags','Lab personnel',bullet('Use <b>separate bags by receiving lab and temperature</b>: room temperature, refrigerated and frozen.','Keep STAT and routine or special-handling requests separated when required; include appropriate paperwork in the bag sleeve.')],
  ['Check billing paperwork','Lab personnel',bullet('Confirm insurance information is included with the requisition.','<b>If insurance information is missing,</b> attach the patient facesheet.')],
- ['Complete the Sendout Log','Lab personnel',bullet('Photograph labeled specimens, requisition and each transport bag as required.','Scan the QR code for the correct regional Microsoft Form and complete the Sendout Log, including pickup confirmation or UPS/FedEx tracking when applicable.')],
- ['Place bags for pickup','Lab personnel',bullet('After pickup arrangements are confirmed, use the appropriate cold or frozen sleeve as needed, following the Lab Calculator printout and receiving-lab requirements.','Lockbox pickup (if applicable): use the designated lockbox only when authorized for the receiving lab, clinic and specimen temperature. Otherwise use the approved pickup area.','For pickup inside the lab, place sealed bags in the correct receiving-lab collection bin. Place refrigerated bags in the refrigerator and frozen bags in the freezer as needed.','For special courier pickups and UPS/FedEx kits, follow the site-specific approved handoff procedure.')]
+ ['Complete the Sendout Log','Lab personnel',bullet('Photograph labeled specimens, requisition and each transport bag as required.','Scan the QR code for the correct regional Microsoft Form and complete the Sendout Log, including pickup confirmation or carrier tracking when applicable.')],
+ ['Place bags for pickup','Lab personnel',bullet('After pickup arrangements are confirmed, use the appropriate cold or frozen sleeve as needed, following the Lab Calculator printout and receiving-lab requirements.','Lockbox pickup (if applicable): use the designated lockbox only when authorized for the receiving lab, clinic and specimen temperature. Otherwise use the approved pickup area.','For pickup inside the lab, place sealed bags in the correct receiving-lab collection bin. Place refrigerated bags in the refrigerator and frozen bags in the freezer as needed.','For special courier pickups and shipped kits, follow the site-specific approved handoff procedure.')]
  ];
  const market=window.LAB_MARKET?.get()||document.querySelector('[data-orders-market-value]')?.dataset.ordersMarketValue||(document.querySelector('[data-norcal-pickup]')?'norcal':null);
- const pickupPoints=market==='norcal'?window.LAB_NORCAL_PICKUP_POINTS?.():window.LAB_SENDOUT_MARKETS?.pickupSchedulingPoints(market);
- if(pickupPoints?.length)steps.splice(6,0,['Schedule specimen pickup',market==='norcal'?'Front Desk Coordinator':'Lab Personnel / RN · Front Desk (Galleri / Wyndly)',bullet(...pickupPoints.map(([label,description])=>'<b>'+E(label)+'</b> '+E(description)))]);
+ if(pickupPoints(market).length)steps.splice(6,0,['Schedule specimen pickup',pickupRole(market),pickupBody(market)]);
  if(market==='norcal'){
   steps.push(['Confirm specimen pickup','Front Desk Coordinator',bullet(
   'Once pickup has been scheduled, react with a ⏰ to each corresponding entry in the <b>NoCal Sendout Log</b> group chat.',
@@ -204,26 +216,44 @@ function htmlText(el){
 function makeStepsFromDom(items,mapper,start=1){
  return items.map((node,i)=>{const v=mapper(node);return step(v.title,v.body,v.role,i+start)}).join('');
 }
+function pathmd(root){
+ const api=window.LAB_PATHMD_REFERENCE;
+ if(!api?.procedureForPrint)return null;
+ const content=document.createElement('div');content.innerHTML=api.procedureForPrint();
+ let h=header('PathMD · Ordering, collection and handoff','Use the approved test-specific collection device and courier route.','PathMD · '+nodeText(root.querySelector('.calc2-selected-site')),'Lab personnel / RN · Provider');
+ const orders=Array.from(content.querySelectorAll('.pmd-ordering-card'));
+ let n=1;
+ for(const card of orders)h+=step(nodeText(card.querySelector('h5')), '<p>'+htmlText(card)+'</p>','Lab personnel / RN',n++);
+ for(const item of content.querySelectorAll('.pmd-steps > li'))h+=step(nodeText(item.querySelector('strong')),'<p>'+htmlText(item.querySelector('p'))+'</p>','Lab personnel / RN',n++);
+ for(const item of content.querySelectorAll('.pmd-critical,.pmd-inline-note,.pmd-aftercare-note'))h+=note(nodeText(item.querySelector('strong'))||'Important',htmlText(item),item.classList.contains('pmd-critical'));
+ for(const item of content.querySelectorAll('.pmd-aftercare-card'))h+=step(nodeText(item.querySelector('h5')),'<p>'+htmlText(item.querySelector('p'))+'</p>','Lab personnel / RN',n++);
+ return orders.length?h+finish():null;
+}
 function calculators(root){
- let h=header('Lab Calculator · Six-step workflow','Prepare the receiving laboratory’s collection and transport plan before draw and sendout.','Quest, LabCorp and Cedars calculators','RN · Lab personnel');
- const phases=Array.from(root.querySelectorAll('.calc-guide-phase'));
- if(phases.length!==3)return null;
- let number=1;
- phases.forEach((phase,i)=>{
-  h+=section(['Build the order','Verify requirements','Finalize the flowsheet'][i],nodeText(phase.querySelector('.calc-guide-phase-descriptor')));
-  for(const card of phase.querySelectorAll('.calc-guide-card')){
-   let body='';
-   for(const li of card.querySelectorAll('li'))body+='<p class="lc-sop-line">• '+li.innerHTML+'</p>';
-   const tip=card.querySelector('.calc-guide-tip');if(tip)body+=note('Important',tip.innerHTML);
-   const title=nodeText(card.querySelector('h3'));
-   h+=step(title,body,'RN / Lab personnel',number++);
-  }
- });
- h+=section('Additional checks');
- const extra=Array.from(root.querySelectorAll('.calc-extra-card'));
- for(const item of extra){h+=note(nodeText(item.querySelector('strong')),htmlText(item.querySelector('p')));}
- const warning=root.querySelector('.calc-guide-safety');if(warning)h+=note('Before collection',htmlText(warning),true);
- return h+finish();
+ if(root.querySelector('.calc2-panel-pathmd'))return pathmd(root);
+ const site=nodeText(root.querySelector('.calc2-selected-site')),lab=nodeText(root.querySelector('.calc2-panel-intro h3'));
+ const guide=window.LAB_CALCULATORS_GUIDE;
+ const selected=guide?.selectedLab?.();
+ let h=header((lab||'Lab Calculator')+' · Procedure reference','Prepare the collection and transport plan before draw and sendout.',(lab||'Selected calculator')+(site?' · '+site:''),'RN · Lab personnel');
+ const eligibility=root.querySelector('.calc2-cedars-payer-note');if(eligibility)h+=note('Insurance eligibility',htmlText(eligibility),true);
+ const checkpoints=Array.from(root.querySelectorAll('.calc2-panel-steps .calc2-step'));
+ if(checkpoints.length){h+=section('Before specimen collection');h+=makeStepsFromDom(checkpoints,node=>({title:nodeText(node.querySelector('strong')),body:'<p>'+htmlText(node.querySelector('p'))+'</p>',role:'RN / Lab personnel'}));}
+ const topics=guide?.functionTopicsForPrint?.()||[];
+ for(const topic of topics){
+  h+=section(topic.title,topic.intro);
+  h+=topic.steps.map((item,i)=>step(item[0],'<p>'+E(item[1])+'</p>','RN / Lab personnel',i+1)).join('');
+  if(topic.tip)h+=note('Keep in mind',E(topic.tip));
+ }
+ if(selected==='cedars'){
+  h+=section('Collection and transport reference');
+  h+=bullet('Use the exact test and specimen source in the Cedars directory. Review collection media, processing, and special handling.','Confirm urgent or STAT acceptance with Cedars; do not assume routine tests are available STAT.','Use the current clinic-specific courier instructions.');
+  const region=window.LAB_MARKET?.get();
+  const rows=window.LAB_SENDOUT_MARKETS?.socalPickupSchedule('cedars')||[];
+  if(region==='socal'&&rows.length)h+=section('Clinic pickup schedules')+bullet(...rows.map(row=>'<b>'+E(row[1])+'</b> '+E(row[2])));
+ }
+ const next=root.querySelector('.calc2-next-copy');if(next)h+=note('Next steps',htmlText(next.querySelector('p')));
+ const warning=root.querySelector('.calc2-panel-footnote');if(warning)h+=note('Before collection',htmlText(warning),true);
+ return checkpoints.length||topics.length?h+finish():null;
 }
 function athena(root){
  let h=header('Athena · External laboratory ordering','Reference sequence for selecting the correct receiver and entering the ordered test.','Receiving labs: '+labList(),'Ordering staff · Provider');
@@ -244,12 +274,12 @@ function ops(root,route){
  }[route.id]||route.id,'RN · Lab personnel · Front Desk · Provider, as applicable');
  const first=root.querySelector('.ops-lead,.ops-header p,.ops-intro p');
  if(first)h+=note('Purpose',htmlText(first));
- const notices=Array.from(root.querySelectorAll('.ops-notice,.ops-alert,.ops-warning'));
+ const notices=Array.from(root.querySelectorAll('.ops-info,.ops-notice,.ops-alert,.ops-warning'));
  notices.forEach((item,i)=>h+=note(i===0?'Required before proceeding':'Handling and exception note',htmlText(item),true));
  const flow=Array.from(root.querySelectorAll('.ops-flow > .ops-step'));
  if(flow.length){
   h+=section('Procedure','Follow each step in sequence.');
-  h+=makeStepsFromDom(flow,node=>({title:nodeText(node.querySelector('.ops-step-body > strong')),body:'<p>'+htmlText(node.querySelector('.ops-step-body > p'))+'</p>',role:nodeText(node.querySelector('.ops-role'))}));
+  h+=makeStepsFromDom(flow,node=>{const title=nodeText(node.querySelector('.ops-step-body > strong'));const isPickup=route.id==='sendout-log'&&title==='Schedule specimen pickup';return {title,body:isPickup?pickupBody(window.LAB_MARKET?.get()):'<p>'+htmlText(node.querySelector('.ops-step-body > p'))+'</p>',role:isPickup?pickupRole(window.LAB_MARKET?.get()):nodeText(node.querySelector('.ops-role'))};}).replace(/<article class="lc-sop-step">(?=<div class="lc-sop-step-top"><span class="lc-sop-index">\d+<\/span><h3>Schedule specimen pickup)/g,'<article class="lc-sop-step lc-sop-pickup-all">');
  }
  // Render every accordion, including ones that are closed on the screen.
  const accordions=Array.from(root.querySelectorAll('.ops-accordion,.lc-lab-detail'));
@@ -292,6 +322,7 @@ function ops(root,route){
  if(route.id==='sendout-log'){
   const market=root.querySelector('.lc-log-outcome');
   if(market)h+=note('Regional log and pickup confirmation',htmlText(market));
+  if(window.LAB_MARKET?.get()==='norcal')h+=section('Front Desk · Pickup confirmation','NorCal only')+norcalConfirmation();
  }
  const last=root.querySelector('.ops-citation,.lc-guide-warning');
  if(last)h+=note('Reference',htmlText(last),true);
@@ -310,7 +341,10 @@ function market(root){
   const site=el.querySelector('.lc-site-note');
   return [name,bullet(...rules)+(site?note(nodeText(site.querySelector('strong')),htmlText(site.querySelector('p'))):'')];
  }));
- return h+finish(note('Site verification required','Receiving laboratory services, courier cutoffs and approved labs can change. Confirm clinic activation and current pickup instructions.',true));
+ const region=window.LAB_MARKET?.get();
+ h+=step('Schedule specimen pickup',pickupBody(region),pickupRole(region),1).replace('class="lc-sop-step"','class="lc-sop-step lc-sop-pickup-all"');
+ if(region==='norcal')h+=section('Front Desk · Pickup confirmation','NorCal only')+norcalConfirmation();
+ return h+finish(note('Site verification required','Receiving laboratory services, courier cutoffs and approved labs can change. Confirm current pickup instructions.',true));
 }
 function checklist(route){
  const monthly=route.id==='lab-monthly-checklist';
@@ -342,7 +376,7 @@ function supports(route,procedure){
  if(procedure)return true;
  if(['orders','calculators','specimen-dropoff','sendout-log','outside','envi-ordering','socal-daily','lab-monthly-checklist'].includes(route.id))return true;
  if(route.id==='order-sets'&&route.tab==='sendout')return true;
- if(route.id==='sendout'&&route.tab==='overview')return true;
+ if(route.id==='sendout'&&route.tab==='clinics')return true;
  return false;
 }
 function build(route,root){
@@ -353,7 +387,7 @@ function build(route,root){
   if(route.id==='envi-ordering')return window.LAB_ENVI_ORDERING?.compactSop?.()||null;
  if(route.id==='order-sets'&&route.tab==='sendout')return athena(root);
  if(['outside','specimen-dropoff','sendout-log'].includes(route.id))return ops(root,route);
- if(route.id==='sendout'&&route.tab==='overview')return market(root);
+ if(route.id==='sendout'&&route.tab==='clinics')return market(root);
  return null;
 }
 window.LAB_SOP_PRINT={supports:supports,build:build};

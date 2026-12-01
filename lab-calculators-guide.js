@@ -552,5 +552,5 @@ document.addEventListener("keydown",event=>{
  event.preventDefault();chooseFunction(tabs[next]);
 });
 
-window.LAB_CALCULATORS_GUIDE={selector,tabs,functionGuide,molecularFinder,searchSendouts:molecularMatches,selectSendoutSearchResult,scrollToSearchResult,panel,nextActions,isCalculator,selectedLab,selectLab,allows,market,count};
+window.LAB_CALCULATORS_GUIDE={functionTopicsForPrint:()=>["quest","labcorp"].includes(selectedLab())?functionGuides:[],selector,tabs,functionGuide,molecularFinder,searchSendouts:molecularMatches,selectSendoutSearchResult,scrollToSearchResult,panel,nextActions,isCalculator,selectedLab,selectLab,allows,market,count};
 })();

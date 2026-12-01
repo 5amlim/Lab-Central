@@ -322,5 +322,5 @@ function selectPanel(id,term){
  tab="menu";
  return true;
 }
-window.LAB_PATHMD_REFERENCE={render,openMenu,setLocation,searchForPathogen,selectPanel,panels,prices:rates};
+window.LAB_PATHMD_REFERENCE={procedureForPrint:()=>ordering()+shipping()+results(),render,openMenu,setLocation,searchForPathogen,selectPanel,panels,prices:rates};
 })();

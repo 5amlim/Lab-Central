@@ -281,14 +281,14 @@ html[data-lc-print=compact] .lc-compact-note strong{font-weight:840}
 <link rel="stylesheet" href="home-device-cards.css?v=20261104" media="all">
 <link rel="stylesheet" href="triage-meterpro-visual.css?v=20261104" media="all">
 <link rel="stylesheet" href="athena-ordering-guide.css?v=20261113-purple-green-availability" media="all">
-<script src="athena-ordering-guide.js?v=20261118-ny-market"></script>
+<script src="athena-ordering-guide.js?v=20261130-sop-sync"></script>
 <link rel="stylesheet" href="envi-ordering-guide.css?v=20261104" media="all">
 <link rel="stylesheet" href="tube-reference.css?v=20261104" media="all">
 <link rel="stylesheet" href="lab-container-reference.css?v=20261104" media="all">
 <link rel="stylesheet" href="supply-vendor-reference.css?v=20261104" media="all">
 <script src="envi-ordering-guide.js?v=20261104"></script>
 <link rel="stylesheet" href="sop-print.css?v=20261104" media="all">
-<script src="sop-print.js?v=20261130-regional-pickup-toggles"></script>
+<script src="sop-print.js?v=20261130-sop-sync"></script>
 <script src="ny-scheduled-workflow.js?v=20261130-regional-pickup-order"></script>
 <style id="lab-central-athena-icon-theme">
 /* Athena monogram uses the same tile and glyph dimensions as other sidebar icons. */
@@ -651,9 +651,9 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="api-submission.js?v=20261118-market-hiv"></script>
 <script src="cedars-test-data.js?v=20261109-cedars-v1"></script>
   <script src="cedars-test-directory.js?v=20261109-cedars-v1"></script>
-  <script src="lab-calculators-guide.js?v=20261130-lab-tab-type"></script>
-<script src="pathmd-reference.js?v=20261130-pathmd-lockbox"></script>
-<script src="operations-guides.js?v=20261130-common-market"></script>
+  <script src="lab-calculators-guide.js?v=20261130-sop-sync"></script>
+<script src="pathmd-reference.js?v=20261130-sop-sync"></script>
+<script src="operations-guides.js?v=20261130-sop-sync"></script>
 <script src="socal-daily-checklist.js?v=20261130-pathmd-lockbox"></script>
 <script src="training-competency.js?v=20261118-market-hiv"></script>
 <script src="instrument-qc-overview.js?v=20261104"></script>
@@ -2905,7 +2905,7 @@ function walkinFlow(){
  if(sharedRequisitionQuickNavEnabled())h+=walkinQuickNav();
  h+=workflowSteps([
   ['Review the outside requisition','Check patient identifiers against the chart, ordered test codes, receiving lab, account information and any preparation requirements. Confirm the collection can proceed.','walkin-review','','RN / Lab Personnel','walkin-review-step'],
-  ['Prepare the Lab Calculator and upload both documents','Use the appropriate Quest, Cedars or Labcorp calculator. Upload the requisition and finalized calculator PDF to Athena under the correct document labels.','walkin-upload','','RN / Lab Personnel','walkin-upload-step']
+  ['Prepare the Lab Calculator and upload both documents','Use the appropriate receiving-lab calculator or collection guide. Upload the requisition and finalized calculator PDF to Athena under the correct document labels.','walkin-upload','','RN / Lab Personnel','walkin-upload-step']
  ],1);
  h+=requisitionVersionNotice();
  h+=collectionProcessingHandoff(true,3);
@@ -2918,11 +2918,11 @@ function inhouseFlow(){
  h+=workflowSteps([
  ['Provider places the order','The Sollis provider orders the sendout tests in Athena. Confirm the intended receiving laboratory.','athena-sendout-order','','Provider','inhouse-order-step'],
  ['Lab personnel or RN reviews the order','Check the ordered tests and specimen requirements, then select the receiving laboratory in the Lab Calculator.','','','Lab Personnel / RN','inhouse-review-step'],
- ['Prepare the collection instructions','Use the Quest, Cedars or Labcorp calculator as applicable. Verify test codes, tubes, processing, transport temperature and priority against the official test directory as needed.','','','Lab Personnel / RN','inhouse-prepare-step'],
+ ['Prepare the collection instructions','Use the appropriate receiving-lab calculator or collection guide. Verify test codes, tubes, processing, transport temperature and priority against the official test directory as needed.','','','Lab Personnel / RN','inhouse-prepare-step'],
  ['Upload the Lab Calculator','File the finalized Lab Calculator in Athena before specimen collection.','sollis-calculator-upload','','Lab Personnel / RN','inhouse-upload-step'],
  ['Is the patient currently in clinic?','Choose the appropriate route after reviewing the order and uploading the Lab Calculator.','sollis-patient','','RN','inhouse-route-step']
  ]);
- h+=`<div class="workflow-callouts"><button type="button" class="workflow-resource" data-go="calculators"><span class="home-tool-icon teal calc-logo-holder">${calculatorLogo()}</span><span><strong>Lab calculators</strong><small>Quest, Cedars, Labcorp</small></span><span>→</span></button><button type="button" class="workflow-resource" data-go="order-sets" data-target-tab="sendout"><span class="home-tool-icon athena">${navIconSvg('order-sets','file-text')}</span><span><strong>Athena Sendout Orders</strong><small>Illustrated external lab ordering guide</small></span><span>→</span></button></div>`;
+ h+=`<div class="workflow-callouts"><button type="button" class="workflow-resource" data-go="calculators"><span class="home-tool-icon teal calc-logo-holder">${calculatorLogo()}</span><span><strong>Lab calculators</strong><small>Receiving-lab calculators and guides</small></span><span>→</span></button><button type="button" class="workflow-resource" data-go="order-sets" data-target-tab="sendout"><span class="home-tool-icon athena">${navIconSvg('order-sets','file-text')}</span><span><strong>Athena Sendout Orders</strong><small>Illustrated external lab ordering guide</small></span><span>→</span></button></div>`;
  h+=collectionProcessingHandoff(state.sollisPatientPath==='clinic');
  h+=`<p class="source-footnote">Follow the approved collection and send-out procedure. External requisition escalation and Navigator tasks are documented separately.</p>`;
  return h;
