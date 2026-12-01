@@ -594,7 +594,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="biofire-step-refinement.js?v=20261104"></script>
 <script src="biofire-polished-steps.js?v=20261104"></script>
 <script src="biofire-reference-polish.js?v=20261125-biofire-qc-screen-priority"></script>
-<script src="sendout-market-guide.js?v=20261130-regional-pickup-order"></script>
+<script src="sendout-market-guide.js?v=20261130-regional-pickup-confirm"></script>
 <script src="assay-catalog.js?v=20261125-gip-sage"></script>
 <script src="instrument-troubleshooting.js?v=20261118-market-hiv"></script>
 <script src="triage-meterpro-visual.js?v=20261119-screen-review"></script>
@@ -2557,7 +2557,8 @@ function socalScheduledQuickNav(){
   ['scheduled-requisition-review','Review the order','Lab Personnel / RN'],
   ['scheduled-calculator','Upload the flowsheet and route','Lab Personnel / RN'],
   ['scheduled-appointment','Schedule and give prep instructions','Front Desk'],
-  ['scheduled-print','Print before collection','Lab Personnel / RN']
+  ['scheduled-print','Print before collection','Lab Personnel / RN'],
+  ...sendoutHandoffQuickActions()
  ];
  return requisitionQuickNav('Scheduled requisition',actions,'Schedule after clinical review. For <strong>16 or more tests</strong>, Clinical Triage completes its handoff before Front Desk schedules.');
 }
@@ -2700,7 +2701,7 @@ const norcalPickupLabs=[
    'Read and accept the Terms & Conditions, then complete the request.'],cues:{1:['Quick Tools','Track a Package · Find USPS Locations','Schedule a Pickup'],6:['Package details','Estimate the total weight (lbs)']}}}}
 ];
 const norcalPickupSelection={lab:'quest',modes:{quest:'routine',cpmc:'routine'}};
-const norcalPickupLead='Review the NoCal Sendout Log for the receiving lab, urgency and temperature. Use the approved clinic account and keep specimens at the required temperature until handoff.';
+const norcalPickupLead='Lab personnel notify Front Desk when specimens are processed, packed and logged. Review the NoCal Sendout Log for the receiving lab, urgency and temperature. Use the approved clinic account, confirm pickup arrangements and notify lab personnel before staging. Keep specimens at the required temperature until handoff; escalate any unconfirmed or missed pickup.';
 function norcalPickupSchedulingPoints(){
  return [['Schedule the appropriate pickup',norcalPickupLead],...norcalPickupLabs.flatMap(l=>Object.values(l.modes).map(m=>[l.name+(m.label?' · '+m.label:''),m.steps.join(' '),m.url]))];
 }
