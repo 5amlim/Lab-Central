@@ -91,21 +91,23 @@ function socalPickupText(lab,clinic){
 function kitPickupLabs(region){return [
  {id:'galleri',name:'Galleri (FedEx)',sub:'Multi-cancer early detection tests',method:'Online or phone',modes:{
   online:{label:'Online',method:'FedEx online request',url:'https://www.fedex.com/secure-login/#/credentials',steps:[
-   'Sign in to FedEx using the approved clinic account.',
-   'Find Today’s pickups and select SCHEDULE A PICKUP.',
-   'Under Step 1, choose the approved clinic contact and pickup address.',
-   'Under Step 2, select the package type shown on the shipping label.',
-   'Enter the total number of packages and their actual weight (the reference specifies 1 for the usual kit).',
-   'Select the appropriate pickup date.',
-   region==='norcal'?'Select 8:00 AM for Ready time and verify the staffed latest pickup time; the reference lists 12:00 AM (midnight).':'Select the actual ready time and latest staffed pickup time for the selected clinic. Confirm the kit shipping deadline.',
-   'Click Schedule pickup and confirm the request. Record both the tracking number and pickup confirmation in the Sendout Log. Ship the day of collection when possible and within 24 hours; confirm the local cutoff.'+(region==='norcal'?' Notify lab personnel.':'')],cues:{1:['Today’s pickups','VIEW MY PICKUPS','SCHEDULE A PICKUP'],2:['1. Pickup Address','Contact name: approved clinic contact','Pickup address: selected clinic'],7:['FedEx pickup','Schedule pickup']}},
-  phone:{label:'Phone',method:'Call FedEx',phone:'800-463-3339',steps:[
-   'Call 800-463-3339 (1-800-GO-FEDEX). Say “Schedule a pickup” and explain that you have a prepaid return shipping label.',
-   'Have the tracking number printed on the prepaid Galleri FedEx label ready. Provide it so FedEx can identify the correct billing account; confirm any pickup charges before accepting.',
-   'Provide the clinic name, full pickup address, contact name and phone number, package count, actual or estimated weight, service shown on the label, ready time, closing time and handoff location.',
-   'Call script: Hi, I’m calling from Sollis Health to schedule a pickup for a prepaid FedEx shipment containing a laboratory specimen. The tracking number is [number]. Our pickup address is [address]. We have [number] package(s), ready at [time], and close at [time]. Pickup is at [location]. Can you confirm the pickup window and give me a pickup confirmation number?',
-   'Record both the FedEx tracking number and the pickup confirmation number in the Sendout Log. Confirm the courier cutoff and ship the day of collection when possible, within 24 hours. If timely pickup is unavailable, contact GRAIL for guidance.'+(region==='norcal'?' Notify lab personnel.':'')
-  ]}}},
+   'Sign in to FedEx using the clinic account.',
+   'Under Today’s pickups, select SCHEDULE A PICKUP.',
+   'Choose the clinic contact and pickup address.',
+   'Select the package type from the shipping label.',
+   'Enter the package count and weight.',
+   'Choose the pickup date.',
+   'Enter the actual ready time and staffed closing time.',
+   'Select Schedule pickup and save the confirmation.'],cues:{1:['Today’s pickups','VIEW MY PICKUPS','SCHEDULE A PICKUP'],2:['1. Pickup Address','Contact name: approved clinic contact','Pickup address: selected clinic'],7:['FedEx pickup','Schedule pickup']},
+   after:'Record the tracking number and pickup confirmation in the Sendout Log.'+(region==='norcal'?' Notify lab personnel.':''),
+   timing:'Ship the day of collection when possible, within 24 hours. Confirm the cutoff; contact GRAIL if timely pickup is unavailable.'},
+  phone:{label:'Phone',method:'Call FedEx',phone:'800-463-3339',
+   ready:['Prepaid label and tracking number','Clinic address, contact name and phone','Package count, weight and service on label','Ready time, closing time and pickup location'],
+   steps:['Call FedEx and say “Schedule a pickup.”','Provide the prepaid label tracking number and clinic details. Confirm any pickup charges before accepting.','Confirm the pickup window and request a confirmation number.'],
+   script:'Hi, this is Sollis Health. I need a pickup for a prepaid FedEx shipment containing a lab specimen. I have the tracking number ready. Our clinic is at [address], the package is ready at [time], and we close at [time]. Pickup is at [location]. Can you confirm the pickup window and give me a confirmation number?',
+   after:'Record the tracking number and pickup confirmation in the Sendout Log.'+(region==='norcal'?' Notify lab personnel.':''),
+   timing:'Ship the day of collection when possible, within 24 hours. Confirm the cutoff; contact GRAIL if timely pickup is unavailable.'
+  }}},
  {id:'wyndly',name:'Wyndly Allergy (USPS)',sub:'Allergy tests',method:'Online request',modes:{
   main:{method:'USPS online request',url:'https://www.usps.com/',steps:[
    'Sign in to USPS using the approved clinic account.',
@@ -156,9 +158,12 @@ function pickupSchedulingLabs(region){
  labs.push(...kitPickupLabs(region));
  return labs;
 }
+function pickupModeText(m){
+ return [m.phone?'Call '+m.phone+'.':'',m.ready?.length?'Have ready: '+m.ready.join('; ')+'.':'',m.steps.join(' '),m.script?'Call script: '+m.script:'',m.after||'',m.timing||''].filter(Boolean).join(' ');
+}
 function pickupSchedulingPoints(region){
  const available=pickupSchedulingLabs(region);
- return available.length?[["Verify or request pickup",pickupSchedulingLead(region)],...available.flatMap(l=>[...Object.values(l.modes).map(m=>[l.name+(m.label?" · "+m.label:""),m.steps.join(" "),m.url]),...(region==="socal"?socalPickupSchedule(l.id).map(r=>[l.name+" · "+r[1],r[2]]):[])])]:[];
+ return available.length?[["Verify or request pickup",pickupSchedulingLead(region)],...available.flatMap(l=>[...Object.values(l.modes).map(m=>[l.name+(m.label?" · "+m.label:""),pickupModeText(m),m.url]),...(region==="socal"?socalPickupSchedule(l.id).map(r=>[l.name+" · "+r[1],r[2]]):[])])]:[];
 }
 function pickupSchedulingHtml(region){
  return '<ul class="collection-handoff-list">'+pickupSchedulingPoints(region).map(([title,desc,url])=>'<li><strong>'+E(title)+'</strong> '+E(desc)+(url?' <a class="collection-handoff-inline-guide" href="'+E(url)+'" target="_blank" rel="noopener noreferrer">Open portal ↗</a>':'')+'</li>').join('')+'</ul>';
@@ -227,5 +232,5 @@ document.addEventListener('labcentral:marketchange',event=>{
  open='';
  focusedLab=null;
 });
-window.LAB_SENDOUT_MARKETS={render,select,pickupConfirmation,pickupSchedulingPoints,pickupSchedulingHtml,pickupSchedulingLabs,pickupSchedulingLead,kitPickupLabs,socalPickupSchedule,socalPickupText};
+window.LAB_SENDOUT_MARKETS={render,select,pickupConfirmation,pickupSchedulingPoints,pickupSchedulingHtml,pickupSchedulingLabs,pickupSchedulingLead,kitPickupLabs,socalPickupSchedule,socalPickupText,pickupModeText};
 })();

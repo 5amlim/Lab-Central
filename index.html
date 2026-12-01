@@ -366,6 +366,14 @@ html[data-lc-print=compact] .lc-compact-note strong{font-weight:840}
 .nc-pickup-steps>li{display:flex;gap:12px;align-items:flex-start;padding:9px 4px;color:#33281a;font-size:13.5px;line-height:1.5}
 .nc-pickup-steps>li>span{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #cdb67a;display:grid;place-items:center;color:#7a5a12;font-weight:800;font-size:12px}
 .nc-pickup-steps>li>div{min-width:0;overflow-wrap:anywhere}
+.nc-galleri-ready,.nc-galleri-script,.nc-galleri-after,.nc-galleri-timing{margin:12px 0;padding:11px 13px;border:1px solid #dce7ed;border-radius:10px;background:#f7fafb;color:#38566b;font-size:13px;line-height:1.5}
+.nc-galleri-ready>strong,.nc-galleri-script>strong,.nc-galleri-after>strong,.nc-galleri-timing>strong{display:block;font-size:13px;color:#263f57;margin-bottom:5px}
+.nc-galleri-ready ul{margin:0;padding-left:18px;display:grid;gap:3px}
+.nc-galleri-ready li{margin:0}
+.nc-galleri-script{background:white;border-left:3px solid #c98a0b}
+.nc-galleri-script p,.nc-galleri-after p,.nc-galleri-timing p{margin:0;font-size:13px;line-height:1.5}
+.nc-galleri-after{background:#f0f8f5;border-color:#d3e7df}
+.nc-galleri-timing{background:#fffaf0;border-color:#ebdfbf}
 .nc-pickup-cue{display:grid;gap:7px;border:1px solid #d9e4ea;border-radius:10px;padding:10px 12px;background:#f8fafc;margin-top:10px;max-width:390px;color:#38566b;font-size:12px}
 .nc-pickup-cue small{font-size:9px!important;letter-spacing:.5px!important;color:#648396}
 .nc-cue-target{display:inline-block;justify-self:start;border:2px solid #bd8c23;border-radius:5px;background:#fff;padding:3px 8px;font-weight:700}
@@ -594,7 +602,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="biofire-step-refinement.js?v=20261104"></script>
 <script src="biofire-polished-steps.js?v=20261104"></script>
 <script src="biofire-reference-polish.js?v=20261125-biofire-qc-screen-priority"></script>
-<script src="sendout-market-guide.js?v=20261130-galleri-phone"></script>
+<script src="sendout-market-guide.js?v=20261130-galleri-clean"></script>
 <script src="assay-catalog.js?v=20261125-gip-sage"></script>
 <script src="instrument-troubleshooting.js?v=20261118-market-hiv"></script>
 <script src="triage-meterpro-visual.js?v=20261119-screen-review"></script>
@@ -2685,7 +2693,7 @@ function pickupLabsFor(region){return region==='norcal'?norcalPickupLabs:window.
 function pickupPointsFor(region){return region==='norcal'?norcalPickupSchedulingPoints():window.LAB_SENDOUT_MARKETS?.pickupSchedulingPoints(region)||[];}
 const norcalPickupLead='Lab personnel notify Front Desk when specimens are processed, packed and logged. Review the NoCal Sendout Log for the receiving lab, urgency and temperature. Use the approved clinic account, confirm pickup arrangements and notify lab personnel before staging. Keep specimens at the required temperature until handoff; escalate any unconfirmed or missed pickup.';
 function norcalPickupSchedulingPoints(){
- return [['Schedule the appropriate pickup',norcalPickupLead],...norcalPickupLabs.flatMap(l=>Object.values(l.modes).map(m=>[l.name+(m.label?' · '+m.label:''),m.steps.join(' '),m.url]))];
+ return [['Schedule the appropriate pickup',norcalPickupLead],...norcalPickupLabs.flatMap(l=>Object.values(l.modes).map(m=>[l.name+(m.label?' · '+m.label:''),window.LAB_SENDOUT_MARKETS.pickupModeText(m),m.url]))];
 }
 window.LAB_NORCAL_PICKUP_POINTS=norcalPickupSchedulingPoints;
 function regionalPickupPanel(region){
@@ -2694,6 +2702,10 @@ function regionalPickupPanel(region){
  const l=labs.find(x=>x.id===selection.lab)||labs[0];
  const keys=Object.keys(l.modes),mid=keys.includes(selection.modes[l.id])?selection.modes[l.id]:keys[0],m=l.modes[mid];
  const lead=region==='norcal'?norcalPickupLead:window.LAB_SENDOUT_MARKETS.pickupSchedulingLead(region);
+ const readyHtml=m.ready?.length?'<div class="nc-galleri-ready"><strong>Have ready</strong><ul>'+m.ready.map(t=>'<li>'+safeHtml(t)+'</li>').join('')+'</ul></div>':'';
+ const scriptHtml=m.script?'<div class="nc-galleri-script"><strong>What to say</strong><p>'+safeHtml(m.script)+'</p></div>':'';
+ const afterHtml=m.after?'<div class="nc-galleri-after"><strong>After scheduling</strong><p>'+safeHtml(m.after)+'</p></div>':'';
+ const timingHtml=m.timing?'<div class="nc-galleri-timing"><strong>Shipping deadline</strong><p>'+safeHtml(m.timing)+'</p></div>':'';
  const schedule=region==='socal'?window.LAB_SENDOUT_MARKETS.socalPickupSchedule(l.id):[];
  const scheduleHtml=schedule.length?'<div class="nc-pickup-schedules"><strong>Pickup by clinic</strong><dl>'+schedule.map(r=>'<div><dt>'+safeHtml(r[1])+'</dt><dd>'+safeHtml(r[2])+'</dd></div>').join('')+'</dl></div>':'';
  const screenshots={galleri:{1:['fedex-todays-pickups.webp','FedEx Today’s pickups and Schedule a pickup'],2:['fedex-pickup-address.png','FedEx pickup address form (prefilled details removed)'],7:['fedex-schedule-pickup.webp','FedEx Schedule pickup button']},wyndly:{1:['usps-quick-tools.webp','USPS Quick Tools: Schedule a Pickup'],6:['usps-package-weight.webp','USPS estimated total weight field']}};
@@ -2705,7 +2717,7 @@ function regionalPickupPanel(region){
  (m.phone?'<div class="nc-pickup-key"><small>PHONE</small><a href="tel:'+m.phone+'">'+m.phone+'</a> <button type="button" data-nc-pickup-copy="'+m.phone+'">Copy</button><span role="status" class="nc-pickup-status"></span></div>':'')+
  (m.address?'<div class="nc-pickup-key"><small>GO TO</small><b>'+safeHtml(m.address)+'</b></div>':'')+
  (m.url?'<a class="nc-pickup-portal" href="'+safeHtml(m.url)+'" target="_blank" rel="noopener noreferrer">Open '+safeHtml(l.name)+' portal ↗</a>':'')+
- '<ol class="nc-pickup-steps">'+m.steps.map((t,i)=>'<li><span aria-hidden="true">'+(i+1)+'</span><div>'+safeHtml(t)+(m.cues?.[i]?cue(i):'')+'</div></li>').join('')+'</ol>'+scheduleHtml+'</section></div>'+
+ readyHtml+scriptHtml+'<ol class="nc-pickup-steps">'+m.steps.map((t,i)=>'<li><span aria-hidden="true">'+(i+1)+'</span><div>'+safeHtml(t)+(m.cues?.[i]?cue(i):'')+'</div></li>').join('')+'</ol>'+afterHtml+timingHtml+scheduleHtml+'</section></div>'+
  '<div class="nc-pickup-print-all"><ul class="collection-handoff-list">' +pickupPointsFor(region).map(p=>'<li><strong>'+safeHtml(p[0])+'</strong> '+safeHtml(p[1])+'</li>').join('')+'</ul></div>';
 }
 function norcalPlaceBags(points){
