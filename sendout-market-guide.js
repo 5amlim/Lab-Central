@@ -88,8 +88,8 @@ function pickupSchedulingLabs(region){
  {id:"quest",name:"Quest Diagnostics",sub:"Routine and STAT pickups",method:"Online or phone",modes:{
   routine:{label:"Routine",method:"Verify standing pickup or request online",url:"https://physician.quanum.questdiagnostics.com/home",steps:[
    "Confirm the clinic's standing Quest pickup and staffed handoff time. Do not submit a duplicate request.",
-   ...(socal?["Beverly Hills and Santa Monica: verify evening pickup. Manhattan Beach may require a call; Annex: confirm courier and account readiness."]:[]),
-   "If no standing pickup is confirmed, sign in to Quanum using the approved clinic account.",
+   ...(socal?["Beverly Hills Flagship: daily 5–7 PM. Santa Monica: standing pickup Monday–Friday at 8 PM and Saturday–Sunday at 8:30 PM; use the lockbox after closing, leave a note on the clinic door and use appropriate temperature sleeves. Manhattan Beach and La Cienega: call for pickup."]:[]),
+   ...(socal?["If no standing pickup is confirmed, call Quest at 866-697-8378 for standard pickup or sign in to Quanum using the approved clinic account."]:["If no standing pickup is confirmed, sign in to Quanum using the approved clinic account."]),
    "Select Specimen Pickup, then start a new request.",
    "Select the specimen temperature and correct pickup location.",
    "Confirm the staffed closing time, submit and record confirmation."]},
@@ -100,7 +100,7 @@ function pickupSchedulingLabs(region){
  {id:"labcorp",name:"Labcorp",sub:"Routine and STAT pickups",method:"Online or local dispatch",modes:{
   routine:{label:"Routine",method:"Verify standing pickup or request online",url:"https://link.labcorp.com/dashboard",steps:[
    "Confirm the standing courier if one is established; do not request duplicate pickup.",
-   ...(socal?["Confirm pickup before 5 PM or the current clinic-specific cutoff."]:[]),
+   ...(socal?["All SoCal clinics: call 800-859-7001 or schedule online before 5 PM. Specify in-office or lockbox handoff as applicable; Beverly Hills Flagship uses in-office pickup. For Santa Monica weekend pickup, request a call for building access."]:[]),
    "If pickup is not confirmed, sign in to Labcorp Link with the approved clinic account.",
    "Select Specimen Pickup, verify the clinic and request details, then click Submit Request. Alternatively, use the approved local dispatch contact.",
    "Confirm the pickup arrangement and notify lab personnel."]},
@@ -111,13 +111,13 @@ function pickupSchedulingLabs(region){
  ];
  if(socal)labs.push(
  {id:"cedars",name:"Cedars-Sinai",sub:"Weekday and weekend courier",method:"Local courier or Apollo",modes:{
-  weekday:{label:"Weekday",method:"Approved local courier",steps:["Arrange weekday pickup before noon using the approved site courier.","Confirm courier availability, clinic cutoff and specimen temperature before staging."]},
-  weekend:{label:"Weekend / additional",method:"Approved Apollo procedure",steps:["Arrange additional or weekend pickup using the approved Apollo process before 4 PM.","Confirm the clinic-specific cutoff, courier availability and specimen temperature before staging."]}}},
+  weekday:{label:"Weekday",method:"Approved local courier",steps:["Beverly Hills Flagship: daily at 5 PM. Santa Monica: call Cedars specimen pickup at 310-423-2233 Monday–Friday before noon; specify pickup at the clinic and delivery to the Cedars main lab. Manhattan Beach and La Cienega: arrange Apollo pickup.","Confirm courier availability, clinic cutoff and specimen temperature before staging."]},
+  weekend:{label:"Weekend / additional",method:"Approved Apollo procedure",steps:["Call Apollo at 800-873-3444, option 2, for after-hours specimens. Santa Monica: call before 4 PM. Beverly Hills Flagship: request morning Apollo pickup for specimens from the previous day/night. Manhattan Beach and La Cienega: call Apollo.","Confirm the clinic-specific cutoff, courier availability and specimen temperature before staging."]}}},
  {id:"pathmd",name:"PathMD",sub:"Local courier · if applicable",method:"Site-specific courier",modes:{main:{method:"Verify active service and local courier",steps:[
   "Only use at clinics with active PathMD service. Confirm approved collection and packaging.",
-  "Beverly Hills Flagship: verify the established daily pickup.",
-  "Santa Monica: confirm Monday–Friday, 11:00–11:30 PM pickup and approved handoff location.",
-  "Manhattan Beach: request pickup as needed. Annex: confirm activation before use.",
+  "Beverly Hills Flagship: daily at 12:30 PM, inside the lab.",
+  "Santa Monica: daily at 11:30 PM, designated lockbox.",
+  "Manhattan Beach: daily 4:30–5:30 PM, use the lockbox after closing. La Cienega: daily before closing (5 PM).",
   "Confirm local courier, pickup time and handoff location; request pickup if not already arranged. Do not use another laboratory's shipping process."]}}},
  {id:"kits",name:"Special test kits",sub:"If applicable",method:"Kit-specific carrier",modes:{main:{method:"Approved carrier procedure",steps:["Follow the specific kit's approved carrier and pickup procedure.","Request pickup if required and verify clinic address, package count, ready time, and tracking or confirmation number before handoff."]}}}
  );
