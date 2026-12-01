@@ -359,6 +359,21 @@ html[data-lc-print=compact] .lc-compact-note strong{font-weight:840}
 .lc-common-market-panel{border-top:1px solid #dce7ed;padding-top:15px}
 .lc-common-market-panel p{font-size:13px;color:#647d8d;margin:0 0 10px}
 @media(max-width:600px){.lc-common-grid{grid-template-columns:1fr}.lc-common-resource{padding:13px;gap:7px}.lc-common-overview{margin:16px 0}.lc-common-resource strong{font-size:17px}}
+/* Prioritize the market choice before any ordering workflow. */
+.lc-orders-market-prompt{padding:18px;border:1px solid #dce7ed;border-radius:14px;background:#fff;margin:16px 0 24px}
+.lc-orders-market-prompt h2{font-size:22px;line-height:1.2;margin:0 0 6px}
+.lc-orders-market-prompt p{font-size:13px;color:#647d8d;margin:0 0 14px;line-height:1.5}
+.lc-orders-market-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.lc-orders-market-grid button{display:flex;align-items:center;gap:10px;min-height:74px;text-align:left;padding:14px 13px;border:1px solid #cbdde3;border-radius:11px;background:#f5f9fa;color:#263f57;font:inherit;font-size:15px;font-weight:700;line-height:1.25;cursor:pointer;min-width:0}
+.lc-orders-market-grid button>svg{color:#397582;flex:none;width:20px;height:20px}
+.lc-orders-market-grid button>span{flex:1;min-width:0;overflow-wrap:normal}
+.lc-orders-market-grid button>b{font-size:20px;color:#397582;font-weight:500}
+.lc-orders-market-grid button:hover{background:#eaf3f5;border-color:#378b91}
+.lc-orders-market-grid button:focus-visible{outline:2px solid #378b91;outline-offset:2px}
+@media(max-width:1100px){.lc-orders-market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.lc-orders-market-prompt{padding:14px}.lc-orders-market-grid button{min-height:78px;padding:12px 10px;gap:6px;font-size:15px}.lc-orders-market-grid button>svg{width:17px;height:17px}}
+@media(max-width:330px){.lc-orders-market-grid{grid-template-columns:1fr}}
+@media print{.lc-orders-market-prompt{display:none!important}}
 @media print{.lc-common-actions{display:none!important}.lc-common-resource{break-inside:avoid}}
 </style>
 <style id="norcal-pickup-layout">
@@ -3610,10 +3625,12 @@ function sharedMarketView(route){
  ['Wyndly (USPS)','','https://www.usps.com/','Front Desk: schedule a pickup with the prepaid label and record confirmation.']
  ].map(([name,phone,url,desc])=>'<article class="lc-common-resource">'+head(name,'All markets','truck')+'<p>'+safeHtml(desc)+'</p><div class="lc-common-actions">'+(phone?'<a href="tel:'+phone+'">'+phone+'</a>':'')+'<a href="'+safeHtml(url)+'" target="_blank" rel="noopener noreferrer">Open portal ↗</a></div></article>').join('')+'</div></section>':'';
  const steps=common[route.id]||['Use the current approved procedure and confirm the assigned test or program.','Select a market for local ordering, enrollment or specimen requirements.'];
+ const ordersMarketPrompt=route.id==='orders'?'<section class="lc-common-overview lc-orders-market-prompt" aria-labelledby="lc-orders-market-prompt-title"><h2 id="lc-orders-market-prompt-title">Select your market</h2><p>Choose your market to open the appropriate laboratory ordering and specimen handoff workflow.</p><div class="lc-orders-market-grid">'+window.LAB_MARKET.markets.map(m=>'<button type="button" data-common-market="'+m.id+'">'+svg('map-pin')+'<span>'+safeHtml(m.name)+'</span><b aria-hidden="true">›</b></button>').join('')+'</div></section>':'';
  return toolHeader('ALL MARKETS · SHARED REFERENCE',title,'Common reference only. Select a market to view local procedures, pickup schedules, account details and forms.')+
+ ordersMarketPrompt+
  '<section class="lc-common-overview"><h2>Shared workflow</h2><ol>'+steps.map(t=>'<li>'+safeHtml(t)+'</li>').join('')+'</ol></section>'+
  carrier+(buttons?'<section class="lc-common-overview"><h2>Available laboratories and services</h2><div class="lc-common-grid">'+buttons+'</div></section>':'')+
- '<section class="lc-common-overview lc-common-market-panel"><h2>Market-specific details</h2><p>Choose a market for local guides, pickup schedules and forms.</p><div class="lc-common-actions">'+window.LAB_MARKET.markets.map(m=>'<button type="button" data-common-market="'+m.id+'">'+safeHtml(m.name)+'</button>').join('')+'</div></section>';
+ (route.id==='orders'?'':'<section class="lc-common-overview lc-common-market-panel"><h2>Market-specific details</h2><p>Choose a market for local guides, pickup schedules and forms.</p><div class="lc-common-actions">'+window.LAB_MARKET.markets.map(m=>'<button type="button" data-common-market="'+m.id+'">'+safeHtml(m.name)+'</button>').join('')+'</div></section>');
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-common-market]');if(!b)return;
