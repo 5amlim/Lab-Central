@@ -51,6 +51,27 @@ function labInfo(l){
  (m.href?'<a class="lc-lab-resource" target="_blank" rel="noopener noreferrer" href="'+m.href+'">Open receiving lab directory ↗</a>':'')+
  '</div></details>';
 }
+// Scheduling is required before moving prepared bags into a pickup bin or lockbox.
+// Standing courier routes are verified, not booked a second time.
+const pickupLead="Review the receiving laboratory, clinic, priority, specimen temperature and current Sendout Log. Confirm an existing standing pickup or request a courier if needed; record confirmation/tracking when applicable. Maintain the required specimen temperature while arranging pickup.";
+function pickupSchedulingPoints(region){
+ const shared=[
+  ["Quest Diagnostics · Routine","Confirm the clinic's standing Quest pickup and staffed handoff time. If there is no confirmed standing pickup, sign in to Quanum, select Specimen Pickup, start a new request, select specimen temperature and the correct pickup location, confirm the staffed closing time and submit.","https://physician.quanum.questdiagnostics.com/home"],
+  ["Quest Diagnostics · STAT","Request a STAT courier by calling Quest at 866-697-8378; confirm the correct clinic account, pickup address, specimen temperature, confirmation number and ETA. Keep STAT bags separate from routine pickup."],
+  ["Labcorp","Confirm the standing courier if one is established. Otherwise use Labcorp Link → Specimen Pickup → Submit Request or call the approved local dispatch contact. For STAT, request a dedicated STAT pickup through the approved local STAT process; confirm ETA and temperature.","https://link.labcorp.com/dashboard"]
+ ];
+ const pathmd=["PathMD · If applicable","Only use at clinics with active PathMD service. Verify the approved local courier, pickup time and handoff location; request pickup if not already arranged. Do not use another laboratory's shipping process."];
+ const kits=["Special test kits · If applicable","Follow the specific kit's approved carrier and pickup procedure. Request pickup if required, verify the clinic address, package count, ready time and tracking or confirmation number before handoff."];
+ if(region==="socal")return [["Verify or request pickup",pickupLead],...shared.map((p,i)=>i===0?[p[0],p[1]+" Beverly Hills and Santa Monica: verify evening pickup. Manhattan Beach may require a call; Annex: confirm courier/account readiness.",p[2]]:i===2?[p[0],p[1]+" Schedule routine pickup before 5 PM or the current clinic-specific cutoff.",p[2]]:p),
+  ["Cedars-Sinai","Call to arrange weekday pickup before noon. For additional or weekend pickups use the approved Apollo process before 4 PM. Confirm the clinic-specific cutoff, courier availability and specimen temperature before staging."],
+  [pathmd[0],pathmd[1]+" Beverly Hills Flagship: verify the established daily pickup. Santa Monica: confirm the Monday–Friday 11:00–11:30 PM pickup and approved handoff location. Manhattan Beach: request pickup as needed; do not assume an automatic route. Annex: confirm activation before use."],kits];
+ if(region==="fl"||region==="ny")return [["Verify or request pickup",pickupLead+" Use the current local courier procedure; clinic-specific pickup windows and dispatch arrangements are not confirmed here."],...shared,...(region==="fl"?[pathmd]:[]),kits];
+ return [];
+}
+function pickupSchedulingHtml(region){
+ const points=pickupSchedulingPoints(region);
+ return '<ul class="collection-handoff-list">'+points.map(([title,desc,url])=>'<li><strong>'+E(title)+'</strong> '+E(desc)+(url?' <a class="collection-handoff-inline-guide" href="'+E(url)+'" target="_blank" rel="noopener noreferrer">Open portal ↗</a>':'')+'</li>').join('')+'</ul>';
+}
 function pickupConfirmation(){
  if(market!=="norcal")return "";
  return '<div class="lc-site-note lc-norcal-pickup" data-norcal-pickup="true"><strong>Front Desk · Pickup confirmation (NorCal only)</strong>'+
@@ -115,5 +136,5 @@ document.addEventListener('labcentral:marketchange',event=>{
  open='';
  focusedLab=null;
 });
-window.LAB_SENDOUT_MARKETS={render,select,pickupConfirmation};
+window.LAB_SENDOUT_MARKETS={render,select,pickupConfirmation,pickupSchedulingPoints,pickupSchedulingHtml};
 })();
