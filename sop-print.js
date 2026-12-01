@@ -5,8 +5,33 @@ const E=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g
 function marketName(){return window.LAB_MARKET?.label?.()||'All markets';}
 function labList(useOrdersMarket=false){const market=window.LAB_MARKET?.get()||(useOrdersMarket?document.querySelector('[data-orders-market-value]')?.dataset.ordersMarketValue:null);return ['ny','fl'].includes(market)?'Quest Diagnostics or LabCorp':market==='socal'?'Quest Diagnostics, Labcorp, Cedars or PathMD':market==='norcal'?'Quest Diagnostics, Labcorp or PathMD (where active)':'Quest Diagnostics or Labcorp';}
 function section(title,subtitle){return '<div class="lc-sop-section"><h2>'+E(title)+'</h2>'+(subtitle?'<p>'+E(subtitle)+'</p>':'')+'</div>';}
+// Explicit labels remain readable without color. Unknown roles and phase names stay neutral.
+function roleTone(role){
+ const t=String(role||'').toLowerCase();
+ const front=/front desk|\bfdc\b/.test(t),lab=/lab personnel|lab\/rad|lab tech|\btech\b|laboratory personnel/.test(t),rn=/\brn\b|nurs|collector/.test(t),provider=/provider|physician|\bmd\b/.test(t),triage=/triage/.test(t);
+ const count=[front,lab||rn,provider||triage].filter(Boolean).length;
+ if(count>1)return 'shared';
+ if(triage)return 'triage';
+ if(provider)return 'provider';
+ if(front)return 'front-desk';
+ if(lab)return 'lab';
+ if(rn)return 'rn';
+ return 'neutral';
+}
+function ownerBadge(role,prefix=''){
+ return '<span class="lc-sop-owner" data-sop-role="'+roleTone(role)+'">'+E(prefix+role)+'</span>';
+}
+function ownerBadges(role){
+ return String(role||'').split(/\s*·\s*/).filter(Boolean).map(r=>ownerBadge(r)).join(' ');
+}
+function decorateOwners(root){
+ if(!root)return;
+ root.querySelectorAll('.lc-sop-owner,.workflow-owner-tag,.workflow-role-pill,.collection-handoff-copy > small,.ops-role,.nc-pickup-owner,.pcr-role-label').forEach(el=>{
+  if(!el.hasAttribute('data-sop-role'))el.setAttribute('data-sop-role',roleTone(el.textContent));
+ });
+}
 function step(title,body,role,num){
- return '<article class="lc-sop-step"><div class="lc-sop-step-top"><span class="lc-sop-index">'+String(num||'').padStart(2,'0')+'</span><h3>'+E(title)+'</h3>'+(role?'<span class="lc-sop-owner">'+E(role)+'</span>':'')+'</div><div class="lc-sop-step-body">'+body+'</div></article>';
+ return '<article class="lc-sop-step"><div class="lc-sop-step-top"><span class="lc-sop-index">'+String(num||'').padStart(2,'0')+'</span><h3>'+E(title)+'</h3>'+(role?'<div class="lc-sop-owner-group">'+ownerBadges(role)+'</div>':'')+'</div><div class="lc-sop-step-body">'+body+'</div></article>';
 }
 function bullet(...items){return '<ul class="lc-sop-bullets">'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>';}
 function note(title,text,urgent){return '<aside class="lc-sop-note'+(urgent?' lc-sop-urgent':'')+'"><strong>'+E(title)+'</strong><p>'+text+'</p></aside>';}
@@ -24,8 +49,27 @@ function pickupPoints(market){
 }
 function pickupBody(market){
  const points=pickupPoints(market);
+ const labs=window.LAB_PICKUP_LABS?.(market)||[];
  if(!points.length)return '<p>Select a market for the approved pickup procedure.</p>';
- return '<p>Confirm pickup before staging specimens. Follow only the applicable receiving lab and pickup type.</p>'+bullet(...points.map(([label,description,url])=>'<b>'+E(label)+'</b><br>'+E(description)+(url?'<br><small>Portal: '+E(url)+'</small>':'')));
+ if(!labs.length)return '<p>Confirm pickup before staging specimens. Follow only the applicable receiving lab and pickup type.</p>'+bullet(...points.map(([label,description])=>'<b>'+E(label)+'</b><br>'+E(description)));
+ const modeCard=(lab,m)=>{
+  const role=window.LAB_SENDOUT_MARKETS.pickupOwner(market,lab.id);
+  return '<div class="lc-sop-pickup-mode"><div class="lc-sop-pickup-head"><h4>'+E(lab.name+(m.label?' · '+m.label:''))+'</h4>'+ownerBadge(role,'Owner: ')+'</div>'+
+   (m.phone?'<p class="lc-sop-pickup-contact"><b>Phone:</b> '+E(m.phone)+'</p>':'')+
+   (m.address?'<p class="lc-sop-pickup-contact"><b>Go to:</b> '+E(m.address)+'</p>':'')+
+   (m.ready?.length?'<div class="lc-sop-pickup-part"><strong>Have ready:</strong>'+bullet(...m.ready.map(E))+'</div>':'')+
+   '<ol class="lc-sop-pickup-sequence">'+m.steps.map(t=>'<li>'+E(t)+'</li>').join('')+'</ol>'+
+   (m.script?'<div class="lc-sop-pickup-part lc-sop-call-script"><strong>Call script:</strong><p>'+E(m.script)+'</p></div>':'')+
+   (m.after?'<div class="lc-sop-pickup-part"><strong>After scheduling</strong><p>'+E(m.after)+'</p></div>':'')+
+   (m.timing?'<div class="lc-sop-pickup-part"><strong>Shipping deadline</strong><p>'+E(m.timing)+'</p></div>':'')+
+   (m.url?'<p class="lc-sop-pickup-url"><b>Portal:</b> '+E(m.url)+'</p>':'')+'</div>';
+ };
+ return '<div class="lc-sop-pickup-content"><p class="lc-sop-pickup-lead"><b>'+E(points[0][0])+':</b> '+E(points[0][1])+'</p><p>Confirm pickup before staging specimens. Follow only the applicable receiving lab and pickup type.</p>'+
+ labs.map(lab=>{
+  const rows=market==='socal'?window.LAB_SENDOUT_MARKETS.socalPickupSchedule(lab.id):[];
+  return '<section class="lc-sop-pickup-lab">'+Object.values(lab.modes).map(m=>modeCard(lab,m)).join('')+
+  (rows.length?'<div class="lc-sop-pickup-schedules"><strong>Pickup by clinic</strong><dl>'+rows.map(r=>'<div><dt>'+E(r[1])+'</dt><dd>'+E(r[2])+'</dd></div>').join('')+'</dl></div>':'')+'</section>';
+ }).join('')+'</div>';
 }
 function pickupRole(market){return market==='norcal'?'Front Desk Coordinator':'Lab Personnel / RN · Front Desk (Galleri / Wyndly)';}
 function norcalConfirmation(){
@@ -355,8 +399,8 @@ function checklist(route){
  const clinitek=data.marketId==='socal'?'SoCal: UA and hCG external QC is monthly and event-triggered, not routine daily QC.':'UA and hCG external QC is required daily in this market; file its printouts in the daily binder.';
  h+=note('QC schedule',E(monthly?'Follow actual due dates and stated frequencies. PATHFAST calibration and QC is every 28 days; weekly and monthly maintenance are separate. '+clinitek:clinitek+' Readiness checks do not replace required external QC.'));
  function row(t){
-  const meta=[t.frequency,t.role,...(t.badges||[])].filter(Boolean).map(E).join(' · ');
-  return '<b>'+E(t.title)+'</b>'+(meta?' <small>('+meta+')</small>':'')+'<br>'+E(t.desc)+(t.note?'<br><b>Note:</b> '+E(t.note):'');
+  const meta=[t.frequency,...(t.badges||[])].filter(Boolean).map(E).join(' · ');
+  return '<b>'+E(t.title)+'</b>'+(t.role?' '+ownerBadges(t.role):'')+(meta?' <small>('+meta+')</small>':'')+'<br>'+E(t.desc)+(t.note?'<br><b>Note:</b> '+E(t.note):'');
  }
  for(const group of data.groups){
   h+=section(group.title,group.items.length+' checks');
@@ -390,5 +434,5 @@ function build(route,root){
  if(route.id==='sendout'&&route.tab==='clinics')return market(root);
  return null;
 }
-window.LAB_SOP_PRINT={supports:supports,build:build};
+window.LAB_SOP_PRINT={supports:supports,build:build,pickupBody,decorateOwners};
 })();

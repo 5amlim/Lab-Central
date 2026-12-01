@@ -287,8 +287,8 @@ html[data-lc-print=compact] .lc-compact-note strong{font-weight:840}
 <link rel="stylesheet" href="lab-container-reference.css?v=20261104" media="all">
 <link rel="stylesheet" href="supply-vendor-reference.css?v=20261104" media="all">
 <script src="envi-ordering-guide.js?v=20261104"></script>
-<link rel="stylesheet" href="sop-print.css?v=20261104" media="all">
-<script src="sop-print.js?v=20261130-sop-sync"></script>
+<link rel="stylesheet" href="sop-print.css?v=20261130-role-layout" media="all">
+<script src="sop-print.js?v=20261130-role-layout"></script>
 <script src="ny-scheduled-workflow.js?v=20261130-regional-pickup-order"></script>
 <style id="lab-central-athena-icon-theme">
 /* Athena monogram uses the same tile and glyph dimensions as other sidebar icons. */
@@ -2775,6 +2775,7 @@ const norcalPickupLabs=[
 ];
 const regionalPickupSelections=Object.fromEntries(['socal','norcal','fl','ny'].map(region=>[region,{lab:'quest',modes:{quest:'routine',cpmc:'routine',labcorp:'routine',cedars:'weekday'}}]));
 function pickupLabsFor(region){return region==='norcal'?norcalPickupLabs:window.LAB_SENDOUT_MARKETS?.pickupSchedulingLabs(region)||[];}
+window.LAB_PICKUP_LABS=pickupLabsFor;
 function pickupPointsFor(region){return region==='norcal'?norcalPickupSchedulingPoints():window.LAB_SENDOUT_MARKETS?.pickupSchedulingPoints(region)||[];}
 const norcalPickupLead='Lab personnel notify Front Desk when specimens are processed, packed and logged. Review the NoCal Sendout Log for the receiving lab, urgency and temperature. Use the approved clinic account, confirm pickup arrangements and notify lab personnel before staging. Keep specimens at the required temperature until handoff; escalate any unconfirmed or missed pickup.';
 function norcalPickupSchedulingPoints(){
@@ -2804,7 +2805,7 @@ function regionalPickupPanel(region){
  (m.address?'<div class="nc-pickup-key"><small>GO TO</small><b>'+safeHtml(m.address)+'</b></div>':'')+
  (m.url?'<a class="nc-pickup-portal" href="'+safeHtml(m.url)+'" target="_blank" rel="noopener noreferrer">Open '+safeHtml(l.name)+' portal ↗</a>':'')+
  readyHtml+scriptHtml+'<ol class="nc-pickup-steps">'+m.steps.map((t,i)=>'<li><span aria-hidden="true">'+(i+1)+'</span><div>'+safeHtml(t)+(m.cues?.[i]?cue(i):'')+'</div></li>').join('')+'</ol>'+afterHtml+timingHtml+scheduleHtml+'</section></div>'+
- '<div class="nc-pickup-print-all"><ul class="collection-handoff-list">' +pickupPointsFor(region).map(p=>'<li><strong>'+safeHtml(p[0])+'</strong> '+safeHtml(p[1])+'</li>').join('')+'</ul></div>';
+ '<div class="nc-pickup-print-all">'+(window.LAB_SOP_PRINT?.pickupBody(region)||'')+'</div>';
 }
 function norcalPlaceBags(points){
  return '<div class="nc-place-flow"><div class="nc-place-cold"><span aria-hidden="true">'+svg('thermometer-sun')+'</span><div><b>'+safeHtml(points[0][0])+'</b><p>'+safeHtml(points[0][1])+'</p></div></div><p class="nc-place-then">THEN PLACE SEALED BAGS AT THE APPROVED PICKUP LOCATION</p><div class="nc-place-tiles"><div><span aria-hidden="true">'+svg('archive')+'</span><div><b>'+safeHtml(points[1][0])+'</b><p>'+safeHtml(points[1][1])+'</p></div></div><div><span aria-hidden="true">'+svg('package')+'</span><div><b>'+safeHtml(points[2][0])+'</b><p>Place sealed bags in the appropriate receiving-lab collection bin.</p><dl><dt>Refrigerated bags</dt><dd>Refrigerator</dd><dt>Frozen bags</dt><dd>Freezer</dd></dl><p>As needed; maintain the required temperature.</p></div></div></div></div>';
@@ -4362,12 +4363,14 @@ function ensureCompactPrint(){
  node.className='lc-print-compact-document';
  node.setAttribute('aria-label','Compact procedure steps for printing');
  node.innerHTML=html.startsWith('<div class="lc-sop-document')?html:'<div class="lc-sop-document lc-sop-instrument">'+html+'</div>';
+ window.LAB_SOP_PRINT?.decorateOwners(node);
  document.body.appendChild(node);
  document.documentElement.setAttribute('data-lc-print','compact');
  return true;
 }
 function prepareGuidePrint(){
  if(labPrintMode==='compact'||specialFullPrintRestore)return;
+ window.LAB_SOP_PRINT?.decorateOwners(el('mainContent'));
  const route=sectionFromHash();
  const sec=all.find(x=>x.id===route.id);
  if(sec?.id==='pathfast'&&route.tab==='cal-qc'&&window.LAB_PATHFAST_UI?.hasSelectedPanel?.()){

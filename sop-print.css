@@ -191,3 +191,52 @@
 @media(max-width:520px){
  .lc-sop-document .lc-sop-volume-grid{grid-template-columns:1fr}
 }
+
+/* Accessible ownership: light tints, dark text, and explicit labels. */
+[data-sop-role="front-desk"]{--sop-role-ink:#5b4678;--sop-role-bg:#f3eef8;--sop-role-line:#d9cce8}
+[data-sop-role="lab"]{--sop-role-ink:#245e57;--sop-role-bg:#eaf5f2;--sop-role-line:#bedbd3}
+[data-sop-role="rn"]{--sop-role-ink:#355c84;--sop-role-bg:#edf3fa;--sop-role-line:#c9d8e9}
+[data-sop-role="provider"]{--sop-role-ink:#77572d;--sop-role-bg:#faf4e9;--sop-role-line:#e4d6ba}
+[data-sop-role="triage"]{--sop-role-ink:#824d5e;--sop-role-bg:#faeff3;--sop-role-line:#e7cbd5}
+[data-sop-role="shared"],[data-sop-role="neutral"]{--sop-role-ink:#485d69;--sop-role-bg:#f3f6f8;--sop-role-line:#d6e0e6}
+.lc-sop-owner-group{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;max-width:48%;flex:0 1 auto}
+.lc-sop-owner{display:inline-block;vertical-align:baseline;color:var(--sop-role-ink,#485d69);background:var(--sop-role-bg,#f3f6f8);border:1px solid var(--sop-role-line,#d6e0e6);border-radius:4px;padding:3px 6px;font-size:8.5px;line-height:1.35;font-weight:700;white-space:normal;text-align:left}
+.lc-sop-document .lc-sop-step-top{align-items:flex-start;gap:10px;margin-bottom:7px}
+.lc-sop-document .lc-sop-step h3{padding-top:4px}
+.lc-sop-document .lc-sop-step-body{line-height:1.58}
+.lc-sop-document .lc-sop-step-body p{margin:4px 0 7px}
+.lc-sop-document .lc-sop-bullets li{margin:4px 0;line-height:1.55;orphans:2;widows:2}
+.lc-sop-document .lc-sop-section{margin:19px 0 8px;padding-bottom:5px;border-color:#c7d3da;break-after:avoid-page}
+.lc-sop-document .lc-sop-note{margin:10px 0;padding:8px 10px}
+.lc-sop-document .lc-sop-step,.lc-sop-document .lc-compact-step{border-bottom:1px solid #e1e8ec;padding:10px 2px 11px}
+.lc-sop-document .lc-sop-step:last-of-type,.lc-sop-document .lc-compact-step:last-of-type{border-bottom:0}
+.lc-sop-pickup-content{font-size:10.3px;line-height:1.55;color:#364c5a}
+.lc-sop-pickup-lead{padding:7px 9px;background:#f4f7f8;border-left:2px solid #a3b8c4}
+.lc-sop-pickup-lab{padding:5px 0 9px;border-bottom:1px solid #d6e0e6;break-inside:auto}
+.lc-sop-pickup-mode{padding:9px 0 5px;break-inside:auto}
+.lc-sop-pickup-mode+.lc-sop-pickup-mode{border-top:1px dashed #e0e7eb}
+.lc-sop-pickup-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:5px;margin-bottom:5px;break-after:avoid-page}
+.lc-sop-pickup-head h4{font-size:11.5px;color:#263e4e;line-height:1.35;margin:0;font-weight:750}
+.lc-sop-pickup-contact{margin:3px 0;font-size:10px}
+.lc-sop-pickup-sequence{padding-left:17px;margin:5px 0 7px}
+.lc-sop-pickup-sequence li{margin:3px 0;break-inside:avoid-page}
+.lc-sop-pickup-part{margin:6px 0;break-inside:avoid-page}
+.lc-sop-pickup-part>strong{display:block;margin:0 0 3px;font-size:10px}
+.lc-sop-pickup-part p{margin:2px 0}
+.lc-sop-call-script{background:#f5f8fa;border-left:2px solid #b4c5d0;padding:7px 9px}
+.lc-sop-pickup-url{font-size:9px;overflow-wrap:anywhere;color:#526b7c}
+.lc-sop-pickup-schedules{padding:7px 0 0;break-inside:auto}
+.lc-sop-pickup-schedules>strong{display:block;margin:0 0 3px;break-after:avoid-page}
+.lc-sop-pickup-schedules dl{margin:0}
+.lc-sop-pickup-schedules dl>div{display:grid;grid-template-columns:minmax(95px,28%) 1fr;gap:6px;padding:4px 0;border-bottom:1px solid #edf0f2;break-inside:avoid-page}
+.lc-sop-pickup-schedules dt{font-weight:700}
+.lc-sop-pickup-schedules dd{margin:0}
+@media print{
+ html[data-lc-print=compact] .lc-sop-document .lc-sop-step,html[data-lc-print=compact] .lc-sop-document .lc-compact-step{padding:9px 2px 10px}
+ .lc-sop-owner,[data-sop-role]{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ :is(.workflow-owner-tag,.workflow-role-pill,.collection-handoff-copy>small,.ops-role,.nc-pickup-owner,.pcr-role-label)[data-sop-role]{display:inline-block;color:var(--sop-role-ink)!important;background:var(--sop-role-bg)!important;border:1px solid var(--sop-role-line)!important;padding:3px 6px;border-radius:4px;line-height:1.35}
+ .lc-sop-pickup-content{break-inside:auto}
+ .lc-sop-pickup-mode{break-inside:auto}
+ .lc-sop-pickup-head{break-after:avoid-page}
+ .lc-sop-pickup-content p{orphans:2;widows:2}
+}
