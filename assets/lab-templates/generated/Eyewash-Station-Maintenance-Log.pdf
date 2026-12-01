@@ -104,3 +104,50 @@ trailer
 startxref
 29741
 %%EOF
+
+5 0 obj
+<<
+/Contents [ 10 0 R 12 0 R ] /MediaBox [ 0 0 612 792 ] /Parent 9 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ] /XObject <<
+/FormXob.a1b65a36a601eb78ea6e573975d7016c 3 0 R
+>>
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+6 0 obj
+<<
+/Contents [ 11 0 R 12 0 R ] /MediaBox [ 0 0 612 792 ] /Parent 9 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ] /XObject <<
+/FormXob.a1b65a36a601eb78ea6e573975d7016c 3 0 R
+>>
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+12 0 obj
+<< /Length 128 >>
+stream
+q
+.43 .46 .48 rg
+BT /F1 7 Tf 8.4 TL ET
+BT 1 0 0 1 134.5714 625.5 Tm (Daily) Tj ET
+BT 1 0 0 1 248.3077 625.5 Tm (Weekly) Tj ET
+Q
+endstream
+endobj
+xref
+5 2
+0000030196 00000 n 
+0000030464 00000 n 
+12 1
+0000030732 00000 n 
+trailer
+<< /Size 13 /Root 7 0 R /Info 8 0 R /ID [<f9310775bb2529848b0a4f848b326098><f9310775bb2529848b0a4f848b326098>] /Prev 29741 >>
+startxref
+30911
+%%EOF
