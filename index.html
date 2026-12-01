@@ -594,7 +594,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="biofire-step-refinement.js?v=20261104"></script>
 <script src="biofire-polished-steps.js?v=20261104"></script>
 <script src="biofire-reference-polish.js?v=20261125-biofire-qc-screen-priority"></script>
-<script src="sendout-market-guide.js?v=20261130-all-market-carriers"></script>
+<script src="sendout-market-guide.js?v=20261130-pickup-screens"></script>
 <script src="assay-catalog.js?v=20261125-gip-sage"></script>
 <script src="instrument-troubleshooting.js?v=20261118-market-hiv"></script>
 <script src="triage-meterpro-visual.js?v=20261119-screen-review"></script>
@@ -2654,8 +2654,8 @@ function externalFlow(){
 // NorCal pickup workflow: shared source for interactive portal and all compact print variants.
 const norcalPickupLabs=[
  {id:'quest',name:'Quest Diagnostics',sub:'Routine and STAT pickups',method:'Online or phone',modes:{
-  routine:{label:'Routine',method:'Online request',url:'https://physician.quanum.questdiagnostics.com/home',steps:[
-   'Sign in to Quanum using the approved clinic account.',
+  routine:{label:'Routine',method:'Online or phone',phone:'866-697-8378',url:'https://physician.quanum.questdiagnostics.com/home',steps:[
+   'Call 866-697-8378 for routine pickup, or sign in to Quanum using the approved clinic account.',
    'Click Specimen Pickup on the left, then START A NEW REQUEST.',
    'Select Ambient, Refrigerate or Frozen.',
    'Under Pickup Location, select In Office. Set Office Closure Time to 8:00 PM if appropriate; confirm actual staffed closing time.',
@@ -2674,8 +2674,8 @@ const norcalPickupLabs=[
    'Place specimens in the appropriate specimen bag and include the requisition and insurance information. Include a copy of the insurance card if needed.',
    'Walk to the ER at 1260 Franklin St. Ask security for directions to the clinical lab.',
    'Place specimen bags in the designated drop-off bin.']}}},
- {id:'labcorp',name:'Labcorp',sub:'Online pickup request',method:'Online request',modes:{
-  main:{method:'Online request',url:'https://link.labcorp.com/dashboard',steps:['Sign in to Labcorp Link using the approved clinic account.','Click Specimen Pickup.','Verify the pickup location and details, then click Submit Request.']}}},
+ {id:'labcorp',name:'Labcorp',sub:'Routine pickups',method:'Online or phone',modes:{
+  main:{method:'Online or phone',phone:'800-859-7001',url:'https://link.labcorp.com/dashboard',steps:['Call 800-859-7001 or sign in to Labcorp Link using the approved clinic account.','Click Specimen Pickup.','Verify the pickup location and details, then click Submit Request.']}}},
  {id:'pathmd',name:'PathMD',sub:'Local courier · if applicable',method:'Site-specific courier',modes:{
   main:{method:'Confirm service activation',steps:['Confirm PathMD service is active at the clinic and use its approved collection and packaging instructions.','Confirm the local courier contact, pickup time and designated handoff location.','Request pickup if required by the local procedure. Do not assume another laboratory’s UPS process applies.']}}},
  ...window.LAB_SENDOUT_MARKETS.kitPickupLabs('norcal')
@@ -2694,7 +2694,8 @@ function regionalPickupPanel(region){
  const l=labs.find(x=>x.id===selection.lab)||labs[0];
  const keys=Object.keys(l.modes),mid=keys.includes(selection.modes[l.id])?selection.modes[l.id]:keys[0],m=l.modes[mid];
  const lead=region==='norcal'?norcalPickupLead:window.LAB_SENDOUT_MARKETS.pickupSchedulingLead(region);
- const cue=(lines)=>'<div class="nc-pickup-cue"><small>PORTAL SCREEN CUE · ILLUSTRATION</small><b>'+safeHtml(lines[0])+'</b>'+lines.slice(1).map((t,i,a)=>'<span'+(i===a.length-1?' class="nc-cue-target"':'')+'>'+safeHtml(t)+'</span>').join('')+'</div>';
+ const screenshots={galleri:{1:['fedex-todays-pickups.webp','FedEx Today’s pickups and Schedule a pickup'],2:['fedex-pickup-address.png','FedEx pickup address form (prefilled details removed)'],7:['fedex-schedule-pickup.webp','FedEx Schedule pickup button']},wyndly:{1:['usps-quick-tools.webp','USPS Quick Tools: Schedule a Pickup'],6:['usps-package-weight.webp','USPS estimated total weight field']}};
+ const cue=(i)=>{const shot=screenshots[l.id]?.[i];if(!shot)return '';const src='assets/pickup-screens/'+shot[0];return '<div class="nc-pickup-cue"><small>ACTUAL PORTAL SCREEN · MAY 2026</small><a href="'+src+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="'+src+'" alt="'+safeHtml(shot[1])+'" style="display:block;max-width:100%;height:auto"></a></div>';};
  return '<p class="nc-pickup-lead">Choose the receiving lab, then follow its steps. '+safeHtml(lead)+'</p>'+
  '<div class="nc-pickup-layout"><div class="nc-pickup-labs" role="radiogroup" aria-label="Receiving lab"><span class="nc-pickup-cap">RECEIVING LAB</span>'+labs.map(x=>'<button type="button" role="radio" aria-checked="'+(x.id===l.id)+'" tabindex="'+(x.id===l.id?0:-1)+'" class="nc-pickup-lab'+(x.id===l.id?' is-selected':'')+'" data-nc-pickup-lab="'+x.id+'"><span class="nc-pickup-dot" aria-hidden="true"></span><span><b>'+safeHtml(x.name)+'</b><small>'+safeHtml(x.sub)+'</small><em>'+safeHtml(x.method)+'</em></span></button>').join('')+'</div>'+
  '<section class="nc-pickup-panel" aria-live="polite" aria-label="Pickup instructions"><header class="nc-pickup-head"><div><h4>'+safeHtml(l.name+(m.label?' · '+m.label:''))+'</h4><span class="nc-pickup-method">'+safeHtml(m.method)+'</span></div>'+
@@ -2702,7 +2703,7 @@ function regionalPickupPanel(region){
  (m.phone?'<div class="nc-pickup-key"><small>PHONE</small><a href="tel:'+m.phone+'">'+m.phone+'</a> <button type="button" data-nc-pickup-copy="'+m.phone+'">Copy</button><span role="status" class="nc-pickup-status"></span></div>':'')+
  (m.address?'<div class="nc-pickup-key"><small>GO TO</small><b>'+safeHtml(m.address)+'</b></div>':'')+
  (m.url?'<a class="nc-pickup-portal" href="'+safeHtml(m.url)+'" target="_blank" rel="noopener noreferrer">Open '+safeHtml(l.name)+' portal ↗</a>':'')+
- '<ol class="nc-pickup-steps">'+m.steps.map((t,i)=>'<li><span aria-hidden="true">'+(i+1)+'</span><div>'+safeHtml(t)+(m.cues?.[i]?cue(m.cues[i]):'')+'</div></li>').join('')+'</ol></section></div>'+
+ '<ol class="nc-pickup-steps">'+m.steps.map((t,i)=>'<li><span aria-hidden="true">'+(i+1)+'</span><div>'+safeHtml(t)+(m.cues?.[i]?cue(i):'')+'</div></li>').join('')+'</ol></section></div>'+
  '<div class="nc-pickup-print-all"><ul class="collection-handoff-list">' +pickupPointsFor(region).map(p=>'<li><strong>'+safeHtml(p[0])+'</strong> '+safeHtml(p[1])+'</li>').join('')+'</ul></div>';
 }
 function norcalPlaceBags(points){

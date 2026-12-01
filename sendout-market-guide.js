@@ -44,7 +44,7 @@ function labInfo(l){
   extra="<div class=\"lc-site-note\"><strong>PathMD local courier</strong><p>"+E(timing)+"</p></div>";
  }
  if(regional&&l==="labcorp")extra='<div class="lc-site-note"><strong>Labcorp timing</strong><p>Verify pickup before 5 PM or the current site-specific scheduled time.</p></div>';
- if(regional&&l==="quest")extra='<div class="lc-site-note"><strong>Quest handoff</strong><p>'+(site==="bh"?"Use Beverly Hills evening pickup and check the lockbox if applicable.":site==="sm"?"Confirm the Santa Monica evening pickup and designated handoff location (lockbox if applicable).":site==="mb"?"Manhattan Beach may require calling for pickup; verify the approved handoff location (lockbox if applicable) and cold bags.":"Annex pickups are not established. Confirm account readiness and courier before use.")+'</p></div>';
+ if(regional&&l==="quest")extra='<div class="lc-site-note"><strong>Quest handoff</strong><p>'+(site==="bh"?"Use Beverly Hills evening pickup and check the lockbox if applicable.":site==="sm"?"Confirm the Santa Monica evening pickup and designated handoff location (lockbox if applicable).":site==="mb"?"Manhattan Beach may require calling for pickup; verify the approved handoff location (lockbox if applicable) and cold bags.":"La Cienega: call for pickup.")+'</p></div>';
  if(!regional&&l!=="pathmd")extra='<div class="lc-site-note"><strong>Site verification required</strong><p>This market’s courier windows and activated receiving labs are not confirmed here. Use the current local SOP and vendor directory; do not assume SoCal pickup times apply.</p></div>';
  return '<details class="lc-lab-detail" '+(l===(focusedLab||markets[market].labs[0])?'open':'')+'><summary><span class="lc-lab-sign">'+E(m.eyebrow)+'</span><span class="lc-lab-heading"><strong>'+E(m.title)+'</strong><small>'+E(m.desc)+'</small></span><span class="lc-lab-chevron">'+chevron+'</span></summary><div class="lc-lab-content">'+
  '<ol>'+m.steps.map(v=>'<li>'+E(v)+'</li>').join("")+'</ol>'+extra+
@@ -86,10 +86,10 @@ function pickupSchedulingLabs(region){
  const socal=region==="socal";
  const labs=[
  {id:"quest",name:"Quest Diagnostics",sub:"Routine and STAT pickups",method:"Online or phone",modes:{
-  routine:{label:"Routine",method:"Verify standing pickup or request online",url:"https://physician.quanum.questdiagnostics.com/home",steps:[
+  routine:{label:"Routine",method:"Online or phone",phone:"866-697-8378",url:"https://physician.quanum.questdiagnostics.com/home",steps:[
    "Confirm the clinic's standing Quest pickup and staffed handoff time. Do not submit a duplicate request.",
    ...(socal?["Beverly Hills Flagship: daily 5–7 PM. Santa Monica: standing pickup Monday–Friday at 8 PM and Saturday–Sunday at 8:30 PM; use the lockbox after closing, leave a note on the clinic door and use appropriate temperature sleeves. Manhattan Beach and La Cienega: call for pickup."]:[]),
-   ...(socal?["If no standing pickup is confirmed, call Quest at 866-697-8378 for standard pickup or sign in to Quanum using the approved clinic account."]:["If no standing pickup is confirmed, sign in to Quanum using the approved clinic account."]),
+   ...(socal?["If no standing pickup is confirmed, call Quest at 866-697-8378 for standard pickup or sign in to Quanum using the approved clinic account."]:["If no standing pickup is confirmed, call 866-697-8378 or sign in to Quanum using the approved clinic account."]),
    "Select Specimen Pickup, then start a new request.",
    "Select the specimen temperature and correct pickup location.",
    "Confirm the staffed closing time, submit and record confirmation."]},
@@ -97,15 +97,15 @@ function pickupSchedulingLabs(region){
    "Call Quest at 866-697-8378 to request a STAT courier.",
    "Provide the correct clinic account, pickup address, phone number and specimen temperature.",
    "Confirm the pickup number and ETA. Keep STAT bags separate from routine pickup."]}}},
- {id:"labcorp",name:"Labcorp",sub:"Routine and STAT pickups",method:"Online or local dispatch",modes:{
-  routine:{label:"Routine",method:"Verify standing pickup or request online",url:"https://link.labcorp.com/dashboard",steps:[
+ {id:"labcorp",name:"Labcorp",sub:"Routine and STAT pickups",method:"Online or phone",modes:{
+  routine:{label:"Routine",method:"Online or phone",phone:"800-859-7001",url:"https://link.labcorp.com/dashboard",steps:[
    "Confirm the standing courier if one is established; do not request duplicate pickup.",
    ...(socal?["All SoCal clinics: call 800-859-7001 or schedule online before 5 PM. Specify in-office or lockbox handoff as applicable; Beverly Hills Flagship uses in-office pickup. For Santa Monica weekend pickup, request a call for building access."]:[]),
-   "If pickup is not confirmed, sign in to Labcorp Link with the approved clinic account.",
+   "If pickup is not confirmed, call 800-859-7001 or sign in to Labcorp Link with the approved clinic account.",
    "Select Specimen Pickup, verify the clinic and request details, then click Submit Request. Alternatively, use the approved local dispatch contact.",
    "Confirm the pickup arrangement and notify lab personnel."]},
-  stat:{label:"STAT",method:"Approved local STAT dispatch",steps:[
-   "Request a dedicated STAT courier through the approved clinic-specific Labcorp STAT process.",
+  stat:{label:"STAT",method:"Phone call",phone:"800-859-7001",steps:[
+   "Call 800-859-7001 to request a dedicated STAT courier; confirm local STAT availability.",
    "Provide the clinic account, pickup address, specimen temperature and contact details.",
    "Confirm ETA and pickup confirmation; do not rely on routine pickup."]}}}
  ];
