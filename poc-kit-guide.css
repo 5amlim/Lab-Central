@@ -151,3 +151,65 @@
 @media print {
  .poc-pamphlet {display:none!important}
 }
+
+/* Rapid test overview and shared shortcuts. Screen-only so SOP printing stays unchanged. */
+@media screen {
+ .poc-kit-page {--poc-card-shadow:0 2px 8px rgba(30,62,78,.035)}
+ .poc-kit-page .poc-page-header {align-items:center;gap:16px;margin:16px 0 20px}
+ .poc-kit-page .poc-page-header h1 {margin-bottom:6px}
+ .poc-page-intro {margin:0;color:var(--poc-muted);font-size:14px;line-height:1.6}
+ .poc-utility-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px;margin-bottom:30px}
+ .poc-utility,.poc-related-grid>a {display:grid;grid-template-columns:36px minmax(0,1fr) 18px;gap:12px;align-items:center;min-width:0;padding:12px 14px;border:1px solid var(--poc-line);border-radius:12px;background:#fff;color:var(--poc-teal);box-shadow:var(--poc-card-shadow);transition:background-color 160ms ease,border-color 160ms ease,box-shadow 160ms ease}
+ .poc-utility-icon {display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:#e9f3f3;color:var(--poc-teal)}
+ .poc-utility-icon svg {width:19px;height:19px}
+ .poc-utility strong,.poc-related-grid strong {display:block;font-size:14px;line-height:1.35;color:var(--poc-ink)}
+ .poc-utility small,.poc-related-grid small {display:block;margin-top:4px;font-size:12px;line-height:1.45;color:var(--poc-muted)}
+ .poc-utility>svg,.poc-related-grid>a>svg {color:#7b939c}
+ .poc-utility:hover,.poc-related-grid>a:hover {background:#f5faf9;border-color:#91b7b7;box-shadow:0 3px 9px rgba(30,62,78,.06)}
+ .poc-utility[aria-current="page"] {background:#eaf5f4;border-color:#34858a;box-shadow:inset 0 0 0 1px #34858a}
+ .poc-section-heading {display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+ .poc-section-heading h2 {margin:0;color:var(--poc-ink);font-size:18px;letter-spacing:-.025em}
+ .poc-section-heading>span {color:var(--poc-muted);font-size:12px}
+ .poc-kit-page .poc-kit-selector {grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:24px}
+ .poc-kit-page .poc-kit-selector button {display:grid;grid-template-columns:42px minmax(0,1fr) 18px;align-items:center;gap:12px;min-height:94px;padding:15px 16px;border-radius:13px;box-shadow:var(--poc-card-shadow);transition:background-color 160ms ease,border-color 160ms ease,box-shadow 160ms ease}
+ .poc-kit-page .poc-kit-symbol {width:42px;height:42px;border-radius:11px}
+ .poc-kit-symbol svg {width:21px;height:21px}
+ .poc-kit-choice-copy {min-width:0;overflow-wrap:anywhere}
+ .poc-kit-choice-copy strong {display:block;font-size:15px;line-height:1.35;letter-spacing:-.01em}
+ .poc-kit-page .poc-kit-choice-copy small {margin-top:5px;font-size:12.5px;line-height:1.45;font-weight:400}
+ .poc-kit-chevron {display:grid;place-items:center;color:#8198a1;transition:transform 160ms ease,color 160ms ease}
+ .poc-kit-page .poc-kit-selector button:hover {border-color:#91b7b7;background:#f8fcfb;box-shadow:0 4px 12px rgba(30,62,78,.065)}
+ .poc-kit-page .poc-kit-selector button:hover .poc-kit-chevron {transform:translateX(2px);color:var(--poc-teal)}
+ .poc-kit-page .poc-kit-selector button[aria-current="page"] {border-color:#34858a;background:#eaf5f4;box-shadow:inset 0 0 0 1px #34858a}
+ .poc-kit-page .poc-kit-selector button[aria-current="page"] .poc-kit-symbol {background:#d1e9e6}
+ .poc-kit-page .poc-kit-selector button[aria-current="page"] .poc-kit-chevron {color:var(--poc-teal)}
+ .poc-kit-page .poc-kit-prompt {display:flex;align-items:center;gap:16px;min-width:0;padding:22px 24px;border:1px dashed #cbdde2;border-radius:14px;background:#fff}
+ .poc-prompt-icon {display:grid;place-items:center;flex:0 0 46px;height:46px;border-radius:12px;background:#edf5f5;color:var(--poc-teal)}
+ .poc-prompt-icon svg {width:23px;height:23px}
+ .poc-kit-prompt h2 {font-size:17px;letter-spacing:-.02em;margin:0 0 5px}
+ .poc-kit-prompt p {font-size:14px;color:var(--poc-muted);line-height:1.55;margin:0;max-width:75ch}
+ .poc-related {margin-top:30px}
+ .poc-related-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .poc-related-grid>a {grid-template-columns:minmax(0,1fr) 18px}
+ .poc-kit-page .poc-kit-detail {gap:18px}
+ .poc-kit-page .poc-guide-card:not(.poc-pamphlet) {padding:18px}
+ .poc-kit-page .poc-guide-card :is(h2,h3) {margin-bottom:12px}
+ .poc-kit-page .poc-kit-facts {padding:10px 16px}
+ .poc-kit-page .poc-guide-steps {gap:14px}
+ @media(max-width:1100px) {.poc-kit-page .poc-kit-selector {grid-template-columns:repeat(2,minmax(0,1fr))}}
+ @media(max-width:620px) {
+  .poc-utility-grid,.poc-related-grid {grid-template-columns:minmax(0,1fr);gap:10px}
+  .poc-utility-grid {margin-bottom:24px}
+  .poc-kit-page .poc-kit-selector {gap:10px}
+  .poc-kit-page .poc-kit-selector button {grid-template-columns:34px minmax(0,1fr);gap:9px;min-height:92px;padding:11px}
+  .poc-kit-page .poc-kit-symbol {width:34px;height:34px}
+  .poc-kit-choice-copy strong {font-size:13.5px}
+  .poc-kit-page .poc-kit-choice-copy small {font-size:12px}
+  .poc-kit-chevron {display:none}
+  .poc-kit-page .poc-kit-prompt {padding:17px;align-items:flex-start;gap:12px}
+  .poc-kit-page .poc-guide-card:not(.poc-pamphlet) {padding:14px}
+ }
+ @media(max-width:380px) {.poc-kit-page .poc-kit-selector {grid-template-columns:minmax(0,1fr)}}
+ @media(prefers-reduced-motion:reduce) {.poc-utility,.poc-related-grid>a,.poc-kit-page .poc-kit-selector button,.poc-kit-chevron {transition:none}}
+}
+@media print {.poc-selector-section,.poc-utility-grid,.poc-related,.poc-kit-prompt {display:none!important}}
