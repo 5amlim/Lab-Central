@@ -270,7 +270,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 <script src="envi-ordering-guide.js?v=20261104"></script>
 <link rel="stylesheet" href="sop-print.css?v=20261130-indent" media="all">
 <script src="sop-print.js?v=20261201-pickup-qualifier"></script>
-<script src="ny-scheduled-workflow.js?v=20261130-regional-pickup-order"></script>
+<script src="ny-scheduled-workflow.js?v=20261201-reference-cards"></script>
 <style id="lab-central-athena-icon-theme">
 /* Athena monogram uses the same tile and glyph dimensions as other sidebar icons. */
 .nav-section .nav-link[data-go="order-sets"] .nav-icon.athena-nav-icon {
@@ -502,7 +502,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 @media(prefers-reduced-motion:reduce){.sidebar,.workspace{transition:none!important}}
 @media print{html.lc-sidebar-collapsed .workspace{margin:0!important}}
 </style>
-<link rel="stylesheet" href="lab-requests-workflow.css?v=reference-layout-20261201">
+<link rel="stylesheet" href="lab-requests-workflow.css?v=reference-layout-20261201b">
 <link rel="stylesheet" href="poc-kit-guide.css">
 </head>
 <body>
@@ -2884,7 +2884,7 @@ function externalFlow(){
  h+=`<div class="completion-steps">${workflowSteps([
  ['Prepare and upload the Lab Calculator','Review specimen requirements, save and upload the PDF to Athena, then count the tests to determine the scheduling handoff.',compactScheduled?'socal-calculator-upload':'calculator-upload','','Lab Personnel / RN','scheduled-calculator'],
  ['Schedule the member','Once the required handoff is complete, FDC schedules the appointment and communicates any fasting, dietary, timed-draw, or other preparation restrictions.','','','FDC','scheduled-appointment'],
-  ],3)}</div><h2 class="workflow-phase-label" data-workflow-roles="lab">${svg('test-tubes')}Appointment day</h2>${workflowSteps([
+  ],3)}</div><h2 class="workflow-phase-label">${svg('test-tubes')}Appointment day</h2>${workflowSteps([
  ['Print both documents','Before collection, print the lab requisition and the Lab Calculator from the chart. Open the calculator using View Original Image to preserve color-coded tube and bag instructions.','appointment-print','','Lab Personnel / RN','scheduled-print']
  ],5)}`;
  h+='</div>';
