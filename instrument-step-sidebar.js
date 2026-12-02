@@ -3,11 +3,11 @@
 "use strict";
 const root=document.getElementById("mainContent");
 if(!root)return;
-const selectors=".instrument-sticky-guide,.pcr-rn-guide,.pf-calibration-guide";
+const selectors=".instrument-sticky-guide,.pcr-rn-guide,.pf-calibration-guide,.ptg-workflow";
 const collapseState=new Map();
 const layoutSelector=".instrument-step-layout";
 let queued=false,scrollQueued=false;
-const routeKey=(guide)=>location.hash+"|"+(guide.matches(".pcr-rn-guide")?"rn":guide.matches(".pf-calibration-guide")?"cal":"procedure");
+const routeKey=(guide)=>location.hash+"|"+(guide.matches(".pcr-rn-guide")?"rn":guide.matches(".pf-calibration-guide")?"cal":guide.matches(".ptg-workflow")?"pt":"procedure");
 const reduce=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function el(tag,cls){const node=document.createElement(tag);if(cls)node.className=cls;return node;}
 function makeToggle(){
@@ -25,13 +25,13 @@ function setCollapsed(layout,value){
  button.setAttribute("aria-label",label);button.title=label;
 }
 function buttons(layout){
- return [...layout.querySelectorAll(".instrument-step-rail .guide-step-pill,.instrument-step-rail .pfux-stage-button")];
+ return [...layout.querySelectorAll(".instrument-step-rail .guide-step-pill,.instrument-step-rail .pfux-stage-button,.instrument-step-rail .ptg-step-tab")];
 }
 function cards(layout){
- return [...layout.querySelectorAll(".instrument-step-content .guide-card,.instrument-step-content .pcr-rn-step,.instrument-step-content .pf-workflow-step.pf-workflow-static")].filter(x=>!x.hidden);
+ return [...layout.querySelectorAll(".instrument-step-content .guide-card,.instrument-step-content .pcr-rn-step,.instrument-step-content .pf-workflow-step.pf-workflow-static,.instrument-step-content .ptg-focused-stage .ptg-stage")].filter(x=>!x.hidden);
 }
 function allMode(layout){
- if(layout.querySelector(".guide-view-all"))return true;
+ if(layout.querySelector(".guide-view-all,.ptg-all-steps"))return true;
  if(layout.closest(".pcr-rn-guide"))return layout.closest(".pcr-rn-guide").querySelector('[data-pcr-rn-mode="all"][aria-pressed="true"]')!==null;
  return layout.closest(".pf-calibration-guide")!==null&&cards(layout).length>1;
 }
@@ -39,6 +39,7 @@ function setActive(layout,index){
  const rows=buttons(layout);
  rows.forEach((b,i)=>{
   if(i===index)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");
+  if(b.classList.contains("ptg-step-tab"))b.classList.toggle("is-active",i===index);
   if(b.classList.contains("pfux-stage-button")){b.classList.toggle("is-current",i===index);b.classList.toggle("is-previous",i<index);}
  });
  const count=layout.querySelector(".instrument-step-count");
@@ -72,14 +73,14 @@ function updateActive(layout){
 }
 function enhance(guide){
  if(guide.querySelector(layoutSelector))return;
- const track=guide.querySelector(".pfux-stage-track,.guide-stepper");
+ const track=guide.querySelector(".pfux-stage-track,.guide-stepper,.ptg-step-strip");
  if(!track)return;
- const rows=[...track.querySelectorAll(".guide-step-pill,.pfux-stage-button")];if(rows.length<2)return;
+ const rows=[...track.querySelectorAll(".guide-step-pill,.pfux-stage-button,.ptg-step-tab")];if(rows.length<2)return;
  const oldFrame=track.closest(".lc-scroll-cue-frame");
  const source=track.closest(".pfux-stage-nav")||oldFrame||track;
  const parent=source.parentElement;if(!parent)return;
  const layout=el("div","instrument-step-layout");
- layout.dataset.stepTone=guide.matches(".pcr-rn-guide")?"rn":guide.matches(".pf-calibration-guide")?"qc":/QUALITY CONTROL|\bQC\b|CALIBRATION/i.test(guide.querySelector(".pcr-eyebrow")?.textContent||"")?"qc":/MAINTENANCE/i.test(guide.querySelector(".pcr-eyebrow")?.textContent||"")?"maintenance":"lab";
+ layout.dataset.stepTone=guide.matches(".pcr-rn-guide")?"rn":guide.matches(".pf-calibration-guide,.ptg-workflow")?"qc":/QUALITY CONTROL|\bQC\b|CALIBRATION/i.test(guide.querySelector(".pcr-eyebrow")?.textContent||"")?"qc":/MAINTENANCE/i.test(guide.querySelector(".pcr-eyebrow")?.textContent||"")?"maintenance":"lab";
  const rail=el("nav","instrument-step-rail");rail.setAttribute("aria-label","Procedure steps");
  const header=el("div","instrument-step-rail-head");const copy=el("div","instrument-step-rail-title");
  const title=el("strong");title.textContent="Steps";const count=el("small","instrument-step-count");count.textContent=rows.length+" steps";copy.append(title,count);
@@ -104,14 +105,14 @@ function schedule(){if(!queued){queued=true;requestAnimationFrame(scan);}}
 /* In complete procedure mode, the rail jumps to the corresponding rendered card
    rather than resetting the guide back to focused mode. */
 document.addEventListener("click",event=>{
- const button=event.target.closest?.(".instrument-step-rail .guide-step-pill,.instrument-step-rail .pfux-stage-button");
+ const button=event.target.closest?.(".instrument-step-rail .guide-step-pill,.instrument-step-rail .pfux-stage-button,.instrument-step-rail .ptg-step-tab");
  const layout=button?.closest(layoutSelector);if(!layout||!allMode(layout))return;
  const index=buttons(layout).indexOf(button),card=cards(layout)[index];if(!card)return;
  event.preventDefault();event.stopPropagation();setActive(layout,index);
  card.scrollIntoView({behavior:reduce()?"instant":"smooth",block:"start"});
 },true);
 document.addEventListener("click",event=>{
- const button=event.target.closest?.(".instrument-step-rail .guide-step-pill,.instrument-step-rail .pfux-stage-button,.instrument-step-content [data-guide-step],.instrument-step-content [data-pcr-rn-step],.instrument-step-content [data-pf-next],.instrument-step-content [data-pf-prev]");
+ const button=event.target.closest?.(".instrument-step-rail .guide-step-pill,.instrument-step-rail .pfux-stage-button,.instrument-step-rail .ptg-step-tab,.instrument-step-content [data-guide-step],.instrument-step-content [data-pcr-rn-step],.instrument-step-content [data-pf-next],.instrument-step-content [data-pf-prev],.instrument-step-content [data-ptg-step]");
  const layout=button?.closest(layoutSelector);if(!layout||button.disabled||allMode(layout))return;
  requestAnimationFrame(()=>{
   const current=root.querySelector(layoutSelector);if(!current)return;
