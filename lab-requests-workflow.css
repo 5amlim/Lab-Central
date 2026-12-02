@@ -130,21 +130,22 @@
   }
   .sendout-wide .workflow-main .nc-pickup-placeholder {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-self: stretch;
     align-content: center;
     justify-items: center;
     gap: 8px;
     min-height: 180px;
     padding: 24px 18px;
-    border: 1px dashed #bbd3dc;
+    border: 1px solid #d9e7eb;
     border-radius: 14px;
-    background: #f7fafb;
+    background: radial-gradient(ellipse at center, #edf6f6, #f8fbfc 72%);
     text-align: center;
   }
   .nc-pickup-empty-art {
     display: flex;
     align-items: center;
-    margin-bottom: 4px;
+    margin-bottom: 8px;
     color: #2c7077;
   }
   .nc-pickup-empty-art > span:not(.nc-pickup-empty-route) {

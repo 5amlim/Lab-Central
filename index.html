@@ -521,7 +521,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 @media(prefers-reduced-motion:reduce){.sidebar,.workspace{transition:none!important}}
 @media print{html.lc-sidebar-collapsed .workspace{margin:0!important}}
 </style>
-<link rel="stylesheet" href="lab-requests-workflow.css?v=pickup-placeholder">
+<link rel="stylesheet" href="lab-requests-workflow.css?v=pickup-layout">
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -870,7 +870,7 @@ function showNav(){
  const visibleFavs=favs.filter(id=>window.LAB_MARKET?.allowsSection?.(id)!==false);
  if(visibleFavs.length)out+=`<button class="nav-link" data-go="favorites"><span class="nav-icon">${navIconSvg('favorites','heart')}</span>Favorites <span class="nav-end">${visibleFavs.length}</span></button>`;
  out+='</div>';
- out+=`<div class="nav-section tool-navigation"><div class="nav-label"><span>TOOLS &amp; WORKFLOWS</span></div><button type="button" class="nav-link ${r.id==='calculators'?'active':''}" data-go="calculators"><span class="nav-icon calc-nav-icon">${calculatorLogo()}</span>Lab calculators/guides <span class="nav-end" id="calc2-nav-count">${window.LAB_CALCULATORS_GUIDE?.count()||3}</span></button><button type="button" class="nav-link ${r.id==='orders'?'active':''}" data-go="orders"><span class="nav-icon">${navIconSvg('orders','clipboard-check')}</span>Lab requests workflow</button><button type="button" class="nav-link ${r.id==='order-sets'?'active':''}" data-go="order-sets"><span class="nav-icon athena-nav-icon">${navIconSvg('order-sets','file-text')}</span>Athena Order Sets</button><button type="button" class="nav-link ${r.id==='athena-ehr'?'active':''}" data-go="athena-ehr" data-target-tab="labels"><span class="nav-icon athena-nav-icon">${navIconSvg('order-sets','file-text')}</span>Athena EHR Guides</button></div>`;
+ out+=`<div class="nav-section tool-navigation"><div class="nav-label"><span>TOOLS &amp; WORKFLOWS</span></div><button type="button" class="nav-link ${r.id==='calculators'?'active':''}" data-go="calculators"><span class="nav-icon calc-nav-icon">${calculatorLogo()}</span>Lab calculators/guides <span class="nav-end" id="calc2-nav-count">${window.LAB_CALCULATORS_GUIDE?.count()||3}</span></button><button type="button" class="nav-link ${r.id==='orders'?'active':''}" data-go="orders"><span class="nav-icon">${navIconSvg('orders','clipboard-check')}</span>Lab Sendout Workflow</button><button type="button" class="nav-link ${r.id==='order-sets'?'active':''}" data-go="order-sets"><span class="nav-icon athena-nav-icon">${navIconSvg('order-sets','file-text')}</span>Athena Order Sets</button><button type="button" class="nav-link ${r.id==='athena-ehr'?'active':''}" data-go="athena-ehr" data-target-tab="labels"><span class="nav-icon athena-nav-icon">${navIconSvg('order-sets','file-text')}</span>Athena EHR Guides</button></div>`;
  for(const cat of categories){
   const list=availableSections().filter(s=>s.category===cat&&(!search||isMatch(s,search)));
   // Keep Other POC tests last in its sidebar category without reordering guides elsewhere.
@@ -1401,7 +1401,7 @@ function renderHome(mode='home'){
  if(!search&&!isFav){
  h=`<div class="eyebrow">LAB OPERATIONS / QUICK REFERENCE</div><h1 class="page-h1">Lab operations reference</h1><p class="lede">Instrument procedures, collection and send-out workflows, training, and order references.</p>`;
  h+=noticeText();
- h+=`<div class="home-tool-grid"><button type="button" class="home-tool-card" data-go="calculators"><span class="home-tool-icon teal calc-logo-holder">${calculatorLogo()}</span><span><strong>Lab calculators/guides</strong><small>Collection calculators &amp; molecular sendouts</small></span><span class="home-tool-arrow">→</span></button><button type="button" class="home-tool-card" data-go="orders"><span class="home-tool-icon blue">${navIconSvg('orders','clipboard-check')}</span><span><strong>Lab requests workflow</strong><small>External requisitions &amp; Sollis orders</small></span><span class="home-tool-arrow">→</span></button><button type="button" class="home-tool-card" data-go="order-sets"><span class="home-tool-icon athena">${navIconSvg('order-sets','file-text')}</span><span><strong>Athena Order Sets</strong><small>Athena order references</small></span><span class="home-tool-arrow">→</span></button><button type="button" class="home-tool-card" data-go="athena-ehr" data-target-tab="labels"><span class="home-tool-icon athena">${navIconSvg('order-sets','file-text')}</span><span><strong>Athena EHR Guides</strong><small>Patient labels &amp; document upload</small></span><span class="home-tool-arrow">→</span></button></div>`;
+ h+=`<div class="home-tool-grid"><button type="button" class="home-tool-card" data-go="calculators"><span class="home-tool-icon teal calc-logo-holder">${calculatorLogo()}</span><span><strong>Lab calculators/guides</strong><small>Collection calculators &amp; molecular sendouts</small></span><span class="home-tool-arrow">→</span></button><button type="button" class="home-tool-card" data-go="orders"><span class="home-tool-icon blue">${navIconSvg('orders','clipboard-check')}</span><span><strong>Lab Sendout Workflow</strong><small>External requisitions &amp; Sollis orders</small></span><span class="home-tool-arrow">→</span></button><button type="button" class="home-tool-card" data-go="order-sets"><span class="home-tool-icon athena">${navIconSvg('order-sets','file-text')}</span><span><strong>Athena Order Sets</strong><small>Athena order references</small></span><span class="home-tool-arrow">→</span></button><button type="button" class="home-tool-card" data-go="athena-ehr" data-target-tab="labels"><span class="home-tool-icon athena">${navIconSvg('order-sets','file-text')}</span><span><strong>Athena EHR Guides</strong><small>Patient labels &amp; document upload</small></span><span class="home-tool-arrow">→</span></button></div>`;
  h+=`<div class="home-tool-grid ops-home-shortcuts"><button type="button" class="home-tool-card" data-go="outside"><span class="home-tool-icon teal">${navIconSvg('outside','droplets')}</span><span><strong>Home specimen collection</strong><small>Urine &amp; stool kits and return visits</small></span><span class="home-tool-arrow">→</span></button><button type="button" class="home-tool-card" data-go="specimen-dropoff"><span class="home-tool-icon blue">${navIconSvg('specimen-dropoff','clipboard-check')}</span><span><strong>Specimen drop-off</strong><small>New Athena appointment and order</small></span><span class="home-tool-arrow">→</span></button><button type="button" class="home-tool-card" data-go="sendout-log"><span class="home-tool-icon amber">${navIconSvg('sendout-log','file-text')}</span><span><strong>Lab Sendout Log</strong><small>Collection, processing, form and bin</small></span><span class="home-tool-arrow">→</span></button></div>`;
   h+=`<div class="featured"><button type="button" class="feature-primary has-featured-art" data-go="pathfast"><small>FEATURED INSTRUMENT</small><strong>PATHFAST Training Hub</strong><p>Patient testing, quality control, calibration and a dedicated video library in one place.</p><span class="feature-cta">Explore PATHFAST <span>↗</span></span>${homepageEquipmentArt(all.find(s=>s.id==="pathfast"),true)}</button><div class="feature-secondary"><button class="mini-feature" type="button" data-go="sendout"><span class="feature-small-icon">${navIconSvg('sendout','truck')}</span><span><strong>Lab Sendout Logistics</strong><small>Containers, pickups &amp; transport</small></span><span class="arrow">↗</span></button><button class="mini-feature pfux-home-clinical" type="button" data-go="pathfast" data-target-tab="chest-pain"><span class="feature-small-icon">${navIconSvg('pathfast','heart-pulse')}</span><span><strong>Chest pain pathway</strong><small>Open interactive provider guide</small></span><span class="arrow">↗</span></button></div></div>`;
  }
@@ -2654,7 +2654,7 @@ const orderIntakeEmails={
 };
 window.LAB_ORDER_INTAKE_EMAILS=orderIntakeEmails;
 const workflowRoles=[['all','All roles'],['fdc','FDC'],['lab','Lab personnel / RN'],['provider','Provider']];
-const workflowTitle=()=>'<h1 class="page-h1">Lab requests workflow</h1>';
+const workflowTitle=()=>'<h1 class="page-h1">Lab Sendout Workflow</h1>';
 function workflowRolesFor(owner=''){
  const roles=[];
  if(/\bfdc\b/i.test(owner))roles.push('fdc');
@@ -2875,7 +2875,7 @@ function regionalPickupPanel(region){
   labs.map(lab=>'<button type="button" aria-pressed="'+(lab===l)+'" data-nc-pickup-lab="'+lab.id+'">'+labTile(lab.id,'package')+safeHtml(lab.name)+'</button>').join('')+'</div></fieldset>';
  if(!l)return picker+'<div class="nc-pickup-layout nc-pickup-placeholder">'+
   '<div class="nc-pickup-empty-art" aria-hidden="true"><span>'+svg('package')+'</span><span class="nc-pickup-empty-route"></span><span>'+svg('truck')+'</span></div>'+
-  '<h4>Choose a receiving lab</h4><p>Pickup and drop-off instructions will appear here, along with contact details and clinic schedules where available.</p></div>';
+  '<h4>Choose a receiving lab</h4><p>View pickup or drop-off instructions, contact details, and clinic schedules for the selected lab.</p></div>';
  const keys=Object.keys(l.modes),mid=keys.includes(selection.modes[l.id])?selection.modes[l.id]:keys[0],m=l.modes[mid];
 
  const readyHtml=m.ready?.length?'<div class="nc-galleri-ready"><strong>Have ready</strong><ul>'+m.ready.map(t=>'<li>'+safeHtml(t)+'</li>').join('')+'</ul></div>':'';
@@ -3008,7 +3008,7 @@ function inhouseFlow(){
  return h;
 }
 function renderOrders(tab='external'){
- tab=['external','walk-in','in-house'].includes(tab)?tab:'external';el('currentCrumb').textContent='Lab requests workflow';
+ tab=['external','walk-in','in-house'].includes(tab)?tab:'external';el('currentCrumb').textContent='Lab Sendout Workflow';
  let h=workflowTitle();
  h+=`<div class="workflow-main">${tab==='external'?externalFlow():tab==='walk-in'?walkinFlow():inhouseFlow()}</div>`;
  h+='<p class="workflow-role-empty" role="status" hidden>No steps are assigned to this role for this request.</p>';
@@ -3713,7 +3713,7 @@ function isSharedMarketRoute(route){
  return !window.LAB_MARKET?.get()&&(sharedMarketRoutes.has(route.id)||(route.id==='sendout'&&['clinics','resources'].includes(route.tab))||(route.id==='api'&&['submit-results','units-reporting','pt-exceptions'].includes(route.tab))||(route.id==='hemocue'&&route.tab==='available-locations')||route.tab==='order-sets'||route.tab==='pt-testing'||(route.id==='lab-container-gallery'&&route.tab==='cedars-urine'));
 }
 function sharedMarketView(route){
- const title=({calculators:'Lab calculators/guides',orders:'Lab requests workflow','order-sets':'Athena order directory','socal-daily':'Lab Daily Checklist','lab-monthly-checklist':'Lab Monthly Checklist','training-competency':'Training & Competency','envi-ordering':'Envi Ordering','sendout-log':'Lab Sendout Log',outside:'Home specimen collection',supplies:'Supply ordering',api:'Proficiency testing (API)',calver:'Calibration verification',sendout:'Receiving labs and send-outs','lab-container-gallery':'Lab Container Gallery'})[route.id]||all.find(x=>x.id===route.id)?.title||'Laboratory reference';
+ const title=({calculators:'Lab calculators/guides',orders:'Lab Sendout Workflow','order-sets':'Athena order directory','socal-daily':'Lab Daily Checklist','lab-monthly-checklist':'Lab Monthly Checklist','training-competency':'Training & Competency','envi-ordering':'Envi Ordering','sendout-log':'Lab Sendout Log',outside:'Home specimen collection',supplies:'Supply ordering',api:'Proficiency testing (API)',calver:'Calibration verification',sendout:'Receiving labs and send-outs','lab-container-gallery':'Lab Container Gallery'})[route.id]||all.find(x=>x.id===route.id)?.title||'Laboratory reference';
  const common={
  calculators:['Use the exact receiving-lab test code and verify specimen requirements.','Review collection tubes, processing, temperature and bag separation.','Save the final Lab Calculator printout as a LAB FLOWSHEET.'],
  orders:['Review the order, patient identifiers and receiving laboratory.','Prepare and upload the requisition and Lab Calculator as applicable.','Collect, process, pack, log and stage specimens, then confirm pickup.'],
@@ -3797,7 +3797,7 @@ function render(){
  el('mainContent').classList.toggle('sendout-wide',route.id==='orders');
  showNav();
  if(state.search)renderHome('search');
- else if(isSharedMarketRoute(route)){el('currentCrumb').textContent=route.id==='orders'?'Lab requests workflow':'Shared reference';el('mainContent').innerHTML=sharedMarketView(route);}
+ else if(isSharedMarketRoute(route)){el('currentCrumb').textContent=route.id==='orders'?'Lab Sendout Workflow':'Shared reference';el('mainContent').innerHTML=sharedMarketView(route);}
  else if(route.id==='outside'||route.id==='specimen-dropoff'||route.id==='sendout-log'||route.id==='socal-daily'){
    el('currentCrumb').textContent=route.id==='socal-daily'?'Lab Daily Checklist':window.LAB_OPS.titles[route.id]||'Lab operations';
    el('mainContent').innerHTML=route.id==='socal-daily'?window.LAB_SOCAL_DAILY.render():window.LAB_OPS.render(route.id,route.tab);
