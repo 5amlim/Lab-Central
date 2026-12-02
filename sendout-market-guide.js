@@ -141,19 +141,48 @@ function specialtyTesting(){
    resources:[["Wyndly collection and shipping guide","https://www.wyndly.com/pages/allergy-test-how-to"],["Wyndly registration","https://register.wyndly.com/"]],support:"Wyndly: text 720-730-9988 · care@wyndly.com"}
  };
  const shots={galleri:{1:["fedex-todays-pickups.webp","FedEx pickup menu"],2:["fedex-pickup-address.png","FedEx pickup address"],7:["fedex-schedule-pickup.webp","FedEx schedule pickup"]},wyndly:{1:["usps-quick-tools.webp","USPS Quick Tools"],6:["usps-package-weight.webp","USPS package weight"]}};
- const esc=E;
- return '<div class="lc-sendout"><div class="lc-guide-intro"><span class="lc-guide-eyebrow">ALL MARKETS · SPECIALTY TEST KITS</span><h2>Galleri &amp; Wyndly testing</h2><p>Collection, packaging, documentation and carrier pickup. Confirm the current kit and clinic procedure before use.</p></div>'+
- kitPickupLabs().map(l=>{const g=guideData[l.id];return '<details class="lc-lab-detail" '+(l.id==="galleri"?"open":"")+'><summary><span class="lc-lab-sign">KIT</span><span class="lc-lab-heading"><strong>'+esc(g.title)+'</strong><small>'+esc(g.subtitle)+'</small></span><span class="lc-lab-chevron">'+chevron+'</span></summary><div class="lc-lab-content"><div class="lc-site-note"><strong>Collection recommendation</strong><p>'+esc(g.recommendation)+'</p></div><h3>Collection &amp; handoff</h3><p><strong>Lab Personnel / RN</strong></p><ol>'+g.steps.map(([t,d])=>'<li><strong>'+esc(t)+'</strong><p>'+esc(d)+'</p></li>').join('')+'</ol><h3>Schedule specimen pickup</h3><p><strong>Front Desk Coordinator</strong></p>'+
- Object.entries(l.modes).map(([key,m])=>'<details class="lc-lab-detail" '+(key==="online"||key==="main"?"open":"")+'><summary><span class="lc-lab-heading"><strong>'+esc(m.label||m.method)+'</strong><small>'+esc(m.method)+'</small></span><span class="lc-lab-chevron">'+chevron+'</span></summary><div class="lc-lab-content">'+
- (m.url?'<a class="lc-lab-resource" href="'+esc(m.url)+'" target="_blank" rel="noopener noreferrer">Open carrier portal ↗</a>':'')+
- (m.phone?'<p><a href="tel:'+esc(m.phone)+'">'+esc(m.phone)+'</a></p>':'')+
- (m.ready?.length?'<p><strong>Have ready:</strong> '+esc(m.ready.join("; "))+'</p>':'')+
- '<ol>'+m.steps.map((step,i)=>{const shot=key!=="phone"&&shots[l.id]?.[i];return '<li>'+esc(step)+(shot?'<div class="nc-pickup-cue"><small>ACTUAL PORTAL SCREEN · MAY 2026</small><a href="assets/pickup-screens/'+shot[0]+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/pickup-screens/'+shot[0]+'" alt="'+esc(shot[1])+'" style="display:block;max-width:100%;height:auto"></a></div>':'')+'</li>';}).join('')+'</ol>'+
- (m.script?'<div class="nc-galleri-script"><strong>What to say</strong><p>'+esc(m.script)+'</p></div>':'')+
- (m.after?'<p>'+esc(m.after)+'</p>':'')+'</div></details>').join('')+
- '<h3>Manufacturer resources</h3><p>'+esc(g.support)+'</p>'+g.resources.map(([t,u])=>'<p><a class="lc-lab-resource" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(t)+' ↗</a></p>').join('')+'</div></details>';}).join('')+
- '<div class="lc-sendout-actions"><button type="button" data-go="sendout-log">Open Lab Sendout Log ↗</button></div></div>';
+
+ const esc=E, kits=kitPickupLabs();
+ const methodPanel=(l,key,m)=>{
+  return '<div class="specialty-method-content" data-specialty-method-panel="'+key+'"'+(key===Object.keys(l.modes)[0]?'':' hidden')+'>'+
+   (m.url?'<a class="nc-pickup-portal" href="'+esc(m.url)+'" target="_blank" rel="noopener noreferrer">Open '+(l.id==="galleri"?"FedEx":"USPS")+' portal ↗</a>':'')+
+   (m.phone?'<div class="nc-pickup-key"><small>PHONE</small><a href="tel:'+esc(m.phone)+'">'+esc(m.phone)+'</a></div>':'')+
+   (m.ready?.length?'<div class="nc-galleri-ready"><strong>Have ready</strong><ul>'+m.ready.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>':'')+
+   (m.script?'<div class="nc-galleri-script"><strong>What to say</strong><p>'+esc(m.script)+'</p></div>':'')+
+   '<ol class="nc-pickup-steps">'+m.steps.map((step,i)=>{const shot=key!=="phone"&&shots[l.id]?.[i];return '<li><span aria-hidden="true">'+(i+1)+'</span><div>'+esc(step)+(shot?'<div class="nc-pickup-cue"><small>ACTUAL PORTAL SCREEN · MAY 2026</small><a href="assets/pickup-screens/'+shot[0]+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/pickup-screens/'+shot[0]+'" alt="'+esc(shot[1])+'" style="display:block;max-width:100%;height:auto"></a></div>':'')+'</div></li>';}).join('')+'</ol>'+
+   (m.after?'<div class="nc-galleri-after"><strong>After scheduling</strong><p>'+esc(m.after)+'</p></div>':'')+'</div>';
+ };
+ const kitPanel=l=>{const g=guideData[l.id],keys=Object.keys(l.modes);return '<section class="specialty-kit" data-specialty-kit-panel="'+l.id+'"'+(l.id==="galleri"?'':' hidden')+' aria-label="'+esc(g.title)+'">'+
+  '<div class="specialty-kit-heading"><div><h3>'+esc(g.title)+'</h3><p>'+esc(g.subtitle)+'</p></div><span class="specialty-carrier">'+(l.id==="galleri"?"FedEx":"USPS")+'</span></div>'+
+  '<div class="specialty-recommendation"><strong>Collection recommendation</strong><p>'+esc(g.recommendation)+'</p></div>'+
+  '<section class="nc-pickup-panel specialty-section"><header class="nc-pickup-head"><div><h4>Collection &amp; handoff</h4><span class="specialty-owner">Lab Personnel / RN</span></div><button type="button" class="specialty-log-link" data-go="sendout-log">Sendout Log ↗</button></header>'+
+  '<ol class="nc-pickup-steps">'+g.steps.map(([t,d],i)=>'<li><span aria-hidden="true">'+(i+1)+'</span><div><strong>'+esc(t)+'</strong><p>'+esc(d)+'</p></div></li>').join('')+'</ol></section>'+
+  '<section class="nc-pickup-panel specialty-section" data-specialty-scheduling><header class="nc-pickup-head"><div><h4>Schedule specimen pickup</h4><span class="specialty-owner">Front Desk Coordinator</span></div>'+
+  (keys.length>1?'<div class="nc-pickup-seg" role="group" aria-label="Scheduling method">'+keys.map((key,i)=>'<button type="button" data-specialty-method="'+key+'" aria-pressed="'+(i===0)+'">'+esc(l.modes[key].label)+'</button>').join('')+'</div>':'<span class="specialty-carrier">Online request</span>')+'</header>'+
+  keys.map(key=>methodPanel(l,key,l.modes[key])).join('')+'</section>'+
+  '<section class="specialty-resources"><h4>Manufacturer resources</h4><p>'+esc(g.support)+'</p><div>'+g.resources.map(([t,u])=>'<a class="nc-pickup-portal" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(t)+' ↗</a>').join('')+'</div></section></section>';};
+ return '<div class="lc-sendout specialty-testing" data-specialty-testing><div class="lc-guide-intro"><span class="lc-guide-eyebrow">ALL MARKETS · SPECIALTY TEST KITS</span><h2>Galleri &amp; Wyndly testing</h2><p>Collection, packaging, documentation and carrier pickup. Confirm the current kit and clinic procedure before use.</p></div>'+
+  '<div class="nc-pickup-seg specialty-kit-toggle" role="group" aria-label="Select test">'+kits.map((l,i)=>'<button type="button" data-specialty-kit="'+l.id+'" aria-pressed="'+(i===0)+'">'+esc(guideData[l.id].title)+'</button>').join('')+'</div>'+
+  kits.map(kitPanel).join('')+'</div>';
 }
+document.addEventListener("click",e=>{
+ const b=e.target.closest?.("[data-specialty-kit],[data-specialty-method]");
+ if(!b)return;
+ const root=b.closest("[data-specialty-testing]");
+ if(!root)return;
+ if(b.dataset.specialtyKit){
+  const key=b.dataset.specialtyKit;
+  if(!Array.from(root.querySelectorAll("[data-specialty-kit-panel]")).some(p=>p.dataset.specialtyKitPanel===key))return;
+  root.querySelectorAll("[data-specialty-kit]").forEach(t=>t.setAttribute("aria-pressed",String(t===b)));
+  root.querySelectorAll("[data-specialty-kit-panel]").forEach(p=>p.hidden=p.dataset.specialtyKitPanel!==key);
+ }else{
+  const section=b.closest("[data-specialty-scheduling]"),key=b.dataset.specialtyMethod;
+  if(!section)return;
+  if(!Array.from(section.querySelectorAll("[data-specialty-method-panel]")).some(p=>p.dataset.specialtyMethodPanel===key))return;
+  section.querySelectorAll("[data-specialty-method]").forEach(t=>t.setAttribute("aria-pressed",String(t===b)));
+  section.querySelectorAll("[data-specialty-method-panel]").forEach(p=>p.hidden=p.dataset.specialtyMethodPanel!==key);
+ }
+});
 function pickupSchedulingLabs(region){
  if(!["socal","fl","ny"].includes(region))return [];
  const socal=region==="socal";
