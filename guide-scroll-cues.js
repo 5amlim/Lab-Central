@@ -165,7 +165,7 @@ const root=document.getElementById("mainContent");
 if(root&&typeof MutationObserver!=="undefined"){
  const controls="button,[role='button'],[role='tab'],summary";
  const intentional="a[href],[data-go],[data-gotab],[data-goorderset],[data-workflowtab],"+
-  "[data-guide-step],[data-guide-mode],[data-pcr-rn-step],[data-pcr-rn-mode],[data-pf-jump],[data-pf-next],[data-pf-prev],[data-pf-toggle-all],[data-ptg-step],[data-ptg-mode],.instrument-step-toggle,[data-ev-step],[data-calc2-search-lab],"+
+  "[data-guide-step],[data-guide-mode],[data-pcr-rn-step],[data-pcr-rn-mode],[data-pf-jump],[data-pf-next],[data-pf-prev],[data-pf-toggle-all],[data-ptg-step],[data-ptg-mode],.instrument-step-toggle,[data-scheduled-jump],[data-workflow-rail-toggle],[data-ev-step],[data-calc2-search-lab],"+
   "[data-calc2-open-menu],[data-pf-panel-trigger],"+
   ".lc-scroll-cue-left,.lc-scroll-cue-right,.lc-page-scroll-cue";
  const label=node=>String(node.getAttribute("aria-label")||node.textContent||"")
