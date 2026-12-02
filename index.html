@@ -504,7 +504,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 </style>
 <link rel="stylesheet" href="lab-requests-workflow.css?v=reference-motion-20261201">
 <link rel="stylesheet" href="poc-kit-guide.css">
-<link rel="stylesheet" href="sendout-reference-theme.css?v=20261201-overview-restore">
+<link rel="stylesheet" href="sendout-reference-theme.css?v=20261201-step-previews">
 <link rel="stylesheet" href="instrument-step-sidebar.css?v=20261201-smooth">
 </head>
 <body>
@@ -2521,7 +2521,7 @@ function athenaInternalNoteGuide(){
 
 function requisitionVersionNotice(){
  return `<details class="req-version-details">
-  <summary><span class="req-version-icon" aria-hidden="true">!</span><span class="req-version-title">Additional or updated requisition received?</span><span class="lab-shared-chevron" aria-hidden="true"></span></summary>
+  <summary><span class="req-version-icon" aria-hidden="true">!</span><span class="req-version-title">More requisitions arrived, or an updated one?</span><span class="lab-shared-chevron" aria-hidden="true"></span></summary>
   <div class="req-version-body">
    <p class="req-version-intro">Every <b>LAB REQUISITION</b> gets an <b>Internal Note</b>, including a single requisition <code>(1 of 1)</code>. If several requisitions arrive together, or more arrive later, number each current, unique requisition so the lab team knows exactly how many to send.</p>
    <div class="req-version-update-warning" role="note"><span class="req-version-warning-icon" aria-hidden="true">!</span><div><strong>IMPORTANT: UPDATE ALL EXISTING NOTES WHEN MORE REQUISITIONS ARRIVE</strong><p>If more documents arrive later, revisit <b>every previously saved LAB REQUISITION</b> and update the total in each Internal Note. For example, change <b>(1 of 1)</b> to <b>(1 of 2)</b>, then label the new document <b>(2 of 2)</b>.</p></div></div>
@@ -2588,25 +2588,22 @@ function calculatorVolumeRoutingStep(compact=false){
  </div>`;
 }
 function calculatorChartUploadPanel(includeCalculatorLink=false,compactRouting=false){
- return '<div class="workflow-step-extra sollis-step-upload calculator-chart-upload">'+
-  '<div class="workflow-steps-caption">STEPS</div><div class="sollis-upload-panel" aria-label="Lab Calculator upload requirements">'+
-   '<ol class="sollis-upload-steps">'+
-    '<li><span class="sollis-upload-step-num" aria-hidden="true">i</span><span class="sollis-upload-step-copy"><strong>Review and save the Lab Calculator</strong><small>Confirm the receiving lab, tests, specimen needs, and preparation restrictions. Then save as a PDF.</small><a class="sollis-upload-inline-link" href="#calculators">Open lab calculators <span aria-hidden="true">↗</span></a></span></li>'+
-    '<li><span class="sollis-upload-step-num" aria-hidden="true">ii</span><span class="sollis-upload-step-copy"><strong>Upload the PDF to Athena</strong><small>Upload the saved PDF to the patient’s chart.</small><button type="button" class="sollis-upload-inline-link calculator-upload-help-toggle" data-calculator-upload-guide-toggle="upload" aria-expanded="false"><span class="calc-help-show">How to upload PDF to Athena</span><span class="calc-help-hide">Hide upload instructions</span><span class="calculator-help-chevron" aria-hidden="true"></span></button></span></li>'+
-    '<li><span class="sollis-upload-step-num" aria-hidden="true">iii</span><span class="sollis-upload-step-copy"><strong>Classify and label the PDF</strong><small>Classify as a Clinical Document and label as LAB FLOWSHEET. Save and confirm it appears in the correct patient chart.</small><button type="button" class="sollis-upload-inline-link calculator-upload-help-toggle" data-calculator-upload-guide-toggle="classify" aria-expanded="false"><span class="calc-help-show">How to do that</span><span class="calc-help-hide">Hide instructions</span><span class="calculator-help-chevron" aria-hidden="true"></span></button></span></li>'+
-   '</ol>'+
-   '<div class="calculator-upload-help-panel" data-calculator-upload-guide-panel="upload" hidden>'+athenaUploadGuide('calculator',false,false,true,false,true).replace('<details class="ad-guide sollis-upload-guide"','<details open class="ad-guide sollis-upload-guide"')+'</div>'+
-   '<div class="calculator-upload-help-panel" data-calculator-upload-guide-panel="classify" hidden>'+athenaUploadGuide('calculator',false,false,true,true).replace('<details class="ad-guide sollis-upload-guide"','<details open class="ad-guide sollis-upload-guide"')+'</div>'+
-   (includeCalculatorLink
-    ?calculatorVolumeRoutingStep(compactRouting)
-    :'<div class="sollis-upload-required" role="note"><span class="sollis-upload-required-icon" aria-hidden="true">!</span><span><strong>Required for every patient</strong>, including those already in clinic. Complete before specimen collection.</span></div>')+
-  '</div>'+
-  '</div>';
+ const upload=athenaUploadGuide('calculator',false,false,false,false,true);
+ const classify=athenaUploadGuide('calculator',false,false,false,true).replace('How to upload the Lab Calculator','How to classify and label the PDF');
+ const entries=[
+  '<strong>Review and save the Lab Calculator.</strong> Confirm the receiving lab, tests, specimen needs, and preparation restrictions. Save it as a PDF.<div class="reference-sub"><a href="#calculators">Open lab calculators ↗</a></div>',
+  '<strong>Upload the PDF</strong> to the patient’s chart.'+upload,
+  '<strong>Classify and label it:</strong> Clinical Document, label <b>LAB FLOWSHEET</b>. Save and confirm it appears in the correct patient chart.'+classify
+ ];
+ if(includeCalculatorLink)entries.push('<strong>Count the tests.</strong> Count every ordered test across all current requisitions, not the number of files. <b>Lab Personnel / RN</b> informs FDC and Clinical Triage of any fasting, dietary, timed-draw, or other preparation restrictions.');
+ return '<div class="workflow-step-extra reference-calculator-steps"><ol class="reference-do">'+entries.map(t=>'<li>'+t+'</li>').join('')+'</ol>'+
+ (includeCalculatorLink?'<div class="reference-label">Who schedules?</div><div class="reference-split"><div class="reference-box reference-good"><div class="reference-box-head"><span class="reference-icon fdc">'+svg('calendar')+'</span><strong>15 or fewer</strong></div><h4>Send to FDC for scheduling</h4></div><div class="reference-box reference-warn"><div class="reference-box-head"><span class="reference-icon provider">'+svg('heart-pulse')+'</span><strong>16 or more</strong></div><h4>Assign the Navigator task to Clinical Triage</h4></div></div><details class="reference-disclosure"><summary>Clinical Triage handoff and member wording (16+ tests)</summary><div class="reference-disclosure-body"><p><strong>Before scheduling:</strong> Triage explains the higher risk of errors to the patient. After that discussion, Triage sends the request and preparation instructions to FDC for scheduling.</p><div class="reference-quote">“Your order includes more than 15 lab tests, which increases the chance of an error during ordering, collection, or processing. We would like to review this with you before scheduling.”</div></div></details>':'<div class="reference-note reference-note-warn"><span aria-hidden="true">!</span><div><strong>Required for every patient</strong>, including those already in clinic. Complete before specimen collection.</div></div>')+'</div>';
 }
 function athenaSendoutWorkflowLink(){
  return '<button type="button" class="athena-sendout-workflow-link" data-go="order-sets" data-target-tab="sendout"><span class="athena-sendout-link-symbol" aria-hidden="true">'+navIconSvg('order-sets','file-text')+'</span><span>How to order sendout labs in Athena</span><span class="athena-sendout-link-arrow" aria-hidden="true">→</span></button>';
 }
 function workflowStepExtras(kind){
+ if(kind==='scheduled-appointment')return '<div class="reference-note reference-note-info"><span aria-hidden="true">ⓘ</span><div><strong>Schedule only after clinical review.</strong> For 16 or more tests, Clinical Triage finishes its handoff first.</div></div>';
  if(kind==='walkin-review')return "<div class=\"walkin-review-checklist\"><strong>Confirm before collection</strong><ul><li><b>Patient identity:</b> Name, date of birth and identifiers match the requisition and Athena chart.</li><li><b>Orders:</b> Test names and <mark class=\"walkin-review-highlight\">test codes</mark> are complete, legible and match the receiving lab.</li><li><b>Ordering details:</b> Ordering provider, laboratory and required <mark class=\"walkin-review-highlight\">account number</mark> are correct.</li><li><b>Collection:</b> Verify specimen type, tubes, volume, fasting or timed requirements and special handling against the current lab directory and calculator.</li><li><b>Ready to proceed:</b> Resolve discrepancies and verify the patient is prepared before collection.</li></ul></div><div class=\"walkin-review-note\" role=\"note\"><strong>Missing or unclear information?</strong> Contact the ordering provider’s office to obtain missing information. <strong>If the test codes or account number cannot be obtained, the Sollis provider on duty must place the orders in Athena before collection.</strong></div>"+athenaSendoutWorkflowLink();
  if(kind==='athena-sendout-order')return athenaSendoutWorkflowLink();
  if(kind==='walkin-upload')return walkinDocumentPanel();
@@ -2642,7 +2639,7 @@ function workflowOwnerTag(role){
 }
 function workflowNumberTone(owner=""){return /^fdc/i.test(owner)?"fdc":/^(?:triage )?provider/i.test(owner)?"provider":/^rn(?:\s|$|\/)/i.test(owner)?"rn":"lab";}
 function workflowSteps(steps,start=1){
- const stepIcon=title=>/calculat|upload/i.test(title)?'file-text':/schedule|appointment/i.test(title)?'clipboard-check':/print/i.test(title)?'file-text':'clipboard-check';
+ const stepIcon=title=>/calculat|upload/i.test(title)?'file-text':/schedule|appointment/i.test(title)?'calendar':/print/i.test(title)?'file-text':'clipboard-check';
  return `<div class="workflow-steps">${steps.map((step,i)=>`<article${step[5]?' id="'+safeHtml(step[5])+'" tabindex="-1"':""} ${workflowRoleAttr(workflowRolesFor(step[4])+(step[5]==='inhouse-route-step'?' fdc':step[5]==='scheduled-calculator'?' provider':''))} class="workflow-step${step[2]==='sollis-patient'?' sollis-patient-branch':''}"><span class="workflow-step-number" data-number-tone="${workflowNumberTone(step[4])}">${String(i+start).padStart(2,'0')}</span><div class="workflow-step-content"><div class="workflow-step-heading"><h3><span class="workflow-title-icon" aria-hidden="true">${svg(stepIcon(step[0]))}</span><span>${safeHtml(step[0])}</span></h3>${workflowOwnerTag(step[4])}</div>${(step[1]||step[3])?`<p>${step[3]?`<strong>${safeHtml(step[3])}</strong> `:""}${safeHtml(step[1])}</p>`:""}${workflowStepExtras(step[2])}</div></article>`).join('')}</div>`;
 }
 const orderMarkets=window.LAB_MARKET.markets;
@@ -2907,7 +2904,7 @@ function externalFlow(){
    <li><div><strong>Classify and label it.</strong> Choose <b>Clinical Document</b> and <span class="req-intake-inline-badge">LAB REQUISITION</span>. Save and verify.</div></li>
    `}
    <li><div><strong>Add the Internal Note to every requisition.</strong> Use the total number of requisitions when numbering each file.
-    <div class="req-intake-examples"><div><span>One requisition</span><b>(1 of 1)</b></div><div><span>Three requisitions</span><b>(1 of 3)</b><b>(2 of 3)</b><b>(3 of 3)</b></div></div>
+    <div class="req-intake-examples"><div><span>1 requisition</span><b>${svg("file-text")}(1 of 1)</b></div><div><span>3 requisitions</span><b>${svg("file-text")}(1 of 3)</b><b>${svg("file-text")}(2 of 3)</b><b>${svg("file-text")}(3 of 3)</b></div></div>
     ${athenaInternalNoteGuide()}</div></li>
    <li><div><strong>Assign the Navigator task.</strong> Route it to <b>lab personnel or the RN</b> for review <span class="req-intake-inline-badge">before scheduling</span>. ${fax?'Use the existing task or create one if needed.':'Use the existing task.'} Avoid a duplicate.</div></li>
   </ol>
@@ -2926,7 +2923,7 @@ function externalFlow(){
  h+=`</div>`;
  h+=`<div class="completion-steps">${workflowSteps([
  ['Prepare and upload the Lab Calculator','Review specimen requirements, save and upload the PDF to Athena, then count the tests to determine the scheduling handoff.',compactScheduled?'socal-calculator-upload':'calculator-upload','','Lab Personnel / RN','scheduled-calculator'],
- ['Schedule the member','Once the required handoff is complete, FDC schedules the appointment and communicates any fasting, dietary, timed-draw, or other preparation restrictions.','','','FDC','scheduled-appointment'],
+ ['Schedule the member','Once the required handoff is complete, FDC schedules the appointment and communicates any fasting, dietary, timed-draw, or other preparation restrictions.','scheduled-appointment','','FDC','scheduled-appointment'],
   ],3)}</div><h2 class="workflow-phase-label">${svg('test-tubes')}Appointment day</h2>${workflowSteps([
  ['Print both documents','Before collection, print the lab requisition and the Lab Calculator from the chart. Open the calculator using View Original Image to preserve color-coded tube and bag instructions.','appointment-print','','Lab Personnel / RN','scheduled-print']
  ],5)}`;
@@ -3079,16 +3076,13 @@ function walkinAthenaGuideTabs(){
  }).join('');
 }
 function walkinDocumentPanel(){
- return '<div class="walkin-document-panel">'+
-  '<div class="walkin-upload-grid" aria-label="Required documents for walk-in patients">'+
-   '<div class="walkin-upload-action"><span class="walkin-upload-number">i</span><div><strong>Prepare the Lab Calculator</strong><p>Select the receiving lab, enter the ordered test codes and review tubes, processing and transport. Save the finalized printout as a PDF.</p><a href="#calculators" class="walkin-calculator-link">Open lab calculators <span aria-hidden="true">↗</span></a></div></div>'+
-   '<div class="walkin-upload-action"><span class="walkin-upload-number">ii</span><div><strong>Upload the requisition</strong><p>Save to the correct patient chart in Athena as a <b>Clinical Document</b> labeled <b>LAB REQUISITION</b>.</p></div></div>'+
-   '<div class="walkin-upload-action"><span class="walkin-upload-number">iii</span><div><strong>Add the Internal Note</strong><p>Open the saved <b>LAB REQUISITION</b> and enter <b>(1 of 1)</b>, even if there is only one. Save, and number additional requisitions sequentially.</p></div></div>'+ 
-   '<div class="walkin-upload-action"><span class="walkin-upload-number">iv</span><div><strong>Upload the calculator PDF</strong><p>Save to the same chart as a <b>Clinical Document</b> labeled <b>LAB FLOWSHEET</b>.</p></div></div>'+
-  '</div>'+
-  '<div class="walkin-document-reminder" role="note"><span aria-hidden="true">✓</span><span>Confirm both documents are saved in the correct patient chart before collection. Print the requisition and Lab Calculator for collection and lab handoff as needed.</span></div>'+
-  '<div class="walkin-internal-note-guide">'+athenaInternalNoteGuide()+'</div>'+ '<div class="walkin-athena-guides">'+walkinAthenaGuideTabs()+'</div>'+
- '</div>';
+ const actions=[
+  '<strong>Prepare the Lab Calculator.</strong> Select the receiving lab, enter the ordered test codes and review tubes, processing and transport. Save the finalized printout as a PDF.<div class="reference-sub"><a href="#calculators">Open lab calculators ↗</a></div>',
+  '<strong>Upload the requisition</strong> to the chart as a <b>Clinical Document</b> labeled <b>LAB REQUISITION</b>.'+athenaUploadGuide('requisition'),
+  '<strong>Add the Internal Note.</strong> Open the saved <b>LAB REQUISITION</b> and enter <b>(1 of 1)</b>, even if there is only one. Save, and number additional requisitions sequentially.'+athenaInternalNoteGuide(),
+  '<strong>Upload the calculator PDF</strong> to the same chart as a <b>Clinical Document</b> labeled <b>LAB FLOWSHEET</b>.'+athenaUploadGuide('calculator')
+ ];
+ return '<div class="walkin-document-panel reference-walkin-steps"><ol class="reference-do">'+actions.map(t=>'<li>'+t+'</li>').join('')+'</ol><div class="reference-note reference-note-ok"><span aria-hidden="true">✓</span><div><strong>Before collecting,</strong> confirm both documents are saved in the correct patient chart. Print the requisition and Lab Calculator for collection and lab handoff as needed.</div></div>'+requisitionVersionNotice()+'</div>';
 }
 function walkinFlow(){
  let h='<div class="workflow-head walkin-workflow-head orders-selected-head"><div><h2>External requisition (walk-in)</h2><p>Encourage members to schedule outside lab draws in advance when possible.</p><div class="workflow-doc-labels" aria-label="Athena document labels"><span class="workflow-doc-label">Lab requisition <strong>LAB REQUISITION</strong></span><span class="workflow-doc-label">Lab Calculator <strong>LAB FLOWSHEET</strong></span></div></div></div>';
@@ -3096,7 +3090,6 @@ function walkinFlow(){
   ['Review the outside requisition','Check patient identifiers against the chart, ordered test codes, receiving lab, account information and any preparation requirements. Confirm the collection can proceed.','walkin-review','','RN / Lab Personnel','walkin-review-step'],
   ['Prepare the Lab Calculator and upload both documents','Use the appropriate receiving-lab calculator or collection guide. Upload the requisition and finalized calculator PDF to Athena under the correct document labels.','walkin-upload','','RN / Lab Personnel','walkin-upload-step']
  ],1);
- h+=requisitionVersionNotice();
  h+=collectionProcessingHandoff(true,3);
  h+='<p class="source-footnote">Walk-in requests proceed directly to collection after review and document upload. Follow the current receiving laboratory directory and approved collection, shipping and documentation procedures.</p>';
  return h;
