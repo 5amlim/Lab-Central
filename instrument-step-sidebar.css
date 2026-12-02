@@ -64,3 +64,19 @@
  .instrument-step-layout:not(.is-narrow) .instrument-step-rail {align-self:start}
  .instrument-step-layout .instrument-step-rail-body button:focus-visible {outline:2px solid var(--step-ink);outline-offset:-2px}
 }
+
+/* Complete procedure layouts for operational guides as well as instrument guides. */
+@media screen {
+ .envi-guide .instrument-step-content .ev-step-viewport,
+ .ao-guide .instrument-step-content .ao-guide-grid,
+ .api2-submission .instrument-step-content .api2-step-grid {grid-template-columns:minmax(0,1fr)}
+ .envi-guide .instrument-step-content .ev-card-top {grid-template-columns:42px minmax(0,1fr) auto;min-height:0}
+ .envi-guide .instrument-step-content .ev-step-number,
+ .ao-guide .instrument-step-content .ao-guide-index,
+ .api2-submission .instrument-step-content .api2-num {background:var(--step-soft);color:var(--step-ink);border:1px solid var(--step-line);border-radius:50%}
+ .api2-submission:has(.instrument-step-layout) .api2-phase-nav {display:none}
+ .instrument-step-rail-body[hidden] {display:none!important}
+ .instrument-step-layout.is-narrow .instrument-step-rail {max-height:230px}
+ .instrument-step-layout.is-narrow.is-collapsed .instrument-step-rail {max-height:none}
+ @media(max-width:620px) {.envi-guide .instrument-step-content .ev-card-top{grid-template-columns:42px minmax(0,1fr)}}
+}
