@@ -356,3 +356,66 @@
  #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-print-guide .color-print-guide-body>ol>li::before{content:counter(print-action);position:absolute;top:1px;left:0;width:22px;height:22px;border-radius:50%;background:#e7ebf1;color:#2a364a;font-size:12.5px;font-weight:700;display:grid;place-items:center}
  #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-print-guide .color-print-note{font-size:15px;line-height:1.55;color:var(--mute)}
 }
+
+
+/* Consistent spacing rhythm for the regional workflow. Preserve the illustration interiors. */
+@media screen {
+ #mainContent.sendout-wide:not(.orders-overview){--wf-card-pad:24px;--wf-inner-pad:16px;--wf-gap:12px;--wf-body-indent:42px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-filters{padding:4px var(--wf-card-pad)}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-filters>.workflow-filter-group{padding-block:14px!important}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-filters :is(.workflow-filter-options>button,.order-workflow-tabs>.tab){padding:10px 14px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.requisition-intake,.branch-panel,.workflow-step,.collection-handoff-card){
+  padding:var(--wf-card-pad);min-width:0;box-sizing:border-box
+ }
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.requisition-intake-header,.branch-title,.workflow-step-heading,.handoff-step-header){margin-bottom:16px;gap:12px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .workflow-step-content{min-width:0}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.workflow-step-content,.handoff-step-body)>p{margin:0 0 12px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.workflow-step-content,.handoff-step-body)>p:last-child{margin-bottom:0}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .req-intake-primary>:not(.requisition-intake-header),
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .branch-panel>:not(.branch-title),
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .ny-flow-stage>:not(.requisition-intake-header){margin-left:var(--wf-body-indent);max-width:calc(100% - var(--wf-body-indent))}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .handoff-step-body{margin-left:var(--wf-body-indent)}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .req-intake-primary .requisition-source-instructions{padding:0!important;margin-top:18px!important}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .req-intake-primary .workflow-choice-caption{margin-top:0}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.req-intake-checklist,.reference-do,.collection-handoff-list,.ny-check-list){gap:12px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .req-intake-primary .req-intake-checklist>li{padding:0!important}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-do>li{padding-left:32px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.reference-box,.branch-action,.escalation-box,.resolution-note,.walkin-review-note,.reference-note,.ny-callout,.ny-checklist-item,.ny-schedule-tile,.fd-intake-option,.nc-place-cold,.nc-place-tiles>div,.sollis-route-result,.handoff-pickup-reminder,.req-version-update-warning,.req-version-example){
+  padding:14px var(--wf-inner-pad);box-sizing:border-box;min-width:0
+ }
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.reference-box,.branch-action,.escalation-box,.resolution-note,.reference-note,.ny-callout,.ny-checklist-item,.ny-schedule-tile,.fd-intake-option,.nc-place-cold,.nc-place-tiles>div,.sollis-route-result)>:first-child{margin-top:0}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.reference-box,.branch-action,.escalation-box,.resolution-note,.reference-note,.ny-callout,.ny-checklist-item,.ny-schedule-tile,.fd-intake-option,.nc-place-cold,.nc-place-tiles>div,.sollis-route-result)>:last-child{margin-bottom:0}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.reference-split,.ny-decision-grid,.ny-checklist-grid,.ny-schedule-grid,.fd-intake-options,.nc-place-tiles,.sollis-route-choices){gap:var(--wf-gap)}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.req-version-details,.reference-disclosure,.color-print-guide,.ny-message-template,.ad-guide,.walkin-guide-slot){padding:0;min-width:0;margin-top:12px;box-sizing:border-box}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.req-version-details,.reference-disclosure,.color-print-guide,.ny-message-template)>summary,
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .fd-intake-summary{padding:12px var(--wf-inner-pad)!important;min-height:48px;box-sizing:border-box}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .ad-guide>summary{padding:12px var(--wf-inner-pad)!important;min-height:52px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .ad-guide>.ad-guide-body{padding:16px var(--wf-inner-pad)!important}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .ad-guide>.ad-guide-body>.ad-guide-intro{margin-top:0;margin-bottom:12px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .ad-guide>.ad-guide-body>.ad-guide-confirm{margin-bottom:0}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .ad-guide-grid{gap:var(--wf-gap)}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.req-version-body,.reference-disclosure-body,.fd-intake-details-body,.ny-message-body){padding:12px var(--wf-inner-pad) var(--wf-inner-pad)}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .fd-requisition-intake{padding:0!important}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .req-intake-primary .req-version-details{margin-top:16px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-card .handoff-step-body{margin-left:0}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-body{gap:var(--wf-inner-pad);min-width:0}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-labs{padding:0;min-inline-size:0}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-labs legend{padding:0;margin-bottom:8px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-labs .workflow-filter-options>button{padding:12px;min-height:64px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.nc-pickup-layout,.nc-pickup-panel){min-width:0;box-sizing:border-box}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-panel{padding:var(--wf-inner-pad)}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-panel .nc-pickup-head{margin:0 0 14px;gap:10px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-panel :is(.nc-pickup-key,.nc-pickup-schedules,.nc-galleri-ready,.nc-galleri-script,.nc-galleri-after,.nc-galleri-timing){padding:12px var(--wf-inner-pad);margin-block:12px;min-width:0;overflow-wrap:anywhere}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-panel .nc-pickup-steps{margin-block:12px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-placeholder{padding:24px var(--wf-inner-pad)}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .workflow-role-muted:not(.workflow-role-peek){padding:12px var(--wf-card-pad)}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .workflow-role-muted:not(.workflow-role-peek) :is(.requisition-intake-header,.branch-title,.workflow-step-heading,.handoff-step-header){margin:0}
+ @container(max-width:760px){
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-main{--wf-card-pad:18px;--wf-inner-pad:14px;--wf-body-indent:0px}
+ }
+ @media(max-width:620px){
+  #mainContent.sendout-wide:not(.orders-overview){--wf-card-pad:16px;--wf-inner-pad:12px;--wf-body-indent:0px}
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-filters{padding-inline:14px}
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-body{gap:12px}
+ }
+}
