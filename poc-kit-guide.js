@@ -187,7 +187,7 @@ function kitMarkup(kit,orders){
   ])+'</div></details>'+relaymed(kit,false)+
   '<p class="poc-reference-links">'+external(docs,'QuidelOrtho document library')+'</p></article>';
 }
-const pocBrandUrls={quidel:'https://upload.wikimedia.org/wikipedia/commons/2/27/QuidelOrtho_logo.svg',mckesson:'https://upload.wikimedia.org/wikipedia/commons/d/d9/McKesson_logo.svg',relaymed:'https://relaymed.com/wp-content/uploads/2024/02/Relaymed_Master-Icon.png'};
+const pocBrandUrls={quidel:'https://upload.wikimedia.org/wikipedia/commons/2/27/QuidelOrtho_logo.svg',mckesson:'https://upload.wikimedia.org/wikipedia/commons/d/d9/McKesson_logo.svg',relaymed:'https://relaymed.com/wp-content/uploads/2024/02/Relaymed_Master-Icon.png',athena:'https://galleryapplogos1.azureedge.net/app-logo/athenahealth_C848FC3D_215.png'};
 function pocBrand(id,fallback=''){
  const src=pocBrandUrls[id];if(!src)return fallback;
  return '<span class="poc-brand-image poc-brand-'+id+'"><img src="'+esc(src)+'" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>'+fallback+'</span></span>';
@@ -199,10 +199,10 @@ function render(tab,{orders,icon,favorite}){
  const nav='<section class="poc-selector-section" aria-labelledby="poc-selector-heading"><div class="poc-section-heading"><h2 id="poc-selector-heading">Select a test</h2><span>'+Object.keys(kits).length+' available guides</span></div><nav class="poc-kit-selector" aria-label="Choose a point-of-care test">'+Object.entries(kits).map(([id,k])=>
   '<button type="button" data-gotab="'+id+'"'+(kit===k?' aria-current="page"':'')+'><span class="poc-kit-symbol" aria-hidden="true">'+pocBrand(id==='mono'?'mckesson':'quidel',icon(k.icon))+'</span><span class="poc-kit-choice-copy"><strong>'+esc(k.title)+'</strong><small>'+esc(k.specimen)+'</small></span><span class="poc-kit-chevron">'+chevron+'</span></button>'
  ).join('')+'</nav></section>';
- const related='<section class="poc-related" aria-labelledby="poc-related-title"><div class="poc-section-heading"><h2 id="poc-related-title">Related instrument guides</h2></div><div class="poc-related-grid"><a href="#sofia"><span><strong>Sofia 2</strong><small>Instrument-based testing</small></span>'+chevron+'</a><a href="#coagsense"><span><strong>Coag-Sense</strong><small>PT/INR testing</small></span>'+chevron+'</a></div></section>';
+ const related='<section class="poc-related" aria-labelledby="poc-related-title"><div class="poc-section-heading"><h2 id="poc-related-title">Related instrument guides</h2></div><div class="poc-related-grid"><a href="#sofia"><span class="poc-related-brand" aria-hidden="true">'+pocBrand('quidel',icon('test-tube-2'))+'</span><span><strong>Sofia 2</strong><small>Instrument-based testing</small></span>'+chevron+'</a><a href="#coagsense"><span class="poc-related-brand" aria-hidden="true">'+icon('droplet')+'</span><span><strong>Coag-Sense</strong><small>PT/INR testing</small></span>'+chevron+'</a></div></section>';
  const content=kit?kitMarkup(kit,orders.filter(order=>order.kit===tab)):
   tab==='relaymed'?relaymed(null,true):
-  tab==='order-sets'?'<section class="poc-guide-card"><h2>Athena orders</h2>'+ordersMarkup(orders)+'</section>':
+  tab==='order-sets'?'<section class="poc-guide-card"><div class="poc-branded-title">'+pocBrand('athena',icon('file-text'))+'<h2>Athena orders</h2></div>'+ordersMarkup(orders)+'</section>':
   '<aside class="poc-kit-prompt" aria-label="Test selection instructions"><div><h2>Choose a test to get started</h2><p>Select a test above for collection instructions, read times, quality control, Athena orders and its illustrated procedure card.</p></div></aside>'+related;
  return '<div class="poc-kit-page"><button type="button" class="back-link" data-go="home">‹ &nbsp;Back to all references</button>'+
   '<header class="poc-page-header"><div><h1 class="page-h1">Other POC tests</h1><p class="poc-page-intro">Rapid test procedures, quality control and result entry.</p></div>'+
