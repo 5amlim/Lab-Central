@@ -89,7 +89,7 @@ function socalPickupText(lab,clinic){
  return row?row[2]:"Confirm the clinic’s approved pickup schedule.";
 }
 // Kit-specific carrier instructions shared across all markets.
-function kitPickupLabs(region){return [
+function kitPickupLabs(region){const notify=region==='norcal'?' Notify lab personnel once pickup is confirmed.':'';return [
  {id:'galleri',name:'Galleri (FedEx)',sub:'Multi-cancer early detection tests',method:'Online or phone',modes:{
   online:{label:'Online',method:'FedEx online request',url:'https://www.fedex.com/secure-login/#/credentials',steps:[
    'Sign in to FedEx using the clinic account.',
@@ -100,13 +100,13 @@ function kitPickupLabs(region){return [
    'Choose the pickup date.',
    'Enter the actual ready time and staffed closing time.',
    'Select Schedule pickup and save the confirmation.'],cues:{1:['Today’s pickups','VIEW MY PICKUPS','SCHEDULE A PICKUP'],2:['1. Pickup Address','Contact name: approved clinic contact','Pickup address: selected clinic'],7:['FedEx pickup','Schedule pickup']},
-   after:'Record the tracking number and pickup confirmation in the Sendout Log.',
+   after:'Record the tracking number and pickup confirmation in the Sendout Log.'+notify,
    timing:'Recommended collection: Monday through Friday, only when same-day FedEx shipment is confirmed. Check the clinic-specific cutoff before drawing, particularly on Fridays and before holidays. Avoid routine weekend draws. If shipment is delayed after collection, keep the kit at room temperature and contact GRAIL (833-694-2553); do not refrigerate or freeze.'},
   phone:{label:'Phone',method:'Call FedEx',phone:'800-463-3339',
    ready:['Prepaid label and tracking number','Clinic address, contact name and phone','Package count, weight and service on label','Ready time, closing time and pickup location'],
    steps:['Call FedEx and say “Schedule a pickup.”','Provide the prepaid label tracking number and clinic details. Confirm any pickup charges before accepting.','Confirm the pickup window and request a confirmation number.'],
    script:'Hi, this is Sollis Health. I need a pickup for a prepaid FedEx shipment containing a lab specimen. I have the tracking number ready. Our clinic is at [address], the package is ready at [time], and we close at [time]. Pickup is at [location]. Can you confirm the pickup window and give me a confirmation number?',
-   after:'Record the tracking number and pickup confirmation in the Sendout Log.',
+   after:'Record the tracking number and pickup confirmation in the Sendout Log.'+notify,
    timing:'Recommended collection: Monday through Friday, only when same-day FedEx shipment is confirmed. Check the clinic-specific cutoff before drawing, particularly on Fridays and before holidays. Avoid routine weekend draws. If shipment is delayed after collection, keep the kit at room temperature and contact GRAIL (833-694-2553); do not refrigerate or freeze.'
   }}},
  {id:'wyndly',name:'Wyndly Allergy (USPS)',sub:'Allergy tests',method:'Online request',modes:{
@@ -119,10 +119,11 @@ function kitPickupLabs(region){return [
    'Under Step 4, enter the quantity for each package type listed on the label.',
    'Enter the estimated total weight (the reference specifies 1 lb for the usual kit).',
    'Make the hazardous-material declaration only if accurate.',
-   'Read and accept the Terms & Conditions, then complete the request. Record the confirmation or tracking number.'],cues:{1:['Quick Tools','Track a Package · Find USPS Locations','Schedule a Pickup'],6:['Package details','Estimate the total weight (lbs)']}}}}
+   'Read and accept the Terms & Conditions, then complete the request. Record the confirmation or tracking number.'+notify],cues:{1:['Quick Tools','Track a Package · Find USPS Locations','Schedule a Pickup'],6:['Package details','Estimate the total weight (lbs)']}}}}
 ];}
 
 function specialtyTesting(selectedKit,logoTile){
+ const region=window.LAB_MARKET?.get(),notify=region==='norcal'?' Notify lab personnel once pickup is confirmed.':'';
  const guideData={
   galleri:{title:"Galleri",subtitle:"Multi-cancer early detection · FedEx",
    images:[
@@ -133,7 +134,7 @@ function specialtyTesting(selectedKit,logoTile){
     ["Before collection","Verify the provider order, patient identifiers, current kit instructions, requisition and tube expiration. Confirm same-day FedEx shipment before drawing."],
     ["Collect and label","Use the supplied two 10 mL Streck cell-free DNA tubes for the standard kit. Fill both completely and gently invert each 10 times. Complete the kit labels and paper or electronic requisition according to the current instructions."],
     ["Pack at ambient temperature","Use the supplied biohazard bag, absorbent material, ambient gel pack, foil pouch and return box. Do not centrifuge, refrigerate or freeze. Follow the kit instructions for packing and seal the box."],
-    ["Document and hand off","Lab personnel complete the Sendout Log and notify FDC. FDC confirms pickup, records tracking and pickup confirmation. Stage only at the approved location."],
+    ["Document and hand off","Lab personnel complete the Sendout Log and notify FDC. FDC confirms pickup, records tracking and pickup confirmation."+notify+" Stage only at the approved location."],
     ["If pickup is delayed","Contact GRAIL at 833-694-2553 for instructions. Keep the packed kit at room temperature. The laboratory requests shipment within 24 hours; the standard kit directs same-day shipping. Specimen stability is not permission to hold for a weekend."]],
    resources:[["GRAIL specimen collection instructions","https://assets.galleri.com/statics/Downloads/Standard-Galleri-Kit-Sample-Collection-Instructions_V2_pages.pdf"],["GRAIL laboratory and holiday guidance","https://www.galleri.com/lab-info"]],support:"GRAIL Customer Service: 833-694-2553 · customerservice@grail.com"},
   wyndly:{title:"Wyndly Allergy",subtitle:"Environmental allergy testing · USPS",
@@ -145,12 +146,12 @@ function specialtyTesting(selectedKit,logoTile){
     ["Before collection","Verify the order, patient identity and kit type. Register the kit with Wyndly; registration is required for processing."],
     ["Collect the specimen","For the standard fingerstick kit, follow Wyndly’s instructions and fill the collection card circles with blood drops without smearing. Label the card with the patient name and date of birth. If a different kit is supplied, follow its specific instructions."],
     ["Dry and pack","Allow the card to air dry for at least 20 minutes or until fully dry. Place it in the provided specimen bag, protective box and prepaid mailer."],
-    ["Document and hand off","Lab personnel complete the Sendout Log and notify FDC. FDC schedules USPS pickup, records tracking or confirmation."]],
+    ["Document and hand off","Lab personnel complete the Sendout Log and notify FDC. FDC schedules USPS pickup, records tracking or confirmation."+notify]],
    resources:[["Wyndly collection and shipping guide","https://www.wyndly.com/pages/allergy-test-how-to"],["Wyndly registration","https://register.wyndly.com/"]],support:"Wyndly: text 720-730-9988 · care@wyndly.com"}
  };
  const shots={galleri:{1:["fedex-todays-pickups.webp","FedEx pickup menu"],2:["fedex-pickup-address.png","FedEx pickup address"],7:["fedex-schedule-pickup.webp","FedEx schedule pickup"]},wyndly:{1:["usps-quick-tools.webp","USPS Quick Tools"],6:["usps-package-weight.webp","USPS package weight"]}};
 
- const esc=E, kit=kitPickupLabs().find(k=>k.id===selectedKit);
+ const esc=E, kit=kitPickupLabs(region).find(k=>k.id===selectedKit);
  if(!kit)return '';
  const g=guideData[kit.id],keys=Object.keys(kit.modes),defaultMethod=kit.id==='galleri'?'online':keys[0];
  const methodNames={online:'FedEx online',phone:'Call FedEx',main:'USPS online'};

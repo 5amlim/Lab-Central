@@ -283,7 +283,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 <link rel="stylesheet" href="supply-vendor-reference.css?v=20261104" media="all">
 <script src="envi-ordering-guide.js?v=20261202-all-workflow-rails"></script>
 <link rel="stylesheet" href="sop-print.css?v=20261130-indent" media="all">
-<script src="sop-print.js?v=20261201-pickup-qualifier"></script>
+<script src="sop-print.js?v=20261202-envi-norcal"></script>
 <script src="ny-scheduled-workflow.js?v=20261201-reference-cards"></script>
 <style id="lab-central-athena-icon-theme">
 /* Athena monogram uses the same tile and glyph dimensions as other sidebar icons. */
@@ -722,7 +722,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
   <script src="cedars-test-directory.js?v=20261109-cedars-v1"></script>
   <script src="lab-calculators-guide.js?v=20261202-pickup-rail-lacienega"></script>
 <script src="pathmd-reference.js?v=20261130-sop-sync"></script>
-<script src="operations-guides.js?v=20261202-pickup-rail-lacienega"></script>
+<script src="operations-guides.js?v=20261202-envi-norcal"></script>
 <script src="socal-daily-checklist.js?v=20261202-pickup-rail-lacienega"></script>
 <script src="training-competency.js?v=20261202-pickup-rail-lacienega"></script>
 <script src="instrument-qc-overview.js?v=20261104"></script>
@@ -755,7 +755,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="biofire-step-refinement.js?v=20261104"></script>
 <script src="biofire-polished-steps.js?v=20261104"></script>
 <script src="biofire-reference-polish.js?v=20261125-biofire-qc-screen-priority"></script>
-<script src="sendout-market-guide.js?v=20261202-pickup-rail-lacienega"></script>
+<script src="sendout-market-guide.js?v=20261202-envi-norcal"></script>
 <script src="assay-catalog.js?v=20261125-gip-sage"></script>
 <script src="instrument-troubleshooting.js?v=20261202-step-numbers"></script>
 <script src="triage-meterpro-visual.js?v=20261202-step-numbers"></script>
@@ -910,7 +910,7 @@ function showNav(){
   out+=isArchive?`<details class="nav-section archive-nav" ${expanded?'open':''}><summary class="nav-label archive-summary"><span>${safeHtml(cat)}</span><span class="archive-summary-end"><em>${list.length}</em><span class="lab-shared-chevron" aria-hidden="true"></span></span></summary><div class="archive-nav-content">`:`<div class="nav-section"><div class="nav-label"><span>${safeHtml(cat)}</span><em>${list.length+(cat==='Quality & compliance'?2:0)}</em></div>`;
   if(cat==='Quality & compliance')out+=`<button type="button" class="nav-link ${r.id==='socal-daily'?'active':''}" data-go="socal-daily"><span class="nav-icon">${navIconSvg('socal-daily','clipboard-check')}</span>Lab Daily Checklist</button><button type="button" class="nav-link ${r.id==='lab-monthly-checklist'?'active':''}" data-go="lab-monthly-checklist"><span class="nav-icon">${navIconSvg('lab-monthly-checklist','calendar-check')}</span>Lab Monthly Checklist</button>`;
   for(const s of list){out+=`<button type="button" class="nav-link ${r.id===s.id?'active':''}" data-go="${safeHtml(s.id)}"><span class="nav-icon">${sectionSvg(s)}</span><span>${safeHtml(s.title)}</span>${s.archived?'<span class="nav-end">OLD</span>':''}</button>`;}
-  if(cat==='Operations'&&list.some(s=>s.id==='supplies'))out+=`<button type="button" class="nav-link ${r.id==='envi-ordering'?'active':''}" data-go="envi-ordering"><span class="nav-icon">${navIconSvg('envi-ordering','package')}</span>Envi Ordering</button>`;
+  if(cat==='Operations'&&list.some(s=>s.id==='supplies'))out+=`<button type="button" class="nav-link ${r.id==='envi-ordering'?'active':''}" data-go="supplies" data-target-tab="envi"><span class="nav-icon">${navIconSvg('envi-ordering','package')}</span>Envi Ordering</button>`;
   if(cat==='Home collection')out+=`<button type="button" class="nav-link ${r.id==='specimen-dropoff'?'active':''}" data-go="specimen-dropoff"><span class="nav-icon">${navIconSvg('specimen-dropoff','clipboard-check')}</span>Specimen drop-off</button>`;
   if(cat==='Send-outs')out+=`<button type="button" class="nav-link ${r.id==='lab-container-gallery'?'active':''}" data-go="lab-container-gallery"><span class="nav-icon">${navIconSvg('lab-container-gallery','test-tube-2')}</span>Lab Container Gallery</button>`;
   if(cat==='Send-outs')out+=`<button type="button" class="nav-link ${r.id==='sendout-log'?'active':''}" data-go="sendout-log"><span class="nav-icon">${navIconSvg('sendout-log','file-text')}</span>Lab Sendout Log</button>`;
@@ -3003,7 +3003,7 @@ const regionalPickupSelections=Object.fromEntries(['socal','norcal','fl','ny'].m
 function pickupLabsFor(region){return region==='norcal'?norcalPickupLabs:window.LAB_SENDOUT_MARKETS?.pickupSchedulingLabs(region)||[];}
 window.LAB_PICKUP_LABS=pickupLabsFor;
 function pickupPointsFor(region){return region==='norcal'?norcalPickupSchedulingPoints():window.LAB_SENDOUT_MARKETS?.pickupSchedulingPoints(region)||[];}
-const norcalPickupLead='Lab personnel notify FDC when specimens are processed, packed and logged. Review the NoCal Sendout Log for the receiving lab, urgency and temperature. Use the approved clinic account, confirm pickup arrangements. Keep specimens at the required temperature until handoff; escalate any unconfirmed or missed pickup.';
+const norcalPickupLead='Lab personnel notify FDC when specimens are processed, packed and logged. Review the NoCal Sendout Log for the receiving lab, urgency and temperature. Use the approved clinic account, confirm pickup arrangements and notify lab personnel once pickup is confirmed. Keep specimens at the required temperature until handoff; escalate any unconfirmed or missed pickup.';
 function norcalPickupSchedulingPoints(){
  return [['Schedule the appropriate pickup',norcalPickupLead],...norcalPickupLabs.flatMap(l=>Object.values(l.modes).map(m=>[l.name+(m.label?' · '+m.label:''),'Owner: '+window.LAB_SENDOUT_MARKETS.pickupOwner('norcal',l.id)+'. '+window.LAB_SENDOUT_MARKETS.pickupModeText(m),m.url]))];
 }
@@ -3097,7 +3097,7 @@ function collectionProcessingHandoff(immediate=false,startNumber=1,pickupOnly=fa
  return '<section class="collection-handoff" aria-label="RN collection and lab personnel specimen handoff">'+
  '<div class="collection-handoff-heading"><h2>'+(pickupOnly?'Specimen pickup and handoff':immediate?'Collect and send out':'Appointment day · Collection and sendout')+'</h2></div>'+
  '<div class="collection-handoff-grid">'+items.map((x,i)=>
-  '<article class="collection-handoff-card'+(['Schedule specimen pickup','Place bags for pickup','Confirm specimen pickup'].includes(x[2])?' collection-handoff-card--full':'')+(x[2]==='Schedule specimen pickup'?' nc-pickup-card':'')+(x[2]==='Place bags for pickup'?' nc-place-card':'')+'"'+({'Collect specimens':' id="sendout-handoff-collect" tabindex="-1"','Process specimens':' id="sendout-handoff-process" tabindex="-1"','Document and hand off':' id="sendout-handoff-document" tabindex="-1"','Prepare transport bags':' id="sendout-handoff-bags" tabindex="-1"','Confirm billing paperwork':' id="sendout-handoff-billing" tabindex="-1"','Complete the Sendout Log':' id="sendout-handoff-log" tabindex="-1"','Schedule specimen pickup':' id="sendout-handoff-schedule-pickup" tabindex="-1"','Place bags for pickup':' id="sendout-handoff-stage" tabindex="-1"','Confirm specimen pickup':' id="sendout-handoff-pickup" tabindex="-1"'}[x[2]]||'')+(norcal&&x[2]==='Confirm specimen pickup'?' data-norcal-pickup="true"':'')+workflowRoleAttr(workflowRolesFor(x[0]))+'><div class="collection-handoff-copy"><div class="handoff-step-header"><span class="handoff-step-number" data-number-tone="'+workflowNumberTone(x[0])+'">'+String(i+startNumber).padStart(2,'0')+'</span><span class="collection-handoff-icon">'+svg(x[1])+'</span><h3>'+safeHtml(x[2]==='Schedule specimen pickup'?pickupStepTitle(region):x[2])+'</h3>'+handoffOwnerBadge(x[0])+'</div><div class="handoff-step-body">'+(x[2]==='Place bags for pickup'?placeBagsForPickup(x[3]):x[2]==='Schedule specimen pickup'?('<p class="handoff-pickup-lead">'+(norcal?'Lab personnel notify FDC when specimens are processed, packed and logged. Review the NorCal Sendout Log for the receiving lab, urgency and temperature.':'Verify the standing pickup or arrange a courier when needed. Do not submit a duplicate pickup request.')+'</p><div class="nc-pickup-body" data-pickup-region="'+safeHtml(region)+'">'+regionalPickupPanel(region)+'</div><p class="handoff-pickup-reminder">Record any confirmation or tracking number and maintain the required specimen temperature until handoff.</p>'):'<ul class="collection-handoff-list">'+
+  '<article class="collection-handoff-card'+(['Schedule specimen pickup','Place bags for pickup','Confirm specimen pickup'].includes(x[2])?' collection-handoff-card--full':'')+(x[2]==='Schedule specimen pickup'?' nc-pickup-card':'')+(x[2]==='Place bags for pickup'?' nc-place-card':'')+'"'+({'Collect specimens':' id="sendout-handoff-collect" tabindex="-1"','Process specimens':' id="sendout-handoff-process" tabindex="-1"','Document and hand off':' id="sendout-handoff-document" tabindex="-1"','Prepare transport bags':' id="sendout-handoff-bags" tabindex="-1"','Confirm billing paperwork':' id="sendout-handoff-billing" tabindex="-1"','Complete the Sendout Log':' id="sendout-handoff-log" tabindex="-1"','Schedule specimen pickup':' id="sendout-handoff-schedule-pickup" tabindex="-1"','Place bags for pickup':' id="sendout-handoff-stage" tabindex="-1"','Confirm specimen pickup':' id="sendout-handoff-pickup" tabindex="-1"'}[x[2]]||'')+(norcal&&x[2]==='Confirm specimen pickup'?' data-norcal-pickup="true"':'')+workflowRoleAttr(workflowRolesFor(x[0]))+'><div class="collection-handoff-copy"><div class="handoff-step-header"><span class="handoff-step-number" data-number-tone="'+workflowNumberTone(x[0])+'">'+String(i+startNumber).padStart(2,'0')+'</span><span class="collection-handoff-icon">'+svg(x[1])+'</span><h3>'+safeHtml(x[2]==='Schedule specimen pickup'?pickupStepTitle(region):x[2])+'</h3>'+handoffOwnerBadge(x[0])+'</div><div class="handoff-step-body">'+(x[2]==='Place bags for pickup'?placeBagsForPickup(x[3]):x[2]==='Schedule specimen pickup'?('<p class="handoff-pickup-lead">'+(norcal?'Lab personnel notify FDC when specimens are processed, packed and logged. Review the NorCal Sendout Log for the receiving lab, urgency and temperature. Notify lab personnel once pickup is confirmed.':'Verify the standing pickup or arrange a courier when needed. Do not submit a duplicate pickup request.')+'</p><div class="nc-pickup-body" data-pickup-region="'+safeHtml(region)+'">'+regionalPickupPanel(region)+'</div><p class="handoff-pickup-reminder">Record any confirmation or tracking number and maintain the required specimen temperature until handoff.</p>'):'<ul class="collection-handoff-list">'+
   x[3].map((point,j)=>'<li><strong>'+safeHtml(point[0])+'</strong> '+(x[2]==='Confirm specimen pickup'?safeHtml(point[1]).replace('NoCal Sendout Log','<strong>NoCal Sendout Log</strong>'):safeHtml(point[1]))+(x[2]==='Schedule specimen pickup'&&point[2]?' <a class="collection-handoff-inline-guide" href="'+safeHtml(point[2])+'" target="_blank" rel="noopener noreferrer">Open portal <span aria-hidden="true">↗</span></a>':'')+(x[2]==='Complete the Sendout Log'&&j===1?' <a class="collection-handoff-inline-guide" href="#sendout-log" data-sendout-log-guide>See Sendout Log instructions <span aria-hidden="true">↗</span></a>':'')+'</li>').join('')+
   '</ul>')+(['Collect specimens','Process specimens','Prepare transport bags'].includes(x[2])?'<span class="collection-handoff-tag collection-handoff-required-badge" role="note" aria-label="Required: use Lab Calculator printout"><span class="collection-handoff-required-kicker">REQUIRED</span><span>Use Lab Calculator printout</span></span>':'')+'</div></div></article>').join('')+'</div>'+
  '</section>';
@@ -3427,7 +3427,7 @@ function sectionOverview(sec,groups){
 
 const operationalGuideMeta={
  supplies:[
-  ['Vendors','McKesson · Cedars (SoCal) · Quest (Quanum) · PathMD · Labcorp Link'],
+  ['Vendors','Envi · McKesson · Cedars (SoCal) · Quest (Quanum) · PathMD · Labcorp Link'],
   ['Before placing an order','Verify destination, exact item and quantity'],
   ['Recordkeeping','Save order confirmations and follow market tracking requirements']
  ],
@@ -3463,7 +3463,7 @@ function metaForGuide(sec){
   :instrumentCategories.includes(sec.category)
    ?[['Specimen / panel',sec.sample||'Confirm test-specific requirements'],['QC / calibration',window.LAB_QC_OVERVIEW?.cfg?.[sec.id]?.label||sec.qc||'Use current approved QC procedure'],['Reference','Current approved SOP and manufacturer IFU']]
    :(operationalGuideMeta[sec.id]||[['Scope',sec.subtitle],['Workflow','See instructions and resources'],['Reference','Current approved local policy']]);
- if(window.LAB_MARKET?.get()==='ny'&&['supplies','sendout'].includes(sec.id))pairs=pairs.map((pair,i)=>i===0?[pair[0],sec.id==='supplies'?'McKesson · Quest (Quanum) · Labcorp Link':'Quest · Labcorp']:pair);
+ if(window.LAB_MARKET?.get()==='ny'&&['supplies','sendout'].includes(sec.id))pairs=pairs.map((pair,i)=>i===0?[pair[0],sec.id==='supplies'?'Envi · McKesson · Quest (Quanum) · Labcorp Link':'Quest · Labcorp']:pair);
  return '<div class="meta-bar'+(instrumentCategories.includes(sec.category)?'':' meta-bar-operations')+(['api','calver'].includes(sec.id)?' api-meta-bar':'')+'">'+pairs.map(function(p){return '<div class="meta-chip"><small>'+safeHtml(p[0])+'</small><span>'+safeHtml(p[1])+'</span></div>'}).join('')+'</div>';
 }
 function guideHeaderType(sec){
@@ -3600,12 +3600,13 @@ function supplyVendorCard(group){
   '<div class="svendor-foot">Confirm current ordering contacts, clinic access, and vendor-specific supply rules before submitting a request.</div></section>';
 }
 function supplyVendorLogo(id){
- const source=labsWithLogos.has(id)?'assets/lab-logos/'+id+'.png':id==='mckesson'?'https://upload.wikimedia.org/wikipedia/commons/d/d9/McKesson_logo.svg':null;
+ const source=labsWithLogos.has(id)?'assets/lab-logos/'+id+'.png':id==='mckesson'?'https://upload.wikimedia.org/wikipedia/commons/d/d9/McKesson_logo.svg':id==='envi'?'https://marketplace.intacct.com/services/apexrest/marketplace/file/00PRn000007LHjTMAW':null;
  if(!source)return '<span class="card-icon">'+svg('package')+'</span>';
- return '<span class="card-icon supply-vendor-logo'+(id==='mckesson'?' supply-vendor-wordmark':'')+'" aria-hidden="true"><img src="'+safeHtml(source)+'" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="supply-vendor-fallback" hidden>'+svg('package')+'</span></span>';
+ return '<span class="card-icon supply-vendor-logo'+(['mckesson','envi'].includes(id)?' supply-vendor-wordmark':'')+'" aria-hidden="true"><img src="'+safeHtml(source)+'" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="supply-vendor-fallback" hidden>'+(id==='envi'?'<strong style="color:#e95723;font-size:14px;font-weight:800">envi</strong>':svg('package'))+'</span></span>';
 }
 function supplyVendorTeaser(id){
  return ({
+  envi:'Illustrated purchase order entry and Pending submission',
   mckesson:'Full ordering and checkout walkthrough',
   cedars:'SoCal only · Email supply contact',
   quest:'Supply orders through Quanum',
@@ -3654,6 +3655,7 @@ function sectionRender(sec,tab){
  const specialtyKit=sec.id==='sendout'&&['galleri','wyndly'].includes(tab)?tab:null;
  treeId=0;
  const groups=buildGroups(sec).filter(g=>sec.id!=='supplies'||marketAllowsVendor(g.id));
+ if(sec.id==='supplies'&&!groups.some(g=>g.id==='envi'))groups.unshift({id:'envi',title:'Envi',blocks:[]});
  const hasVideo=sec.id==='pathfast';const hasGallery=false;const hasResources=!!sources[sec.id]&&sec.id!=='mono';const hasOrderSets=instrumentCategories.includes(sec.category)&&!sec.archived;
  const hasVisualGuide=window.LAB_EQUIPMENT_ART?.ids?.includes(sec.id)&&!!window.LAB_EQUIPMENT_ART?.visualGuide;
  const tabs=sec.id==='sendout'?[
@@ -3715,7 +3717,6 @@ function sectionRender(sec,tab){
  if(sec.archived)h+=`<div class="archive-strip"><strong>Discontinued / archived.</strong> This content is retained for historical reference and should not be used as an active testing workflow.</div>`;
  else if(sec.id==='tubes')h+=`<div class="notice"><span class="notice-icon">!</span><div><strong>Verify before using.</strong> Pickup schedules, specimen requirements, shipping temperatures and account instructions can change. Use the current receiving-lab directory and site-specific process.</div></div>`;
 
- if(sec.id==='supplies')h+=`<section class="ev-supply-link" aria-label="Envi purchasing guide"><div class="ev-supply-link-icon">${svg('package')}</div><div class="ev-supply-link-copy"><span>ENVI · PURCHASE ORDER ENTRY</span><strong>Place a supply order through Envi</strong><p>Illustrated workflow for selecting a clinic, finding items, checking quantities, and submitting Pending purchase orders.</p></div><button type="button" data-go="envi-ordering">Open Envi Ordering <span aria-hidden="true">→</span></button></section>`;
 
  if(sec.id==='sendout')h+=`<div class="sendout-reference-notice" role="note">
    <span class="sendout-reference-notice-icon" aria-hidden="true">!</span>
@@ -3752,7 +3753,7 @@ function sectionRender(sec,tab){
   };
   const tabDetails=sec.id==='calver'?calverTabDetails:apiTabDetails;
   h+=`<nav class="api-guide-tabs ${sec.id==='calver'?'calver-reference-tabs':''}" role="tablist" aria-label="${sec.id==='calver'?'Calibration verification reference sections':'Proficiency testing reference sections'}">${tabs.map(t=>`<button type="button" role="tab" aria-selected="${tab===t.id}" class="api-guide-tab ${tab===t.id?'is-selected':''}" data-gotab="${safeHtml(t.id)}" title="${safeHtml(t.title)}"><span class="api-guide-tab-icon">${svg(tabDetails[t.id]?.icon||'book')}</span><span class="api-guide-tab-copy"><strong>${safeHtml(t.title)}</strong><small>${safeHtml(tabDetails[t.id]?.subtitle||'Reference information')}</small></span></button>`).join('')}</nav>`;
- }else h+=`<div class="tab-strip${sec.id==='calver'?' calver-reference-tabs':sec.id==='supplies'?' supply-vendor-tabs':sec.id==='sendout'?' sendout-reference-tabs':(['Analyzers','Point of care'].includes(sec.category)?' instrument-matched-tabs':'')}" role="tablist" aria-label="${safeHtml(sec.title)} sections">${tabs.filter(x=>sec.id!=='clinitek'||!['ua-qc','hcg-qc'].includes(x.id)).map(x=>`<button type="button" role="tab" aria-selected="${tab===x.id}" class="tab ${tab===x.id?'active':''} ${x.id==='pt-testing'?'lc-pt-tab':''}" data-gotab="${safeHtml(x.id)}" title="${safeHtml(x.fullTitle||x.title)}${sec.id==='supplies'&&x.id==='cedars'?' · SoCal only':''}" aria-label="${safeHtml(x.fullTitle||x.title)}${sec.id==='supplies'&&x.id==='cedars'?' · SoCal only':''}">${sec.id==='supplies'&&(labsWithLogos.has(x.id)||x.id==='mckesson')?supplyVendorLogo(x.id):''}${x.id==='pt-testing'?'<span class="lc-pt-tab-copy"><strong>Proficiency testing</strong><small>American Proficiency Institute (API)</small></span>':safeHtml(instrumentCategories.includes(sec.category)?instrumentTabTitle(x.fullTitle||x.title):guideTabTitle(x.title))}</button>`).join('')}</div>`;
+ }else h+=`<div class="tab-strip${sec.id==='calver'?' calver-reference-tabs':sec.id==='supplies'?' supply-vendor-tabs':sec.id==='sendout'?' sendout-reference-tabs':(['Analyzers','Point of care'].includes(sec.category)?' instrument-matched-tabs':'')}" role="tablist" aria-label="${safeHtml(sec.title)} sections">${tabs.filter(x=>sec.id!=='clinitek'||!['ua-qc','hcg-qc'].includes(x.id)).map(x=>`<button type="button" role="tab" aria-selected="${tab===x.id}" class="tab ${tab===x.id?'active':''} ${x.id==='pt-testing'?'lc-pt-tab':''}" data-gotab="${safeHtml(x.id)}" title="${safeHtml(x.fullTitle||x.title)}${sec.id==='supplies'&&x.id==='cedars'?' · SoCal only':''}" aria-label="${safeHtml(x.fullTitle||x.title)}${sec.id==='supplies'&&x.id==='cedars'?' · SoCal only':''}">${sec.id==='supplies'&&(labsWithLogos.has(x.id)||['mckesson','envi'].includes(x.id))?supplyVendorLogo(x.id):''}${x.id==='pt-testing'?'<span class="lc-pt-tab-copy"><strong>Proficiency testing</strong><small>American Proficiency Institute (API)</small></span>':safeHtml(instrumentCategories.includes(sec.category)?instrumentTabTitle(x.fullTitle||x.title):guideTabTitle(x.title))}</button>`).join('')}</div>`;
  h+='<div class="tab-content" id="activeTabContent">';
  if(tab==='pt-testing'&&window.LAB_PT_TESTING?.supports(sec))h+=window.LAB_PT_TESTING.render(sec,groups);
  else if(tab==='overview'&&sec.id==='api')h+=window.LAB_QUALITY_GUIDE.apiOverview();
@@ -3778,6 +3779,7 @@ function sectionRender(sec,tab){
  else if(sec.id==='hiv'&&tab==='result-interpretation')h+=HIV_GUIDE.results();
  else if(tab==='overview')h+=sectionOverview(sec,groups);
  else if(sec.id==='tubes'&&(tab==='general'||tab==='for-lockbox-pickups'))h+=tubeReferencePanel(tab);
+ else if(sec.id==='supplies'&&tab==='envi')h+=window.LAB_ENVI_ORDERING.render();
  else if(sec.id==='supplies'&&tab!=='mckesson'&&tab!=='overview'&&tab!=='resources'){
   const selected=groups.find(g=>g.id===tab);
   if(selected)h+=supplyVendorCard(selected);

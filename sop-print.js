@@ -517,6 +517,7 @@ function checklist(route){
  return h+finish();
 }
 function supports(route,procedure){
+ if(route.id==='supplies'&&route.tab==='envi')return true;
  if(procedure)return true;
  if(['orders','calculators','specimen-dropoff','sendout-log','outside','envi-ordering','socal-daily','lab-monthly-checklist'].includes(route.id))return true;
  if(route.id==='order-sets'&&route.tab==='sendout')return true;
@@ -528,7 +529,7 @@ function build(route,root){
  if(['socal-daily','lab-monthly-checklist'].includes(route.id))return checklist(route);
  if(!root)return null;
  if(route.id==='calculators')return calculators(root);
-  if(route.id==='envi-ordering')return window.LAB_ENVI_ORDERING?.compactSop?.()||null;
+  if(route.id==='envi-ordering'||(route.id==='supplies'&&route.tab==='envi'))return window.LAB_ENVI_ORDERING?.compactSop?.()||null;
  if(route.id==='order-sets'&&route.tab==='sendout')return athena(root);
  if(['outside','specimen-dropoff','sendout-log'].includes(route.id))return ops(root,route);
  if(route.id==='sendout'&&route.tab==='clinics')return market(root);
