@@ -29,7 +29,7 @@ function buttons(layout){
 }
 function cards(layout){
  if(layout.classList.contains("instrument-static-layout"))return [...layout.querySelectorAll("[data-instrument-static-step]")];
- return [...layout.querySelectorAll(".instrument-step-content .guide-card,.instrument-step-content .pcr-rn-step,.instrument-step-content .pf-workflow-step.pf-workflow-static,.instrument-step-content .ptg-focused-stage .ptg-stage")].filter(x=>!x.hidden);
+ return [...layout.querySelectorAll(".instrument-step-content .guide-stage > .guide-card,.instrument-step-content .pcr-rn-step,.instrument-step-content .pf-workflow-step.pf-workflow-static,.instrument-step-content .ptg-focused-stage .ptg-stage")].filter(x=>!x.hidden);
 }
 function allMode(layout){
  if(layout.classList.contains("instrument-static-layout"))return true;
@@ -103,13 +103,14 @@ function enhance(guide){
 /* Dedicated complete reference workflows share the same rail without
    rewriting clinical instructions or moving individual steps out of context. */
 const staticGuides=[
+ {root:".envi-guide",anchor:".ev-step-viewport",targets:".ev-step-viewport > .ev-step",tone:"lab"},
  {root:".poc-kit-detail",anchor:".poc-kit-columns",targets:".poc-kit-columns .poc-guide-card:first-child .poc-guide-steps > li,.poc-kit-columns .poc-guide-card:nth-child(2),.poc-kit-columns .poc-guide-card:nth-child(3) .poc-guide-steps > li,.poc-kit-columns .poc-guide-card:nth-child(4)",tone:"lab"},
  {root:".pfm-page",anchor:".pfm-grid",targets:".pfm-card .pfm-list > li,.pfm-misc,.pfm-document",tone:"maintenance"},
  {root:".pfl-page",anchor:".pfl-section:has(.pfl-steps)",targets:".pfl-steps > li,.pfl-audit-tour > li",tone:"qc"}
 ];
 function staticLabel(target){
- const heading=target.querySelector("h3,h4,strong");
- if(heading)return heading.textContent.trim();
+ const heading=target.querySelector("h2,h3,h4,strong");
+ if(heading)return heading.textContent.trim().replace(/^Step\s*\d+\s*[:.\-–]\s*/i,"");
  if(target.matches(".pfm-list > li")){
   const frequency=target.closest(".pfm-card")?.querySelector(".pfm-frequency")?.textContent.trim();
   return [frequency,target.lastElementChild?.textContent.trim()].filter(Boolean).join(": ");
