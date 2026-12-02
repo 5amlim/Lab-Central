@@ -230,3 +230,113 @@
   #mainContent.sendout-wide:not(.orders-overview) .workflow-filters .order-workflow-tabs {grid-template-columns:minmax(0,1fr)}
  }
 }
+
+
+/* Reference step bodies: plain ordered actions, inline disclosures and restrained notes.
+   Existing Athena illustrations and their internal styles are intentionally untouched. */
+@media screen {
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .req-intake-primary .requisition-source-instructions {
+  padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  margin-top:18px!important;
+ }
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .req-intake-primary .requisition-source-options{margin-top:0;margin-bottom:0}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .req-intake-primary .requisition-source-instructions .workflow-steps-caption{margin:0 0 8px!important}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .req-intake-primary .req-intake-checklist{
+  padding:0!important;margin:0!important;list-style:none;counter-reset:req-step;display:grid;gap:12px
+ }
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .req-intake-primary .req-intake-checklist>li{
+  display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;margin:0;padding:0!important;
+  font-size:16px;line-height:1.55;border:0!important;background:none!important;
+ }
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .req-intake-primary .req-intake-checklist>li::before{margin-top:1px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .req-intake-primary .req-intake-inline-badge{display:inline;background:none;border:0;padding:0;font-size:inherit;font-weight:700;color:var(--ink)}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .req-intake-primary .req-intake-examples{display:grid;gap:8px;margin:10px 0 2px;padding:0;background:none;border:0}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .req-intake-primary .req-intake-examples>div{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0;padding:0}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .req-intake-primary .req-intake-examples>div>span{min-width:104px;font-size:13px;font-weight:600;color:var(--mute)}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .req-intake-primary .req-intake-examples b{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:white;border-radius:8px;padding:4px 10px 4px 8px;color:var(--ink);font-size:14px;font-weight:700;white-space:nowrap}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .req-intake-primary .req-intake-examples b svg{width:15px;height:15px;color:#3b475b}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .req-intake-primary .req-version-details{margin-top:12px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.req-version-details,.reference-disclosure,.color-print-guide,.ny-message-template){
+  background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:none;margin-top:12px;
+ }
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.req-version-details,.reference-disclosure,.color-print-guide,.ny-message-template)>summary{
+  list-style:none;display:flex;align-items:center;gap:10px;min-height:46px;padding:11px 16px;background:transparent;border:0;
+  border-radius:12px;font-size:15.5px;line-height:1.55;font-weight:650;color:var(--ink);cursor:pointer
+ }
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.req-version-details,.reference-disclosure,.color-print-guide,.ny-message-template)>summary::-webkit-details-marker{display:none}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .req-version-details>summary .req-version-icon{display:none}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .req-version-details>summary .req-version-title{font-size:15.5px;font-weight:650;color:var(--ink)}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.req-version-body,.reference-disclosure-body){display:grid;gap:12px;padding:2px 16px 16px;font-size:15.5px;color:var(--ink);background:none}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-disclosure>summary::after{content:"";flex:none;margin-left:auto;width:9px;height:9px;border-right:2px solid #6b7587;border-bottom:2px solid #6b7587;transform:rotate(45deg);transition:transform .15s}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-disclosure[open]>summary::after{transform:rotate(-135deg)}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.reference-calculator-steps,.reference-walkin-steps){margin:14px 0 0;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-do{list-style:none;counter-reset:reference-action;display:grid;gap:12px;margin:0;padding:0;font-size:16px;line-height:1.55;color:var(--ink)}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-do>li{counter-increment:reference-action;position:relative;min-width:0;padding:0 0 0 32px;margin:0;background:none;border:0}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-do>li::before{content:counter(reference-action);position:absolute;left:0;top:1px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e7ebf1;color:#2a364a;font-size:12.5px;font-weight:700}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-do strong{font-weight:700}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-sub{color:var(--mute);font-size:15px;margin-top:2px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:16px 0 8px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-box{background:white;border:1px solid var(--line);border-radius:12px;padding:13px 15px;color:var(--ink)}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-box.reference-good{background:var(--okbg);border-color:var(--okline)}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-box.reference-warn{background:var(--warnbg);border-color:var(--warnline)}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-box-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-box-head>strong{font-size:26px;line-height:1.1;font-weight:750}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-box h4{font-size:15.5px;font-weight:700;margin:0 0 3px;line-height:1.4}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-icon{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:10px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-icon.fdc{background:var(--fdcbg);color:var(--fdc)}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-icon.provider{background:var(--provbg);color:var(--prov)}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-icon svg{width:20px;height:20px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-note{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;margin-top:12px;border:1px solid;border-radius:12px;font-size:15px;line-height:1.55}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-note>span{flex:none;font-weight:800}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-note-info{background:#EAF2FB;border-color:#c5d9ee;color:#173f6a}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-note-ok{background:var(--okbg);border-color:var(--okline);color:#0d4a38}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-note-warn{background:var(--warnbg);border-color:var(--warnline);color:#4d3300}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-quote{border-left:3px solid #9fb6d3;background:#f7f9fc;border-radius:0 10px 10px 0;padding:10px 14px;color:#243049;margin-top:10px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .branch-panel .branch-review-question{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;margin-top:14px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .branch-panel .branch-review-question>strong{font-size:16px;font-weight:650;color:var(--ink)}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .branch-panel .branch-review-question p{color:var(--ink);font-size:16px;line-height:1.55}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .branch-panel .branch-focus-term{background:none;border:0;padding:0;color:inherit;font-weight:700}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .branch-panel .branch-question-hint{display:none}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .branch-panel .branch-choice-group .workflow-choice-caption{display:none}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .branch-panel .branch-options{margin-top:10px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .branch-panel .branch-result{background:none;border:0;padding:0;margin-top:12px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .branch-panel .branch-result .branch-choice-group{margin-left:0;max-width:100%}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .branch-panel :is(.branch-action-heading,.escalation-box-header){gap:8px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .branch-panel :is(.branch-action-badge,.escalation-required,.resolution-note-upload-required){display:none}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .branch-panel .branch-action-heading>strong{font-size:15px;color:inherit}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .branch-panel .branch-action-content p{font-size:15px;line-height:1.55;color:inherit}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .branch-panel .resolution-note-upload{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .branch-panel .resolution-note-upload :is(p,strong){font-size:15.5px;color:inherit}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .ad-guide{overflow:hidden}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .ad-guide>summary{margin:0!important;padding:10px 14px!important;background:#fbfdfe!important;border:0!important;border-radius:12px!important;min-height:50px;display:flex;align-items:center;gap:12px;box-shadow:none!important}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .ad-guide>summary .ad-guide-label{flex:1;min-width:0}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .ad-guide>summary .ad-chevron{margin-left:auto;flex:none}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .ad-guide>.ad-guide-body{background:white!important;border-top:1px solid var(--line)!important}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .ad-guide-card-head>div>strong{font-size:14.5px;font-weight:700;line-height:1.4;color:var(--ink)}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .ad-guide-card-head>div>p{font-size:14px;font-weight:400;line-height:1.55;color:var(--mute)}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .ad-guide-card-head>b{display:grid;place-items:center;width:22px;height:22px;flex:none;border-radius:50%;background:#e4ecf0;color:#2a364a;font-size:12px;font-weight:700}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .ny-flow-stage>:not(.requisition-intake-header){margin-left:42px;max-width:calc(100% - 42px)}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .ny-flow-stage .ny-check-list{border:0;background:none;padding:0!important;gap:12px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .ny-flow-stage .ny-review-summary{background:none;border:0;padding:0;color:var(--ink)}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .ny-flow-stage .ny-review-summary p{font-size:16px;line-height:1.55;color:var(--ink)}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .ny-flow-stage .ny-checklist-heading{border:0;background:none;padding:0 0 8px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .ny-flow-stage .ny-checklist-heading strong{font-size:13px;font-weight:700;color:var(--mute)}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .ny-flow-stage .ny-checklist-item{font-size:15px;line-height:1.55}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .ny-flow-stage .ny-checklist-item p{font-size:14.5px;color:var(--mute)}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .ny-flow-stage .ny-decision-grid{gap:12px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .ny-flow-stage .ny-schedule-tile{font-size:15.5px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .ny-flow-stage .ny-schedule-tile strong{font-size:15.5px;font-weight:700}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .ny-flow-stage .ny-schedule-tile span{font-size:15px;color:var(--mute)}
+ @container(max-width:760px){
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-main .ny-flow-stage>:not(.requisition-intake-header){margin-left:0;max-width:100%}
+ }
+ @container(max-width:580px){#mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-split{grid-template-columns:minmax(0,1fr)}}
+}
+@media print {
+ .reference-do{padding-left:20px}
+ .reference-do>li{margin-bottom:8px}
+ .reference-split{display:flex;gap:12px}
+ .reference-box{flex:1;border:1px solid #CBD2DC;padding:10px}
+ .reference-note{border:1px solid #CBD2DC;padding:10px;margin:8px 0}
+}
