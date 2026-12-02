@@ -413,6 +413,36 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 .nc-pickup-seg{display:flex;background:#edf3f5;border-radius:10px;padding:3px;gap:2px}
 .nc-pickup-seg button{border:0;background:none;border-radius:8px;padding:7px 14px;font:inherit;font-weight:700;font-size:12.5px;color:#60798a;cursor:pointer}
 .nc-pickup-seg button[aria-pressed=true]{background:#fff;color:#286b77;box-shadow:0 1px 3px #38566b1a}
+/* Specialty test guide: quiet, single-column layout and matching pickup controls. */
+.specialty-testing{width:100%;max-width:100%;min-width:0}
+.specialty-testing [hidden]{display:none!important}
+.specialty-testing .specialty-kit-toggle{display:inline-flex;width:auto;max-width:100%;margin:0 0 18px;gap:3px}
+.specialty-testing .specialty-kit-toggle button{min-width:112px;padding:9px 18px;font-size:13px}
+.specialty-kit{display:grid;gap:14px;min-width:0}
+.specialty-kit-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.specialty-kit-heading h3{margin:0;color:#263f57;font-size:20px;line-height:1.3}
+.specialty-kit-heading p{margin:4px 0 0;color:#60798a;font-size:13px;line-height:1.5}
+.specialty-carrier,.specialty-owner{display:inline-block;width:fit-content;border-radius:6px;background:#edf3f5;color:#456b79;font-weight:700;font-size:12px;padding:4px 8px;line-height:1.3}
+.specialty-owner{margin-top:7px}
+.specialty-recommendation{border:1px solid #d5e8df;border-left:3px solid #4f9280;border-radius:10px;background:#f3f9f6;padding:12px 15px;color:#38566b;font-size:13.5px;line-height:1.5}
+.specialty-recommendation strong{display:block;color:#2d6459;margin-bottom:4px}
+.specialty-recommendation p{margin:0}
+.specialty-section .nc-pickup-steps>li{padding:9px 0}
+.specialty-section .nc-pickup-steps>li+li{border-top:1px solid #eef2f4}
+.specialty-section .nc-pickup-steps>li strong{display:block;color:#263f57;margin-bottom:3px}
+.specialty-section .nc-pickup-steps>li p{margin:0;font-size:inherit;line-height:inherit}
+.specialty-section .nc-pickup-head{margin-bottom:8px}
+.specialty-log-link{border:1px solid #dce7ed;border-radius:8px;background:#fff;color:#286b77;font:inherit;font-size:12px;font-weight:700;padding:7px 10px;cursor:pointer}
+.specialty-log-link:hover{background:#edf5f5;border-color:#b5cbd3}
+.specialty-log-link:focus-visible{outline:3px solid #1f7a6d;outline-offset:2px}
+.specialty-resources{padding:4px 2px 10px;color:#60798a;font-size:13px}
+.specialty-resources h4{margin:0 0 6px;color:#263f57;font-size:14px}
+.specialty-resources p{margin:0 0 8px;line-height:1.5}
+.specialty-resources>div{display:flex;flex-wrap:wrap;gap:8px 18px}
+.specialty-resources .nc-pickup-portal{margin:0}
+@media(max-width:480px){.specialty-testing .specialty-kit-toggle{display:flex}.specialty-testing .specialty-kit-toggle button{min-width:0;flex:1;padding:9px 10px}.specialty-kit{gap:12px}.specialty-kit-heading h3{font-size:18px}}
+@media print{.specialty-testing [data-specialty-kit-panel][hidden],.specialty-testing [data-specialty-method-panel][hidden]{display:block!important}.specialty-testing .nc-pickup-seg,.specialty-testing .specialty-log-link{display:none!important}.specialty-testing .specialty-kit{margin-bottom:16px}.specialty-testing .specialty-method-content+.specialty-method-content{margin-top:12px}}
+
 .nc-pickup-key{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#f8fafb;border:1px solid #dce7ed;border-radius:10px;padding:8px 12px;margin-bottom:10px;color:#263f57}
 .nc-pickup-key small{font-size:10px;color:#547488;font-weight:800}
 .nc-pickup-key a{font-weight:800;color:#263f57}
@@ -721,7 +751,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="biofire-step-refinement.js?v=20261104"></script>
 <script src="biofire-polished-steps.js?v=20261104"></script>
 <script src="biofire-reference-polish.js?v=20261125-biofire-qc-screen-priority"></script>
-<script src="sendout-market-guide.js?v=20261201-specialty-kits"></script>
+<script src="sendout-market-guide.js?v=20261201-specialty-toggle"></script>
 <script src="assay-catalog.js?v=20261125-gip-sage"></script>
 <script src="instrument-troubleshooting.js?v=20261118-market-hiv"></script>
 <script src="triage-meterpro-visual.js?v=20261119-screen-review"></script>
