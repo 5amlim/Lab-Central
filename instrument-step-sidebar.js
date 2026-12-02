@@ -25,10 +25,10 @@ function setCollapsed(layout,value){
  button.setAttribute("aria-label",label);button.title=label;
 }
 function buttons(layout){
- return [...layout.querySelectorAll(".instrument-step-rail .guide-step-pill,.instrument-step-rail .pfux-stage-button,.instrument-step-rail .ptg-step-tab")];
+ return [...layout.querySelectorAll(".instrument-step-rail .guide-step-pill,.instrument-step-rail .pfux-stage-button,.instrument-step-rail .ptg-step-tab")].filter(node=>node.closest(layoutSelector)===layout);
 }
 function cards(layout){
- if(layout.classList.contains("instrument-static-layout"))return [...layout.querySelectorAll("[data-instrument-static-step]")];
+ if(layout.classList.contains("instrument-static-layout"))return [...layout.querySelectorAll("[data-instrument-static-step]")].filter(node=>node.closest(layoutSelector)===layout);
  return [...layout.querySelectorAll(".instrument-step-content .guide-stage > .guide-card,.instrument-step-content .pcr-rn-step,.instrument-step-content .pf-workflow-step.pf-workflow-static,.instrument-step-content .ptg-focused-stage .ptg-stage")].filter(x=>!x.hidden);
 }
 function allMode(layout){
@@ -103,6 +103,8 @@ function enhance(guide){
 /* Dedicated complete reference workflows share the same rail without
    rewriting clinical instructions or moving individual steps out of context. */
 const staticGuides=[
+ {root:".poc-relay-body",anchor:".poc-relay-steps",targets:".poc-relay-steps > .poc-relay-step",tone:"lab",key:"relaymed"},
+ {root:".calc-fn-guide",anchor:".calc-fn-topic-list",targets:".calc-fn-topic-list > .calc-fn-topic",tone:"lab",key:"calculator-topics",label:"Topics"},
  {root:".ae-guide",anchor:".ae-step-grid",targets:".ae-step-grid > .ae-step",tone:"lab"},
  {root:".sx-insight-reference",anchor:".sx-insight-items",targets:".sx-insight-items > .sx-insight-item",tone:"qc"},
  {root:".ao-guide",anchor:".ao-guide-grid",targets:".ao-guide-grid > .ao-guide-card",tone:"lab",keep:".ao-print-sheet"},
@@ -129,8 +131,8 @@ function enhanceStatic(guide,config){
  const layout=el("div","instrument-step-layout instrument-static-layout");layout.dataset.stepTone=config.tone;
  const rail=el("nav","instrument-step-rail");rail.setAttribute("aria-label","Procedure steps");
  const head=el("div","instrument-step-rail-head"),copy=el("div","instrument-step-rail-title");
- const title=el("strong");title.textContent="Steps";
- const count=el("small","instrument-step-count");count.textContent=targets.length+" steps";copy.append(title,count);
+ const title=el("strong");title.textContent=config.label||"Steps";
+ const count=el("small","instrument-step-count");count.textContent=targets.length+" "+(config.label||"steps").toLowerCase();copy.append(title,count);
  const toggle=makeToggle(),body=el("div","instrument-step-rail-body"),track=el("div","guide-stepper");
  body.id="instrument-static-steps-"+Math.random().toString(36).slice(2,10);toggle.setAttribute("aria-controls",body.id);
  head.append(copy,toggle);body.append(track);rail.append(head,body);
@@ -145,7 +147,7 @@ function enhanceStatic(guide,config){
  });
  const nodes=[];for(let node=anchor;node;node=node.nextElementSibling){if(!config.keep||!node.matches(config.keep))nodes.push(node);}
  guide.insertBefore(layout,anchor);layout.append(rail,content);nodes.forEach(node=>content.append(node));
- const key=routeKey(guide)+"|static";setCollapsed(layout,collapseState.get(key)===true);
+ const key=routeKey(guide)+"|"+(config.key||"static");setCollapsed(layout,collapseState.get(key)===true);
  toggle.addEventListener("click",()=>{const next=!layout.classList.contains("is-collapsed");collapseState.set(key,next);setCollapsed(layout,next);if(!next)requestAnimationFrame(()=>updateActive(layout));});
  function resize(){layout.classList.toggle("is-narrow",layout.clientWidth<720);}
  resize();if(typeof ResizeObserver!=="undefined"){const observer=new ResizeObserver(()=>{if(!layout.isConnected){observer.disconnect();return;}resize();});observer.observe(layout);}
@@ -176,7 +178,7 @@ document.addEventListener("click",event=>{
   updateActive(current);
  }));
 });
-window.addEventListener("scroll",()=>{if(scrollQueued)return;scrollQueued=true;requestAnimationFrame(()=>{scrollQueued=false;root.querySelectorAll(layoutSelector).forEach(l=>{if(allMode(l))updateActive(l);});});},{passive:true});
+window.addEventListener("scroll",()=>{if(scrollQueued)return;scrollQueued=true;requestAnimationFrame(()=>{scrollQueued=false;root.querySelectorAll(layoutSelector).forEach(l=>{if(allMode(l)&&l.getClientRects().length)updateActive(l);});});},{passive:true});
 if(typeof MutationObserver!=="undefined")new MutationObserver(schedule).observe(root,{childList:true,subtree:true});
 scan();
 })();
