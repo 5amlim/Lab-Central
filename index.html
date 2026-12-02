@@ -503,6 +503,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 @media print{html.lc-sidebar-collapsed .workspace{margin:0!important}}
 </style>
 <link rel="stylesheet" href="lab-requests-workflow.css?v=specialty-kit-photos">
+<link rel="stylesheet" href="poc-kit-guide.css">
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -662,14 +663,14 @@ window.LAB_ORDER_SETS = {
     {name:'mononucleosis, heterophile Ab, blood',kind:'poc',emphasis:'mononucleosis',note:'McKesson Consult mononucleosis cassette #5012'}
   ],
   poc: [
-    {name:'rapid flu (A+B)',kind:'poc',emphasis:'rapid flu',note:'QuickVue Influenza A+B'},
-    {name:'respiratory syncytial virus Ag, QL, IF, nasopharynx',kind:'poc',emphasis:'respiratory syncytial virus Ag',note:'QuickVue RSV order reference'},
-    {name:'rapid strep group A, throat',kind:'poc',emphasis:'rapid strep group A',note:'QuickVue Strep A'},
-    {name:'rapid SARS CoV 2 Ag, QL IA, respiratory specimen',kind:'poc',emphasis:'rapid SARS CoV 2 Ag',note:'QuickVue SARS Antigen'},
-    {name:'mononucleosis, heterophile Ab, blood',kind:'poc',emphasis:'mononucleosis',note:'Generic heterophile antibody order. Match it to the clinic’s approved mono kit.'},
-    {name:'RSV (IH) (1)',kind:'set',emphasis:'RSV',note:'QuickVue'},
-    {name:'Strep Throat screen (IH) (1)',kind:'set',emphasis:'Strep Throat screen',note:'QuickVue'},
-    {name:'COVID-19 Antigen (IH) (1)',kind:'set',emphasis:'COVID-19 Antigen',note:'QuickVue'}
+    {kit:'flu',name:'rapid flu (A+B)',kind:'poc',emphasis:'rapid flu',note:'QuickVue Influenza A+B'},
+    {kit:'rsv',name:'respiratory syncytial virus Ag, QL, IF, nasopharynx',kind:'poc',emphasis:'respiratory syncytial virus Ag',note:'QuickVue RSV order reference'},
+    {kit:'strep',name:'rapid strep group A, throat',kind:'poc',emphasis:'rapid strep group A',note:'QuickVue Strep A'},
+    {kit:'sars',name:'rapid SARS CoV 2 Ag, QL IA, respiratory specimen',kind:'poc',emphasis:'rapid SARS CoV 2 Ag',note:'QuickVue SARS Antigen'},
+    {kit:'mono',name:'mononucleosis, heterophile Ab, blood',kind:'poc',emphasis:'mononucleosis',note:'Generic heterophile antibody order. Match it to the clinic’s approved mono kit.'},
+    {kit:'rsv',name:'RSV (IH) (1)',kind:'set',emphasis:'RSV',note:'QuickVue'},
+    {kit:'strep',name:'Strep Throat screen (IH) (1)',kind:'set',emphasis:'Strep Throat screen',note:'QuickVue'},
+    {kit:'sars',name:'COVID-19 Antigen (IH) (1)',kind:'set',emphasis:'COVID-19 Antigen',note:'QuickVue'}
   ],
   sofia: [
     {name:'Sofia - Flu/Covid (2)',kind:'set',emphasis:'Sofia'},
@@ -738,7 +739,8 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="analyzer-icons.js?v=20261104"></script>
 <script src="sidebar-icons.js?v=20261104"></script>
 <script src="lab-smart-search.js?v=20261130-pathmd-lockbox"></script>
-<script src="lab-search.js?v=20261201-specialty"></script>
+<script src="lab-search.js?v=20261201-poc-kits"></script>
+<script src="poc-kit-guide.js"></script>
 <script>
 (()=>{
 'use strict';
@@ -3480,31 +3482,6 @@ function sendoutLogisticsOverview(){
   '</div>'+
  '</section>';
 }
-/* Other POC tests are kit-specific references, not an instrument walkthrough. */
-function renderPocStaticReference(group){
- const id=String(group.id||'');
- const patient=/^running-tests(?:-|$)/.test(id)||/^Running tests/i.test(group.title||'');
- const qc=/^qc(?:-|$)/.test(id)||/^QC\b/i.test(group.title||'');
- const title=patient?'Patient testing reference':qc?'External QC reference':'Reference notes';
- const description=patient
-  ?'Use the ordered assay and current kit-specific instructions. Collection, test timing and interpretation vary by test.'
-  :qc
-  ?'Verify the kit-specific QC requirements, approved site SOP, and documentation before patient testing.'
-  :'These are general notes, not a shared step-by-step testing procedure.';
- const nodes=makeTree(group.blocks||[]);
- const steps=nodes.filter(node=>node.kind==='step');
- const notes=nodes.filter(node=>node.kind==='note');
- const children=items=>items&&items.length?'<ul class="poc-reference-sublist">'+items.map(item=>'<li>'+safeHtml(item.text)+(item.children&&item.children.length?children(item.children):'')+'</li>').join('')+'</ul>':'';
- let h='<section class="poc-reference-panel" aria-label="'+safeHtml(title)+'"><header class="poc-reference-heading"><span class="poc-reference-eyebrow">OTHER POC TESTS / KIT-SPECIFIC REFERENCE</span><h2>'+safeHtml(title)+'</h2><p>'+safeHtml(description)+'</p></header>';
- if(steps.length){
-  h+='<ol class="poc-reference-list">'+steps.map((node,i)=>'<li class="poc-reference-item"><span class="poc-reference-index">'+String(i+1).padStart(2,'0')+'</span><div><strong>'+safeHtml(node.text)+'</strong>'+children(node.children)+'</div></li>').join('')+'</ol>';
- }
- if(notes.length){
-  h+='<div class="poc-reference-notes"><strong>Additional notes</strong>'+notes.map(n=>'<p>'+safeHtml(n.text)+'</p>').join('')+'</div>';
- }
- h+='<p class="poc-reference-reminder">Confirm the specific assay, specimen, controls and read window in the current manufacturer IFU and approved site SOP.</p></section>';
- return h;
-}
 function renderHemoAvailability(group){
   const locations=(group?.blocks||[]).filter(b=>b.type==='list'&&b.level===1).map(b=>b.text.trim()).filter(Boolean);
   return '<section class="hcu-location-view" aria-label="HemoCue available clinics"><h2>Clinics with HemoCue</h2>'+
@@ -3514,6 +3491,12 @@ function renderHemoAvailability(group){
     }).join('')+'</div></section>';
 }
 function sectionRender(sec,tab){
+ if(sec.id==='poc'){
+  state.tab=tab;
+  el('currentCrumb').textContent=sec.title;
+  el('mainContent').innerHTML=window.LAB_POC_KITS.render(tab,{orders:orderSetsFor(sec),icon:svg,favorite:favs.includes(sec.id)});
+  return;
+ }
  if(sec.id==='sendout'){
   const legacyKit=/^specialty-testing\/(galleri|wyndly)$/.exec(tab);
   if(legacyKit)tab=legacyKit[1];
@@ -3672,7 +3655,7 @@ function sectionRender(sec,tab){
  else if(sec.id==='febridx'&&tab==='reference-notes')h+=renderFebridxReferences();
  else{
   const group=groups.find(g=>g.id===tab);
-  if(group)h+=sec.id==='sysmex'&&group.id==='enter-qc-analytes-in-sysmex-insight'?renderSysmexInsightReference(group):sec.id==='poc'?renderPocStaticReference(group):renderGuidedProcedure(group,sec);
+  if(group)h+=sec.id==='sysmex'&&group.id==='enter-qc-analytes-in-sysmex-insight'?renderSysmexInsightReference(group):renderGuidedProcedure(group,sec);
  }
  // A contextual shortcut on routine patient testing pages leads to the PT differences.
  if(window.LAB_PT_TESTING?.supports(sec)&&tab!=='pt-testing'&&/^(patient|patient-testing|ua-strip|hcg-cassette|running-(?:patient-)?samples?(?:-|$)|running-tests(?:-|$))/.test(tab)){
@@ -3706,6 +3689,7 @@ function renderContainerGallery(tab='overview'){
 }
 const sharedMarketRoutes=new Set(['calculators','orders','order-sets','socal-daily','lab-monthly-checklist','training-competency','envi-ordering','sendout-log','outside','supplies','api','calver']);
 function isSharedMarketRoute(route){
+ if(route.id==='poc')return false;
  return !window.LAB_MARKET?.get()&&(sharedMarketRoutes.has(route.id)||(route.id==='sendout'&&['clinics','resources'].includes(route.tab))||(route.id==='api'&&['submit-results','units-reporting','pt-exceptions'].includes(route.tab))||(route.id==='hemocue'&&route.tab==='available-locations')||route.tab==='order-sets'||route.tab==='pt-testing'||(route.id==='lab-container-gallery'&&route.tab==='cedars-urine'));
 }
 function sharedMarketView(route){
@@ -4314,7 +4298,7 @@ el('sidebarScrim').addEventListener('click',()=>closeMobileNavigation(true));
 function procedurePrintGroup(){
  const route=sectionFromHash();
  const sec=all.find(x=>x.id===route.id);
- if(!sec||sec.archived||!instrumentCategories.includes(sec.category))return null;
+ if(!sec||sec.id==='poc'||sec.archived||!instrumentCategories.includes(sec.category))return null;
  if(sec.id==='pathfast'&&route.tab==='rn-collection')return {sec,group:{title:'RN collection & timing'},custom:'rn'};
  if(sec.id==='pathfast'&&route.tab==='cal-qc'){
   return window.LAB_PATHFAST_UI?.hasSelectedPanel?.()?{sec,group:{title:'Calibration + QC'},custom:'cal'}:null;

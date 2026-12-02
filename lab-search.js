@@ -62,6 +62,12 @@ const items=[
 /* Directly searchable destinations for controls that are not data-driven guide tabs.
    Keep each hash aligned with an actual router tab, so typeahead can open it. */
 const quickGuideRoutes=[
+ ['In-house testing','QuickVue Influenza A+B','Kit procedure, QC, Athena orders and Relaymed manual results','quickvue influenza flu a b rapid swab package insert','#poc/flu'],
+ ['In-house testing','QuickVue RSV','Kit procedure, QC, Athena orders and Relaymed manual results','quickvue rsv rapid respiratory syncytial virus np swab package insert','#poc/rsv'],
+ ['In-house testing','QuickVue Dipstick Strep A','Kit procedure, QC, Athena orders and Relaymed manual results','quickvue strep throat group a rapid dipstick package insert','#poc/strep'],
+ ['In-house testing','QuickVue SARS Antigen','Kit procedure, QC, Athena orders and Relaymed manual results','quickvue covid 19 sars cov 2 antigen swab package insert','#poc/sars'],
+ ['In-house testing','QuickVue Adenoviral Conjunctivitis','Kit procedure, QC, Athena and Relaymed reference','quickvue conjunctivitis adenovirus pink eye tear fluid package insert','#poc/adeno'],
+ ['Workflows','Relaymed manual result entry','Point-of-care result entry and illustrated Influenza A/B w/ IQC example','relaymed manual tests patient id enter results iqc lateral flow','#poc/relaymed'],
  ['Sendout testing','Galleri','Collection kit photos, specimen packing and FedEx pickup instructions','galleri grail multi cancer early detection mced blood specimen streck kit collection packing fedex courier shipping schedule pickup','#sendout/galleri'],
  ['Sendout testing','Wyndly Allergy','Fingerstick kit photos, collection instructions and USPS pickup','wyndly allergy environmental allergens fingerstick collection card kit blood spot usps mail shipping schedule pickup','#sendout/wyndly'],
  ['Tools','Athena EHR guides','Print DYMO specimen labels and file lab documents','athena ehr guide quickview printer classify upload chart','#athena-ehr'],
