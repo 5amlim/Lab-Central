@@ -212,3 +212,21 @@
  @media(prefers-reduced-motion:reduce){#mainContent.sendout-wide .workflow-summary-inner{transition:none}}
 }
 @media print{.workflow-summary-bar{display:none!important}}
+
+
+/* Fill the complete selector column, aligning the right edge with market and role buttons. */
+@media screen {
+ #mainContent.sendout-wide .workflow-filters .order-workflow-tabs {
+  width:100%!important;max-width:none!important;min-width:0!important;
+  justify-self:stretch;justify-content:stretch;align-items:stretch;
+  margin:0!important;padding:0!important;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+ }
+ #mainContent.sendout-wide .workflow-filters .order-workflow-tabs>.tab {
+  width:100%!important;max-width:none!important;min-width:0!important;
+  justify-self:stretch;white-space:normal;
+ }
+ @container (max-width:520px) {
+  #mainContent.sendout-wide .workflow-filters .order-workflow-tabs {grid-template-columns:minmax(0,1fr)}
+ }
+}
