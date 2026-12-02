@@ -124,7 +124,7 @@ function staticLabel(target){
  return target.textContent.trim().slice(0,90);
 }
 function enhanceStatic(guide,config){
- if(guide.querySelector(layoutSelector))return;
+ if(guide.querySelector(":scope > "+layoutSelector))return;
  const anchor=guide.querySelector(config.anchor);
  const targets=[...guide.querySelectorAll(config.targets)];
  if(!anchor||anchor.parentElement!==guide||targets.length<2)return;
