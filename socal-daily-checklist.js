@@ -163,6 +163,21 @@ function monthlyCard(t){
  // taskItem already renders the QC guide and the log link.
  return '<section class="dqc-monthly-card"><div class="dqc-monthly-frequency">'+safe(t.frequency)+'</div>'+taskItem(t)+'</section>';
 }
+function previewGroup(title,rows,renderRow){
+ if(!rows.length)return '';
+ return '<section class="dqc-preview-group"><header class="dqc-preview-group-heading"><h3>'+safe(title)+'</h3><span>'+rows.length+' '+(rows.length===1?'item':'items')+'</span></header><div class="dqc-preview-rows">'+rows.map(renderRow).join('')+'</div></section>';
+}
+function binderCategory(item,view){
+ if(['temperature','cleaning'].includes(item.id))return 'Environment & cleaning';
+ if(['eyewash','fire-extinguisher'].includes(item.id))return 'Safety & facilities';
+ if(['remedial','waived-qc','febridx-qc','sofia-qc'].includes(item.id))return 'As-needed documentation';
+ if(item.id.includes('maint'))return 'Instrument maintenance';
+ return view==='monthly'?'QC & calibration records':'Daily instrument QC';
+}
+function groupedBinder(records,market,view){
+ const groups=['Environment & cleaning',view==='monthly'?'QC & calibration records':'Daily instrument QC','Instrument maintenance','Safety & facilities','As-needed documentation'];
+ return groups.map(g=>previewGroup(g,records.filter(r=>binderCategory(r,view)===g),r=>binderCard(r,market,view))).join('');
+}
 function binderCard(item,market,view){
  const badge=Array.isArray(item.badges)&&item.badges.length?'<div class="dqc-binder-task-badges">'+item.badges.map(function(label){return '<span class="dqc-task-badge '+(label==='Printouts Needed'?'is-print':'is-as-needed')+'">'+safe(label)+'</span>';}).join('')+'</div>':'';
  const clinic=market.clinics.find(c=>c.id===siteByMarket[market.id])||market.clinics[0];
@@ -214,10 +229,12 @@ function renderTemplatePanel(market,page){
  const active=page==='monthly'?selectedMonthlyView==='monthly-templates':selectedView==='templates';
  const panelId=page==='monthly'?'dqc-panel-monthly-templates':'dqc-panel-templates';
  const tabId=page==='monthly'?'dqc-tab-monthly-templates':'dqc-tab-templates';
- const cards=records.map(function(t){
+ const renderTemplate=function(t){
   const href=t.id==='sysmex-control'?'assets/lab-templates/Pochi_Daily_Blank_Check_and_Control_Log.pdf?v=20261202-natural-fonts':t.id==='sysmex-maint'?'assets/lab-templates/pocH-100i-Maintenance-Log.pdf?v=20261202-wordmark':t.id==='pathfast-qc'?'assets/lab-templates/PATHFAST%20CAL%20%2B%20QC%20Log.pdf?v=20261202-natural-fonts':t.id==='pathfast-maint'?'assets/lab-templates/PATHFAST-Operational-and-Maintenance-Schedule.pdf?v=20261202-wordmark':t.id==='piccolo-qc'?'assets/lab-templates/Piccolo_Monthly_QC_Log.pdf?v=20261202-natural-fonts':t.id==='triage-daily'?'assets/lab-templates/Triage-MeterPro-Daily-QC-Log.pdf?v=20261202-natural-fonts':t.id==='triage-liquid'?'assets/lab-templates/Triage-MeterPro-Control-Log.pdf?v=20261202-natural-fonts':t.id==='clinitek-combined'?'assets/lab-templates/CLINITEK-UA-hCG-Control-Log.pdf?v=20261202-wordmark':(GENERATED_PRINTABLE_PDFS[t.id]||('lab-templates.html?view='+encodeURIComponent(view)+'&template='+encodeURIComponent(t.id)+'&market='+encodeURIComponent(market.short)+'&clinic='+encodeURIComponent(clinic.name)));
-  return '<article class="dqc-template-card"><h3>'+safe(t.title)+'</h3><p>'+safe(t.detail)+'</p><div class="dqc-template-footer"><a class="dqc-template-action" href="'+safe(href)+'" target="_blank" rel="noopener noreferrer">'+(t.id==='sysmex-maint'||t.id==='pathfast-maint'?'Open original PDF':t.id==='pathfast-qc'?'Open PDF template':t.id==='piccolo-qc'?'Open original PDF':t.id==='fire-extinguisher'?'Open optional template':'Open printable template')+' <span aria-hidden="true">↗</span></a><span class="dqc-template-category">'+safe(t.group)+'</span></div></article>';
- }).join('');
+  return '<article class="dqc-template-card"><h3>'+safe(t.title)+'</h3><p>'+safe(t.detail)+'</p><div class="dqc-template-footer"><a class="dqc-template-action" href="'+safe(href)+'" target="_blank" rel="noopener noreferrer">'+(t.id==='sysmex-maint'||t.id==='pathfast-maint'?'Open original PDF':t.id==='pathfast-qc'?'Open PDF template':t.id==='piccolo-qc'?'Open original PDF':t.id==='fire-extinguisher'?'Open optional template':'Open printable template')+' <span aria-hidden="true">↗</span></a></div></article>';
+ };
+ const category=t=>t.id==='eyewash'?'Safety & Facilities':t.group==='Clinitek'?'Instrument QC':t.group;
+ const cards=['Environment','Instrument QC','Maintenance','Safety & Facilities','As needed'].map(g=>previewGroup(g,records.filter(t=>category(t)===g),renderTemplate)).join('');
  return '<section id="'+panelId+'" class="dqc-workstream dqc-templates-workstream" role="tabpanel" aria-labelledby="'+tabId+'"'+(active?'':' hidden')+'><header class="dqc-workstream-header"><div><span class="dqc-workstream-index">'+dqcSectionIcon('templates')+'</span><div><h2>Lab Templates</h2><p>Blank log sheets for '+(page==='monthly'?'recurring QC, maintenance and as-needed documentation':'daily checks, controls and lab documentation')+'</p></div></div><span class="dqc-check-count">'+records.length+' templates</span></header><p class="dqc-template-intro">Open a print-ready log and fill in the header if needed, then print or save it as a PDF. These are adapted from the supplied lab logs. Verify the current controlled form and site SOP before clinical use.</p><div class="dqc-template-grid">'+cards+'</div></section>';
 }
 
@@ -231,9 +248,9 @@ function renderDailySections(market,dailyQcTasks){
  '<div class="dqc-sections">'+groupOrder.map(function(group,i){return card(group,i,market.tasks)}).join('')+'</div></section>'+
  '<section id="dqc-panel-daily-qc" role="tabpanel" class="dqc-workstream dqc-daily-qc-workstream" aria-labelledby="dqc-tab-daily-qc"'+(selectedView==='daily-qc'?'':' hidden')+'><header class="dqc-workstream-header"><div><span class="dqc-workstream-index">'+dqcSectionIcon('qc')+'</span><div><h2>Daily QC</h2><p>Instrument QC and readiness tasks, based on the approved market schedule</p></div></div><span class="dqc-check-count">'+dailyQcTasks.length+' checks</span></header>'+
  '<p class="dqc-cadence-note">Perform only the checks applicable to instruments and tests installed at this clinic. External QC may be due daily, with a new lot or shipment, or on another approved schedule. A readiness check does not replace required external QC.'+(market.id==='socal'?' <strong>SoCal:</strong> UA/hCG external QC is not a routine daily requirement; follow the monthly and event-triggered schedule.':' <strong>Other markets:</strong> Clinitek UA and hCG external QC is required daily; file its printouts in the daily binder.')+'</p>'+
- '<div class="dqc-daily-qc-grid">'+dailyQcTasks.map(taskItem).join('')+'</div></section>'+
+ '<div class="dqc-daily-qc-grid">'+previewGroup('Daily instrument controls',dailyQcTasks,taskItem)+'</div></section>'+
  '<section id="dqc-panel-binder" role="tabpanel" class="dqc-workstream dqc-binder-workstream" aria-labelledby="dqc-tab-binder"'+(selectedView==='binder'?'':' hidden')+'><header class="dqc-workstream-header"><div><span class="dqc-workstream-index">'+dqcSectionIcon('binder')+'</span><div><h2 id="dqc-binder-title">Binder Documentation</h2><p>File or verify completed records in the clinic-approved binder or electronic log</p></div></div><span class="dqc-check-count">'+market.binder.length+' record groups</span></header>'+
- '<div class="dqc-binder-grid">'+market.binder.map(item=>binderCard(item,market,'daily')).join('')+'</div>'+
+ '<div class="dqc-binder-grid">'+groupedBinder(market.binder,market,'daily')+'</div>'+
  '<p class="dqc-binder-note">File daily QC records, cleaning logs and event-based controls required by the clinic SOP. For recurring 28-day or 30-day QC and calibration printouts, use the separate Lab Monthly Checklist binder. Consult the approved site binder index.</p></section>'+renderTemplatePanel(market,'daily');
 }
 function renderMonthlySections(market,monthlyTasks){
@@ -248,12 +265,12 @@ function renderMonthlySections(market,monthlyTasks){
  '<button type="button" id="dqc-tab-monthly-templates" class="dqc-view-button'+(v==='monthly-templates'?' is-selected':'')+'" role="tab" data-dqc-view="monthly-templates" aria-controls="dqc-panel-monthly-templates" aria-selected="'+(v==='monthly-templates')+'" tabindex="'+(v==='monthly-templates'?'0':'-1')+'"><span class="dqc-view-icon">'+dqcSectionIcon('templates')+'</span><span class="dqc-view-label"><strong>Lab Templates</strong><small>'+templatesForMarket(market,'monthly').length+' templates</small></span></button></nav>'+
  '<section id="dqc-panel-monthly" role="tabpanel" class="dqc-workstream dqc-monthly-workstream" aria-labelledby="dqc-tab-monthly"'+(v==='monthly'?'':' hidden')+'><header class="dqc-workstream-header"><div><span class="dqc-workstream-index">'+dqcSectionIcon('monthly')+'</span><div><h2>Recurring QC &amp; Maintenance</h2><p>Quality control, calibration, and scheduled instrument care</p></div></div><span class="dqc-check-count">'+monthlyTasks.length+' recurring checks</span></header>'+
  '<p class="dqc-cadence-note"><strong>File required instrument printouts with the monthly binder records; document Sofia 2 calibration and QC in the approved signed log.</strong> For checks without printouts, use the approved signed QC record. PATHFAST is due every 28 days, while other intervals may be every 30 days or market-specific. Follow actual due dates, not the calendar month, and only perform tasks applicable to installed instruments.'+(market.id==='socal'?'':' <strong>Clinitek:</strong> UA and hCG external QC is scheduled daily in this market. File its printouts in the Daily Checklist binder, not as a separate monthly QC task.')+'</p>'+
- '<div class="dqc-monthly-grid">'+qcTasks.map(monthlyCard).join('')+'</div>'+
+ '<div class="dqc-monthly-grid">'+previewGroup('Recurring QC & calibration',qcTasks,monthlyCard)+'</div>'+
  ' <section class="dqc-monthly-safety dqc-monthly-maintenance" aria-label="Routine instrument maintenance"><header class="dqc-monthly-safety-heading"><h3>Routine Instrument Maintenance</h3><span>Weekly &amp; monthly</span></header><p>PATHFAST maintenance is documented separately from 28-day calibration and QC. Perform each task on its stated weekly or monthly schedule.</p><div class="dqc-monthly-grid">'+maintenanceTasks.map(monthlyCard).join('')+'</div></section>'+
  ' <section class="dqc-monthly-safety" aria-label="Monthly safety and facilities checks"><header class="dqc-monthly-safety-heading"><h3>Safety &amp; Facilities</h3><span>Monthly verification</span></header><p>Verify the existing Facilities record first; an approved current inspection record does not need to be duplicated.</p><div class="dqc-monthly-grid">'+safetyTasks.map(monthlyCard).join('')+'</div></section></section>'+
  '<section id="dqc-panel-monthly-binder" role="tabpanel" class="dqc-workstream dqc-binder-workstream" aria-labelledby="dqc-tab-monthly-binder"'+(v==='monthly-binder'?'':' hidden')+'><header class="dqc-workstream-header"><div><span class="dqc-workstream-index">'+dqcSectionIcon('binder')+'</span><div><h2>Monthly Binder Documentation</h2><p>Records for recurring QC, calibration and as-needed events</p></div></div><span class="dqc-check-count">'+monthlyRecords.length+' record groups</span></header>'+
  '<p class="dqc-cadence-note"><strong>File required QC/calibration printouts and signed QC records in the monthly binder.</strong> Include the date, instrument, lot, operator and corrective action when required by site SOP. Sofia 2 calibration and QC are documented in the approved log without a printout.</p>'+
- '<div class="dqc-binder-grid">'+monthlyRecords.map(item=>binderCard(item,market,'monthly')).join('')+'</div>'+
+ '<div class="dqc-binder-grid">'+groupedBinder(monthlyRecords,market,'monthly')+'</div>'+
  '<p class="dqc-binder-note">Only include installed equipment and checks that were required or due. As-needed logs are completed when an event occurs, not automatically every month. For fire extinguishers, use the existing approved inspection tag, Facilities log or electronic record; the new template is optional. Daily binder items remain on the Lab Daily Checklist page.</p></section>'+renderTemplatePanel(market,'monthly');
 }
 function render(page='daily'){
