@@ -87,3 +87,22 @@
  .instrument-step-content .ae-step-num,.instrument-step-content .sx-insight-item-number {border-radius:50%;background:var(--step-soft);color:var(--step-ink)}
  .instrument-step-content .guide-view-all {min-width:0}
 }
+
+/* Final numeric badge geometry: eliminate inherited flex/min-width and padding. */
+@media screen {
+ #mainContent :is(.guide-pill-number,.pfux-stage-number,.ptg-step-num,.guide-card-index,.pf-workflow-no,.pcr-step-index,.ptg-number,.ev-step-number,.ao-guide-index,.api2-num,.ae-step-num,.sx-insight-item-number,.ops-step-index,.calc2-step-number,.calc-fn-step-no,.poc-relay-step-no,.workflow-step-number,.handoff-step-number,.req-intake-number,.branch-number,.sollis-upload-step-num,.req-intake-action-num,.req-version-step-num,.walkin-upload-number,.api2-phase-number,.pmd-step-number,.pfm-step-number,.pfl-step-number) {
+  --step-badge-size:32px;box-sizing:border-box!important;display:inline-grid!important;place-items:center!important;
+  width:var(--step-badge-size)!important;height:var(--step-badge-size)!important;
+  min-width:var(--step-badge-size)!important;max-width:var(--step-badge-size)!important;
+  min-height:var(--step-badge-size)!important;max-height:var(--step-badge-size)!important;
+  flex:0 0 var(--step-badge-size)!important;aspect-ratio:1!important;padding:0!important;
+  border-radius:50%!important;line-height:1!important;align-self:start;
+ }
+ #mainContent .instrument-step-rail-body :is(.guide-pill-number,.pfux-stage-number,.ptg-step-num){--step-badge-size:26px;align-self:center}
+ #mainContent :is(.guide-card-index,.ptg-number,.ev-step-number){--step-badge-size:42px}
+ #mainContent :is(.sollis-upload-step-num,.req-intake-action-num,.req-version-step-num,.walkin-upload-number){--step-badge-size:22px}
+ #mainContent :is(.calc2-step-number,.calc-fn-step-no){--step-badge-size:29px}
+ #mainContent .instrument-step-rail-body :is(.guide-step-pill,.pfux-stage-button,.ptg-step-tab){grid-template-columns:26px minmax(0,1fr)!important;column-gap:10px!important;align-items:center!important}
+ #mainContent .instrument-step-rail-body :is(.guide-pill-label,.pfux-stage-name,.ptg-step-name){padding:0!important}
+ @media(max-width:620px){#mainContent :is(.guide-card-index,.ptg-number,.ev-step-number){--step-badge-size:36px}}
+}
