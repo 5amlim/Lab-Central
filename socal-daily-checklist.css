@@ -526,3 +526,36 @@
  @media(max-width:650px){.dqc-page .dqc-reference-layout>.dqc-workstream{padding:0 12px 12px}.dqc-page .dqc-reference-layout .dqc-template-card{display:flex;gap:5px}.dqc-page .dqc-reference-layout .dqc-template-footer{align-self:start}.dqc-page .dqc-reference-layout .dqc-item.has-task-badges{display:block}.dqc-page .dqc-reference-layout .dqc-item.has-task-badges>.dqc-task-actions{margin-top:9px}.dqc-page .dqc-reference-layout .dqc-binder-heading{flex-wrap:wrap;gap:3px}.dqc-page .dqc-reference-layout .dqc-binder-item .dqc-role{text-align:left;max-width:none}}
 }
 @media print{.dqc-preview-group{break-inside:auto}.dqc-preview-group-heading{break-after:avoid}.dqc-preview-group-heading>span{display:none}}
+
+/* Distinct task boundaries inside the single checklist preview.
+   Binder and template lists intentionally retain their compact grouped layout. */
+@media screen {
+ .dqc-page .dqc-reference-layout .dqc-sections .dqc-items,
+ .dqc-page .dqc-reference-layout :is(.dqc-daily-qc-grid,.dqc-monthly-grid) .dqc-preview-rows,
+ .dqc-page .dqc-reference-layout .dqc-monthly-safety .dqc-monthly-grid {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 0 0;
+ }
+ .dqc-page .dqc-reference-layout :is(.dqc-sections .dqc-items>.dqc-item,.dqc-daily-qc-grid .dqc-preview-rows>.dqc-item,.dqc-monthly-grid .dqc-monthly-card) {
+  background:#f9fcfc;border:1px solid #d4e3e6;border-left:3px solid #8bbab5;
+  border-radius:10px;padding:17px 18px;margin:0;min-width:0;
+ }
+ .dqc-page .dqc-reference-layout .dqc-monthly-card .dqc-item {
+  background:transparent;border:0;box-shadow:none;
+ }
+ .dqc-page .dqc-reference-layout .dqc-monthly-card .dqc-monthly-frequency {
+  margin-bottom:11px;background:#e7f2ef;border:1px solid #d2e5df;
+ }
+ .dqc-page .dqc-reference-layout :is(.dqc-sections,.dqc-daily-qc-grid,.dqc-monthly-grid) .dqc-item.has-task-badges>.dqc-task-actions {
+  padding-top:10px;margin-top:5px;border-top:1px solid #dfe9eb;
+ }
+ .dqc-page .dqc-reference-layout :is(.dqc-sections .dqc-section-head,.dqc-daily-qc-grid .dqc-preview-group-heading,.dqc-monthly-grid .dqc-preview-group-heading,.dqc-monthly-safety-heading) {
+  background:#eaf3f2;border:1px solid #d7e7e5;padding:12px 14px;border-radius:8px;
+ }
+ .dqc-page .dqc-reference-layout .dqc-sections .dqc-section+.dqc-section {margin-top:24px}
+ .dqc-page .dqc-reference-layout .dqc-monthly-safety {margin-top:24px;padding-top:18px}
+ .dqc-page .dqc-reference-layout .dqc-monthly-safety>p {margin:10px 0 0}
+ @media(max-width:650px){
+  .dqc-page .dqc-reference-layout :is(.dqc-sections .dqc-items>.dqc-item,.dqc-daily-qc-grid .dqc-preview-rows>.dqc-item,.dqc-monthly-grid .dqc-monthly-card) {padding:14px 12px}
+  .dqc-page .dqc-reference-layout :is(.dqc-sections,.dqc-daily-qc-grid,.dqc-monthly-grid) .dqc-item.has-task-badges>.dqc-task-actions {margin-top:10px}
+ }
+}
