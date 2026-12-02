@@ -122,7 +122,7 @@ function kitPickupLabs(region){return [
    'Read and accept the Terms & Conditions, then complete the request. Record the confirmation or tracking number.'+' Notify lab personnel once pickup is confirmed.'],cues:{1:['Quick Tools','Track a Package · Find USPS Locations','Schedule a Pickup'],6:['Package details','Estimate the total weight (lbs)']}}}}
 ];}
 
-function specialtyTesting(selectedKit){
+function specialtyTesting(selectedKit,logoTile){
  const guideData={
   galleri:{title:"Galleri",subtitle:"Multi-cancer early detection · FedEx",recommendation:"Monday through Friday, with same-day FedEx shipment confirmed. Avoid routine weekend draws and collections before shipping holidays. On Fridays, verify the clinic’s cutoff and transit arrangements before the draw.",
    steps:[
@@ -131,7 +131,7 @@ function specialtyTesting(selectedKit){
     ["Pack at ambient temperature","Use the supplied biohazard bag, absorbent material, ambient gel pack, foil pouch and return box. Do not centrifuge, refrigerate or freeze. Follow the kit instructions for packing and seal the box."],
     ["Document and hand off","Lab personnel complete the Sendout Log and notify FDC. FDC confirms pickup, records tracking and pickup confirmation, and notifies lab personnel. Stage only at the approved location."],
     ["If pickup is delayed","Contact GRAIL at 833-694-2553 for instructions. Keep the packed kit at room temperature. The laboratory requests shipment within 24 hours; the standard kit directs same-day shipping. Specimen stability is not permission to hold for a weekend."]],
-   resources:[["GRAIL specimen collection instructions","https://assets.galleri.com/statics/Downloads/Standard-Galleri-Kit-Sample-Collection-Instructions_V2_pages.pdf"],["GRAIL laboratory and holiday guidance","https://www.galleri.com/lab-info"]],support:"GRAIL: 833-694-2553 · customerservice@grail.com"},
+   resources:[["GRAIL specimen collection instructions","https://assets.galleri.com/statics/Downloads/Standard-Galleri-Kit-Sample-Collection-Instructions_V2_pages.pdf"],["GRAIL laboratory and holiday guidance","https://www.galleri.com/lab-info"]],support:"GRAIL Customer Service: 833-694-2553 · customerservice@grail.com"},
   wyndly:{title:"Wyndly Allergy",subtitle:"Environmental allergy testing · USPS",recommendation:"Confirm the current kit instructions and USPS collection availability before testing. Weekday collection and prompt mailing are preferred operationally; do not apply Galleri’s shipping deadline to Wyndly.",
    steps:[
     ["Before collection","Verify the order, patient identity and kit type. Register the kit with Wyndly; registration is required for processing."],
@@ -146,14 +146,14 @@ function specialtyTesting(selectedKit){
  const methodPanel=(l,key,m)=>{
   return '<div class="specialty-method-content" data-specialty-method-panel="'+key+'"'+(key===Object.keys(l.modes)[0]?'':' hidden')+'>'+
    (m.url?'<a class="nc-pickup-portal" href="'+esc(m.url)+'" target="_blank" rel="noopener noreferrer">Open '+(l.id==="galleri"?"FedEx":"USPS")+' portal ↗</a>':'')+
-   (m.phone?'<div class="nc-pickup-key"><small>PHONE</small><a href="tel:'+esc(m.phone)+'">'+esc(m.phone)+'</a></div>':'')+
+   (m.phone?'<div class="nc-pickup-key"><small>FEDEX PICKUP</small><a href="tel:'+esc(m.phone)+'">'+esc(m.phone)+'</a></div>':'')+
    (m.ready?.length?'<div class="nc-galleri-ready"><strong>Have ready</strong><ul>'+m.ready.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>':'')+
    (m.script?'<div class="nc-galleri-script"><strong>What to say</strong><p>'+esc(m.script)+'</p></div>':'')+
    '<ol class="nc-pickup-steps">'+m.steps.map((step,i)=>{const shot=key!=="phone"&&shots[l.id]?.[i];return '<li><span aria-hidden="true">'+(i+1)+'</span><div>'+esc(step)+(shot?'<div class="nc-pickup-cue"><small>ACTUAL PORTAL SCREEN · MAY 2026</small><a href="assets/pickup-screens/'+shot[0]+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/pickup-screens/'+shot[0]+'" alt="'+esc(shot[1])+'" style="display:block;max-width:100%;height:auto"></a></div>':'')+'</div></li>';}).join('')+'</ol>'+
    (m.after?'<div class="nc-galleri-after"><strong>After scheduling</strong><p>'+esc(m.after)+'</p></div>':'')+'</div>';
  };
  const kitPanel=l=>{const g=guideData[l.id],keys=Object.keys(l.modes);return '<section class="specialty-kit" data-specialty-kit-panel="'+l.id+'" aria-label="'+esc(g.title)+'">'+
-  '<div class="specialty-kit-heading"><div><h3>'+esc(g.title)+'</h3><p>'+esc(g.subtitle)+'</p></div><span class="specialty-carrier">'+(l.id==="galleri"?"FedEx":"USPS")+'</span></div>'+
+  '<div class="specialty-kit-heading"><div><h3>'+esc(g.title)+'</h3><p>'+esc(g.subtitle)+'</p></div></div>'+
   '<div class="specialty-recommendation"><strong>Collection recommendation</strong><p>'+esc(g.recommendation)+'</p></div>'+
   '<section class="nc-pickup-panel specialty-section"><header class="nc-pickup-head"><div><h4>Collection &amp; handoff</h4><span class="specialty-owner">Lab Personnel / RN</span></div><button type="button" class="specialty-log-link" data-go="sendout-log">Sendout Log ↗</button></header>'+
   '<ol class="nc-pickup-steps">'+g.steps.map(([t,d],i)=>'<li><span aria-hidden="true">'+(i+1)+'</span><div><strong>'+esc(t)+'</strong><p>'+esc(d)+'</p></div></li>').join('')+'</ol></section>'+
@@ -164,12 +164,10 @@ function specialtyTesting(selectedKit){
 
  const kitNav='<nav class="specialty-kit-nav" aria-label="Specialty testing pages">'+kits.map(l=>{
   const g=guideData[l.id],selected=active?.id===l.id;
-  const desc=l.id==="galleri"?"Multi-cancer early detection · FedEx":"Environmental allergy testing · USPS";
-  const symbol=l.id==="galleri"?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3c0 8 16 10 16 18M20 3C20 11 4 13 4 21M7 6h10M5 10h14M5 14h14M7 18h10"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3S5 11 5 15a7 7 0 0 0 14 0c0-4-7-12-7-12Z"/><path d="M9 16a3 3 0 0 0 3 3"/></svg>';
-  return '<button type="button" class="specialty-page-button'+(selected?' is-selected':'')+'" data-specialty-nav="'+l.id+'" data-go="sendout" data-target-tab="specialty-testing/'+l.id+'"'+(selected?' aria-current="page"':'')+'><span class="specialty-page-icon">'+symbol+'</span><span class="specialty-page-copy"><strong>'+esc(g.title)+'</strong><small>'+esc(desc)+'</small></span><span class="specialty-page-chevron" aria-hidden="true">'+chevron+'</span></button>';
+  return '<button type="button" class="specialty-page-button'+(selected?' is-selected':'')+'" data-specialty-nav="'+l.id+'" data-go="sendout" data-target-tab="specialty-testing/'+l.id+'"'+(selected?' aria-current="page"':'')+'>'+logoTile(l.id,'package')+'<span class="specialty-page-copy"><strong>'+esc(g.title)+'</strong></span><span class="specialty-page-chevron" aria-hidden="true">'+chevron+'</span></button>';
  }).join('')+'</nav>';
- return '<div class="lc-sendout specialty-testing" data-specialty-testing><div class="lc-guide-intro"><span class="lc-guide-eyebrow">ALL MARKETS · SPECIALTY TEST KITS</span><h2>Galleri &amp; Wyndly testing</h2><p>Collection, packaging, documentation and carrier pickup. Confirm the current kit and clinic procedure before use.</p></div>'+
-  '<div class="specialty-body">'+kitNav+(active?kitPanel(active):'<div class="specialty-select-note">Select a test above to open its collection and pickup reference.</div>')+'</div></div>';
+ return '<div class="lc-sendout specialty-testing" data-specialty-testing><div class="lc-guide-intro"><h2>Galleri &amp; Wyndly testing</h2></div>'+
+  '<div class="specialty-body">'+kitNav+(active?kitPanel(active):'')+'</div></div>';
 }
 document.addEventListener("click",e=>{
  const b=e.target.closest?.("[data-specialty-method]");

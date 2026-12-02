@@ -393,21 +393,21 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 .specialty-testing [hidden]{display:none!important}
 .specialty-testing .lc-guide-intro{padding:var(--specialty-inset) var(--specialty-inset) 0;margin:0}
 .specialty-body{padding:20px var(--specialty-inset) var(--specialty-inset);min-width:0}
-.specialty-kit-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.specialty-kit-nav{display:grid;align-content:start;gap:8px;min-width:0}
+@media screen{
+ .specialty-testing{container-type:inline-size}
+ .specialty-body:has(> .specialty-kit-nav){display:grid;grid-template-columns:minmax(170px,220px) minmax(0,1fr);gap:18px;align-items:start}
+ @container(max-width:650px){.specialty-body:has(> .specialty-kit-nav){grid-template-columns:minmax(0,1fr);gap:15px}}
+}
 .specialty-page-button{display:flex;align-items:center;text-align:left;gap:12px;min-width:0;padding:15px 16px;background:#fff;border:1px solid #dce7eb;border-radius:12px;font:inherit;color:#263f57;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s,transform .15s}
 .specialty-page-button:hover{background:#f7fbfa;border-color:#a6c8c4}
 .specialty-page-button:active{transform:translateY(1px)}
 .specialty-page-button:focus-visible{outline:3px solid #1f7a6d;outline-offset:2px}
 .specialty-page-button.is-selected{border-color:#78b0a8;background:#f1f8f6;box-shadow:inset 0 -2px #378b81}
-.specialty-page-icon{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:10px;background:#eaf3f1;color:#37786f}
-.specialty-page-button[data-specialty-nav="wyndly"] .specialty-page-icon{background:#eef2f8;color:#60799a}
-.specialty-page-icon svg{width:20px;height:20px}
-.specialty-page-copy{display:grid;gap:4px;min-width:0;flex:1}
+.specialty-page-copy{min-width:0;flex:1}
 .specialty-page-copy strong{font-size:15px;line-height:1.3}
-.specialty-page-copy small{font-size:12px;color:#60798a;line-height:1.4}
 .specialty-page-chevron{flex:none;color:#729096;display:grid;place-items:center}
 .specialty-page-chevron svg{width:15px;height:15px;transform:rotate(-90deg)}
-.specialty-select-note{padding:16px 0 5px;border-top:1px solid #edf1f3;font-size:13px;color:#60798a;line-height:1.5}
 .specialty-kit{display:grid;gap:18px;min-width:0}
 .specialty-kit-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 0 2px}
 .specialty-kit-heading h3{margin:0;color:#263f57;font-size:20px;line-height:1.3}
@@ -433,7 +433,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 .specialty-resources p{margin:0 0 9px;line-height:1.5}
 .specialty-resources>div{display:flex;flex-wrap:wrap;gap:8px 18px}
 .specialty-resources .nc-pickup-portal{margin:0}
-@media(max-width:600px){.specialty-kit-nav{grid-template-columns:1fr;gap:9px;margin-bottom:20px}.specialty-body{padding-top:16px}.specialty-kit{gap:14px}.specialty-kit-heading h3{font-size:18px}.specialty-section{padding:15px}.specialty-recommendation{padding:12px 14px}}
+@media(max-width:600px){.specialty-body{padding-top:16px}.specialty-kit{gap:14px}.specialty-kit-heading h3{font-size:18px}.specialty-section{padding:15px}.specialty-recommendation{padding:12px 14px}}
 @media(prefers-reduced-motion:reduce){.specialty-page-button{transition:none}.specialty-page-button:active{transform:none}}
 @media print{.specialty-testing .specialty-kit-nav,.specialty-testing .nc-pickup-seg,.specialty-testing .specialty-log-link{display:none!important}.specialty-testing .specialty-body{padding:0}.specialty-testing .specialty-method-content+.specialty-method-content{margin-top:12px}}
 
@@ -740,7 +740,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="biofire-step-refinement.js?v=20261104"></script>
 <script src="biofire-polished-steps.js?v=20261104"></script>
 <script src="biofire-reference-polish.js?v=20261125-biofire-qc-screen-priority"></script>
-<script src="sendout-market-guide.js?v=20261201-specialty-pages"></script>
+<script src="sendout-market-guide.js?v=20261201-specialty-sidebar"></script>
 <script src="assay-catalog.js?v=20261125-gip-sage"></script>
 <script src="instrument-troubleshooting.js?v=20261118-market-hiv"></script>
 <script src="triage-meterpro-visual.js?v=20261119-screen-review"></script>
@@ -2886,7 +2886,7 @@ function regionalPickupPanel(region){
  const cue=(i)=>{const shot=screenshots[l.id]?.[i];if(!shot)return '';const src='assets/pickup-screens/'+shot[0];return '<div class="nc-pickup-cue"><small>ACTUAL PORTAL SCREEN · MAY 2026</small><a href="'+src+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="'+src+'" alt="'+safeHtml(shot[1])+'" style="display:block;max-width:100%;height:auto"></a></div>';};
  return picker+'<div class="nc-pickup-layout"><section class="nc-pickup-panel" aria-label="Pickup instructions"><header class="nc-pickup-head"><div><h4>'+safeHtml(l.name)+'</h4></div>'+
  (keys.length>1?'<div class="nc-pickup-seg" role="group" aria-label="Pickup type">'+keys.map(k=>'<button type="button" aria-pressed="'+(k===mid)+'" data-nc-pickup-mode="'+k+'">'+safeHtml(l.modes[k].label)+'</button>').join('')+'</div>':'')+'</header>'+
- (m.phone?'<div class="nc-pickup-key"><small>PHONE</small><a href="tel:'+m.phone+'">'+m.phone+'</a> <button type="button" data-nc-pickup-copy="'+m.phone+'">Copy</button><span role="status" class="nc-pickup-status"></span></div>':'')+
+ (m.phone?'<div class="nc-pickup-key"><small>'+(l.id==='galleri'?'FEDEX PICKUP':'PHONE')+'</small><a href="tel:'+m.phone+'">'+m.phone+'</a> <button type="button" data-nc-pickup-copy="'+m.phone+'">Copy</button><span role="status" class="nc-pickup-status"></span></div>':'')+
  (m.address?'<div class="nc-pickup-key"><small>GO TO</small><b>'+safeHtml(m.address)+'</b></div>':'')+
  (m.url?'<a class="nc-pickup-portal" href="'+safeHtml(m.url)+'" target="_blank" rel="noopener noreferrer">Open '+safeHtml(l.name)+' portal ↗</a>':'')+
  timingHtml+(['galleri','wyndly'].includes(l.id)?'<p><button type="button" class="collection-handoff-inline-guide" data-go="sendout" data-target-tab="specialty-testing/'+l.id+'">Open '+safeHtml(l.id==='galleri'?'Galleri':'Wyndly')+' testing guide ↗</button></p>':'')+readyHtml+scriptHtml+'<ol class="nc-pickup-steps">'+m.steps.map((t,i)=>'<li><span aria-hidden="true">'+(i+1)+'</span><div>'+safeHtml(t)+(m.cues?.[i]?cue(i):'')+'</div></li>').join('')+'</ol>'+afterHtml+scheduleHtml+'</section></div>';
@@ -3630,7 +3630,7 @@ function sectionRender(sec,tab){
  else if(tab==='result-interpretation'&&sec.id==='febridx')h+=febridxResultInterpretation();
  else if(sec.id==='sendout'&&tab==='overview')h+=sendoutLogisticsOverview();
  else if(sec.id==='sendout'&&tab==='clinics')h+='<div class="sendout-logistics-clinic-intro"><h2>Receiving labs by market</h2><p>Review regional receiving labs, pickup guidance and transport rules. Confirm the exact clinic schedule with your team.</p></div>'+window.LAB_SENDOUT_MARKETS.render('guide');
- else if(sec.id==='sendout'&&tab==='specialty-testing')h+=window.LAB_SENDOUT_MARKETS.specialtyTesting(specialtyKit);
+ else if(sec.id==='sendout'&&tab==='specialty-testing')h+=window.LAB_SENDOUT_MARKETS.specialtyTesting(specialtyKit,labTile);
  else if(sec.id==='sendout'&&tab==='collection')h+=tubeReferencePanel('general');
  else if(sec.id==='sendout'&&tab==='lockbox')h+=tubeReferencePanel('for-lockbox-pickups');
  else if(sec.id==='calver'&&['preparation','testing','filing'].includes(tab))h+=window.LAB_QUALITY_GUIDE.calverReference(groups.find(g=>g.id===tab));
@@ -3752,7 +3752,7 @@ function sharedMarketView(route){
  ['Galleri (FedEx)','800-463-3339','https://www.fedex.com/secure-login/#/credentials','FDC: have the prepaid label, tracking number, pickup details and ready time; record confirmation.'],
  ['Wyndly (USPS)','','https://www.usps.com/','FDC: schedule a pickup with the prepaid label and record confirmation.']
  ];
- const carrierCard=([name,phone,url,desc],id)=>'<article class="lc-common-resource"'+(id?' data-common-resource="'+id+'"':'')+'>'+head(name,route.id==='orders'?'':'All markets','truck',id)+'<p>'+safeHtml(desc)+'</p><div class="lc-common-actions">'+(phone?'<a href="tel:'+phone+'">'+phone+'</a>':'')+'<a href="'+safeHtml(url)+'" target="_blank" rel="noopener noreferrer">Open portal '+external+'</a>'+
+ const carrierCard=([name,phone,url,desc],id)=>'<article class="lc-common-resource"'+(id?' data-common-resource="'+id+'"':'')+'>'+head(name,route.id==='orders'?'':'All markets','truck',id)+'<p>'+safeHtml(desc)+'</p><div class="lc-common-actions">'+(phone?'<a href="tel:'+phone+'">'+(name==='Galleri (FedEx)'?'FedEx pickup · ':'')+phone+'</a>':'')+'<a href="'+safeHtml(url)+'" target="_blank" rel="noopener noreferrer">Open portal '+external+'</a>'+
   (['galleri','wyndly'].includes(id)?'<button type="button" data-go="sendout" data-target-tab="specialty-testing/'+id+'">Testing guide</button>':'')+'</div></article>';
  const carrier=['sendout','sendout-log'].includes(route.id)?'<section class="lc-common-overview"><h2>Common pickup options</h2><div class="lc-common-grid">'+pickupDirectory.map(x=>carrierCard(x)).join('')+'</div></section>':'';
  const steps=common[route.id]||['Use the current approved procedure and confirm the assigned test or program.','Select a market for local ordering, enrollment or specimen requirements.'];
@@ -4464,7 +4464,7 @@ function removeCompactPrint(){
 function currentPrintView(){
  const main=el('mainContent');
  const clone=main.cloneNode(true);
- clone.querySelectorAll('[hidden],.workflow-filters,.socal-scheduled-nav,.nc-pickup-labs,.nc-pickup-seg,script,iframe,video,dialog').forEach(node=>node.remove());
+ clone.querySelectorAll('[hidden],.workflow-filters,.socal-scheduled-nav,.nc-pickup-labs,.nc-pickup-seg,.specialty-kit-nav,script,iframe,video,dialog').forEach(node=>node.remove());
  clone.querySelectorAll('details:not([open])').forEach(details=>{
   [...details.children].filter(child=>child.tagName!=='SUMMARY').forEach(child=>child.remove());
  });
