@@ -151,23 +151,35 @@ const procedureCards={
   }
 };
 function pamphletMarkup(kit){
- const card=procedureCards[Object.keys(kits).find(key=>kits[key]===kit)];
+ const key=Object.keys(kits).find(key=>kits[key]===kit);
+ const card=procedureCards[key];
  if(!card)return '';
+ const pageCounts={flu:1,rsv:2,strep:1,sars:4,adeno:2,mono:2};
+ const count=pageCounts[key];
+ const previews=Array.from({length:count},(_,i)=>{
+  const path='assets/poc-pamphlets/'+key+'-'+(i+1)+'.png';
+  return '<figure class="poc-pamphlet-page"><a href="'+path+'" target="_blank" rel="noopener noreferrer" aria-label="Enlarge '+esc(kit.name)+' procedure card, page '+(i+1)+'"><img src="'+path+'" loading="lazy" decoding="async" alt="'+esc(kit.name)+' illustrated procedure card, page '+(i+1)+'"></a><figcaption><span>Page '+(i+1)+' of '+count+'</span><a href="'+path+'" target="_blank" rel="noopener noreferrer">Enlarge ↗</a></figcaption></figure>';
+ }).join('');
  return '<details class="poc-guide-card poc-pamphlet" data-poc-pamphlet><summary>'+
   '<span class="poc-pamphlet-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg></span>'+
   '<span class="poc-pamphlet-copy"><strong>Illustrated procedure card</strong><small>'+esc(card.label)+'</small></span>'+
   '<svg class="poc-pamphlet-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>'+
   '<div class="poc-pamphlet-body"><div class="poc-pamphlet-toolbar"><span>REF '+esc(kit.ref)+' · '+esc(kit.name)+'</span>'+external(card.url,'Open illustrated card ↗')+external(kit.insert,'Full manufacturer instructions ↗')+'</div>'+
-  '<iframe class="poc-pamphlet-viewer" title="'+esc(kit.name)+' instruction pamphlet" data-pdf-src="'+esc(card.url)+'" referrerpolicy="no-referrer"></iframe>'+
-  '<p class="poc-pamphlet-note">'+(card.note?esc(card.note)+' ':'')+'If the preview is unavailable, open the illustrated card in a new tab. Confirm the card matches the kit REF and current revision; use the complete manufacturer instructions for QC, limitations and full procedures.</p></div></details>';
+  '<div class="poc-pamphlet-pages">'+previews+'</div>'+
+  '<p class="poc-pamphlet-note">'+(card.note?esc(card.note)+' ':'')+'Preview from the linked source document. Confirm the card matches the kit REF and current revision; use the complete manufacturer instructions for QC, limitations and full procedures.</p></div></details>';
 }
-// Native details keyboard and pointer interaction both dispatch toggle.
-// Load the external PDF only when explicitly opened; keep the original link.
-document.addEventListener('toggle',event=>{
- const panel=event.target;
- if(!panel.matches?.('details[data-poc-pamphlet]')||!panel.open)return;
- const viewer=panel.querySelector('iframe[data-pdf-src]');
- if(viewer&&!viewer.hasAttribute('src'))viewer.setAttribute('src',viewer.dataset.pdfSrc);
+// Local page images avoid cross-origin PDF viewer restrictions.
+document.addEventListener('error',event=>{
+ const image=event.target;
+ if(!image.matches?.('.poc-pamphlet-page img'))return;
+ const page=image.closest('.poc-pamphlet-page');
+ if(!page)return;
+ page.classList.add('is-unavailable');
+ image.parentElement.hidden=true;
+ const message=document.createElement('p');
+ message.className='poc-pamphlet-load-error';
+ message.textContent='Preview could not load. Use Open illustrated card above to view the source document.';
+ page.prepend(message);
 },true);
 function kitMarkup(kit,orders){
  return '<article class="poc-kit-detail" aria-label="'+esc(kit.name)+'"><div class="poc-kit-header"><div class="poc-kit-heading-copy">'+pocBrand(kit.name.startsWith('McKesson')?'mckesson':'quidel')+'<h2>'+esc(kit.name)+'</h2><p>REF '+esc(kit.ref)+' · '+esc(kit.target)+'</p></div><div class="poc-action-row">'+external(kit.product,'Manufacturer reference')+'</div></div>'+
