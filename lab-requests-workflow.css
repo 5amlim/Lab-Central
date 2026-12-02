@@ -1,0 +1,135 @@
+.sendout-wide {
+  --request-border: #d6e4ea;
+  --request-ink: #233f53;
+  --request-muted: #506c7d;
+  --request-accent: #286f77;
+  --request-surface: #fff;
+  --request-radius: 14px;
+}
+
+.sendout-wide .page-h1 {margin-bottom: 20px}
+.sendout-wide .workflow-main {margin-top: 0}
+.sendout-wide .workflow-filters {
+  display: grid;
+  gap: 16px;
+  padding: clamp(14px, 2.5vw, 22px);
+  margin: 0 0 22px;
+  border: 1px solid var(--request-border);
+  border-top: 3px solid #78aeb1;
+  border-radius: var(--request-radius);
+  background: #f7fafb;
+}
+.workflow-filter-group {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.workflow-filter-group :is(legend, h2) {
+  padding: 0;
+  margin: 0 0 8px;
+  color: var(--request-ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 750;
+}
+.workflow-filter-group .workflow-filter-options,
+.workflow-filter-group .order-workflow-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.workflow-filter-group .workflow-filter-options button,
+.workflow-filter-group .order-workflow-tabs .tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 7px 13px;
+  border: 1px solid #d2e0e6;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--request-ink);
+  font: inherit;
+  font-weight: 650;
+  text-align: left;
+  transition: background-color .15s, border-color .15s;
+}
+.workflow-filter-group button:is(:hover, :focus-visible),
+.workflow-filter-group .order-workflow-tabs .tab:is(:hover, :focus-visible) {
+  border-color: #68989d;
+  color: #205761;
+}
+.workflow-filter-group button:focus-visible {outline: 2px solid #347c84; outline-offset: 2px}
+.workflow-filter-group button[aria-pressed="true"],
+.workflow-filter-group .order-workflow-tabs .tab[aria-selected="true"] {
+  border-color: #3a8188;
+  box-shadow: inset 0 0 0 1px #3a8188;
+  background: #e6f2f2;
+  color: #205761;
+}
+
+.sendout-wide :is(.lc-orders-lab-section .lc-common-resource, .workflow-main .workflow-step, .workflow-main .collection-handoff-card, .workflow-main .requisition-intake, .workflow-main .branch-panel) {
+  border-color: var(--request-border);
+  border-radius: var(--request-radius);
+  background: var(--request-surface);
+}
+.sendout-wide .lc-orders-lab-section {margin: 24px 0}
+.sendout-wide .lc-orders-lab-section h2 {font-size: 1.125rem; margin-bottom: 12px}
+.sendout-wide .lc-orders-lab-section .lc-common-grid {grid-template-columns: repeat(auto-fit,minmax(min(100%, 240px),1fr)); gap: 12px}
+.sendout-wide .lc-orders-lab-section .lc-common-resource {gap: 12px; padding: 16px}
+.sendout-wide .lc-orders-lab-section .lc-common-resource p {font-size: .9rem}
+.sendout-wide .lc-orders-lab-section .lc-common-market {font-size: .8rem}
+.workflow-icon-tile {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #dae7ec;
+  border-radius: 10px;
+  background: #f4f8fa;
+  color: #2c6e78;
+}
+.lab-logo-tile img {width: 76%; height: 76%; object-fit: contain}
+.workflow-icon-tile svg {width: 20px; height: 20px}
+.sendout-wide .orders-selected-head {margin-bottom: 16px}
+.sendout-wide .orders-selected-head h2 {margin-top: 0}
+.sendout-wide .workflow-main .workflow-step-content {min-width: 0}
+.sendout-wide .workflow-main .collection-handoff-grid {gap: 12px}
+.sendout-wide .workflow-main .collection-handoff-heading {margin-bottom: 12px}
+.sendout-wide .workflow-main .collection-handoff-card h3 {line-height: 1.4}
+.sendout-wide .workflow-main .collection-handoff-list {display: grid; gap: 6px}
+.sendout-wide .workflow-main .requisition-source-options {margin-top: 14px}
+.sendout-wide .workflow-main .fd-intake-script p {overflow-wrap: anywhere}
+.sendout-wide .workflow-main .nc-pickup-labs {display: block}
+.sendout-wide .workflow-main .nc-pickup-layout {display: block; margin-top: 14px}
+.sendout-wide .workflow-main .nc-pickup-panel {background: #f7fafb}
+.sendout-wide .workflow-main .nc-pickup-card .workflow-icon-tile {width: 27px; height: 27px; border-radius: 6px; background: #fff}
+.sendout-wide .workflow-main .nc-pickup-card .workflow-icon-tile svg {width: 15px; height: 15px}
+.sendout-wide .workflow-main .nc-place-then {display: none}
+.sendout-wide .workflow-main .workflow-role-empty,
+.sendout-wide .workflow-role-empty {padding: 12px 15px; color: var(--request-muted)}
+.sendout-wide [hidden] {display: none !important}
+.lc-print-view-filters {margin: 0 0 15px; color: #3c5c6d; font-weight: 650}
+
+@media (max-width: 600px) {
+  .sendout-wide .workflow-filters {gap: 13px}
+  .workflow-filter-group .order-workflow-tabs {display: grid; grid-template-columns: minmax(0,1fr)}
+  .sendout-wide .workflow-main .nc-pickup-panel {padding: 12px}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workflow-filter-group button {transition: none}
+}
+
+@media print {
+  .workflow-filters, .socal-scheduled-nav, .workflow-main .nc-pickup-labs, .workflow-main .nc-pickup-seg {display: none !important}
+  .workflow-main .nc-pickup-layout, .workflow-main .nc-pickup-panel {display: block !important; break-inside: auto}
+  .workflow-main .nc-pickup-card {break-inside: auto}
+  .workflow-main .nc-pickup-steps li {break-inside: avoid}
+}

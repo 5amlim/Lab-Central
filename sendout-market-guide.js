@@ -49,10 +49,10 @@ function labInfo(l){
  (m.href?'<a class="lc-lab-resource" target="_blank" rel="noopener noreferrer" href="'+m.href+'">Open receiving lab directory ↗</a>':'')+
  '</div></details>';
 }
-// Scheduling is required before moving prepared bags into a pickup bin or lockbox.
+// Keep staged specimens at the required temperature until courier handoff.
 // Standing courier routes are verified, not booked a second time.
-const pickupLead="After processing, packing and completing the Sendout Log, verify the standing pickup or schedule a courier. Record any confirmation or tracking number. Keep specimens at the required temperature until pickup is confirmed, then stage the bags at the approved location.";
-function pickupOwner(region,lab){return region==="norcal"||["galleri","wyndly"].includes(lab)?"Front Desk Coordinator":"Lab Personnel / RN";}
+const pickupLead="After processing, packing and completing the Sendout Log, verify the standing pickup or schedule a courier. Record any confirmation or tracking number. Keep staged specimens at the required temperature until handoff.";
+function pickupOwner(region,lab){return region==="norcal"||["galleri","wyndly"].includes(lab)?"FDC":"Lab Personnel / RN";}
 function pickupSchedulingLead(region){
  return pickupLead+(region==="fl"||region==="ny"?" Follow the clinic’s local pickup schedule.":"");
 }
@@ -129,7 +129,7 @@ function specialtyTesting(selectedKit){
     ["Before collection","Verify the provider order, patient identifiers, current kit instructions, requisition and tube expiration. Confirm same-day FedEx shipment before drawing."],
     ["Collect and label","Use the supplied two 10 mL Streck cell-free DNA tubes for the standard kit. Fill both completely and gently invert each 10 times. Complete the kit labels and paper or electronic requisition according to the current instructions."],
     ["Pack at ambient temperature","Use the supplied biohazard bag, absorbent material, ambient gel pack, foil pouch and return box. Do not centrifuge, refrigerate or freeze. Follow the kit instructions for packing and seal the box."],
-    ["Document and hand off","Lab personnel complete the Sendout Log and notify Front Desk. Front Desk confirms pickup, records tracking and pickup confirmation, and notifies lab personnel. Stage only at the approved location."],
+    ["Document and hand off","Lab personnel complete the Sendout Log and notify FDC. FDC confirms pickup, records tracking and pickup confirmation, and notifies lab personnel. Stage only at the approved location."],
     ["If pickup is delayed","Contact GRAIL at 833-694-2553 for instructions. Keep the packed kit at room temperature. The laboratory requests shipment within 24 hours; the standard kit directs same-day shipping. Specimen stability is not permission to hold for a weekend."]],
    resources:[["GRAIL specimen collection instructions","https://assets.galleri.com/statics/Downloads/Standard-Galleri-Kit-Sample-Collection-Instructions_V2_pages.pdf"],["GRAIL laboratory and holiday guidance","https://www.galleri.com/lab-info"]],support:"GRAIL: 833-694-2553 · customerservice@grail.com"},
   wyndly:{title:"Wyndly Allergy",subtitle:"Environmental allergy testing · USPS",recommendation:"Confirm the current kit instructions and USPS collection availability before testing. Weekday collection and prompt mailing are preferred operationally; do not apply Galleri’s shipping deadline to Wyndly.",
@@ -137,7 +137,7 @@ function specialtyTesting(selectedKit){
     ["Before collection","Verify the order, patient identity and kit type. Register the kit with Wyndly; registration is required for processing."],
     ["Collect the specimen","For the standard fingerstick kit, follow Wyndly’s instructions and fill the collection card circles with blood drops without smearing. Label the card with the patient name and date of birth. If a different kit is supplied, follow its specific instructions."],
     ["Dry and pack","Allow the card to air dry for at least 20 minutes or until fully dry. Place it in the provided specimen bag, protective box and prepaid mailer."],
-    ["Document and hand off","Lab personnel complete the Sendout Log and notify Front Desk. Front Desk schedules USPS pickup, records tracking or confirmation and notifies lab personnel before staging."]],
+    ["Document and hand off","Lab personnel complete the Sendout Log and notify FDC. FDC schedules USPS pickup, records tracking or confirmation and notifies lab personnel."]],
    resources:[["Wyndly collection and shipping guide","https://www.wyndly.com/pages/allergy-test-how-to"],["Wyndly registration","https://register.wyndly.com/"]],support:"Wyndly: text 720-730-9988 · care@wyndly.com"}
  };
  const shots={galleri:{1:["fedex-todays-pickups.webp","FedEx pickup menu"],2:["fedex-pickup-address.png","FedEx pickup address"],7:["fedex-schedule-pickup.webp","FedEx schedule pickup"]},wyndly:{1:["usps-quick-tools.webp","USPS Quick Tools"],6:["usps-package-weight.webp","USPS package weight"]}};
@@ -157,7 +157,7 @@ function specialtyTesting(selectedKit){
   '<div class="specialty-recommendation"><strong>Collection recommendation</strong><p>'+esc(g.recommendation)+'</p></div>'+
   '<section class="nc-pickup-panel specialty-section"><header class="nc-pickup-head"><div><h4>Collection &amp; handoff</h4><span class="specialty-owner">Lab Personnel / RN</span></div><button type="button" class="specialty-log-link" data-go="sendout-log">Sendout Log ↗</button></header>'+
   '<ol class="nc-pickup-steps">'+g.steps.map(([t,d],i)=>'<li><span aria-hidden="true">'+(i+1)+'</span><div><strong>'+esc(t)+'</strong><p>'+esc(d)+'</p></div></li>').join('')+'</ol></section>'+
-  '<section class="nc-pickup-panel specialty-section" data-specialty-scheduling><header class="nc-pickup-head"><div><h4>Schedule specimen pickup</h4><span class="specialty-owner">Front Desk Coordinator</span></div>'+
+  '<section class="nc-pickup-panel specialty-section" data-specialty-scheduling><header class="nc-pickup-head"><div><h4>Schedule specimen pickup</h4><span class="specialty-owner">FDC</span></div>'+
   (keys.length>1?'<div class="nc-pickup-seg" role="group" aria-label="Scheduling method">'+keys.map((key,i)=>'<button type="button" data-specialty-method="'+key+'" aria-pressed="'+(i===0)+'">'+esc(l.modes[key].label)+'</button>').join('')+'</div>':'<span class="specialty-carrier">Online request</span>')+'</header>'+
   keys.map(key=>methodPanel(l,key,l.modes[key])).join('')+'</section>'+
   '<section class="specialty-resources"><h4>Manufacturer resources</h4><p>'+esc(g.support)+'</p><div>'+g.resources.map(([t,u])=>'<a class="nc-pickup-portal" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(t)+' ↗</a>').join('')+'</div></section></section>';};
@@ -232,7 +232,7 @@ function pickupSchedulingHtml(region){
 }
 function pickupConfirmation(){
  if(market!=="norcal")return "";
- return '<div class="lc-site-note lc-norcal-pickup" data-norcal-pickup="true"><strong>Front Desk · Pickup confirmation (NorCal only)</strong>'+
+ return '<div class="lc-site-note lc-norcal-pickup" data-norcal-pickup="true"><strong>FDC · Pickup confirmation (NorCal only)</strong>'+
  '<p>After the Sendout Log is submitted, update each entry as pickup progresses:</p>'+
  '<ol><li>React with a ⏰ to each corresponding entry in the <strong>NoCal Sendout Log</strong> group chat once pickup has been scheduled.</li>'+
  '<li>Reply to the bot with the tracking number or pickup confirmation number, if applicable.</li>'+

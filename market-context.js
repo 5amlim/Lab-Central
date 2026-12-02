@@ -3,8 +3,8 @@
 (function(){
  'use strict';
  const markets=[
-  {id:'socal',name:'Southern California',short:'SoCal'},
-  {id:'norcal',name:'Northern California',short:'NorCal'},
+  {id:'socal',name:'Southern CA',short:'SoCal'},
+  {id:'norcal',name:'Northern CA',short:'NorCal'},
   {id:'ny',name:'New York',short:'New York'},
   {id:'fl',name:'Florida',short:'Florida'}
  ];

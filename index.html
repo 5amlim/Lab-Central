@@ -339,22 +339,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 .lc-common-market-panel{border-top:1px solid #dce7ed;padding-top:15px}
 .lc-common-market-panel p{font-size:13px;color:#647d8d;margin:0 0 10px}
 @media(max-width:600px){.lc-common-grid{grid-template-columns:1fr}.lc-common-resource{padding:13px;gap:7px}.lc-common-overview{margin:16px 0}.lc-common-resource strong{font-size:17px}}
-/* Prioritize the market choice before any ordering workflow. */
-.lc-orders-market-prompt{padding:18px;border:1px solid #dce7ed;border-radius:14px;background:#fff;margin:16px 0 24px}
-.lc-orders-lab-section{margin-top:24px}.lc-orders-lab-intro{color:#647d8d;font-size:13px;line-height:1.5;margin:0 0 12px}.lc-orders-lab-section+.lc-orders-lab-section{border-top:1px solid #dce7ed;padding-top:20px}
-.lc-orders-market-prompt h2{font-size:22px;line-height:1.2;margin:0 0 6px}
-.lc-orders-market-prompt p{font-size:13px;color:#647d8d;margin:0 0 14px;line-height:1.5}
-.lc-orders-market-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.lc-orders-market-grid button{display:flex;align-items:center;gap:10px;min-height:74px;text-align:left;padding:14px 13px;border:1px solid #cbdde3;border-radius:11px;background:#f5f9fa;color:#263f57;font:inherit;font-size:15px;font-weight:700;line-height:1.25;cursor:pointer;min-width:0}
-.lc-orders-market-grid button>svg{color:#397582;flex:none;width:20px;height:20px}
-.lc-orders-market-grid button>span{flex:1;min-width:0;overflow-wrap:normal}
-.lc-orders-market-grid button>.lc-common-forward{flex:0 0 20px;transform:rotate(-90deg)}
-.lc-orders-market-grid button:hover{background:#eaf3f5;border-color:#378b91}
-.lc-orders-market-grid button:focus-visible{outline:2px solid #378b91;outline-offset:2px}
-@media(max-width:1100px){.lc-orders-market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.lc-orders-market-prompt{padding:14px}.lc-orders-market-grid button{min-height:78px;padding:12px 10px;gap:6px;font-size:15px}.lc-orders-market-grid button>svg{width:17px;height:17px}}
-@media(max-width:330px){.lc-orders-market-grid{grid-template-columns:1fr}}
-@media print{.lc-orders-market-prompt{display:none!important}}
+
 /* Refined shared cards use a thin accent and tinted icon, not filled card backgrounds. */
 .lc-common-resource{--lc-accent:#477f8c;--lc-accent-soft:#edf5f6;--lc-accent-line:#c5dce0;position:relative;overflow:hidden;border-color:#dce6eb;padding:16px 16px 14px;box-shadow:0 2px 5px rgba(38,63,87,.035)}
 .lc-common-resource:before{content:"";position:absolute;left:0;top:15px;bottom:15px;width:3px;border-radius:0 3px 3px 0;background:var(--lc-accent-line)}
@@ -397,16 +382,6 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 .nc-pickup-schedules{margin-top:16px;border-top:1px solid #dce7ed;padding-top:12px;font-size:13px;line-height:1.5}.nc-pickup-schedules>strong{color:#38566b}.nc-pickup-schedules dl{margin:8px 0 0}.nc-pickup-schedules dl>div{padding:9px 0;border-bottom:1px solid #e6edf1}.nc-pickup-schedules dt{font-weight:700;color:#294a5e}.nc-pickup-schedules dd{margin:2px 0 0;color:#506b7b}.nc-pickup-lead{color:#506b7b;font-size:13px;line-height:1.5;margin:0 0 14px}
 .nc-pickup-layout{display:grid;grid-template-columns:minmax(180px,270px) minmax(0,1fr);gap:18px;align-items:start}
 .nc-pickup-labs{display:grid;gap:8px;min-width:0}
-.nc-pickup-cap{font-size:10.5px;letter-spacing:1.1px;font-weight:800;color:#547488;margin:0 0 0 2px}
-.nc-pickup-lab{display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;text-align:left;background:#fff;border:1px solid #dce7ed;border-radius:11px;padding:11px 12px;color:#263f57;cursor:pointer;font:inherit;min-width:0}
-.nc-pickup-lab:hover{border-color:#91b9c5}
-.nc-pickup-lab.is-selected{border-color:#378b91;box-shadow:0 0 0 1px #378b91,0 4px 12px rgba(55,139,145,.10)}
-.nc-pickup-dot{width:16px;height:16px;border:2px solid #b5cbd3;border-radius:50%;margin-top:2px;position:relative}
-.nc-pickup-lab.is-selected .nc-pickup-dot{border-color:#378b91}
-.nc-pickup-lab.is-selected .nc-pickup-dot:after{content:"";position:absolute;inset:2px;border-radius:50%;background:#378b91}
-.nc-pickup-lab b{display:block;font-size:13.5px;line-height:1.25}
-.nc-pickup-lab small{display:block;font-size:11.5px;color:#60798a;letter-spacing:0;margin-top:3px;font-weight:500;text-transform:none}
-.nc-pickup-lab em,.nc-pickup-method{display:inline-block;font-style:normal;font-size:10.5px;font-weight:700;color:#3c6575;background:#eaf3f5;border-radius:6px;padding:3px 7px;margin-top:5px}
 .nc-pickup-panel{background:#fff;border:1px solid #dce7ed;border-radius:14px;padding:18px 20px;min-width:0}
 .nc-pickup-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:12px}
 .nc-pickup-head h4{margin:0;font-size:16px;color:#263f57;line-height:1.3}
@@ -460,7 +435,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 .specialty-resources .nc-pickup-portal{margin:0}
 @media(max-width:600px){.specialty-kit-nav{grid-template-columns:1fr;gap:9px;margin-bottom:20px}.specialty-body{padding-top:16px}.specialty-kit{gap:14px}.specialty-kit-heading h3{font-size:18px}.specialty-section{padding:15px}.specialty-recommendation{padding:12px 14px}}
 @media(prefers-reduced-motion:reduce){.specialty-page-button{transition:none}.specialty-page-button:active{transform:none}}
-@media print{.specialty-testing [data-specialty-method-panel][hidden]{display:block!important}.specialty-testing .specialty-kit-nav,.specialty-testing .nc-pickup-seg,.specialty-testing .specialty-log-link{display:none!important}.specialty-testing .specialty-body{padding:0}.specialty-testing .specialty-method-content+.specialty-method-content{margin-top:12px}}
+@media print{.specialty-testing .specialty-kit-nav,.specialty-testing .nc-pickup-seg,.specialty-testing .specialty-log-link{display:none!important}.specialty-testing .specialty-body{padding:0}.specialty-testing .specialty-method-content+.specialty-method-content{margin-top:12px}}
 
 .nc-pickup-key{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#f8fafb;border:1px solid #dce7ed;border-radius:10px;padding:8px 12px;margin-bottom:10px;color:#263f57}
 .nc-pickup-key small{font-size:10px;color:#547488;font-weight:800}
@@ -495,12 +470,11 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 .nc-place-tiles>div>span{background:#e3f2ef;color:#1f7a6d;border-color:#cfe8e2}
 .nc-place-tiles dl{display:grid;grid-template-columns:auto 1fr;gap:5px 8px;margin:8px 0;font-size:12px}
 .nc-place-tiles dt{color:#55707f}.nc-place-tiles dd{margin:0;color:#1f6f8b;font-weight:800;background:#e8f3f8;border-radius:5px;padding:2px 7px;justify-self:start}
-.nc-pickup-lab:focus-visible,.nc-pickup-seg button:focus-visible,.nc-pickup-key button:focus-visible{outline:3px solid #1f7a6d;outline-offset:2px}
-.nc-pickup-print-all{display:none}
-@container (max-width:650px){.nc-pickup-layout{grid-template-columns:1fr;gap:12px}.nc-pickup-labs{grid-template-columns:repeat(2,minmax(0,1fr))}.nc-pickup-cap{grid-column:1/-1}.nc-pickup-panel{padding:14px}}
-@media(max-width:760px){.nc-place-tiles{grid-template-columns:1fr}.collection-handoff-card.nc-pickup-card{padding:14px}.nc-pickup-layout{grid-template-columns:1fr}.nc-pickup-labs{grid-template-columns:repeat(2,minmax(0,1fr))}.nc-pickup-cap{grid-column:1/-1}}
+.nc-pickup-seg button:focus-visible,.nc-pickup-key button:focus-visible{outline:3px solid #1f7a6d;outline-offset:2px}
+@container (max-width:650px){.nc-pickup-layout{grid-template-columns:1fr;gap:12px}.nc-pickup-labs{grid-template-columns:repeat(2,minmax(0,1fr))}.nc-pickup-panel{padding:14px}}
+@media(max-width:760px){.nc-place-tiles{grid-template-columns:1fr}.collection-handoff-card.nc-pickup-card{padding:14px}.nc-pickup-layout{grid-template-columns:1fr}.nc-pickup-labs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:450px){.nc-pickup-labs{grid-template-columns:1fr}.nc-place-cold,.nc-place-tiles>div{padding:10px}.nc-pickup-card,.nc-place-card{flex-direction:column}.nc-pickup-panel{padding:12px}}
-@media print{.nc-pickup-layout,.nc-pickup-lead{display:none!important}.nc-pickup-print-all{display:block!important}.nc-pickup-card,.lc-sop-pickup-all{break-inside:auto!important}.lc-sop-pickup-all li{break-inside:avoid-page}}
+@media print{.nc-pickup-card,.lc-sop-pickup-all{break-inside:auto!important}.lc-sop-pickup-all li{break-inside:avoid-page}}
 </style>
 <script>try{if(localStorage.getItem('labCentralSidebarCollapsed')==='1')document.documentElement.classList.add('lc-sidebar-collapsed')}catch(_){}</script>
 <style id="lc-print-preview-style">
@@ -526,11 +500,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
  html[data-lc-print="compact"] body,html[data-lc-print="full-preview"] body{height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;background:white!important}
  html[data-lc-print="compact"] #lcCompactPrintDocument,
  html[data-lc-print="full-preview"] #lcFullPrintDocument{display:block!important;position:static!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important;transform:none!important;visibility:visible!important;opacity:1!important}
- html[data-lc-print="full-preview"] #lcFullPrintDocument .nc-pickup-layout,
- html[data-lc-print="full-preview"] #lcFullPrintDocument .nc-pickup-lead,
- html[data-lc-print="full-preview"] #lcFullPrintDocument .lc-common-actions,
- html[data-lc-print="full-preview"] #lcFullPrintDocument .lc-orders-market-prompt{display:none!important}
- html[data-lc-print="full-preview"] #lcFullPrintDocument .nc-pickup-print-all{display:block!important}
+ html[data-lc-print="full-preview"] #lcFullPrintDocument .lc-common-actions{display:none!important}
  html[data-lc-print] .lc-print-preview::backdrop{display:none!important;background:transparent!important}
 }
 </style>
@@ -551,6 +521,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 @media(prefers-reduced-motion:reduce){.sidebar,.workspace{transition:none!important}}
 @media print{html.lc-sidebar-collapsed .workspace{margin:0!important}}
 </style>
+<link rel="stylesheet" href="lab-requests-workflow.css">
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -588,22 +559,21 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
         </button>
         <div id="labCentralMarketOptions" class="lc-global-market-options" role="listbox" aria-label="Choose a market" hidden>
           <button type="button" role="option" class="lc-global-market-option is-selected" data-lc-market-option="all" aria-selected="true">All markets · Shared reference<span class="lc-market-check" aria-hidden="true">✓</span></button>
-          <button type="button" role="option" class="lc-global-market-option" data-lc-market-option="socal" aria-selected="false">Southern California<span class="lc-market-check" aria-hidden="true">✓</span></button>
-          <button type="button" role="option" class="lc-global-market-option" data-lc-market-option="norcal" aria-selected="false">Northern California<span class="lc-market-check" aria-hidden="true">✓</span></button>
+          <button type="button" role="option" class="lc-global-market-option" data-lc-market-option="socal" aria-selected="false">Southern CA<span class="lc-market-check" aria-hidden="true">✓</span></button>
+          <button type="button" role="option" class="lc-global-market-option" data-lc-market-option="norcal" aria-selected="false">Northern CA<span class="lc-market-check" aria-hidden="true">✓</span></button>
           <button type="button" role="option" class="lc-global-market-option" data-lc-market-option="ny" aria-selected="false">New York<span class="lc-market-check" aria-hidden="true">✓</span></button>
           <button type="button" role="option" class="lc-global-market-option" data-lc-market-option="fl" aria-selected="false">Florida<span class="lc-market-check" aria-hidden="true">✓</span></button>
         </div>
         </div>
         <small class="lc-global-market-hint" id="lcMarketHint">Individual page filters are available</small>
       </div>
-        <div class="reference-note"><span class="indicator-dot"></span><span>Quick reference only<br><small>Verify current SOP &amp; IFU</small></span></div>
       </div>
     </aside>
     <button id="sidebarScrim" class="sidebar-scrim" aria-label="Close menu" type="button"></button>
     <div class="workspace">
       <header class="topbar">
         <div class="topbar-left"><button id="openSidebar" type="button" class="icon-button menu-button" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="true" title="Toggle navigation"><svg class="lc-sidebar-toggle-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path class="lc-sidebar-toggle-arrow" d="m16 9-3 3 3 3"/></svg></button><span class="breadcrumbs"><button type="button" id="homeCrumb">Lab Central</button><span class="crumb-sep">/</span><span id="currentCrumb">Overview</span></span></div>
-        <div class="topbar-actions"><span class="edition-pill">STAFF REFERENCE</span><div class="lc-print-anchor"><button id="printBtn" class="text-button lc-print-trigger" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="printOptions"><svg class="lc-print-glyph" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7zM17 11h.01"/></svg><span class="lc-print-label">Print page</span><span class="lc-print-chevron" aria-hidden="true"></span></button><div id="printOptions" class="lc-print-options" hidden role="group" aria-label="Choose print format"><button type="button" data-lc-print="full"><span class="lc-print-option-icon" aria-hidden="true">▤</span><span><strong>Full page</strong><small>Current page with illustrations and details</small></span></button><button type="button" data-lc-print="compact" id="compactPrintChoice"><span class="lc-print-option-icon" aria-hidden="true">☷</span><span><strong>Compact SOP</strong><small id="compactPrintDescription">Full process with decisions and critical notes</small></span></button><p class="lc-print-options-help" id="compactPrintHelp" hidden>Select a workflow or procedure tab to print a compact SOP.</p></div></div></div>
+        <div class="topbar-actions"><span class="edition-pill">STAFF REFERENCE</span><div class="lc-print-anchor"><button id="printBtn" class="text-button lc-print-trigger" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="printOptions"><svg class="lc-print-glyph" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7zM17 11h.01"/></svg><span class="lc-print-label">Print page</span><span class="lc-print-chevron" aria-hidden="true"></span></button><div id="printOptions" class="lc-print-options" hidden role="group" aria-label="Choose print format"><button type="button" data-lc-print="full"><span class="lc-print-option-icon" aria-hidden="true">▤</span><span><strong>Current view</strong><small>Current filters, selections and open details</small></span></button><button type="button" data-lc-print="compact" id="compactPrintChoice"><span class="lc-print-option-icon" aria-hidden="true">☷</span><span><strong>Compact SOP</strong><small id="compactPrintDescription">Full process with decisions and critical notes</small></span></button><p class="lc-print-options-help" id="compactPrintHelp" hidden>Select a workflow or procedure tab to print a compact SOP.</p></div></div></div>
       </header>
       <main id="mainContent" class="main-content" tabindex="-1"></main>
       <footer class="global-footer"><span>Lab Central · Staff reference</span><span>Clinical instructions require confirmation against approved SOPs and current manufacturer instructions.</span></footer>
@@ -839,7 +809,7 @@ if(favs.includes('tubes')){
  favs=[...new Set(favs.map(id=>id==='tubes'?'sendout':id))];
  try{localStorage.setItem('labGuideFavorites',JSON.stringify(favs))}catch(_){}
 }
-const state={search:'',filter:'All',searchVisibleLimit:24,searchVisibleByLab:{},tab:'overview',section:null,editingSlot:null,reqSource:'message',ordersRegion:window.LAB_MARKET?.get()||'socal',reqBranch:null,reqResolution:null,sollisPatientPath:'clinic',guideRoute:'',guideStep:0,guideMode:'guided',guideDetailsExpanded:true,clinitekQc:'ua-qc'};
+const state={search:'',filter:'All',searchVisibleLimit:24,searchVisibleByLab:{},tab:'overview',section:null,editingSlot:null,reqSource:'message',ordersRegion:window.LAB_MARKET?.get()||'socal',ordersRole:'all',reqBranch:null,reqResolution:null,sollisPatientPath:'clinic',guideRoute:'',guideStep:0,guideMode:'guided',guideDetailsExpanded:true,clinitekQc:'ua-qc'};
 const iconMap={
  'test-tube':'<path d="m14 2 6 6M5 21l8-8M3 21h6l13-13-6-6L3 15v6Z"/>',
  'flask-conical':'<path d="M9 3h6M10 3v7l-6.5 9a2 2 0 0 0 1.6 3h13.8a2 2 0 0 0 1.6-3L14 10V3M7 16h10"/>',
@@ -900,7 +870,7 @@ function showNav(){
  const visibleFavs=favs.filter(id=>window.LAB_MARKET?.allowsSection?.(id)!==false);
  if(visibleFavs.length)out+=`<button class="nav-link" data-go="favorites"><span class="nav-icon">${navIconSvg('favorites','heart')}</span>Favorites <span class="nav-end">${visibleFavs.length}</span></button>`;
  out+='</div>';
- out+=`<div class="nav-section tool-navigation"><div class="nav-label"><span>TOOLS &amp; WORKFLOWS</span></div><button type="button" class="nav-link ${r.id==='calculators'?'active':''}" data-go="calculators"><span class="nav-icon calc-nav-icon">${calculatorLogo()}</span>Lab calculators/guides <span class="nav-end" id="calc2-nav-count">${window.LAB_CALCULATORS_GUIDE?.count()||3}</span></button><button type="button" class="nav-link ${r.id==='orders'?'active':''}" data-go="orders"><span class="nav-icon">${navIconSvg('orders','clipboard-check')}</span>Sendout lab workflows</button><button type="button" class="nav-link ${r.id==='order-sets'?'active':''}" data-go="order-sets"><span class="nav-icon athena-nav-icon">${navIconSvg('order-sets','file-text')}</span>Athena Order Sets</button><button type="button" class="nav-link ${r.id==='athena-ehr'?'active':''}" data-go="athena-ehr" data-target-tab="labels"><span class="nav-icon athena-nav-icon">${navIconSvg('order-sets','file-text')}</span>Athena EHR Guides</button></div>`;
+ out+=`<div class="nav-section tool-navigation"><div class="nav-label"><span>TOOLS &amp; WORKFLOWS</span></div><button type="button" class="nav-link ${r.id==='calculators'?'active':''}" data-go="calculators"><span class="nav-icon calc-nav-icon">${calculatorLogo()}</span>Lab calculators/guides <span class="nav-end" id="calc2-nav-count">${window.LAB_CALCULATORS_GUIDE?.count()||3}</span></button><button type="button" class="nav-link ${r.id==='orders'?'active':''}" data-go="orders"><span class="nav-icon">${navIconSvg('orders','clipboard-check')}</span>Lab requests workflow</button><button type="button" class="nav-link ${r.id==='order-sets'?'active':''}" data-go="order-sets"><span class="nav-icon athena-nav-icon">${navIconSvg('order-sets','file-text')}</span>Athena Order Sets</button><button type="button" class="nav-link ${r.id==='athena-ehr'?'active':''}" data-go="athena-ehr" data-target-tab="labels"><span class="nav-icon athena-nav-icon">${navIconSvg('order-sets','file-text')}</span>Athena EHR Guides</button></div>`;
  for(const cat of categories){
   const list=availableSections().filter(s=>s.category===cat&&(!search||isMatch(s,search)));
   // Keep Other POC tests last in its sidebar category without reordering guides elsewhere.
@@ -1431,7 +1401,7 @@ function renderHome(mode='home'){
  if(!search&&!isFav){
  h=`<div class="eyebrow">LAB OPERATIONS / QUICK REFERENCE</div><h1 class="page-h1">Lab operations reference</h1><p class="lede">Instrument procedures, collection and send-out workflows, training, and order references.</p>`;
  h+=noticeText();
- h+=`<div class="home-tool-grid"><button type="button" class="home-tool-card" data-go="calculators"><span class="home-tool-icon teal calc-logo-holder">${calculatorLogo()}</span><span><strong>Lab calculators/guides</strong><small>Collection calculators &amp; molecular sendouts</small></span><span class="home-tool-arrow">→</span></button><button type="button" class="home-tool-card" data-go="orders"><span class="home-tool-icon blue">${navIconSvg('orders','clipboard-check')}</span><span><strong>Sendout lab workflows</strong><small>External requisitions &amp; Sollis orders</small></span><span class="home-tool-arrow">→</span></button><button type="button" class="home-tool-card" data-go="order-sets"><span class="home-tool-icon athena">${navIconSvg('order-sets','file-text')}</span><span><strong>Athena Order Sets</strong><small>Athena order references</small></span><span class="home-tool-arrow">→</span></button><button type="button" class="home-tool-card" data-go="athena-ehr" data-target-tab="labels"><span class="home-tool-icon athena">${navIconSvg('order-sets','file-text')}</span><span><strong>Athena EHR Guides</strong><small>Patient labels &amp; document upload</small></span><span class="home-tool-arrow">→</span></button></div>`;
+ h+=`<div class="home-tool-grid"><button type="button" class="home-tool-card" data-go="calculators"><span class="home-tool-icon teal calc-logo-holder">${calculatorLogo()}</span><span><strong>Lab calculators/guides</strong><small>Collection calculators &amp; molecular sendouts</small></span><span class="home-tool-arrow">→</span></button><button type="button" class="home-tool-card" data-go="orders"><span class="home-tool-icon blue">${navIconSvg('orders','clipboard-check')}</span><span><strong>Lab requests workflow</strong><small>External requisitions &amp; Sollis orders</small></span><span class="home-tool-arrow">→</span></button><button type="button" class="home-tool-card" data-go="order-sets"><span class="home-tool-icon athena">${navIconSvg('order-sets','file-text')}</span><span><strong>Athena Order Sets</strong><small>Athena order references</small></span><span class="home-tool-arrow">→</span></button><button type="button" class="home-tool-card" data-go="athena-ehr" data-target-tab="labels"><span class="home-tool-icon athena">${navIconSvg('order-sets','file-text')}</span><span><strong>Athena EHR Guides</strong><small>Patient labels &amp; document upload</small></span><span class="home-tool-arrow">→</span></button></div>`;
  h+=`<div class="home-tool-grid ops-home-shortcuts"><button type="button" class="home-tool-card" data-go="outside"><span class="home-tool-icon teal">${navIconSvg('outside','droplets')}</span><span><strong>Home specimen collection</strong><small>Urine &amp; stool kits and return visits</small></span><span class="home-tool-arrow">→</span></button><button type="button" class="home-tool-card" data-go="specimen-dropoff"><span class="home-tool-icon blue">${navIconSvg('specimen-dropoff','clipboard-check')}</span><span><strong>Specimen drop-off</strong><small>New Athena appointment and order</small></span><span class="home-tool-arrow">→</span></button><button type="button" class="home-tool-card" data-go="sendout-log"><span class="home-tool-icon amber">${navIconSvg('sendout-log','file-text')}</span><span><strong>Lab Sendout Log</strong><small>Collection, processing, form and bin</small></span><span class="home-tool-arrow">→</span></button></div>`;
   h+=`<div class="featured"><button type="button" class="feature-primary has-featured-art" data-go="pathfast"><small>FEATURED INSTRUMENT</small><strong>PATHFAST Training Hub</strong><p>Patient testing, quality control, calibration and a dedicated video library in one place.</p><span class="feature-cta">Explore PATHFAST <span>↗</span></span>${homepageEquipmentArt(all.find(s=>s.id==="pathfast"),true)}</button><div class="feature-secondary"><button class="mini-feature" type="button" data-go="sendout"><span class="feature-small-icon">${navIconSvg('sendout','truck')}</span><span><strong>Lab Sendout Logistics</strong><small>Containers, pickups &amp; transport</small></span><span class="arrow">↗</span></button><button class="mini-feature pfux-home-clinical" type="button" data-go="pathfast" data-target-tab="chest-pain"><span class="feature-small-icon">${navIconSvg('pathfast','heart-pulse')}</span><span><strong>Chest pain pathway</strong><small>Open interactive provider guide</small></span><span class="arrow">↗</span></button></div></div>`;
  }
@@ -2577,14 +2547,14 @@ function sollisPatientChoices(){
    '<span class="sollis-route-check" aria-hidden="true">'+(!inClinic?'✓':'')+'</span></button></div>'+
   '<div class="sollis-route-result '+(!inClinic?'is-scheduling':'')+'" aria-live="polite">'+
    '<div class="sollis-route-result-head"><strong>'+(inClinic?'Proceed with collection and processing':'Request scheduling as needed')+'</strong>'+
-    (inClinic?workflowOwnerTag('RN / Lab Personnel'):'<span class="sollis-route-owners">'+workflowOwnerTag('Lab Personnel / RN')+workflowOwnerTag('Front Desk Coordinator')+'</span>')+'</div>'+
+    (inClinic?workflowOwnerTag('RN / Lab Personnel'):'<span class="sollis-route-owners">'+workflowOwnerTag('Lab Personnel / RN')+workflowOwnerTag('FDC')+'</span>')+'</div>'+
    '<p>'+(inClinic
     ?'RN collects specimens according to the Lab Calculator and documents the collection in Athena using the approved .rn workflow. Lab personnel processes, separates transport bags by receiving lab, temperature and priority, and completes the Sendout Log. Follow the detailed handoff steps below.'
-     :'Lab personnel or the RN asks the Front Desk Coordinator to schedule a collection appointment as needed and provides the reviewed order and LAB FLOWSHEET. Front desk handles scheduling and any outstanding Navigator tasks. When the patient returns, the RN collects using the calculator and documents the collection in Athena.')+
+     :'Lab personnel or the RN asks the FDC to schedule a collection appointment as needed and provides the reviewed order and LAB FLOWSHEET. FDC handles scheduling and any outstanding Navigator tasks. When the patient returns, the RN collects using the calculator and documents the collection in Athena.')+
    '</p></div>';
 }
 function calculatorVolumeRoutingStep(compact=false){
- const prepHandoff='<p><strong>Lab Personnel / RN</strong> informs <strong>Front Desk and Clinical Triage</strong> of any fasting, dietary, timed-draw, or other preparation restrictions.</p>';
+ const prepHandoff='<p><strong>Lab Personnel / RN</strong> informs <strong>FDC and Clinical Triage</strong> of any fasting, dietary, timed-draw, or other preparation restrictions.</p>';
  return `<div class="sollis-upload-handoff calculator-volume-routing" role="note">
   <div class="calculator-volume-head">
    <span class="sollis-upload-step-num" aria-hidden="true">iv</span>
@@ -2595,7 +2565,7 @@ function calculatorVolumeRoutingStep(compact=false){
   <div class="calculator-volume-paths">
    <div class="calculator-volume-path calculator-volume-standard">
     <div class="calculator-volume-threshold" aria-label="15 or fewer tests"><span class="calculator-volume-threshold-value">≤ 15</span><span class="calculator-volume-threshold-unit">TESTS</span></div>
-    <strong>Send to Front Desk for scheduling</strong>
+    <strong>Send to FDC for scheduling</strong>
     ${compact?"":prepHandoff}
    </div>
    <div class="calculator-volume-path calculator-volume-triage">
@@ -2607,7 +2577,7 @@ function calculatorVolumeRoutingStep(compact=false){
   ${compact?'<details class="socal-triage-details"><summary>Clinical Triage handoff and patient wording (16+ tests)</summary>':""}
   <div class="calculator-volume-script">
    <div class="calculator-volume-script-head"><span>TRIAGE TEAM · SUGGESTED PATIENT WORDING</span>${workflowOwnerTag('Triage Provider')}</div>
-   <p class="calculator-volume-script-guidance"><strong>Before scheduling:</strong> Triage explains the higher risk of errors to the patient. After that discussion, Triage sends the request and preparation instructions to Front Desk for scheduling.</p>
+   <p class="calculator-volume-script-guidance"><strong>Before scheduling:</strong> Triage explains the higher risk of errors to the patient. After that discussion, Triage sends the request and preparation instructions to FDC for scheduling.</p>
    <p class="calculator-volume-script-quote">“Your order includes more than 15 lab tests, which increases the chance of an error during ordering, collection, or processing. We would like to review this with you before scheduling.”</p>
   </div>
   ${compact?"</details>":""}
@@ -2662,20 +2632,39 @@ function workflowStepExtras(kind){
  return '';
 }
 function workflowOwnerTag(role){
- if(role!=='Front Desk Coordinator'&&role!=='Lab Personnel / RN'&&role!=='RN / Lab Personnel'&&role!=='RN'&&role!=='Provider'&&role!=='Triage Provider')return '';
- const ownerClass=role==='Front Desk Coordinator'?'workflow-owner-tag--front':(role==='Provider'||role==='Triage Provider')?'workflow-owner-tag--provider':'workflow-owner-tag--lab';
+ if(role!=='FDC'&&role!=='Lab Personnel / RN'&&role!=='RN / Lab Personnel'&&role!=='RN'&&role!=='Provider'&&role!=='Triage Provider')return '';
+ const ownerClass=role==='FDC'?'workflow-owner-tag--front':(role==='Provider'||role==='Triage Provider')?'workflow-owner-tag--provider':'workflow-owner-tag--lab';
  return '<span class="workflow-owner-tag '+ownerClass+'" aria-label="Responsible: '+safeHtml(role)+'">'+safeHtml(role)+'</span>';
 }
 function workflowSteps(steps,start=1){
  const stepIcon=title=>/calculat|upload/i.test(title)?'file-text':/schedule|appointment/i.test(title)?'clipboard-check':/print/i.test(title)?'file-text':'clipboard-check';
- return `<div class="workflow-steps">${steps.map((step,i)=>`<article${step[5]?' id="'+safeHtml(step[5])+'" tabindex="-1"':""} class="workflow-step${step[2]==='sollis-patient'?' sollis-patient-branch':''}"><span class="workflow-step-number">${String(i+start).padStart(2,'0')}</span><div class="workflow-step-content"><div class="workflow-step-heading"><h3><span class="workflow-title-icon" aria-hidden="true">${svg(stepIcon(step[0]))}</span><span>${safeHtml(step[0])}</span></h3>${workflowOwnerTag(step[4])}</div>${(step[1]||step[3])?`<p>${step[3]?`<strong>${safeHtml(step[3])}</strong> `:""}${safeHtml(step[1])}</p>`:""}${workflowStepExtras(step[2])}</div></article>`).join('')}</div>`;
+ return `<div class="workflow-steps">${steps.map((step,i)=>`<article${step[5]?' id="'+safeHtml(step[5])+'" tabindex="-1"':""} ${workflowRoleAttr(workflowRolesFor(step[4])+(step[5]==='inhouse-route-step'?' fdc':step[5]==='scheduled-calculator'?' provider':''))} class="workflow-step${step[2]==='sollis-patient'?' sollis-patient-branch':''}"><span class="workflow-step-number">${String(i+start).padStart(2,'0')}</span><div class="workflow-step-content"><div class="workflow-step-heading"><h3><span class="workflow-title-icon" aria-hidden="true">${svg(stepIcon(step[0]))}</span><span>${safeHtml(step[0])}</span></h3>${workflowOwnerTag(step[4])}</div>${(step[1]||step[3])?`<p>${step[3]?`<strong>${safeHtml(step[3])}</strong> `:""}${safeHtml(step[1])}</p>`:""}${workflowStepExtras(step[2])}</div></article>`).join('')}</div>`;
 }
-const orderMarkets=[
- {id:'socal',name:'Southern California',note:'Use the shared scheduled requisition workflow and follow clinic-specific collection and sendout procedures.'},
- {id:'norcal',name:'Northern California',note:'Use the shared scheduled requisition workflow and confirm the local lab and courier requirements.'},
- {id:'fl',name:'Florida',note:'Use the shared scheduled requisition workflow and confirm the local lab and courier requirements.'},
- {id:'ny',name:'New York',note:'Follow the New York-specific outside-provider approval, scheduling and sendout process.'}
-];
+const orderMarkets=window.LAB_MARKET.markets;
+const labsWithLogos=new Set(['quest','labcorp','galleri','cedars','pathmd','cpmc','wyndly']);
+function labTile(id,icon){
+ return '<span class="workflow-icon-tile lab-logo-tile" aria-hidden="true">'+
+  (labsWithLogos.has(id)?'<img width="40" height="40" src="assets/lab-logos/'+id+'.png" alt="">':svg(icon))+'</span>';
+}
+const orderIntakeEmails={
+ socal:'careteamla@sollishealth.com',
+ norcal:'careteamSF@sollishealth.com',
+ fl:'careteamfl@sollishealth.com',
+ ny:'careteamny@sollishealth.com'
+};
+window.LAB_ORDER_INTAKE_EMAILS=orderIntakeEmails;
+const workflowRoles=[['all','All roles'],['fdc','FDC'],['lab','Lab personnel / RN'],['provider','Provider']];
+const workflowTitle=()=>'<h1 class="page-h1">Lab requests workflow</h1>';
+function workflowRolesFor(owner=''){
+ const roles=[];
+ if(/\bfdc\b/i.test(owner))roles.push('fdc');
+ if(/lab personnel|\bRN\b|collector/i.test(owner))roles.push('lab');
+ if(/provider/i.test(owner))roles.push('provider');
+ return roles.join(' ');
+}
+function workflowRoleAttr(roles){
+ return ' data-workflow-roles="'+roles+'"';
+}
 function orderWorkflowTabs(tab){
  const options=[['external','External Requisition (Scheduled)'],['walk-in','External Requisition (Walk in)'],['in-house','Ordered at Sollis']];
  return '<div class="tab-strip order-workflow-tabs" role="tablist" aria-label="Sendout order workflow">'+
@@ -2683,43 +2672,53 @@ function orderWorkflowTabs(tab){
   '</div>';
 }
 function orderRegionSelector(){
- const market=orderMarkets.find(m=>m.id===state.ordersRegion)||orderMarkets[0];
- return '<div class="order-region-switch"><div class="order-region-copy"><small>SELECTED CLINIC MARKET</small><strong>'+safeHtml(market.name)+'</strong><p>'+safeHtml(market.note)+'</p></div>'+
-  '<div class="order-region-select"><span class="lc-orders-market-label">Market</span><div class="lc-orders-market-picker">'+
-  '<button type="button" class="lc-orders-market-trigger" data-orders-market-toggle data-orders-market-value="'+market.id+'" aria-haspopup="listbox" aria-expanded="false" aria-controls="lc-orders-market-options"><span>'+safeHtml(market.name)+'</span><span class="lc-orders-market-chevron" aria-hidden="true"></span></button>'+
-  '<div class="lc-orders-market-options" id="lc-orders-market-options" role="listbox" aria-label="Choose workflow market" hidden>'+
-  orderMarkets.map(m=>'<button type="button" role="option" data-orders-market-option="'+m.id+'" aria-selected="'+(market.id===m.id)+'" class="lc-orders-market-option'+(market.id===m.id?' is-selected':'')+'">'+safeHtml(m.name)+(market.id===m.id?' <span aria-hidden="true">✓</span>':'')+'</button>').join('')+
-  '</div></div></div></div>';
+ const market=window.LAB_MARKET.get();
+ const options=[{id:'all',name:'All markets'},...orderMarkets];
+ return '<fieldset class="workflow-filter-group"><legend>Your market</legend><div class="workflow-filter-options">'+
+  options.map(m=>'<button type="button" data-orders-market="'+m.id+'" aria-pressed="'+((market||'all')===m.id)+'">'+safeHtml(m.name)+'</button>').join('')+
+  '</div></fieldset>';
 }
-function orderWorkflowControls(tab,selectMarket=false){
- const pageMarket=selectMarket&&!window.LAB_MARKET?.get();
- return '<section class="orders-setup-panel" aria-label="Workflow selection">'+
-  '<div class="orders-setup-head"><div><span>WORKFLOW SELECTION</span><strong>Choose the request type'+(pageMarket?' and market':'')+'</strong></div><p>'+(pageMarket?'Select a clinic market for the correct scheduled requisition process.':'Workflow requirements follow the market selected in the sidebar, when applicable.')+'</p></div>'+
-  orderWorkflowTabs(tab)+(pageMarket?orderRegionSelector():'')+'</section>';
+function orderWorkflowControls(tab){
+ return '<section class="orders-setup-panel workflow-filters" aria-label="Workflow filters">'+orderRegionSelector()+
+  '<div class="workflow-filter-group"><h2>Request type</h2>'+orderWorkflowTabs(tab)+'</div>'+
+  '<fieldset class="workflow-filter-group"><legend>Your role</legend><div class="workflow-filter-options">'+
+  workflowRoles.map(([id,label])=>'<button type="button" data-orders-role="'+id+'" aria-pressed="'+(state.ordersRole===id)+'">'+safeHtml(label)+'</button>').join('')+
+  '</div></fieldset></section>';
+}
+function applyOrdersRole(root){
+ const role=state.ordersRole;
+ root.querySelectorAll('[data-workflow-roles]').forEach(node=>{
+  node.hidden=role!=='all'&&!node.dataset.workflowRoles.split(' ').includes(role);
+ });
+ root.querySelectorAll('.socal-scheduled-nav,.collection-handoff').forEach(group=>{
+  group.hidden=![...group.querySelectorAll('[data-workflow-roles]')].some(step=>!step.hidden);
+ });
+ const hasSteps=[...root.querySelectorAll('.workflow-main [data-workflow-roles]')].some(node=>!node.hidden);
+ const message=root.querySelector('.workflow-role-empty');
+ if(message)message.hidden=hasSteps;
 }
 function frontDeskRequisitionIntake(){
- return `<section class="requisition-intake fd-requisition-intake" aria-labelledby="fd-requisition-intake-title">
+ return `<section class="requisition-intake fd-requisition-intake" data-workflow-roles="fdc" aria-labelledby="fd-requisition-intake-title">
  <details class="fd-intake-details">
  <summary class="requisition-intake-header fd-intake-summary">
   <span class="req-intake-number fd-intake-optional-symbol" aria-label="Optional intake">${svg("file-text")}</span>
   <div class="fd-intake-summary-copy"><div class="fd-intake-title-row"><h3 id="fd-requisition-intake-title">Obtain the requisition</h3><span class="fd-intake-conditional-tag">WHEN APPLICABLE</span></div><p>Optional intake for members who call before their outside requisition arrives.</p></div>
   <span class="fd-intake-summary-actions">
-   ${workflowOwnerTag('Front Desk Coordinator')}
+   ${workflowOwnerTag('FDC')}
    <span class="fd-intake-summary-control"><span class="fd-intake-expand-label">Show details</span><span class="fd-intake-collapse-label">Hide details</span><span class="fd-intake-toggle-chevron" aria-hidden="true"></span></span>
   </span>
  </summary>
  <div class="fd-intake-details-body">
  <div class="fd-intake-skip-notice" role="note"><span class="fd-intake-skip-label">ALREADY RECEIVED THE REQUISITION?</span><p><strong>Skip this optional intake.</strong> If orders arrived by email, text, or fax, begin at <b>Step 01: Receive, classify and route the requisition.</b></p></div>
- <div class="fd-intake-question"><strong>Does the member already have lab orders from their doctor?</strong><span>SELECT THE APPLICABLE PATH</span></div>
+ <div class="fd-intake-question"><strong>Does the member already have lab orders from their doctor?</strong></div>
  <div class="fd-intake-options">
   <article class="fd-intake-option fd-intake-has">
-   <div class="fd-intake-option-top"><span class="fd-intake-option-mark">I</span><strong>They have orders</strong><span class="fd-intake-option-status">CLINICAL REVIEW FIRST</span></div>
-   <p>Ask the member to email the requisition to their <b>region's approved intake email</b> so the clinical team can review it.</p>
-   <div class="fd-intake-script"><span>WHAT TO SAY</span><p>“Please email your lab orders to <span class="fd-intake-email-badge" aria-label="Regional email address placeholder">REGIONAL EMAIL</span> provided by our team. Our clinical team needs to review them before we can confirm an appointment. We’ll contact you about scheduling once the review is complete.”</p></div>
+   <div class="fd-intake-option-top"><strong>They have orders</strong></div>
+   <div class="fd-intake-script"><span>WHAT TO SAY</span><p>“Please email your lab orders to <a class="fd-intake-email-badge" href="mailto:${orderIntakeEmails[state.ordersRegion]}">${orderIntakeEmails[state.ordersRegion]}</a>. Our clinical team needs to review them before we can confirm an appointment. We’ll contact you about scheduling once the review is complete.”</p></div>
    <div class="fd-intake-rule"><strong>Do not offer or confirm an appointment time until clinical review is complete.</strong></div>
   </article>
   <article class="fd-intake-option fd-intake-no">
-   <div class="fd-intake-option-top"><span class="fd-intake-option-mark">II</span><strong>They do not have orders</strong><span class="fd-intake-option-status">SOLLIS PROVIDER</span></div>
+   <div class="fd-intake-option-top"><strong>They do not have orders</strong></div>
    <p>Explain that a Sollis provider can assess the member and order laboratory testing when clinically appropriate.</p>
    <p class="fd-intake-next">If Sollis places the orders, follow the <b>Ordered at Sollis</b> workflow rather than the external requisition intake process.</p>
   </article>
@@ -2730,18 +2729,18 @@ function frontDeskRequisitionIntake(){
 }
 function socalScheduledQuickNav(){
  const actions=[
-  ['req-intake-title','Receive and route','Front Desk'],
+  ['req-intake-title','Receive and route','FDC'],
   ['scheduled-requisition-review','Review the order','Lab Personnel / RN'],
   ['scheduled-calculator','Upload the flowsheet and route','Lab Personnel / RN'],
-  ['scheduled-appointment','Schedule and give prep instructions','Front Desk'],
+  ['scheduled-appointment','Schedule and give prep instructions','FDC'],
   ['scheduled-print','Print before collection','Lab Personnel / RN'],
   ...sendoutHandoffQuickActions()
  ];
- return requisitionQuickNav('Scheduled requisition',actions,'Schedule after clinical review. For <strong>16 or more tests</strong>, Clinical Triage completes its handoff before Front Desk schedules.');
+ return requisitionQuickNav('Scheduled requisition',actions,'Schedule after clinical review. For <strong>16 or more tests</strong>, Clinical Triage completes its handoff before FDC schedules.');
 }
 function requisitionQuickNav(title,actions,note){
  return '<nav class="socal-scheduled-nav" aria-label="'+safeHtml(title)+' quick navigation"><h3>'+safeHtml(title)+' at a glance</h3><ol>'+
-  actions.map(([id,label,role],i)=>'<li><button type="button" data-scheduled-jump="'+safeHtml(id)+'"><span class="socal-scheduled-number">'+(i+1)+'</span><span><strong>'+safeHtml(label)+'</strong><small>'+safeHtml(role)+'</small></span></button></li>').join('')+
+  actions.map(([id,label,role],i)=>'<li'+workflowRoleAttr(workflowRolesFor(role)+(['scheduled-requisition-review','scheduled-calculator'].includes(id)?' provider':''))+'><button type="button" data-scheduled-jump="'+safeHtml(id)+'"><span class="socal-scheduled-number">'+(i+1)+'</span><span><strong>'+safeHtml(label)+'</strong><small>'+safeHtml(role)+'</small></span></button></li>').join('')+
   '</ol><p>'+note+'</p></nav>';
 }
 function sendoutHandoffQuickActions(){
@@ -2749,10 +2748,10 @@ function sendoutHandoffQuickActions(){
   ['sendout-handoff-collect','Collect and document','RN / Collector'],
   ['sendout-handoff-process','Process, pack and verify paperwork','Lab Personnel'],
   ['sendout-handoff-log','Complete the Sendout Log','Lab Personnel'],
-  ['sendout-handoff-schedule-pickup','Schedule specimen pickup',(window.LAB_MARKET?.get()||state.ordersRegion)==='norcal'?'Front Desk Coordinator':'Lab Personnel / RN · Front Desk (kits)'],
-  ['sendout-handoff-stage','Place bags for pickup','Lab Personnel']
+  ['sendout-handoff-stage','Place bags for pickup','Lab Personnel'],
+  ['sendout-handoff-schedule-pickup','Schedule specimen pickup',state.ordersRegion==='norcal'?'FDC':'Lab Personnel / RN · FDC (kits)']
  ];
- if((window.LAB_MARKET?.get()||state.ordersRegion)==='norcal')actions.push(['sendout-handoff-pickup','Confirm specimen pickup','Front Desk Coordinator']);
+ if((window.LAB_MARKET?.get()||state.ordersRegion)==='norcal')actions.push(['sendout-handoff-pickup','Confirm specimen pickup','FDC']);
  return actions;
 }
 function sharedRequisitionQuickNavEnabled(){
@@ -2771,22 +2770,22 @@ function inhouseQuickNav(){
   ['inhouse-review-step','Review the order','Lab Personnel / RN'],
   ['inhouse-prepare-step','Prepare collection instructions','Lab Personnel / RN'],
   ['inhouse-upload-step','Upload the flowsheet','Lab Personnel / RN'],
-  ['inhouse-route-step','Collect now or request scheduling','RN / Front Desk as needed'],
+  ['inhouse-route-step','Collect now or request scheduling','RN / FDC as needed'],
   ...sendoutHandoffQuickActions()
  ],'Upload the Lab Calculator before collection. If the patient is not in clinic, request scheduling and collect when they return.');
 }
 function externalFlow(){
- const selection=orderWorkflowControls('external',true);
- if(state.ordersRegion==='ny')return selection+window.LAB_NY_SCHEDULED.render(collectionProcessingHandoff(false,6,true));
+ const selection=orderWorkflowControls('external');
+ if(state.ordersRegion==='ny')return selection+window.LAB_NY_SCHEDULED.render(collectionProcessingHandoff(false,6,true),orderIntakeEmails.ny);
  const compactScheduled=['socal','norcal','fl'].includes(state.ordersRegion);
  const fax=state.reqSource!=='message';
  const missing=state.reqBranch==='missing';const complete=state.reqBranch==='complete';const unresolved=state.reqResolution==='unresolved';
- let h=selection+`<div class="workflow-head orders-selected-head"><div><span class="eyebrow">SCHEDULED EXTERNAL REQUISITION</span><h2>External sendout requests (scheduled)</h2><p>Start by confirming whether the member has outside lab orders. After review, upload and classify both documents in the correct patient chart using these Athena labels:</p><div class="workflow-doc-labels" aria-label="Required Athena document labels"><span class="workflow-doc-label">Lab requisition <strong>LAB REQUISITION</strong></span><span class="workflow-doc-label">Lab Calculator <strong>LAB FLOWSHEET</strong></span></div></div><span class="workflow-role-pill">Front desk · Lab personnel / RN · Provider</span></div>`;
+ let h=selection+`<div class="workflow-head orders-selected-head"><div><h2>External sendout requests (scheduled)</h2><div class="workflow-doc-labels" aria-label="Required Athena document labels"><span class="workflow-doc-label">Lab requisition <strong>LAB REQUISITION</strong></span><span class="workflow-doc-label">Lab Calculator <strong>LAB FLOWSHEET</strong></span></div></div></div>`;
  if(compactScheduled)h+=socalScheduledQuickNav();
  h+='<div class="external-workflow-timeline">';
  h+=frontDeskRequisitionIntake();
- h+=`<section class="requisition-intake" aria-labelledby="req-intake-title">
- <header class="requisition-intake-header"><span class="req-intake-number">01</span><div><h3 id="req-intake-title" tabindex="-1">Receive, classify and route the requisition</h3><p>Select how it arrived, then complete the four actions below.</p></div>${workflowOwnerTag('Front Desk Coordinator')}</header>
+ h+=`<section class="requisition-intake" data-workflow-roles="fdc" aria-labelledby="req-intake-title">
+ <header class="requisition-intake-header"><span class="req-intake-number">01</span><div><h3 id="req-intake-title" tabindex="-1">Receive, classify and route the requisition</h3><p>Select how it arrived, then complete the four actions below.</p></div>${workflowOwnerTag('FDC')}</header>
  <div class="workflow-choice-caption">CHOOSE ONE</div><div class="requisition-source-options" role="group" aria-label="How the lab requisition was received">
  <button type="button" class="requisition-source-option ${!fax?'selected':''}" data-reqsource="message" aria-pressed="${!fax}"><span class="requisition-source-icon">${svg('mail')}</span><span class="requisition-source-copy"><strong>Email or text</strong><small>Manually upload and classify in Athena</small></span><span class="requisition-source-indicator" aria-hidden="true">${!fax?'✓':''}</span></button>
  <button type="button" class="requisition-source-option ${fax?'selected':''}" data-reqsource="fax" aria-pressed="${fax}"><span class="requisition-source-icon">${svg('file-text')}</span><span class="requisition-source-copy"><strong>Faxed to Sollis</strong><small>Automatically uploaded; reclassification required</small></span><span class="requisition-source-indicator" aria-hidden="true">${fax?'✓':''}</span></button>
@@ -2807,7 +2806,7 @@ function externalFlow(){
  </div>
  ${requisitionVersionNotice()}
  </section>`;
- h+=`<div class="branch-panel"><div class="branch-title" id="scheduled-requisition-review" tabindex="-1"><span class="branch-number">02</span><div><strong><span class="branch-title-symbol" aria-hidden="true">${svg('scan')}</span>Lab personnel or RN reviews the requisition</strong></div>${workflowOwnerTag('Lab Personnel / RN')}</div>
+ h+=`<div class="branch-panel" data-workflow-roles="lab provider"><div class="branch-title" id="scheduled-requisition-review" tabindex="-1"><span class="branch-number">02</span><div><strong><span class="branch-title-symbol" aria-hidden="true">${svg('scan')}</span>Lab personnel or RN reviews the requisition</strong></div>${workflowOwnerTag('Lab Personnel / RN')}</div>
  <div class="branch-review-question"><strong>Are the <span class="branch-focus-term">account number</span> and <span class="branch-focus-term">test codes</span> available?</strong><p><span class="branch-question-hint" aria-hidden="true">↳</span> Confirm the patient\'s identity, test availability, collection requirements and requisition details before proceeding.</p></div><div class="branch-choice-group"><div class="workflow-choice-caption">CHOOSE ONE</div><div class="branch-options" role="group" aria-label="External requisition status"><button class="branch-choice ${complete?'selected':''}" type="button" data-reqbranch="complete" aria-pressed="${complete}">Yes, requisition is complete</button><button class="branch-choice ${missing?'selected':''}" type="button" data-reqbranch="missing" aria-pressed="${missing}">No, details are missing</button></div></div>`;
  if(missing){
  h+=`<div class="branch-result"><div class="branch-action branch-action-emphasis" role="note"><span class="branch-action-icon" aria-hidden="true">!</span><div class="branch-action-content"><div class="branch-action-heading"><strong>Contact the ordering provider’s office</strong><span class="branch-action-badge">ACTION REQUIRED</span></div><p><strong>Lab personnel or the RN must call</strong> the ordering provider’s office to obtain the missing account number and/or test codes.</p></div></div><div class="branch-choice-group"><div class="workflow-choice-caption">CHOOSE ONE</div><div class="branch-options branch-followup" role="group" aria-label="Ordering office follow-up"><button type="button" class="branch-choice ${state.reqResolution==='provided'?'selected':''}" data-reqresolution="provided" aria-pressed="${state.reqResolution==='provided'}">Information obtained</button><button type="button" class="branch-choice ${unresolved?'selected':''}" data-reqresolution="unresolved" aria-pressed="${unresolved}">Office unable to provide</button></div></div>`;
@@ -2819,7 +2818,7 @@ function externalFlow(){
  h+=`</div>`;
  h+=`<div class="completion-steps">${workflowSteps([
  ['Prepare and upload the Lab Calculator','Review specimen requirements, save and upload the PDF to Athena, then count the tests to determine the scheduling handoff.',compactScheduled?'socal-calculator-upload':'calculator-upload','','Lab Personnel / RN','scheduled-calculator'],
- ['Schedule the patient','Once the required handoff is complete, Front Desk schedules the appointment and communicates any fasting, dietary, timed-draw, or other preparation restrictions.','','','Front Desk Coordinator','scheduled-appointment'],
+ ['Schedule the patient','Once the required handoff is complete, FDC schedules the appointment and communicates any fasting, dietary, timed-draw, or other preparation restrictions.','','','FDC','scheduled-appointment'],
  ['On the appointment day, print both documents','Before collection, print the lab requisition and the Lab Calculator from the chart. Open the calculator using View Original Image to preserve color-coded tube and bag instructions.','appointment-print','','Lab Personnel / RN','scheduled-print']
  ],3)}</div>`;
  h+='</div>';
@@ -2857,22 +2856,26 @@ const norcalPickupLabs=[
   main:{method:'Confirm service activation',steps:['Confirm PathMD service is active at the clinic and use its approved collection and packaging instructions.','Confirm the local courier contact, pickup time and designated handoff location.','Request pickup if required by the local procedure. Do not assume another laboratory’s UPS process applies.']}}},
  ...window.LAB_SENDOUT_MARKETS.kitPickupLabs('norcal')
 ];
-const regionalPickupSelections=Object.fromEntries(['socal','norcal','fl','ny'].map(region=>[region,{lab:'quest',modes:{quest:'routine',cpmc:'routine',labcorp:'routine',cedars:'weekday'}}]));
+const regionalPickupSelections=Object.fromEntries(['socal','norcal','fl','ny'].map(region=>[region,{lab:null,modes:{quest:'routine',cpmc:'routine',labcorp:'routine',cedars:'weekday'}}]));
 function pickupLabsFor(region){return region==='norcal'?norcalPickupLabs:window.LAB_SENDOUT_MARKETS?.pickupSchedulingLabs(region)||[];}
 window.LAB_PICKUP_LABS=pickupLabsFor;
 function pickupPointsFor(region){return region==='norcal'?norcalPickupSchedulingPoints():window.LAB_SENDOUT_MARKETS?.pickupSchedulingPoints(region)||[];}
-const norcalPickupLead='Lab personnel notify Front Desk when specimens are processed, packed and logged. Review the NoCal Sendout Log for the receiving lab, urgency and temperature. Use the approved clinic account, confirm pickup arrangements and notify lab personnel before staging. Keep specimens at the required temperature until handoff; escalate any unconfirmed or missed pickup.';
+const norcalPickupLead='Lab personnel notify FDC when specimens are processed, packed and logged. Review the NoCal Sendout Log for the receiving lab, urgency and temperature. Use the approved clinic account, confirm pickup arrangements and notify lab personnel. Keep specimens at the required temperature until handoff; escalate any unconfirmed or missed pickup.';
 function norcalPickupSchedulingPoints(){
  return [['Schedule the appropriate pickup',norcalPickupLead],...norcalPickupLabs.flatMap(l=>Object.values(l.modes).map(m=>[l.name+(m.label?' · '+m.label:''),'Owner: '+window.LAB_SENDOUT_MARKETS.pickupOwner('norcal',l.id)+'. '+window.LAB_SENDOUT_MARKETS.pickupModeText(m),m.url]))];
 }
 window.LAB_NORCAL_PICKUP_POINTS=norcalPickupSchedulingPoints;
 function regionalPickupPanel(region){
- const labs=pickupLabsFor(region),selection=regionalPickupSelections[region];
+ const selection=regionalPickupSelections[region];
+ const labs=pickupLabsFor(region).filter(lab=>state.ordersRole==='all'||
+  workflowRolesFor(window.LAB_SENDOUT_MARKETS.pickupOwner(region,lab.id)).includes(state.ordersRole));
  if(!labs.length||!selection)return '';
- const l=labs.find(x=>x.id===selection.lab)||labs[0];
+ const l=labs.find(x=>x.id===selection.lab);
+ const picker='<fieldset class="workflow-filter-group nc-pickup-labs"><legend>Receiving lab</legend><div class="workflow-filter-options">'+
+  labs.map(lab=>'<button type="button" aria-pressed="'+(lab===l)+'" data-nc-pickup-lab="'+lab.id+'">'+labTile(lab.id,'package')+safeHtml(lab.name)+'</button>').join('')+'</div></fieldset>';
+ if(!l)return picker;
  const keys=Object.keys(l.modes),mid=keys.includes(selection.modes[l.id])?selection.modes[l.id]:keys[0],m=l.modes[mid];
- const owner=window.LAB_SENDOUT_MARKETS.pickupOwner(region,l.id);
- const lead=region==='norcal'?norcalPickupLead:owner==='Front Desk Coordinator'?'Lab personnel notify Front Desk when the kit is processed, packed and logged. Front Desk schedules pickup, records the confirmation and notifies lab personnel before staging. Keep specimens at the required temperature.':window.LAB_SENDOUT_MARKETS.pickupSchedulingLead(region);
+
  const readyHtml=m.ready?.length?'<div class="nc-galleri-ready"><strong>Have ready</strong><ul>'+m.ready.map(t=>'<li>'+safeHtml(t)+'</li>').join('')+'</ul></div>':'';
  const scriptHtml=m.script?'<div class="nc-galleri-script"><strong>What to say</strong><p>'+safeHtml(m.script)+'</p></div>':'';
  const afterHtml=m.after?'<div class="nc-galleri-after"><strong>After scheduling</strong><p>'+safeHtml(m.after)+'</p></div>':'';
@@ -2881,15 +2884,12 @@ function regionalPickupPanel(region){
  const scheduleHtml=schedule.length?'<div class="nc-pickup-schedules"><strong>Pickup by clinic</strong><dl>'+schedule.map(r=>'<div><dt>'+safeHtml(r[1])+'</dt><dd>'+safeHtml(r[2])+'</dd></div>').join('')+'</dl></div>':'';
  const screenshots={galleri:{1:['fedex-todays-pickups.webp','FedEx Today’s pickups and Schedule a pickup'],2:['fedex-pickup-address.png','FedEx pickup address form (prefilled details removed)'],7:['fedex-schedule-pickup.webp','FedEx Schedule pickup button']},wyndly:{1:['usps-quick-tools.webp','USPS Quick Tools: Schedule a Pickup'],6:['usps-package-weight.webp','USPS estimated total weight field']}};
  const cue=(i)=>{const shot=screenshots[l.id]?.[i];if(!shot)return '';const src='assets/pickup-screens/'+shot[0];return '<div class="nc-pickup-cue"><small>ACTUAL PORTAL SCREEN · MAY 2026</small><a href="'+src+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="'+src+'" alt="'+safeHtml(shot[1])+'" style="display:block;max-width:100%;height:auto"></a></div>';};
- return '<p class="nc-pickup-lead">Choose the receiving lab, then follow its steps. '+safeHtml(lead)+'</p>'+
- '<div class="nc-pickup-layout"><div class="nc-pickup-labs" role="radiogroup" aria-label="Receiving lab"><span class="nc-pickup-cap">RECEIVING LAB</span>'+labs.map(x=>'<button type="button" role="radio" aria-checked="'+(x.id===l.id)+'" tabindex="'+(x.id===l.id?0:-1)+'" class="nc-pickup-lab'+(x.id===l.id?' is-selected':'')+'" data-nc-pickup-lab="'+x.id+'"><span class="nc-pickup-dot" aria-hidden="true"></span><span><b>'+safeHtml(x.name)+'</b><small>'+safeHtml(x.sub)+'</small><em>'+safeHtml(x.method)+'</em></span></button>').join('')+'</div>'+
- '<section class="nc-pickup-panel" aria-live="polite" aria-label="Pickup instructions"><header class="nc-pickup-head"><div><h4>'+safeHtml(l.name+(m.label?' · '+m.label:''))+'</h4><span class="nc-pickup-method">'+safeHtml(m.method)+'</span><span class="nc-pickup-owner">'+safeHtml(owner)+'</span></div>'+
+ return picker+'<div class="nc-pickup-layout"><section class="nc-pickup-panel" aria-label="Pickup instructions"><header class="nc-pickup-head"><div><h4>'+safeHtml(l.name)+'</h4></div>'+
  (keys.length>1?'<div class="nc-pickup-seg" role="group" aria-label="Pickup type">'+keys.map(k=>'<button type="button" aria-pressed="'+(k===mid)+'" data-nc-pickup-mode="'+k+'">'+safeHtml(l.modes[k].label)+'</button>').join('')+'</div>':'')+'</header>'+
  (m.phone?'<div class="nc-pickup-key"><small>PHONE</small><a href="tel:'+m.phone+'">'+m.phone+'</a> <button type="button" data-nc-pickup-copy="'+m.phone+'">Copy</button><span role="status" class="nc-pickup-status"></span></div>':'')+
  (m.address?'<div class="nc-pickup-key"><small>GO TO</small><b>'+safeHtml(m.address)+'</b></div>':'')+
  (m.url?'<a class="nc-pickup-portal" href="'+safeHtml(m.url)+'" target="_blank" rel="noopener noreferrer">Open '+safeHtml(l.name)+' portal ↗</a>':'')+
- timingHtml+(['galleri','wyndly'].includes(l.id)?'<p><button type="button" class="collection-handoff-inline-guide" data-go="sendout" data-target-tab="specialty-testing/'+l.id+'">Open '+safeHtml(l.id==='galleri'?'Galleri':'Wyndly')+' testing guide ↗</button></p>':'')+readyHtml+scriptHtml+'<ol class="nc-pickup-steps">'+m.steps.map((t,i)=>'<li><span aria-hidden="true">'+(i+1)+'</span><div>'+safeHtml(t)+(m.cues?.[i]?cue(i):'')+'</div></li>').join('')+'</ol>'+afterHtml+scheduleHtml+'</section></div>'+
- '<div class="nc-pickup-print-all">'+(window.LAB_SOP_PRINT?.pickupBody(region)||'')+'</div>';
+ timingHtml+(['galleri','wyndly'].includes(l.id)?'<p><button type="button" class="collection-handoff-inline-guide" data-go="sendout" data-target-tab="specialty-testing/'+l.id+'">Open '+safeHtml(l.id==='galleri'?'Galleri':'Wyndly')+' testing guide ↗</button></p>':'')+readyHtml+scriptHtml+'<ol class="nc-pickup-steps">'+m.steps.map((t,i)=>'<li><span aria-hidden="true">'+(i+1)+'</span><div>'+safeHtml(t)+(m.cues?.[i]?cue(i):'')+'</div></li>').join('')+'</ol>'+afterHtml+scheduleHtml+'</section></div>';
 }
 function norcalPlaceBags(points){
  return '<div class="nc-place-flow"><div class="nc-place-cold"><span aria-hidden="true">'+svg('thermometer-sun')+'</span><div><b>'+safeHtml(points[0][0])+'</b><p>'+safeHtml(points[0][1])+'</p></div></div><p class="nc-place-then">THEN PLACE SEALED BAGS AT THE APPROVED PICKUP LOCATION</p><div class="nc-place-tiles"><div><span aria-hidden="true">'+svg('archive')+'</span><div><b>'+safeHtml(points[1][0])+'</b><p>'+safeHtml(points[1][1])+'</p></div></div><div><span aria-hidden="true">'+svg('package')+'</span><div><b>'+safeHtml(points[2][0])+'</b><p>Place sealed bags in the appropriate receiving-lab collection bin.</p><dl><dt>Refrigerated bags</dt><dd>Refrigerator</dd><dt>Frozen bags</dt><dd>Freezer</dd></dl><p>As needed; maintain the required temperature.</p></div></div></div></div>';
@@ -2902,16 +2902,9 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest?.('[data-nc-pickup-lab],[data-nc-pickup-mode],[data-nc-pickup-copy]');
  const root=b?.closest('.nc-pickup-body');if(!root)return;
  const labs=pickupLabsFor(root.dataset.pickupRegion),selection=regionalPickupSelections[root.dataset.pickupRegion];if(!selection)return;
- if(b.dataset.ncPickupLab&&labs.some(x=>x.id===b.dataset.ncPickupLab)){selection.lab=b.dataset.ncPickupLab;refreshNorcalPickup(root,'[aria-checked="true"]');}
- else if(b.dataset.ncPickupMode){const l=labs.find(x=>x.id===selection.lab);if(l?.modes[b.dataset.ncPickupMode]){selection.modes[l.id]=b.dataset.ncPickupMode;refreshNorcalPickup(root,'[aria-pressed="true"]');}}
+ if(b.dataset.ncPickupLab&&labs.some(x=>x.id===b.dataset.ncPickupLab)){selection.lab=selection.lab===b.dataset.ncPickupLab?null:b.dataset.ncPickupLab;refreshNorcalPickup(root,'[data-nc-pickup-lab="'+b.dataset.ncPickupLab+'"]');}
+ else if(b.dataset.ncPickupMode){const l=labs.find(x=>x.id===selection.lab);if(l?.modes[b.dataset.ncPickupMode]){selection.modes[l.id]=b.dataset.ncPickupMode;refreshNorcalPickup(root,'[data-nc-pickup-mode="'+b.dataset.ncPickupMode+'"]');}}
  else if(b.dataset.ncPickupCopy){const status=root.querySelector('.nc-pickup-status');try{await navigator.clipboard.writeText(b.dataset.ncPickupCopy);if(status)status.textContent='Copied';}catch(_){if(status)status.textContent='Copy unavailable; select the phone number manually.';}}
-});
-document.addEventListener('keydown',e=>{
- const b=e.target.closest?.('[data-nc-pickup-lab]');if(!b||!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
- const root=b.closest('.nc-pickup-body');if(!root)return;e.preventDefault();
- const selection=regionalPickupSelections[root.dataset.pickupRegion],ids=pickupLabsFor(root.dataset.pickupRegion).map(x=>x.id),i=ids.indexOf(b.dataset.ncPickupLab),delta=['ArrowDown','ArrowRight'].includes(e.key)?1:-1;
- if(!selection||i<0||!ids.length)return;
- selection.lab=ids[e.key==='Home'?0:e.key==='End'?ids.length-1:(i+delta+ids.length)%ids.length];refreshNorcalPickup(root,'[aria-checked="true"]');
 });
 function collectionProcessingHandoff(immediate=false,startNumber=1,pickupOnly=false){
  const items=[
@@ -2941,24 +2934,24 @@ function collectionProcessingHandoff(immediate=false,startNumber=1,pickupOnly=fa
    ['Scan the QR code','to open the correct regional Microsoft Form, then submit.']
   ]],
   ['LAB PERSONNEL','package','Place bags for pickup',[
-   ['Cold / frozen specimens','After pickup arrangements are confirmed, use the appropriate cold or frozen sleeve as needed, following the Lab Calculator printout and receiving-lab requirements.'],
-   ['Lockbox pickup (if applicable)','Use the designated lockbox only if authorized for the receiving lab, clinic and specimen temperature. Otherwise use the approved pickup area. Use cold or frozen pouches as needed.'],
+   ['Cold / frozen specimens','Use the appropriate cold or frozen sleeve as needed, following the Lab Calculator printout and receiving-lab requirements.'],
+   ['Lockbox pickup (if applicable)','Use the designated lockbox for confirmed pickups only when authorized for the receiving lab, clinic and specimen temperature. Until then, hold bags in the approved pickup area at the required temperature.'],
    ['Pickup inside the lab','Place sealed bags in the appropriate collection bin for the receiving lab. Place refrigerated bags in the refrigerator and freezer bags in the freezer as needed.']
   ]]
  ];
  const region=window.LAB_MARKET?.get()||state.ordersRegion,norcal=region==='norcal';
  const points=pickupPointsFor(region);
- if(points.length)items.splice(6,0,[norcal?'FRONT DESK COORDINATOR':'LAB PERSONNEL / RN · FRONT DESK (KITS)','truck','Schedule specimen pickup',points]);
- if(norcal)items.push(['FRONT DESK COORDINATOR','clipboard-check','Confirm specimen pickup',[
+ if(points.length)items.push([norcal?'FDC':'Lab Personnel / RN · FDC (kits)','truck','Schedule specimen pickup',points]);
+ if(norcal)items.push(['FDC','clipboard-check','Confirm specimen pickup',[
   ['React with ⏰','to each corresponding entry in the NoCal Sendout Log group chat once pickup has been scheduled.'],
   ['Reply to the bot','with the tracking number or pickup confirmation number, if applicable.'],
   ['React with ✅','to each corresponding entry in the NoCal Sendout Log group chat once those specimens have been picked up.']
  ]]);
  if(pickupOnly)items.splice(0,5);
  return '<section class="collection-handoff" aria-label="RN collection and lab personnel specimen handoff">'+
- '<div class="collection-handoff-heading"><span>'+(immediate?'IN CLINIC NOW · SENDOUT HANDOFF':'APPOINTMENT DAY · SENDOUT HANDOFF')+'</span><h2>'+(pickupOnly?'Specimen pickup and handoff':'RN collection → Lab personnel processing → Electronic log')+'</h2><p>'+(pickupOnly?'After verifying the requisition and processing the specimens, complete the log and confirm pickup arrangements before staging.':immediate?'Patient already in clinic: continue with collection, processing, packing, billing paperwork and the Sendout Log now.':'Follow the role-based checklist after the chart and collection plan are ready.')+'</p></div>'+
+ '<div class="collection-handoff-heading"><h2>'+(pickupOnly?'Specimen pickup and handoff':immediate?'Collect and send out':'Appointment day · Collection and sendout')+'</h2></div>'+
  '<div class="collection-handoff-grid">'+items.map((x,i)=>
-  '<article class="collection-handoff-card'+(['Schedule specimen pickup','Place bags for pickup','Confirm specimen pickup'].includes(x[2])?' collection-handoff-card--full':'')+(x[2]==='Schedule specimen pickup'?' nc-pickup-card':'')+(norcal&&x[2]==='Place bags for pickup'?' nc-place-card':'')+'"'+({'Collect specimens':' id="sendout-handoff-collect" tabindex="-1"','Process specimens':' id="sendout-handoff-process" tabindex="-1"','Complete the Sendout Log':' id="sendout-handoff-log" tabindex="-1"','Schedule specimen pickup':' id="sendout-handoff-schedule-pickup" tabindex="-1"','Place bags for pickup':' id="sendout-handoff-stage" tabindex="-1"','Confirm specimen pickup':' id="sendout-handoff-pickup" tabindex="-1"'}[x[2]]||'')+(norcal&&x[2]==='Confirm specimen pickup'?' data-norcal-pickup="true"':'')+'><span class="collection-handoff-icon">'+svg(x[1])+'</span><div class="collection-handoff-copy"><small>'+safeHtml(x[0])+'</small><h3><span>'+String(i+startNumber).padStart(2,'0')+'</span> '+safeHtml(x[2])+'</h3>'+(norcal&&x[2]==='Place bags for pickup'?norcalPlaceBags(x[3]):x[2]==='Schedule specimen pickup'?('<div class="nc-pickup-body" data-pickup-region="'+safeHtml(region)+'">'+regionalPickupPanel(region)+'</div>'):'<ul class="collection-handoff-list">'+
+  '<article class="collection-handoff-card'+(['Schedule specimen pickup','Place bags for pickup','Confirm specimen pickup'].includes(x[2])?' collection-handoff-card--full':'')+(x[2]==='Schedule specimen pickup'?' nc-pickup-card':'')+(norcal&&x[2]==='Place bags for pickup'?' nc-place-card':'')+'"'+({'Collect specimens':' id="sendout-handoff-collect" tabindex="-1"','Process specimens':' id="sendout-handoff-process" tabindex="-1"','Complete the Sendout Log':' id="sendout-handoff-log" tabindex="-1"','Schedule specimen pickup':' id="sendout-handoff-schedule-pickup" tabindex="-1"','Place bags for pickup':' id="sendout-handoff-stage" tabindex="-1"','Confirm specimen pickup':' id="sendout-handoff-pickup" tabindex="-1"'}[x[2]]||'')+(norcal&&x[2]==='Confirm specimen pickup'?' data-norcal-pickup="true"':'')+workflowRoleAttr(workflowRolesFor(x[0]))+'><span class="collection-handoff-icon">'+svg(x[1])+'</span><div class="collection-handoff-copy"><small>'+safeHtml(x[0])+'</small><h3><span>'+String(i+startNumber).padStart(2,'0')+'</span> '+safeHtml(x[2])+'</h3>'+(norcal&&x[2]==='Place bags for pickup'?norcalPlaceBags(x[3]):x[2]==='Schedule specimen pickup'?('<div class="nc-pickup-body" data-pickup-region="'+safeHtml(region)+'">'+regionalPickupPanel(region)+'</div>'):'<ul class="collection-handoff-list">'+
   x[3].map((point,j)=>'<li><strong>'+safeHtml(point[0])+'</strong> '+(x[2]==='Confirm specimen pickup'?safeHtml(point[1]).replace('NoCal Sendout Log','<strong>NoCal Sendout Log</strong>'):safeHtml(point[1]))+(x[2]==='Schedule specimen pickup'&&point[2]?' <a class="collection-handoff-inline-guide" href="'+safeHtml(point[2])+'" target="_blank" rel="noopener noreferrer">Open portal <span aria-hidden="true">↗</span></a>':'')+(x[2]==='Complete the Sendout Log'&&j===1?' <a class="collection-handoff-inline-guide" href="#sendout-log">See Sendout Log instructions <span aria-hidden="true">↗</span></a>':'')+'</li>').join('')+
   '</ul>')+(['Collect specimens','Process specimens','Prepare transport bags'].includes(x[2])?'<span class="collection-handoff-tag collection-handoff-required-badge" role="note" aria-label="Required: use Lab Calculator printout"><span class="collection-handoff-required-kicker">REQUIRED</span><span>Use Lab Calculator printout</span></span>':'')+'</div></article>').join('')+'</div>'+
  '</section>';
@@ -2986,7 +2979,7 @@ function walkinDocumentPanel(){
  '</div>';
 }
 function walkinFlow(){
- let h=orderWorkflowControls('walk-in')+'<div class="workflow-head walkin-workflow-head orders-selected-head"><div><span class="eyebrow">EXTERNAL REQUISITION · WALK IN</span><h2>External requisition (walk in)</h2><p><strong>Patients should be encouraged to schedule external lab visits in advance.</strong> For walk-ins already in clinic, the RN or lab personnel reviews the outside requisition, prepares the collection plan and uploads both documents before specimen collection. Lab personnel then process and log the sendout.</p><div class="workflow-doc-labels" aria-label="Athena document labels"><span class="workflow-doc-label">Lab requisition <strong>LAB REQUISITION</strong></span><span class="workflow-doc-label">Lab Calculator <strong>LAB FLOWSHEET</strong></span></div></div><span class="workflow-role-pill">RN · Lab personnel</span></div>';
+ let h=orderWorkflowControls('walk-in')+'<div class="workflow-head walkin-workflow-head orders-selected-head"><div><h2>External requisition (walk in)</h2><p>Encourage members to schedule outside lab draws in advance when possible.</p><div class="workflow-doc-labels" aria-label="Athena document labels"><span class="workflow-doc-label">Lab requisition <strong>LAB REQUISITION</strong></span><span class="workflow-doc-label">Lab Calculator <strong>LAB FLOWSHEET</strong></span></div></div></div>';
  if(sharedRequisitionQuickNavEnabled())h+=walkinQuickNav();
  h+=workflowSteps([
   ['Review the outside requisition','Check patient identifiers against the chart, ordered test codes, receiving lab, account information and any preparation requirements. Confirm the collection can proceed.','walkin-review','','RN / Lab Personnel','walkin-review-step'],
@@ -2998,7 +2991,7 @@ function walkinFlow(){
  return h;
 }
 function inhouseFlow(){
- let h=orderWorkflowControls('in-house')+`<div class="workflow-head orders-selected-head"><div><span class="eyebrow">SOLLIS-PLACED SENDOUT ORDERS</span><h2>Sendout orders placed by Sollis</h2><p>For tests ordered in Athena by the Sollis clinical team and sent to an outside laboratory.</p></div><span class="workflow-role-pill">Provider · Lab personnel / RN</span></div>`;
+ let h=orderWorkflowControls('in-house')+`<div class="workflow-head orders-selected-head"><div><h2>Sendout orders placed by Sollis</h2></div></div>`;
  if(sharedRequisitionQuickNavEnabled())h+=inhouseQuickNav();
  h+=workflowSteps([
  ['Provider places the order','The Sollis provider orders the sendout tests in Athena. Confirm the intended receiving laboratory.','athena-sendout-order','','Provider','inhouse-order-step'],
@@ -3013,10 +3006,12 @@ function inhouseFlow(){
  return h;
 }
 function renderOrders(tab='external'){
- tab=['external','walk-in','in-house'].includes(tab)?tab:'external';el('currentCrumb').textContent='Sendout lab workflows';
- let h=toolHeader('SENDOUT LAB REQUESTS & HANDOFF','Sendout lab order workflows','For tests sent to Quest, Labcorp, Cedars and other reference labs. Choose a request type. The selected market determines the workflow.');
+ tab=['external','walk-in','in-house'].includes(tab)?tab:'external';el('currentCrumb').textContent='Lab requests workflow';
+ let h=workflowTitle();
  h+=`<div class="workflow-main">${tab==='external'?externalFlow():tab==='walk-in'?walkinFlow():inhouseFlow()}</div>`;
+ h+='<p class="workflow-role-empty" role="status" hidden>No steps are assigned to this role for this request.</p>';
  el('mainContent').innerHTML=h;
+ applyOrdersRole(el('mainContent'));
 }
 function orderSetsFor(sec){
  if(window.LAB_MARKET?.allowsSection?.(sec.id)===false)return [];
@@ -3716,10 +3711,10 @@ function isSharedMarketRoute(route){
  return !window.LAB_MARKET?.get()&&(sharedMarketRoutes.has(route.id)||(route.id==='sendout'&&['clinics','resources'].includes(route.tab))||(route.id==='api'&&['submit-results','units-reporting','pt-exceptions'].includes(route.tab))||(route.id==='hemocue'&&route.tab==='available-locations')||route.tab==='order-sets'||route.tab==='pt-testing'||(route.id==='lab-container-gallery'&&route.tab==='cedars-urine'));
 }
 function sharedMarketView(route){
- const title=({calculators:'Lab calculators/guides',orders:'Laboratory ordering workflows','order-sets':'Athena order directory','socal-daily':'Lab Daily Checklist','lab-monthly-checklist':'Lab Monthly Checklist','training-competency':'Training & Competency','envi-ordering':'Envi Ordering','sendout-log':'Lab Sendout Log',outside:'Home specimen collection',supplies:'Supply ordering',api:'Proficiency testing (API)',calver:'Calibration verification',sendout:'Receiving labs and send-outs','lab-container-gallery':'Lab Container Gallery'})[route.id]||all.find(x=>x.id===route.id)?.title||'Laboratory reference';
+ const title=({calculators:'Lab calculators/guides',orders:'Lab requests workflow','order-sets':'Athena order directory','socal-daily':'Lab Daily Checklist','lab-monthly-checklist':'Lab Monthly Checklist','training-competency':'Training & Competency','envi-ordering':'Envi Ordering','sendout-log':'Lab Sendout Log',outside:'Home specimen collection',supplies:'Supply ordering',api:'Proficiency testing (API)',calver:'Calibration verification',sendout:'Receiving labs and send-outs','lab-container-gallery':'Lab Container Gallery'})[route.id]||all.find(x=>x.id===route.id)?.title||'Laboratory reference';
  const common={
  calculators:['Use the exact receiving-lab test code and verify specimen requirements.','Review collection tubes, processing, temperature and bag separation.','Save the final Lab Calculator printout as a LAB FLOWSHEET.'],
- orders:['Review the order, patient identifiers and receiving laboratory.','Prepare and upload the requisition and Lab Calculator as applicable.','Collect, process, pack, document and confirm pickup before staging specimens.'],
+ orders:['Review the order, patient identifiers and receiving laboratory.','Prepare and upload the requisition and Lab Calculator as applicable.','Collect, process, pack, log and stage specimens, then confirm pickup.'],
  'order-sets':['Verify the exact Athena order name and approved local test menu.','Use the correct instrument or receiving laboratory for the order.'],
  'socal-daily':['Check storage temperatures and document out-of-range readings.','Perform and document required QC and maintenance on installed equipment before patient testing.','Review pending specimens and resolve issues before handoff.'],
  'lab-monthly-checklist':['Complete due QC, maintenance and binder records for installed equipment.','Review documentation and resolve discrepancies.'],
@@ -3730,51 +3725,50 @@ function sharedMarketView(route){
  supplies:['Verify item, quantity and receiving laboratory before ordering.','Retain the order confirmation and follow local inventory tracking.'],
  api:['Use the assigned proficiency testing event and current instructions.','Run assigned samples on the applicable patient method and document results.','Review submission and follow-up requirements.'],
  calver:['Verify the reportable range using approved verification materials and protocol.','Document results and resolve discrepancies before reporting affected patient results.'],
- sendout:['Verify receiving laboratory and specimen requirements.','Separate specimens by temperature and priority.','Confirm pickup arrangements before staging bags.','Galleri and Wyndly: Front Desk schedules pickups in all markets.']
+ sendout:['Verify receiving laboratory and specimen requirements.','Separate specimens by temperature and priority.','Stage bags at the required temperature, then confirm pickup.','Galleri and Wyndly: FDC schedules pickups in all markets.']
  };
  const resources={
- quest:['Quest Diagnostics','Test directory and collection calculator'],labcorp:['Labcorp','Test directory and collection calculator'],cedars:['Cedars-Sinai','Test and specimen collection reference'],pathmd:['PathMD','Molecular testing reference'],cpmc:['CPMC','Local receiving laboratory'],galleri:['Galleri (FedEx)','Front Desk pickup scheduling'],wyndly:['Wyndly (USPS)','Front Desk pickup scheduling'],mckesson:['McKesson','Supply ordering reference']
+ quest:['Quest Diagnostics','Test directory and collection calculator'],labcorp:['Labcorp','Test directory and collection calculator'],cedars:['Cedars-Sinai','Test and specimen collection reference'],pathmd:['PathMD','Molecular testing reference'],cpmc:['CPMC','Local receiving laboratory'],galleri:['Galleri (FedEx)','FDC pickup scheduling'],wyndly:['Wyndly (USPS)','FDC pickup scheduling'],mckesson:['McKesson','Supply ordering reference']
  };
  const ids=route.id==='calculators'?['quest','labcorp','cedars','pathmd']:route.id==='supplies'?['mckesson','quest','labcorp','cedars','pathmd']:['sendout','sendout-log','orders','order-sets','outside'].includes(route.id)?['quest','labcorp','cedars','pathmd','cpmc','galleri','wyndly']:[];
  const lettermarks={quest:'Q',labcorp:'Lc',cedars:'CS',pathmd:'PMD',cpmc:'CP',galleri:'G',wyndly:'W',mckesson:'M'};
- const head=(name,market,icon,id)=>'<div class="lc-common-resource-head"><span class="lc-common-resource-icon" aria-hidden="true">'+(lettermarks[id]?'<span class="lc-common-lettermark" data-mark="'+safeHtml(id)+'">'+lettermarks[id]+'</span>':svg(icon))+'</span><div class="lc-common-resource-copy"><strong>'+safeHtml(name)+'</strong><span class="lc-common-market">'+safeHtml(market)+'</span></div></div>';
+ const head=(name,market,icon,id)=>'<div class="lc-common-resource-head">'+(route.id==='orders'?labTile(id,icon):'<span class="lc-common-resource-icon" aria-hidden="true">'+(lettermarks[id]?'<span class="lc-common-lettermark" data-mark="'+safeHtml(id)+'">'+lettermarks[id]+'</span>':svg(icon))+'</span>')+'<div class="lc-common-resource-copy"><strong>'+safeHtml(name)+'</strong><span class="lc-common-market">'+safeHtml(market)+'</span></div></div>';
  const forward='<span class="lab-shared-chevron lc-common-forward" aria-hidden="true"></span>';
  const external='<svg class="lc-common-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
- const marketButton=(m,lab,label)=>'<button type="button" data-common-market="'+m+'"'+(lab?' data-common-lab="'+lab+'"':'')+'>'+safeHtml(label||window.LAB_MARKET.markets.find(x=>x.id===m).short)+forward+'</button>';
+ const marketLabel=m=>window.LAB_MARKET.markets.find(x=>x.id===m)[route.id==='orders'?'name':'short'];
+ const marketButton=(m,lab,label)=>'<button type="button" data-common-market="'+m+'"'+(lab?' data-common-lab="'+lab+'"':'')+'>'+safeHtml(label||marketLabel(m))+forward+'</button>';
  const resourceCard=id=>{
   const r=resources[id],markets=window.LAB_MARKET.availability[id],calc=route.id==='calculators'&&['quest','labcorp'].includes(id)?calculators.find(c=>c.accent===id):null;
-  const lab=route.id==='calculators'?id:null;
+  const lab=['orders','calculators'].includes(route.id)?id:null;
   const action=calc?'<a class="lc-common-link" href="'+safeHtml(calc.url)+'" target="_blank" rel="noopener noreferrer">Open calculator '+external+'</a>':
-   markets.length===1?marketButton(markets[0],lab,'View '+window.LAB_MARKET.markets.find(x=>x.id===markets[0]).short+' guide'):
+   markets.length===1?marketButton(markets[0],lab,'View '+marketLabel(markets[0])+' guide'):
    markets.length<4?'<details class="lc-common-details"><summary>View guide <span class="lab-shared-chevron" aria-hidden="true"></span></summary><div class="lc-common-actions">'+markets.map(m=>marketButton(m,lab)).join('')+'</div></details>':'';
-  return '<article class="lc-common-resource" data-common-resource="'+id+'">'+head(r[0],window.LAB_MARKET.marketTag(id),['galleri','wyndly'].includes(id)?'package':id==='mckesson'?'package':'test-tube-2',id)+'<p>'+safeHtml(r[1])+'</p>'+(action?'<div class="lc-common-actions">'+action+'</div>':'')+'</article>';
+  return '<article class="lc-common-resource" data-common-resource="'+id+'">'+head(r[0],route.id==='orders'?markets.map(marketLabel).join(' · '):window.LAB_MARKET.marketTag(id),['galleri','wyndly'].includes(id)?'package':id==='mckesson'?'package':'test-tube-2',id)+'<p>'+safeHtml(r[1])+'</p>'+(action?'<div class="lc-common-actions">'+action+'</div>':'')+'</article>';
  };
  const buttons=ids.map(resourceCard).join('');
  const pickupDirectory=[
- ['Quest Diagnostics','866-697-8378','https://physician.quanum.questdiagnostics.com/home','Verify existing pickup or request one; select a market to identify the responsible role and local schedule.'],
- ['Labcorp','800-859-7001','https://link.labcorp.com/dashboard','Verify existing pickup or request one; select a market for the local procedure.'],
- ['Galleri (FedEx)','800-463-3339','https://www.fedex.com/secure-login/#/credentials','Front Desk: have the prepaid label, tracking number, pickup details and ready time; record confirmation.'],
- ['Wyndly (USPS)','','https://www.usps.com/','Front Desk: schedule a pickup with the prepaid label and record confirmation.']
+ ['Quest Diagnostics','866-697-8378','https://physician.quanum.questdiagnostics.com/home','Verify a standing pickup or request one in Quanum.'],
+ ['Labcorp','800-859-7001','https://link.labcorp.com/dashboard','Verify a standing pickup or request one in Labcorp Link.'],
+ ['Galleri (FedEx)','800-463-3339','https://www.fedex.com/secure-login/#/credentials','FDC: have the prepaid label, tracking number, pickup details and ready time; record confirmation.'],
+ ['Wyndly (USPS)','','https://www.usps.com/','FDC: schedule a pickup with the prepaid label and record confirmation.']
  ];
- const carrierCard=([name,phone,url,desc],id)=>'<article class="lc-common-resource"'+(id?' data-common-resource="'+id+'"':'')+'>'+head(name,'All markets','truck',id)+'<p>'+safeHtml(desc)+'</p><div class="lc-common-actions">'+(phone?'<a href="tel:'+phone+'">'+phone+'</a>':'')+'<a href="'+safeHtml(url)+'" target="_blank" rel="noopener noreferrer">Open portal '+external+'</a></div></article>';
+ const carrierCard=([name,phone,url,desc],id)=>'<article class="lc-common-resource"'+(id?' data-common-resource="'+id+'"':'')+'>'+head(name,route.id==='orders'?'':'All markets','truck',id)+'<p>'+safeHtml(desc)+'</p><div class="lc-common-actions">'+(phone?'<a href="tel:'+phone+'">'+phone+'</a>':'')+'<a href="'+safeHtml(url)+'" target="_blank" rel="noopener noreferrer">Open portal '+external+'</a>'+
+  (['galleri','wyndly'].includes(id)?'<button type="button" data-go="sendout" data-target-tab="specialty-testing/'+id+'">Testing guide</button>':'')+'</div></article>';
  const carrier=['sendout','sendout-log'].includes(route.id)?'<section class="lc-common-overview"><h2>Common pickup options</h2><div class="lc-common-grid">'+pickupDirectory.map(x=>carrierCard(x)).join('')+'</div></section>':'';
  const steps=common[route.id]||['Use the current approved procedure and confirm the assigned test or program.','Select a market for local ordering, enrollment or specimen requirements.'];
- const ordersMarketPrompt=route.id==='orders'?'<section class="lc-common-overview lc-orders-market-prompt" aria-labelledby="lc-orders-market-prompt-title"><h2 id="lc-orders-market-prompt-title">Select your market</h2><p>Choose your market to open the appropriate laboratory ordering and specimen handoff workflow.</p><div class="lc-orders-market-grid">'+window.LAB_MARKET.markets.map(m=>'<button type="button" data-common-market="'+m.id+'" data-market-direct>'+ '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>'+'<span>'+safeHtml(m.name)+'</span>'+forward+'</button>').join('')+'</div></section>':'';
  if(route.id==='orders'){
   const universal=ids.filter(id=>window.LAB_MARKET.availability[id].length===window.LAB_MARKET.markets.length);
   const regional=ids.filter(id=>!universal.includes(id));
   const pickupIds=['quest','labcorp','galleri','wyndly'];
-  const groups=(title,description,items)=>'<section class="lc-common-overview lc-orders-lab-section"><h2>'+safeHtml(title)+'</h2><p class="lc-orders-lab-intro">'+safeHtml(description)+'</p><div class="lc-common-grid">'+items.join('')+'</div></section>';
-  return toolHeader('ALL MARKETS · SHARED REFERENCE',title,'Select a market for the full ordering and specimen handoff workflow.')+
-   ordersMarketPrompt+
-   groups('Common labs and services','Available in all four markets. Local courier schedules and responsibilities may differ.',universal.map(id=>{
+  const groups=(title,items)=>'<section class="lc-common-overview lc-orders-lab-section"><h2>'+safeHtml(title)+'</h2><div class="lc-common-grid">'+items.join('')+'</div></section>';
+  return workflowTitle()+'<section class="orders-setup-panel workflow-filters">'+orderRegionSelector()+'</section>'+
+   groups('Common labs and services',universal.map(id=>{
     const pickup=pickupDirectory[pickupIds.indexOf(id)];
     return pickup?carrierCard(pickup,id):resourceCard(id);
    }))+
-   groups('Market-specific labs','Available only in the markets shown. Select a guide to view local instructions.',regional.map(resourceCard));
+   groups('Market-specific labs',regional.map(resourceCard));
  }
  return toolHeader('ALL MARKETS · SHARED REFERENCE',title,'Common reference only. Select a market to view local procedures, pickup schedules, account details and forms.')+
- ordersMarketPrompt+
  '<section class="lc-common-overview"><h2>Shared workflow</h2><ol>'+steps.map(t=>'<li>'+safeHtml(t)+'</li>').join('')+'</ol></section>'+
  carrier+(buttons?'<section class="lc-common-overview"><h2>Available laboratories and services</h2><div class="lc-common-grid">'+buttons+'</div></section>':'')+
  (route.id==='orders'?'':'<section class="lc-common-overview lc-common-market-panel"><h2>Market-specific details</h2><p>Choose a market for local guides, pickup schedules and forms.</p><div class="lc-common-actions">'+window.LAB_MARKET.markets.map(m=>'<button type="button" data-common-market="'+m.id+'" data-market-direct>'+safeHtml(m.name)+'</button>').join('')+'</div></section>');
@@ -3782,7 +3776,16 @@ function sharedMarketView(route){
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-common-market]');if(!b)return;
  const lab=b.dataset.commonLab;
- const openGuide=()=>{if(lab)navigate('calculators',lab);};
+ const openGuide=()=>{
+  if(lab==='cpmc'){
+   state.ordersRole='all';
+   regionalPickupSelections.norcal.lab='cpmc';
+   render();
+   const pickup=el('sendout-handoff-schedule-pickup');
+   pickup?.scrollIntoView({block:'start'});
+   pickup?.focus({preventScroll:true});
+  }else if(lab)navigate('calculators',lab);
+ };
  if(b.hasAttribute('data-market-direct')){window.LAB_MARKET.set(b.dataset.commonMarket);openGuide();}
  else window.LAB_MARKET.requestChange(b.dataset.commonMarket,openGuide,b);
 });
@@ -3792,7 +3795,7 @@ function render(){
  el('mainContent').classList.toggle('sendout-wide',route.id==='orders');
  showNav();
  if(state.search)renderHome('search');
- else if(isSharedMarketRoute(route)){el('currentCrumb').textContent='Shared reference';el('mainContent').innerHTML=sharedMarketView(route);}
+ else if(isSharedMarketRoute(route)){el('currentCrumb').textContent=route.id==='orders'?'Lab requests workflow':'Shared reference';el('mainContent').innerHTML=sharedMarketView(route);}
  else if(route.id==='outside'||route.id==='specimen-dropoff'||route.id==='sendout-log'||route.id==='socal-daily'){
    el('currentCrumb').textContent=route.id==='socal-daily'?'Lab Daily Checklist':window.LAB_OPS.titles[route.id]||'Lab operations';
    el('mainContent').innerHTML=route.id==='socal-daily'?window.LAB_SOCAL_DAILY.render():window.LAB_OPS.render(route.id,route.tab);
@@ -3998,50 +4001,23 @@ function updateGuidedProcedureInPlace(button){
  const edit=e.target.closest('[data-edit-video]');if(edit){openEditor(edit.dataset.editVideo);return}
 });
 document.addEventListener('click',e=>{
- const trigger=e.target.closest('[data-orders-market-toggle]');
- const choice=e.target.closest('[data-orders-market-option]');
- if(trigger){
-  const list=document.getElementById('lc-orders-market-options');
-  if(!list)return;
-  const open=trigger.getAttribute('aria-expanded')!=='true';
-  trigger.setAttribute('aria-expanded',String(open));list.hidden=!open;
+ const market=e.target.closest('[data-orders-market]');
+ if(market){
+  const id=market.dataset.ordersMarket;
+  window.LAB_MARKET.set(id==='all'?null:id);
+  document.querySelector('[data-orders-market="'+id+'"]')?.focus({preventScroll:true});
   return;
  }
- if(choice){
-  const next=choice.dataset.ordersMarketOption;
-  if(orderMarkets.some(m=>m.id===next)&&next!==state.ordersRegion){
-   state.ordersRegion=next;
-   render();
-   document.querySelector('[data-orders-market-toggle]')?.focus({preventScroll:true});
-  }else{
-   document.querySelector('[data-orders-market-toggle]')?.setAttribute('aria-expanded','false');
-   const list=document.getElementById('lc-orders-market-options');if(list)list.hidden=true;
-  }
-  return;
- }
- if(!e.target.closest('.lc-orders-market-picker')){
-  const trigger=document.querySelector('[data-orders-market-toggle]');
-  if(trigger)trigger.setAttribute('aria-expanded','false');
-  const list=document.getElementById('lc-orders-market-options');if(list)list.hidden=true;
- }
-});
-document.addEventListener('keydown',e=>{
- const trigger=document.querySelector('[data-orders-market-toggle]');
- const list=document.getElementById('lc-orders-market-options');
- if(!trigger||!list)return;
- if(e.key==='Escape'&&!list.hidden){
-  e.preventDefault();list.hidden=true;trigger.setAttribute('aria-expanded','false');trigger.focus({preventScroll:true});return;
- }
- if(document.activeElement===trigger&&['ArrowDown','ArrowUp'].includes(e.key)){
-  e.preventDefault();list.hidden=false;trigger.setAttribute('aria-expanded','true');
-  (e.key==='ArrowDown'?list.querySelector('[aria-selected="true"]'):list.querySelector('[data-orders-market-option]:last-child'))?.focus({preventScroll:true});
- }
- const opts=[...list.querySelectorAll('[data-orders-market-option]')];
- const index=opts.indexOf(document.activeElement);
- if(index<0||!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
- e.preventDefault();
- const next=e.key==='Home'?0:e.key==='End'?opts.length-1:(index+(e.key==='ArrowDown'?1:-1)+opts.length)%opts.length;
- opts[next]?.focus({preventScroll:true});
+ const role=e.target.closest('[data-orders-role]');
+ if(!role)return;
+ state.ordersRole=role.dataset.ordersRole;
+ const root=el('mainContent');
+ root.querySelectorAll('[data-orders-role]').forEach(button=>{
+  button.setAttribute('aria-pressed',String(button===role));
+ });
+ applyOrdersRole(root);
+ const pickup=root.querySelector('.nc-pickup-body');
+ if(pickup)pickup.innerHTML=regionalPickupPanel(pickup.dataset.pickupRegion);
 });
 document.addEventListener('labcentral:marketchange',e=>{
  const next=e.detail?.market;
@@ -4337,9 +4313,6 @@ el('openSidebar').addEventListener('click',()=>{
 });
 el('closeSidebar').addEventListener('click',()=>closeMobileNavigation(true));
 el('sidebarScrim').addEventListener('click',()=>closeMobileNavigation(true));
-let guidePrintRestore=null;
-let labPrintMode=null;
-let specialFullPrintRestore=null;
 function procedurePrintGroup(){
  const route=sectionFromHash();
  const sec=all.find(x=>x.id===route.id);
@@ -4420,7 +4393,7 @@ function compactPathfastCalibration(sec){
  });
  const warning=display.querySelector('.pf-tip');
  if(warning)out+='<aside class="lc-compact-note urgent">'+safeHtml(textFromCompactElement(warning))+'</aside>';
- return head+out+'<div class="lc-compact-footer">Training reference only. Do not use expired reagents or controls. Check current approved assay SOP, IFU, acceptable ranges and exact on-screen assignments. The illustrated Full page printout remains available for material and screen recognition.</div>';
+ return head+out+'<div class="lc-compact-footer">Training reference only. Do not use expired reagents or controls. Check current approved assay SOP, IFU, acceptable ranges and exact on-screen assignments. Use Current view to print the selected calibration details and illustrations.</div>';
 }
 function compactPathfastRN(sec){
  const api=window.LAB_PATHFAST_CLINICAL;
@@ -4447,7 +4420,7 @@ function compactPathfastRN(sec){
   const note=display.querySelector(selector);
   if(note)out+='<aside class="lc-compact-note'+(selector==='.pcr-warning'?' urgent':'')+'">'+safeHtml(textFromCompactElement(note))+'</aside>';
  }
- return head+out+'<div class="lc-compact-footer">Record the actual collection time. Verify timing windows in the current clinical pathway and obtain provider authorization for any fallback. The Full page printout includes the serial clock and specimen illustrations.</div>';
+ return head+out+'<div class="lc-compact-footer">Record the actual collection time. Verify timing windows in the current clinical pathway and obtain provider authorization for any fallback. Use Current view to print the visible serial collection details and illustrations.</div>';
 }
 function buildCompactPrint(){
  if(isSharedMarketRoute(sectionFromHash()))return null;
@@ -4479,7 +4452,7 @@ function buildCompactPrint(){
   const extra=temp.textContent.trim();
   if(extra&&extra.length>30)list+='<aside class="lc-compact-note">'+safeHtml(extra)+'</aside>';
  }
- const foot='<div class="lc-compact-footer">Staff reference only. Verify against the approved SOP and manufacturer IFU. Procedure steps and their written substeps are included; equipment illustrations are excluded. Use Full page for procedures where on-screen images are needed.</div>';
+ const foot='<div class="lc-compact-footer">Staff reference only. Verify against the approved SOP and manufacturer IFU. Procedure steps and their written substeps are included; equipment illustrations are excluded. Use Current view to include the visible illustrations.</div>';
  return head+meta+list+foot;
 }
 function removeCompactPrint(){
@@ -4488,59 +4461,39 @@ function removeCompactPrint(){
  el('lcFullPrintDocument')?.remove();
  document.documentElement.removeAttribute('data-lc-print');
 }
-function ensureCompactPrint(){
- const html=buildCompactPrint();
- if(!html)return false;
- removeCompactPrint();
- const node=document.createElement('section');
- node.id='lcCompactPrintDocument';
- node.className='lc-print-compact-document';
- node.setAttribute('aria-label','Compact procedure steps for printing');
- node.innerHTML=html.startsWith('<div class="lc-sop-document')?html:'<div class="lc-sop-document lc-sop-instrument">'+html+'</div>';
- window.LAB_SOP_PRINT?.preparePaper(node);
- document.body.appendChild(node);
- document.documentElement.setAttribute('data-lc-print','compact');
- return true;
-}
-function prepareGuidePrint(){
- if(labPrintMode==='compact'||labPrintMode==='full-preview'||specialFullPrintRestore)return;
- window.LAB_SOP_PRINT?.decorateOwners(el('mainContent'));
- const route=sectionFromHash();
- const sec=all.find(x=>x.id===route.id);
- if(sec?.id==='pathfast'&&route.tab==='cal-qc'&&window.LAB_PATHFAST_UI?.hasSelectedPanel?.()){
-  const target=document.querySelector('.pf-calibration-guide');
-  if(target){
-   specialFullPrintRestore={selector:'.pf-calibration-guide',html:target.outerHTML};
-   target.outerHTML=window.LAB_PATHFAST_UI.renderAllForPrint();
+function currentPrintView(){
+ const main=el('mainContent');
+ const clone=main.cloneNode(true);
+ clone.querySelectorAll('[hidden],.workflow-filters,.socal-scheduled-nav,.nc-pickup-labs,.nc-pickup-seg,script,iframe,video,dialog').forEach(node=>node.remove());
+ clone.querySelectorAll('details:not([open])').forEach(details=>{
+  [...details.children].filter(child=>child.tagName!=='SUMMARY').forEach(child=>child.remove());
+ });
+ main.querySelectorAll('input,textarea,select').forEach(input=>{
+  const selector=input.id?'#'+CSS.escape(input.id):null;
+  const copy=selector?clone.querySelector(selector):null;
+  if(!copy)return;
+  if(input.tagName==='SELECT'){
+   [...copy.options].forEach((option,i)=>option.toggleAttribute('selected',input.options[i].selected));
+  }else if(input.tagName==='TEXTAREA')copy.textContent=input.value;
+  else if(input.type!=='file'){
+   copy.setAttribute('value',input.value);
+   copy.toggleAttribute('checked',input.checked);
   }
-  return;
+ });
+ const filters=[window.LAB_MARKET.label()];
+ if(sectionFromHash().id==='orders'&&window.LAB_MARKET.get()){
+  filters.push(main.querySelector('[data-workflowtab][aria-selected="true"]')?.textContent,
+   main.querySelector('[data-orders-role][aria-pressed="true"]')?.textContent);
  }
- if(sec?.id==='pathfast'&&route.tab==='rn-collection'&&window.LAB_PATHFAST_CLINICAL?.collectionAllForPrint){
-  const target=document.querySelector('.pcr-guide');
-  if(target){
-   specialFullPrintRestore={selector:'.pcr-guide',html:target.outerHTML};
-   target.outerHTML=window.LAB_PATHFAST_CLINICAL.collectionAllForPrint();
-  }
-  return;
- }
- if(sec&&buildGroups(sec).some(x=>x.id===route.tab)&&state.guideMode!=='all'){
-  guidePrintRestore=state.guideMode;
-  state.guideMode='all';
-  render();
- }
+ const heading=clone.querySelector('h1');
+ const summary='<p class="lc-print-view-filters">'+filters.filter(Boolean).map(safeHtml).join(' · ')+'</p>';
+ if(heading)heading.insertAdjacentHTML('afterend',summary);
+ else clone.insertAdjacentHTML('afterbegin',summary);
+ return clone;
 }
 let previewURL=null;
 function restorePrintState(){
  removeCompactPrint();
- labPrintMode=null;
- if(specialFullPrintRestore){
-  const target=document.querySelector(specialFullPrintRestore.selector);
-  if(target)target.outerHTML=specialFullPrintRestore.html;
-  specialFullPrintRestore=null;
- }
- if(guidePrintRestore!==null){
-  state.guideMode=guidePrintRestore;guidePrintRestore=null;render();
- }
 }
 function previewDocument(type){
  const compact=type==='compact';
@@ -4552,18 +4505,11 @@ function previewDocument(type){
   const temp=document.createElement('div');temp.innerHTML=html;window.LAB_SOP_PRINT?.preparePaper(temp);
   content='<section id="lcCompactPrintDocument" class="lc-print-compact-document">'+(html.startsWith('<div class="lc-sop-document')?temp.innerHTML:'<div class="lc-sop-document lc-sop-instrument">'+temp.innerHTML+'</div>')+'</section>';
  }else{
-  prepareGuidePrint();
-  const clone=el('mainContent').cloneNode(true);
-  // Expand explanatory accordions; keep active workflow branches unchanged.
-  clone.querySelectorAll('details').forEach(d=>d.open=true);
-  clone.querySelectorAll('script,iframe,video,dialog').forEach(n=>n.remove());
-  window.LAB_SOP_PRINT?.decorateOwners(clone);
-  content=clone.outerHTML;
-  restorePrintState();
+  content=currentPrintView().outerHTML;
  }
- const previewCSS='html,body{margin:0;background:#eef2f5;color:#263f57}body{padding:16px;overflow:auto}#lcCompactPrintDocument,#mainContent{display:block!important;box-sizing:border-box;background:#fff;max-width:850px;width:100%;margin:0 auto;padding:24px;min-height:0}#mainContent{font-size:13px}.nc-pickup-layout,.nc-pickup-lead{display:none!important}.nc-pickup-print-all{display:block!important}.sidebar,.topbar,.global-footer,.back-link,.tab-strip,.step-toggle,.detail-actions,.lc-common-actions,.lc-orders-market-prompt{display:none!important}img{max-width:100%;height:auto}@media(max-width:600px){body{padding:6px}#lcCompactPrintDocument,#mainContent{padding:12px}}@media print{body{padding:0;background:white}#lcCompactPrintDocument,#mainContent{max-width:none!important;padding:0!important;margin:0!important;min-height:0!important}.lc-standalone-print{display:none!important}}.lc-standalone-print{display:none}';
+ const previewCSS='html,body{margin:0;background:#eef2f5;color:#263f57}body{padding:16px;overflow:auto}#lcCompactPrintDocument,#mainContent{display:block!important;box-sizing:border-box;background:#fff;max-width:850px;width:100%;margin:0 auto;padding:24px;min-height:0}#mainContent{font-size:13px}.sidebar,.topbar,.global-footer,.back-link,.tab-strip,.step-toggle,.detail-actions,.lc-common-actions,.workflow-filters,.socal-scheduled-nav,.nc-pickup-labs,.nc-pickup-seg{display:none!important}img{max-width:100%;height:auto}@media(max-width:600px){body{padding:6px}#lcCompactPrintDocument,#mainContent{padding:12px}}@media print{body{padding:0;background:white}#lcCompactPrintDocument,#mainContent{max-width:none!important;padding:0!important;margin:0!important;min-height:0!important}.lc-standalone-print{display:none!important}}.lc-standalone-print{display:none}';
  const standalone='<style>body.lc-standalone .lc-standalone-print{display:block;position:sticky;top:0;z-index:100;background:#fff;padding:10px;text-align:center;border-bottom:1px solid #dce7ed} .lc-standalone-print button{font:inherit;padding:8px 16px;background:#286b77;color:white;border:0;border-radius:7px;cursor:pointer}@media print{body.lc-standalone .lc-standalone-print{display:none!important}}</style>';
- const html='<!doctype html><html lang="en"'+(compact?' data-lc-print="compact"':'')+'><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base href="'+safeHtml(base)+'"><title>Lab Central · '+(compact?'Compact SOP':'Full page')+'</title>'+styles+'<style>'+previewCSS+'</style>'+standalone+'</head><body><div class="lc-standalone-print"><button type="button" onclick="window.print()">Print / Save PDF</button></div>'+content+'<script>if(window.top===window.self)document.body.classList.add("lc-standalone");<\/script></body></html>';
+ const html='<!doctype html><html lang="en"'+(compact?' data-lc-print="compact"':'')+'><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base href="'+safeHtml(base)+'"><title>Lab Central · '+(compact?'Compact SOP':'Current view')+'</title>'+styles+'<style>'+previewCSS+'</style>'+standalone+'</head><body><div class="lc-standalone-print"><button type="button" onclick="window.print()">Print / Save PDF</button></div>'+content+'<script>if(window.top===window.self)document.body.classList.add("lc-standalone");<\/script></body></html>';
  return {html,content};
 }
 function printSelection(type){
@@ -4578,12 +4524,11 @@ function printSelection(type){
   if(type!=='compact')output.id='lcFullPrintDocument';
   output.classList.add('lc-print-output');
   document.body.appendChild(output);
-  labPrintMode=type==='compact'?'compact':'full-preview';
-  document.documentElement.setAttribute('data-lc-print',labPrintMode);
+  document.documentElement.setAttribute('data-lc-print',type==='compact'?'compact':'full-preview');
  }
  const dialog=el('lcPrintPreview');
- el('lcPrintPreviewFormat').textContent=type==='compact'?'Compact SOP · review before printing':'Full page · review before printing';
- el('lcPrintPreviewStatus').textContent=html?'Print uses the document shown above, not the Lab Central screen. If your browser does not open a print dialog, open in a new tab and use its Print or Share menu.':'This page does not have a compact SOP. Choose Full page instead.';
+ el('lcPrintPreviewFormat').textContent=type==='compact'?'Compact SOP · review before printing':'Current view · review before printing';
+ el('lcPrintPreviewStatus').textContent=html?'Print uses the document shown above, not the Lab Central screen. If your browser does not open a print dialog, open in a new tab and use its Print or Share menu.':'This page does not have a compact SOP. Choose Current view instead.';
  el('lcPrintPreviewPrint').disabled=true;
  el('lcPrintPreviewOpen').hidden=!html;
  if(previewURL)URL.revokeObjectURL(previewURL);
@@ -4620,7 +4565,14 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&!el('printOptions').hidden){closePrintOptions();el('printBtn').focus()}
 });
-window.addEventListener('beforeprint',prepareGuidePrint);
+window.addEventListener('beforeprint',()=>{
+ if(document.documentElement.hasAttribute('data-lc-print'))return;
+ const output=currentPrintView();
+ output.id='lcFullPrintDocument';
+ output.classList.add('lc-print-output');
+ document.body.appendChild(output);
+ document.documentElement.setAttribute('data-lc-print','full-preview');
+});
 window.addEventListener('afterprint',()=>{if(!el('lcPrintPreview').open)restorePrintState();});
 el('calibrationVideoPlayer').addEventListener('close',()=>{el('calibrationVideoStage').innerHTML='';});
 el('closeVideoDialog').addEventListener('click',closeEditor);

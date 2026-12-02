@@ -3,7 +3,7 @@
 'use strict';
 const E=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 function marketName(){return window.LAB_MARKET?.label?.()||'All markets';}
-function labList(useOrdersMarket=false){const market=window.LAB_MARKET?.get()||(useOrdersMarket?document.querySelector('[data-orders-market-value]')?.dataset.ordersMarketValue:null);return ['ny','fl'].includes(market)?'Quest Diagnostics or LabCorp':market==='socal'?'Quest Diagnostics, Labcorp, Cedars or PathMD':market==='norcal'?'Quest Diagnostics, Labcorp or PathMD (where active)':'Quest Diagnostics or Labcorp';}
+function labList(){const market=window.LAB_MARKET?.get();return ['ny','fl'].includes(market)?'Quest Diagnostics or LabCorp':market==='socal'?'Quest Diagnostics, Labcorp, Cedars or PathMD':market==='norcal'?'Quest Diagnostics, Labcorp or PathMD (where active)':'Quest Diagnostics or Labcorp';}
 function section(title,subtitle){return '<div class="lc-sop-section"><h2>'+E(title)+'</h2>'+(subtitle?'<p>'+E(subtitle)+'</p>':'')+'</div>';}
 // Explicit labels remain readable without color. Unknown roles and phase names stay neutral.
 function roleTone(role){
@@ -42,7 +42,7 @@ function organizePaper(root){
   pickup.forEach(content=>{
    const ref=document.createElement('p');
    ref.className='lc-sop-inline-reference';
-   ref.textContent='Confirm the standing pickup or schedule the applicable courier before staging specimens. Use the Pickup reference at the end of this SOP for laboratory-specific instructions, contact details and clinic schedules.';
+   ref.textContent='Confirm the standing pickup or schedule the applicable courier after staging specimens. Use the Pickup reference at the end of this SOP for laboratory-specific instructions, contact details and clinic schedules.';
    content.before(ref);
    appendix.append(content);
    content.querySelectorAll('.lc-sop-pickup-lab').forEach(lab=>{
@@ -145,7 +145,7 @@ function pickupBody(market){
  const points=pickupPoints(market);
  const labs=window.LAB_PICKUP_LABS?.(market)||[];
  if(!points.length)return '<p>Select a market for the approved pickup procedure.</p>';
- if(!labs.length)return '<p>Confirm pickup before staging specimens. Follow only the applicable receiving lab and pickup type.</p>'+bullet(...points.map(([label,description])=>'<b>'+E(label)+'</b><br>'+E(description)));
+ if(!labs.length)return '<p>Keep staged specimens at the required temperature until handoff. Follow only the applicable receiving lab and pickup type.</p>'+bullet(...points.map(([label,description])=>'<b>'+E(label)+'</b><br>'+E(description)));
  const modeCard=(lab,m)=>{
   const role=window.LAB_SENDOUT_MARKETS.pickupOwner(market,lab.id);
   return '<div class="lc-sop-pickup-mode"><div class="lc-sop-pickup-head"><h4>'+E(lab.name+(m.label?' · '+m.label:''))+'</h4>'+ownerBadge(role,'Owner: ')+'</div>'+
@@ -158,14 +158,14 @@ function pickupBody(market){
    (m.timing?'<div class="lc-sop-pickup-part"><strong>Shipping deadline</strong><p>'+E(m.timing)+'</p></div>':'')+
    (m.url?'<p class="lc-sop-pickup-url"><b>Portal:</b> '+E(m.url)+'</p>':'')+'</div>';
  };
- return '<div class="lc-sop-pickup-content"><p class="lc-sop-pickup-lead"><b>'+E(points[0][0])+':</b> '+E(points[0][1])+'</p><p>Confirm pickup before staging specimens. Follow only the applicable receiving lab and pickup type.</p>'+
+ return '<div class="lc-sop-pickup-content"><p class="lc-sop-pickup-lead"><b>'+E(points[0][0])+':</b> '+E(points[0][1])+'</p><p>Keep staged specimens at the required temperature until handoff. Follow only the applicable receiving lab and pickup type.</p>'+
  labs.map(lab=>{
   const rows=market==='socal'?window.LAB_SENDOUT_MARKETS.socalPickupSchedule(lab.id):[];
   return '<section class="lc-sop-pickup-lab">'+Object.values(lab.modes).map(m=>modeCard(lab,m)).join('')+
   (rows.length?'<div class="lc-sop-pickup-schedules"><strong>Pickup by clinic</strong><dl>'+rows.map(r=>'<div><dt>'+E(r[1])+'</dt><dd>'+E(r[2])+'</dd></div>').join('')+'</dl></div>':'')+'</section>';
  }).join('')+'</div>';
 }
-function pickupRole(market){return market==='norcal'?'Front Desk Coordinator':'Lab Personnel / RN · Front Desk (Galleri / Wyndly)';}
+function pickupRole(market){return market==='norcal'?'FDC':'Lab Personnel / RN · FDC (Galleri / Wyndly)';}
 function norcalConfirmation(){
  return bullet('React with a ⏰ to each corresponding entry in the <b>NoCal Sendout Log</b> group chat once pickup is scheduled.','Reply to the bot with the tracking number or pickup confirmation number, if applicable.','React with a ✅ to each corresponding entry once specimens are picked up.');
 }
@@ -177,36 +177,37 @@ function handoff(start,pickupOnly=false){
  ['Separate transport bags','Lab personnel',bullet('Use <b>separate bags by receiving lab and temperature</b>: room temperature, refrigerated and frozen.','Keep STAT and routine or special-handling requests separated when required; include appropriate paperwork in the bag sleeve.')],
  ['Check billing paperwork','Lab personnel',bullet('Confirm insurance information is included with the requisition.','<b>If insurance information is missing,</b> attach the patient facesheet.')],
  ['Complete the Sendout Log','Lab personnel',bullet('Photograph labeled specimens, requisition and each transport bag as required.','Scan the QR code for the correct regional Microsoft Form and complete the Sendout Log, including pickup confirmation or carrier tracking when applicable.')],
- ['Place bags for pickup','Lab personnel',bullet('After pickup arrangements are confirmed, use the appropriate cold or frozen sleeve as needed, following the Lab Calculator printout and receiving-lab requirements.','Lockbox pickup (if applicable): use the designated lockbox only when authorized for the receiving lab, clinic and specimen temperature. Otherwise use the approved pickup area.','For pickup inside the lab, place sealed bags in the correct receiving-lab collection bin. Place refrigerated bags in the refrigerator and frozen bags in the freezer as needed.','For special courier pickups and shipped kits, follow the site-specific approved handoff procedure.')]
+ ['Place bags for pickup','Lab personnel',bullet('Use the appropriate cold or frozen sleeve as needed, following the Lab Calculator printout and receiving-lab requirements.','Lockbox pickup (if applicable): use the designated lockbox for confirmed pickups only when authorized for the receiving lab, clinic and specimen temperature. Until then, hold bags in the approved pickup area at the required temperature.','For pickup inside the lab, place sealed bags in the correct receiving-lab collection bin. Place refrigerated bags in the refrigerator and frozen bags in the freezer as needed.','For special courier pickups and shipped kits, follow the site-specific approved handoff procedure.')]
  ];
- const market=window.LAB_MARKET?.get()||document.querySelector('[data-orders-market-value]')?.dataset.ordersMarketValue||(document.querySelector('[data-norcal-pickup]')?'norcal':null);
- if(pickupPoints(market).length)steps.splice(6,0,['Schedule specimen pickup',pickupRole(market),pickupBody(market)]);
+ const market=window.LAB_MARKET?.get();
+ if(pickupPoints(market).length)steps.push(['Schedule specimen pickup',pickupRole(market),pickupBody(market)]);
  if(market==='norcal'){
-  steps.push(['Confirm specimen pickup','Front Desk Coordinator',bullet(
+  steps.push(['Confirm specimen pickup','FDC',bullet(
   'Once pickup has been scheduled, react with a ⏰ to each corresponding entry in the <b>NoCal Sendout Log</b> group chat.',
   'Reply to the bot with the tracking number or pickup confirmation number, if applicable.',
   'Once specimens have been picked up, react with a ✅ to each corresponding entry in the <b>NoCal Sendout Log</b> group chat.'
  )]);
  }
  if(pickupOnly)steps.splice(0,5);
- return section(pickupOnly?'Specimen pickup and handoff':'Specimen collection, processing and handoff',pickupOnly?'Complete the pickup arrangements before staging processed specimens.':'Required after the order and collection plan are ready.')+steps.map((v,i)=>{const html=step(v[0],v[2],v[1],i+(start||1));return v[0]==='Schedule specimen pickup'?html.replace('class="lc-sop-step"','class="lc-sop-step lc-sop-pickup-all"'):html;}).join('');
+ return section(pickupOnly?'Specimen pickup and handoff':'Specimen collection, processing and handoff',pickupOnly?'Stage processed specimens at the required temperature, then confirm pickup.':'Required after the order and collection plan are ready.')+steps.map((v,i)=>{const html=step(v[0],v[2],v[1],i+(start||1));return v[0]==='Schedule specimen pickup'?html.replace('class="lc-sop-step"','class="lc-sop-step lc-sop-pickup-all"'):html;}).join('');
 }
 function scheduled(){
- let h=header('External requisition · Scheduled','Compact workflow for outside requisitions, Athena documentation, scheduling, specimen collection and sendout.','Scheduled external laboratory requests','Front Desk Coordinator · Lab Personnel / RN · Triage Provider');
+ const email=E(window.LAB_ORDER_INTAKE_EMAILS?.[window.LAB_MARKET?.get()]);
+ let h=header('External requisition · Scheduled','Compact workflow for outside requisitions, Athena documentation, scheduling, specimen collection and sendout.','Scheduled external laboratory requests','FDC · Lab Personnel / RN · Triage Provider');
 
  h+=section('Optional · Obtain the requisition','Only when a member calls before their outside requisition arrives.');
- h+=note('Already have the requisition? Skip this intake','When orders arrive directly by email, text or fax, begin at Step 01. Front Desk phone intake is not required.');
+ h+=note('Already have the requisition? Skip this intake','When orders arrive directly by email, text or fax, begin at Step 01. FDC phone intake is not required.');
  h+=fork('Does the member already have lab orders?',[
   ['Yes',bullet(
-   'Ask the member to email their orders to the <b>approved regional intake email</b> for clinical review.',
+   'Ask the member to email their orders to <b>'+email+'</b> for clinical review.',
    '<b>Do not offer or confirm an appointment time</b> until clinical review is complete.',
-   '<b>Suggested wording:</b> “Please email your lab orders to the regional address provided by our team. We will contact you after clinical review to discuss scheduling.”')],
+   '<b>Suggested wording:</b> “Please email your lab orders to '+email+'. We will contact you after clinical review to discuss scheduling.”')],
   ['No',bullet(
    'A Sollis provider may assess the member and order labs when clinically appropriate.',
    'If Sollis places the orders, use the <b>Ordered at Sollis</b> workflow instead.')]
  ]);
 
- h+=section('01 · Receive, classify and route the requisition','Front Desk Coordinator. Follow only the arrival method that applies.');
+ h+=section('01 · Receive, classify and route the requisition','FDC. Follow only the arrival method that applies.');
  h+=fork('How was the requisition received?',[
   ['Email or text',bullet(
    '<b>i. Upload manually:</b> Open the existing Navigator task and upload the requisition to the correct Athena patient chart. It is not automatically uploaded.',
@@ -247,13 +248,13 @@ function scheduled(){
   '<b>iii. Classify and label:</b> Classify as <b>Clinical Document</b>, label as <b>LAB FLOWSHEET</b>, then save and verify.',
   '<b>iv. Count tests:</b> Count each ordered test across all current requisitions, <b>not the number of files</b>.'
  ),'Lab Personnel / RN',3);
- h+=note('Preparation handoff · Required for both routes','<b>Lab Personnel / RN informs both Front Desk and Clinical Triage</b> of all fasting, dietary, timed-draw or other preparation restrictions.');
+ h+=note('Preparation handoff · Required for both routes','<b>Lab Personnel / RN informs both FDC and Clinical Triage</b> of all fasting, dietary, timed-draw or other preparation restrictions.');
  h+='<div class="lc-sop-volume-routing"><div class="lc-sop-volume-heading">AFTER UPLOAD · ROUTE BY INDIVIDUAL TEST COUNT</div><div class="lc-sop-volume-grid">'+
-  '<div class="lc-sop-volume-card lc-sop-volume-standard"><div class="lc-sop-volume-count">≤ 15 <span>TESTS</span></div><strong>Send to Front Desk for scheduling</strong></div>'+
+  '<div class="lc-sop-volume-card lc-sop-volume-standard"><div class="lc-sop-volume-count">≤ 15 <span>TESTS</span></div><strong>Send to FDC for scheduling</strong></div>'+
   '<div class="lc-sop-volume-card lc-sop-volume-triage"><div class="lc-sop-volume-count">≥ 16 <span>TESTS</span></div><strong>Assign the Navigator task to Clinical Triage</strong></div>'+
   '</div></div>';
- h+=note('Triage Provider · Required for 16 or more tests','Before scheduling, discuss the increased risk of ordering, collection or processing errors with the patient. Return the request and preparation instructions to Front Desk. <b>Suggested wording:</b> “Your order includes more than 15 lab tests, which increases the chance of an error during ordering, collection, or processing. We would like to review this with you before scheduling.”',true);
- h+=step('Schedule the patient','<p>Once the required handoff is complete, Front Desk schedules the appointment and communicates any <b>fasting, dietary, timed-draw, or other preparation restrictions</b>.</p>','Front Desk Coordinator',4);
+ h+=note('Triage Provider · Required for 16 or more tests','Before scheduling, discuss the increased risk of ordering, collection or processing errors with the patient. Return the request and preparation instructions to FDC. <b>Suggested wording:</b> “Your order includes more than 15 lab tests, which increases the chance of an error during ordering, collection, or processing. We would like to review this with you before scheduling.”',true);
+ h+=step('Schedule the patient','<p>Once the required handoff is complete, FDC schedules the appointment and communicates any <b>fasting, dietary, timed-draw, or other preparation restrictions</b>.</p>','FDC',4);
  h+=step('On the appointment day, print both documents',bullet(
   'Before collection, print each current <b>LAB REQUISITION</b> and the <b>LAB FLOWSHEET</b> from the chart.',
   'Open the Lab Calculator using <b>View Original Image</b> to preserve color-coded tube and bag instructions.'
@@ -264,15 +265,15 @@ function scheduled(){
  return h+finish();
 }
 function nyScheduled(){
- let h=header('External requisition · Scheduled · New York','NY-only process for outside-physician lab draw requests, from intake and approval through collection and results routing.','New York scheduled non-Sollis provider requests','Front Desk Coordinator · NY Lab/Rad Tech · RN · Provider');
+ let h=header('External requisition · Scheduled · New York','NY-only process for outside-physician lab draw requests, from intake and approval through collection and results routing.','New York scheduled non-Sollis provider requests','FDC · NY Lab/Rad Tech · RN · Provider');
  h+=note('Three important New York distinctions','<b>Outside orders are not entered as Athena laboratory orders.</b> An <b>Athena encounter is still required</b>, including for urine or stool drop-offs. <b>Results go directly to the outside ordering provider</b>, not Sollis Aftercare.',true);
- h+=section('Front Desk · Intake');
+ h+=section('FDC · Intake');
  h+=step('Receive the request and outside Rx',bullet(
-  'Ask the member to email the outside physician\'s lab prescription before scheduling.',
+  'Ask the member to email the outside physician\'s lab prescription to <b>'+E(window.LAB_ORDER_INTAKE_EMAILS?.ny)+'</b> before scheduling.',
   'Use the incoming Navigator task; reassign to <b>NY Lab/Rad Techs</b> for approval.',
   'Upload the Rx in the correct Athena chart under <b>Clinical Documents</b> with the label <b>Outside Lab Rx: [Date]</b>.',
   '<b>Do not schedule</b> until lab review is complete.'
- ),'Front Desk Coordinator',1);
+ ),'FDC',1);
  h+=section('NY Lab/Rad Tech · Approval');
  h+=step('Confirm collection eligibility and required information',bullet(
   'Review whether Sollis can collect and handle the ordered tests and verify specimen and transport requirements.',
@@ -283,16 +284,16 @@ function nyScheduled(){
   '<b>All required information must be obtained before approval.</b>'
  ),'NY Lab/Rad Tech',2);
  h+=fork('Is the lab draw approved?',[
-  ['Approved',bullet('Reassign the Navigator task to Front Desk for scheduling.')],
+  ['Approved',bullet('Reassign the Navigator task to FDC for scheduling.')],
   ['Not approved',bullet('Reassign the task to the Lab Supervisor with the reason for denial.')]
  ]);
- h+=section('Front Desk · Schedule');
+ h+=section('FDC · Schedule');
  h+=step('Schedule and inform the member',bullet(
   'Schedule <b>Monday to Friday, 9:00 AM to 5:00 PM</b>; prefer a non-flagship clinic.',
   'Verify required ordering-physician fax and lab account details before the appointment.',
   'Tell the member that results go <b>directly to the ordering provider</b>; Sollis will not receive, send or interpret them.',
   'Confirm appointment <b>date, time and clinic location</b>.'
- ),'Front Desk Coordinator',3);
+ ),'FDC',3);
  h+=section('Appointment · Athena documentation and specimen sendout');
  h+=step('Document the encounter and collect',bullet(
   'Open an Athena encounter for <b>every lab sendout</b>, including samples dropped off without an in-person visit.',
@@ -303,7 +304,7 @@ function nyScheduled(){
  h+=step('Verify requisition details before bagging',bullet(
   'Confirm ordering physician name, address, fax, NPI and lab account number.',
   'Confirm tests, diagnosis codes and insurance information are attached.',
-  'Prepare specimens for Quest or LabCorp using approved NY site handling and courier procedures. Complete the pickup steps below before staging.'
+  'Prepare specimens for Quest or LabCorp using approved NY site handling and courier procedures. Follow the staging and pickup steps below.'
  ),'Lab personnel / RN',5);
  h+=handoff(6,true);
  h+=note('Results and follow-up','Reconfirm with the member: <b>Sollis will not receive or discuss outside results.</b> The ordering physician receives results and handles questions and follow-up.',true);
@@ -331,19 +332,19 @@ function walkin(){
  return h+finish();
 }
 function sollis(){
- let h=header('Sendout orders placed by Sollis','Provider order through collection, processing, transport and logging.','Orders entered by the Sollis clinical team','Provider · RN · Lab personnel · Front Desk');
- h+=step('Provider places the order',bullet('The Sollis provider places the external laboratory order in Athena.','Confirm the receiving laboratory: '+E(labList(true))+'.','Use exact laboratory test codes where available to avoid incorrect panels or reflex algorithms.'),'Provider',1);
+ let h=header('Sendout orders placed by Sollis','Provider order through collection, processing, transport and logging.','Orders entered by the Sollis clinical team','Provider · RN · Lab personnel · FDC');
+ h+=step('Provider places the order',bullet('The Sollis provider places the external laboratory order in Athena.','Confirm the receiving laboratory: '+E(labList())+'.','Use exact laboratory test codes where available to avoid incorrect panels or reflex algorithms.'),'Provider',1);
  h+=step('Review the order',bullet('RN or lab personnel verifies ordered tests, specimen requirements and the correct receiving laboratory.'),'RN / Lab personnel',2);
  h+=step('Prepare collection instructions',bullet('Use the appropriate receiving-lab calculator, checking test codes, tube/container, volume, processing, transport temperatures and priority against the current directory.'),'RN / Lab personnel',3);
  h+=step('Upload the finalized Lab Calculator',bullet('Save as a PDF and upload to the patient chart as <b>Clinical Document · LAB FLOWSHEET</b>.','Complete the upload even when the patient is already in clinic and before collection.'),'RN / Lab personnel',4);
  h+=fork('Is the patient already in clinic?',[
  ['Yes',bullet('Proceed to RN collection and lab personnel processing immediately after order review and uploads are complete.')],
- ['No',bullet('Ask the Front Desk Coordinator to schedule as needed.','Share preparation requirements, then complete specimen collection, processing and logging on the appointment day.')]
+ ['No',bullet('Ask the FDC to schedule as needed.','Share preparation requirements, then complete specimen collection, processing and logging on the appointment day.')]
  ]);
  h+=handoff(5);
  return h+finish();
 }
-function orders(tab){return tab==='walk-in'?walkin():tab==='in-house'?sollis():((window.LAB_MARKET?.get()||document.querySelector('[data-orders-market-value]')?.dataset.ordersMarketValue)==='ny'?nyScheduled():scheduled());}
+function orders(tab){return tab==='walk-in'?walkin():tab==='in-house'?sollis():(window.LAB_MARKET?.get()==='ny'?nyScheduled():scheduled());}
 function nodeText(el){return el?.textContent?.replace(/\s+/g,' ').trim()||'';}
 function htmlText(el){
  if(!el)return '';
@@ -413,7 +414,7 @@ function ops(root,route){
  outside:'Home stool and urine collection', 'specimen-dropoff':'Specimen drop-off','sendout-log':'Lab Sendout Log'}[route.id]||'Lab operations');
  let h=header(headline,'Complete workflow and applicable specimen-specific alternatives.',{
   outside:'Home collection · '+(route.tab||'staff'),'specimen-dropoff':'Returned home-collected samples','sendout-log':'Regional specimen sendouts'
- }[route.id]||route.id,'RN · Lab personnel · Front Desk · Provider, as applicable');
+ }[route.id]||route.id,'RN · Lab personnel · FDC · Provider, as applicable');
  const first=root.querySelector('.ops-lead,.ops-header p,.ops-intro p');
  if(first)h+=note('Purpose',htmlText(first));
  const notices=Array.from(root.querySelectorAll('.ops-info,.ops-notice,.ops-alert,.ops-warning'));
@@ -464,7 +465,7 @@ function ops(root,route){
  if(route.id==='sendout-log'){
   const market=root.querySelector('.lc-log-outcome');
   if(market)h+=note('Regional log and pickup confirmation',htmlText(market));
-  if(window.LAB_MARKET?.get()==='norcal')h+=section('Front Desk · Pickup confirmation','NorCal only')+norcalConfirmation();
+  if(window.LAB_MARKET?.get()==='norcal')h+=section('FDC · Pickup confirmation','NorCal only')+norcalConfirmation();
  }
  const last=root.querySelector('.ops-citation,.lc-guide-warning');
  if(last)h+=note('Reference',htmlText(last),true);
@@ -472,7 +473,7 @@ function ops(root,route){
  return h+finish();
 }
 function market(root){
- let h=header('Lab sendouts · Receiving-lab and courier guidance','Market and site-specific specimen routing reference.','Market/site selected on the page','Lab personnel · Front Desk');
+ let h=header('Lab sendouts · Receiving-lab and courier guidance','Market and site-specific specimen routing reference.','Market/site selected on the page','Lab personnel · FDC');
  const market=nodeText(root.querySelector('.lc-guide-intro h2'))||'Selected market';
  h+=note('Selected location',E(market));
  const targets=Array.from(root.querySelectorAll('.lc-lab-detail'));
@@ -485,7 +486,7 @@ function market(root){
  }));
  const region=window.LAB_MARKET?.get();
  h+=step('Schedule specimen pickup',pickupBody(region),pickupRole(region),1).replace('class="lc-sop-step"','class="lc-sop-step lc-sop-pickup-all"');
- if(region==='norcal')h+=section('Front Desk · Pickup confirmation','NorCal only')+norcalConfirmation();
+ if(region==='norcal')h+=section('FDC · Pickup confirmation','NorCal only')+norcalConfirmation();
  return h+finish(note('Site verification required','Receiving laboratory services, courier cutoffs and approved labs can change. Confirm current pickup instructions.',true));
 }
 function checklist(route){
