@@ -80,3 +80,10 @@
  .instrument-step-layout.is-narrow.is-collapsed .instrument-step-rail {max-height:none}
  @media(max-width:620px) {.envi-guide .instrument-step-content .ev-card-top{grid-template-columns:42px minmax(0,1fr)}}
 }
+
+@media screen {
+ .ae-guide .instrument-step-content .ae-step-grid,
+ .sx-insight-reference .instrument-step-content .sx-insight-items {grid-template-columns:minmax(0,1fr)}
+ .instrument-step-content .ae-step-num,.instrument-step-content .sx-insight-item-number {border-radius:50%;background:var(--step-soft);color:var(--step-ink)}
+ .instrument-step-content .guide-view-all {min-width:0}
+}
