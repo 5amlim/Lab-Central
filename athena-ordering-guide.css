@@ -512,3 +512,30 @@
  .ao-catalog-heading{padding:14px}
 }
 @media(prefers-reduced-motion:reduce){.ao-catalog-instrument-link{transition:none}}
+
+/* Search and compact, full-width instrument rows in the order directory. */
+.ao-catalog-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 17px}
+.ao-catalog-search{display:flex;align-items:center;gap:10px;flex:1;max-width:620px;min-width:0;padding:0 13px;background:#fff;border:1px solid #dcd3e9;border-radius:11px;box-shadow:0 2px 8px #3f2a5910;transition:border-color .15s,box-shadow .15s}
+.ao-catalog-search:focus-within{border-color:#9674c4;box-shadow:0 0 0 3px #eae1f6}
+.ao-catalog-search-icon{display:grid;place-items:center;color:#8564ae;flex:none}
+.ao-catalog-search-icon svg{width:19px;height:19px}
+.ao-catalog-search input{width:100%;min-width:0;min-height:46px;padding:10px 0;border:0;background:transparent;color:#34465b;font:inherit;font-size:13px;outline:none!important}
+.ao-catalog-search input::placeholder{color:#8490a0}
+.ao-catalog-search input::-webkit-search-cancel-button{-webkit-appearance:none}
+.ao-catalog-clear{border:0;border-radius:6px;background:#f1eaf8;color:#7044a7;width:27px;height:27px;flex:none;font-size:20px;line-height:1;cursor:pointer}
+.ao-catalog-clear[hidden]{display:none!important}
+.ao-catalog-result-count{font-size:11px;color:#738196;white-space:nowrap}
+.ao-catalog-no-results{border:1px dashed #ded4e9;border-radius:12px;background:#fff;padding:28px;text-align:center;color:#53677c}
+.ao-catalog-no-results p{font-size:12px;color:#748294;margin:6px 0 0}
+.ao-catalog .ao-catalog-grid{display:block;padding:0 17px}
+.ao-catalog .ao-catalog-instrument,.ao-catalog .ao-catalog-instrument:nth-child(even){display:grid;grid-template-columns:minmax(185px,29%) minmax(0,1fr);gap:18px;align-items:start;padding:15px 0;border:0;border-bottom:1px solid #e9e4ee}
+.ao-catalog .ao-catalog-instrument:last-child{border-bottom:0}
+.ao-catalog .ao-catalog-instrument-link{margin:0;padding:7px 8px}
+.ao-catalog-instrument-body{min-width:0;padding:4px 0}
+.ao-catalog-instrument-body .ao-catalog-order-group ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px;padding:0}
+.ao-catalog-instrument-body .ao-catalog-order-group li{border:1px solid #eee9f3;border-radius:6px;background:#faf9fc;padding:7px 9px}
+.ao-catalog-instrument-body .ao-catalog-order-group h4{margin-left:0}
+.ao-catalog-instrument-body .ao-catalog-note,.ao-catalog-instrument-body .ao-catalog-empty{margin-left:0}
+@media(max-width:800px){.ao-catalog .ao-catalog-instrument,.ao-catalog .ao-catalog-instrument:nth-child(even){grid-template-columns:minmax(0,1fr);gap:7px}.ao-catalog-instrument-body{padding:0 8px 4px}}
+@media(max-width:520px){.ao-catalog-toolbar{align-items:stretch;flex-direction:column;gap:7px}.ao-catalog-result-count{align-self:flex-end}.ao-catalog-instrument-body .ao-catalog-order-group ul{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.ao-catalog-search{transition:none}}
