@@ -449,3 +449,174 @@
   .workflow-step-rail {display: none !important}
   .workflow-step-layout {display: block}
 }
+
+
+/* Sendout workflow: align selector rows and retain the existing market palette. */
+@media screen {
+  .sendout-wide .workflow-filters {
+    display: grid;
+    gap: 16px;
+    padding: clamp(15px, 2vw, 23px);
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(35,63,83,.035);
+  }
+  .sendout-wide .workflow-filters > .workflow-filter-group + .workflow-filter-group {
+    padding-top: 14px;
+    border-top: 1px solid #e6edf0;
+  }
+  .sendout-wide .workflow-filters .workflow-filter-group :is(h2,legend) {
+    font-size: 1rem;
+    line-height: 1.35;
+    margin-bottom: 9px;
+  }
+  .sendout-wide .workflow-filters .workflow-filter-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sendout-wide .workflow-filters .workflow-filter-options > button {
+    min-width: 0;
+    min-height: 44px;
+    padding: 9px 13px;
+    font-size: .9rem;
+    line-height: 1.35;
+    font-weight: 650;
+    white-space: normal;
+  }
+  .sendout-wide .workflow-filters .workflow-filter-options > button > svg {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    color: #64808d;
+  }
+  .sendout-wide .workflow-filters .workflow-filter-options > button[aria-pressed="true"] > svg {
+    color: var(--request-accent);
+  }
+  .sendout-wide .workflow-filters .order-workflow-tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 9px;
+    padding: 0;
+    background: none;
+    border: 0;
+    overflow: visible;
+  }
+  .sendout-wide .workflow-filters .order-workflow-tabs > .tab {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    align-items: start;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    min-height: 78px;
+    height: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid #d2e0e6;
+    color: var(--request-ink);
+    text-align: left;
+    white-space: normal;
+    box-shadow: none;
+    line-height: 1.35;
+  }
+  .sendout-wide .workflow-filters .order-workflow-tabs > .tab[aria-selected="true"] {
+    background: #e6f2f2;
+    border-color: #3a8188;
+    color: #205761;
+    box-shadow: inset 0 0 0 1px #3a8188;
+  }
+  .workflow-selector-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid #dce8ec;
+    border-radius: 9px;
+    color: #4b7886;
+    background: #f4f8fa;
+  }
+  .tab[aria-selected="true"] .workflow-selector-icon {background:#f4fafa;color:#286f77;border-color:#c9dfe0}
+  .workflow-selector-copy {display:grid;gap:4px;min-width:0}
+  .workflow-selector-copy strong {font-size:.94rem;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+  .workflow-selector-copy small {font-size:.84rem;font-weight:500;color:var(--request-muted);line-height:1.4;letter-spacing:0;text-transform:none}
+  .sendout-wide .workflow-step-rail {
+    padding: 14px 12px;
+    border-color: #dce5ea;
+    box-shadow: 0 2px 8px rgba(35,63,83,.035);
+  }
+  .sendout-wide .workflow-step-rail h2 {font-size:1rem;margin:0 7px 12px}
+  .workflow-rail-phase h3 {font-size:.73rem;text-transform:uppercase;letter-spacing:.065em;margin:0 7px 7px}
+  .workflow-rail-phase + .workflow-rail-phase {margin-top:16px}
+  .workflow-rail-phase ol {gap:4px;padding:2px}
+  .workflow-rail-phase li {flex-basis:195px}
+  .workflow-rail-phase button {
+    grid-template-columns: 25px minmax(0,1fr) 8px;
+    gap: 8px;
+    padding: 10px 8px;
+    border-radius: 8px;
+    font-size: .9rem;
+    background: transparent;
+    line-height: 1.35;
+    font-weight: 550;
+    min-height: 48px;
+  }
+  .workflow-rail-phase button:is(:hover,[aria-current="step"]) {background:#edf3f6}
+  .workflow-rail-phase button[aria-current="step"] {font-weight:700}
+  .workflow-rail-number {width:25px;height:25px;font-size:.8rem}
+  .workflow-rail-copy {min-width:0;overflow-wrap:break-word}
+  .workflow-rail-phase small {font-size:.77rem;line-height:1.35;margin-top:4px}
+  .workflow-rail-dot {width:7px;height:7px;border-radius:50%;background:var(--workflow-owner-color);margin-top:9px;flex:none}
+  .sendout-wide .workflow-main .nc-pickup-body {
+    align-items: stretch;
+    gap: 14px;
+    min-width: 0;
+  }
+  .sendout-wide .workflow-main .nc-pickup-labs {
+    flex: 0 1 15rem;
+    min-width: min(100%, 14rem);
+    max-width: 100%;
+    margin: 0;
+  }
+  .sendout-wide .workflow-main .nc-pickup-layout {
+    flex: 1 1 22rem;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+  .sendout-wide .workflow-main .nc-pickup-placeholder {min-height:220px}
+  .nc-pickup-labs .workflow-filter-options [data-nc-pickup-lab] {
+    width:100%;
+    min-width:0;
+    min-height:66px;
+    padding:10px 12px;
+    gap:10px;
+    line-height:1.3;
+    text-align:left;
+    white-space:normal;
+  }
+  .nc-pickup-labs .pickup-lab-label {gap:4px}
+  .nc-pickup-labs .pickup-lab-label strong {font-size:.93rem;font-weight:700;overflow-wrap:anywhere}
+  .nc-pickup-labs .pickup-lab-label small {font-size:.82rem;line-height:1.35}
+  .sendout-wide .workflow-main .nc-pickup-card .workflow-icon-tile {width:36px;height:36px;flex:none}
+  .sendout-wide .workflow-main .nc-pickup-schedules dt {display:flex;gap:7px;align-items:center;line-height:1.35}
+  .sendout-wide .workflow-main .nc-pickup-schedules dt svg {width:16px;height:16px;flex:none;color:#43818a}
+  .sendout-wide .workflow-main .nc-pickup-schedules dd {padding-left:23px}
+  .sendout-wide .workflow-main .nc-pickup-schedules dd {overflow-wrap:anywhere}
+  .sendout-wide .workflow-main .collection-handoff-copy {min-width:0}
+  @container (min-width: 60rem) {
+    .workflow-step-layout {grid-template-columns:minmax(220px, 23%) minmax(0,1fr);gap:18px}
+  }
+  @container (max-width: 52rem) {
+    .sendout-wide .workflow-main .nc-pickup-labs {flex:1 1 100%}
+    .sendout-wide .workflow-main .nc-pickup-layout {flex:1 1 100%}
+    .nc-pickup-labs .workflow-filter-options {grid-template-columns:repeat(auto-fit,minmax(min(100%, 13rem),1fr))}
+  }
+  @media (max-width: 600px) {
+    .sendout-wide .workflow-filters .order-workflow-tabs {grid-template-columns:minmax(0,1fr)}
+    .sendout-wide .workflow-filters .order-workflow-tabs > .tab {min-height:66px}
+    .sendout-wide .workflow-main .nc-pickup-labs {flex:1 1 100%}
+    .sendout-wide .workflow-main .nc-pickup-layout {flex:1 1 100%}
+    .nc-pickup-labs .workflow-filter-options {grid-template-columns:minmax(0,1fr)}
+  }
+}
