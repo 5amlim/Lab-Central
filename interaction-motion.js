@@ -148,6 +148,8 @@
     const summary = event.target.closest?.('summary');
     if (summary && summary.parentElement?.matches('details')) {
       const detail = summary.parentElement;
+      // Modern browsers animate the actual disclosure body in CSS, including close.
+      if (window.CSS?.supports('selector(details::details-content)') && window.CSS?.supports('interpolate-size: allow-keywords')) return;
       const wasOpen = detail.open;
       const before = measuredHeight(detail);
       requestAnimationFrame(() => {
@@ -158,8 +160,16 @@
     }
     const button = event.target.closest?.('button:not(:disabled)');
     if (!button) return;
+    if (button.matches('.instrument-step-toggle,[data-workflow-rail-toggle]')) return;
     let wrapper = null;
-    if (button.matches('[data-expand]')) {
+    let replacementSelector = null;
+    if (button.matches('[data-reqsource]')) {
+      wrapper = button.closest('.req-intake-primary'); replacementSelector = '.req-intake-primary';
+    } else if (button.matches('[data-reqbranch],[data-reqresolution]')) {
+      wrapper = button.closest('.branch-panel'); replacementSelector = '.branch-panel';
+    } else if (button.matches('[data-nc-pickup-lab],[data-nc-pickup-mode]')) {
+      wrapper = button.closest('.nc-pickup-body'); replacementSelector = '.nc-pickup-body';
+    } else if (button.matches('[data-expand]')) {
       const first = main.querySelector('[data-toggle]');
       wrapper = first?.closest('ol') || first?.closest('.step-row')?.parentElement;
     } else if (button.matches('[data-toggle]')) {
@@ -178,7 +188,10 @@
     }
     if (!wrapper || wrapper === main || !main.contains(wrapper)) return;
     const before = measuredHeight(wrapper);
-    requestAnimationFrame(() => resizeFrom(wrapper,before));
+    requestAnimationFrame(() => {
+      const current = wrapper.isConnected ? wrapper : replacementSelector && main.querySelector(replacementSelector);
+      if (current) resizeFrom(current,before);
+    });
   }, true);
 
   // Feedback for tool tabs, local filters, favorites and site selection.
@@ -329,6 +342,7 @@
     const button = event.target.closest?.('button:not(:disabled):not([aria-disabled="true"])');
     if (!button) return;
     const isStep = button.matches('[data-guide-step]');
+    const customInstrumentStep = button.matches('[data-pcr-rn-step],[data-pf-jump],[data-pf-prev],[data-pf-next],[data-ptg-step]');
     const isMode = button.matches('[data-guide-mode]');
     const isBranch = button.matches('[data-sollis-patient], [data-orders-market-option]');
     const segment = button.closest('.pfux-view-toggle,.guide-mode-switch');
@@ -343,6 +357,9 @@
           reveal(card.querySelector('.guide-card-title'));
           for (const child of [...card.children].filter(el => !el.matches('.guide-card-head'))) reveal(child);
         }
+      } else if (customInstrumentStep) {
+        const card = [...main.querySelectorAll('.instrument-step-content :is(.pcr-rn-step,.pf-workflow-step,.ptg-focused-stage .ptg-stage)')].find(el => !el.hidden && el.getClientRects().length);
+        if (card && !card.closest('.ptg-all-steps')) reveal(card);
       } else if (isMode) {
         fade(main.querySelector('#guideStageDetails') || main.querySelector('.procedure-flow'));
       } else if (isBranch) {
