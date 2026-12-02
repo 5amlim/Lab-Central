@@ -196,7 +196,7 @@ function render(tab,{orders,icon,favorite}){
  return '<div class="poc-kit-page"><button type="button" class="back-link" data-go="home">‹ &nbsp;Back to all references</button>'+
   '<header class="poc-page-header"><div><h1 class="page-h1">Other POC tests</h1><p class="poc-page-intro">Rapid test procedures, quality control and result entry.</p></div>'+
   '<button type="button" class="icon-button" data-favorite="poc" aria-label="Favorite Other POC tests" aria-pressed="'+favorite+'">'+(favorite?'★':'☆')+'</button></header>'+
-  '<nav class="poc-utility-grid" aria-label="Ordering and result entry">'+utility('order-sets','Athena orders','Find the correct order name','clipboard-list')+utility('relaymed','Relaymed manual entry','Enter and verify test results','check-circle')+'</nav>'+nav+content+'</div>';
+  '<nav class="poc-utility-grid" aria-label="Ordering and result entry">'+utility('order-sets','Athena orders','Find the correct order name','file-text')+utility('relaymed','Relaymed manual entry','Enter and verify test results','clipboard-check')+'</nav>'+nav+content+'</div>';
 }
 window.LAB_POC_KITS={render};
 })();
