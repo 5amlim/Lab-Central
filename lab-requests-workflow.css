@@ -864,3 +864,91 @@
   .workflow-rail-collapsed .workflow-rail-toggle {justify-content:flex-start;padding:0 9px}
  }
 }
+
+
+/* Screenshot reference: aligned selector rows and restrained, spacious workflow cards. */
+@media screen {
+ #mainContent.sendout-wide {--request-ink:#192131;--request-muted:#606978;--request-border:#e1e4e9;--request-radius:16px;--selector-ink:#1b2333}
+ .sendout-wide .workflow-filters {background:#fff;padding:4px 24px;border:1px solid var(--request-border);border-radius:18px;box-shadow:0 2px 5px rgba(25,33,49,.04);margin:0 0 22px}
+ .sendout-wide .workflow-filters > .workflow-filter-group {display:grid;grid-template-columns:156px minmax(0,1fr);align-items:center;gap:12px 18px;padding:14px 0!important}
+ .sendout-wide .workflow-filters > .workflow-filter-group+ .workflow-filter-group {border-top:1px solid #e7e9ed}
+ .sendout-wide .workflow-filters > fieldset.workflow-filter-group {display:block;padding-left:174px!important;position:relative}
+ .sendout-wide .workflow-filters > fieldset.workflow-filter-group > legend {position:absolute;left:0;top:50%;transform:translateY(-50%);float:left;margin:0}
+ .sendout-wide .workflow-filters > .workflow-filter-group > h2 {margin:0}
+ .sendout-wide .workflow-filters :is(h2,legend) {font-weight:700;font-size:.95rem;color:var(--selector-ink)}
+ .workflow-filter-optional {font-weight:450;color:var(--request-muted);white-space:nowrap}
+ .sendout-wide .workflow-filters .workflow-filter-options {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+ .sendout-wide .workflow-filters fieldset:has([data-orders-role]) .workflow-filter-options {grid-template-columns:repeat(4,minmax(0,1fr))}
+ .sendout-wide .workflow-filters .workflow-filter-options > button {width:100%;min-height:43px;justify-content:center;text-align:center;gap:6px;padding:8px 7px;border-radius:11px;border:1px solid #dadde3;background:#fff;color:var(--selector-ink);font-size:.89rem;line-height:1.35;font-weight:650}
+ .sendout-wide .workflow-filters .workflow-filter-options > button > svg {width:15px;height:15px;color:#677385}
+ .sendout-wide .workflow-filters .order-workflow-tabs {grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+ .sendout-wide .workflow-filters .order-workflow-tabs > .tab {min-height:68px;border-color:#dadde3;border-radius:11px;padding:11px 9px;color:var(--selector-ink)}
+ .sendout-wide .workflow-filters .order-workflow-tabs .workflow-selector-copy strong {font-size:.93rem;line-height:1.35;font-weight:650}
+ .sendout-wide .workflow-filters .order-workflow-tabs .workflow-selector-copy small {font-size:.83rem;line-height:1.4;font-weight:450;color:var(--request-muted)}
+ .sendout-wide .workflow-filters .workflow-filter-options > button[aria-pressed="true"],.sendout-wide .workflow-filters .order-workflow-tabs > .tab[aria-selected="true"] {background:var(--selector-ink);border-color:var(--selector-ink);color:white;box-shadow:none}
+ .sendout-wide .workflow-filters .workflow-filter-options > button[aria-pressed="true"] svg {color:#dce4ee}
+ .sendout-wide .workflow-filters .order-workflow-tabs > .tab[aria-selected="true"] small {color:#d1d8e3}
+ .sendout-wide .workflow-filters .workflow-filter-options > button:not([aria-pressed="true"]):hover,.sendout-wide .workflow-filters .order-workflow-tabs > .tab:not([aria-selected="true"]):hover {background:#f5f7fa;border-color:#bfc8d2}
+ .sendout-wide .workflow-main .orders-selected-head {padding:0;margin:0 0 16px;background:none;box-shadow:none;border:0}
+ .sendout-wide .workflow-main .orders-selected-head:has(.workflow-doc-labels):not(.walkin-workflow-head) h2 {display:none}
+ .sendout-wide .workflow-main .workflow-doc-labels {display:flex;align-items:center;flex-wrap:wrap;gap:6px 15px;padding:0;background:none;border:0;margin:0;color:var(--request-muted)}
+ .sendout-wide .workflow-main .workflow-doc-labels::before {content:"Athena labels";font-size:.85rem;color:var(--request-muted)}
+ .sendout-wide .workflow-main .workflow-doc-label {border:0;background:transparent;padding:0;display:inline-flex;align-items:center;gap:6px;color:var(--request-muted);font-size:.85rem}
+ .sendout-wide .workflow-main .workflow-doc-label strong {padding:2px 8px;border-radius:6px;background:#e3f3ed;color:#197b6c;font-size:.8rem;font-weight:750}
+ .sendout-wide .workflow-main .fd-requisition-intake {padding:0!important;overflow:hidden;margin-bottom:22px}
+ .sendout-wide .workflow-main .fd-intake-summary {padding:14px 16px!important;gap:10px;margin:0!important;display:flex;align-items:center;cursor:pointer;min-height:48px}
+ .sendout-wide .workflow-main .fd-intake-summary .fd-intake-optional-symbol,.sendout-wide .workflow-main .fd-intake-summary .fd-intake-conditional-tag,.sendout-wide .workflow-main .fd-intake-summary .fd-intake-summary-copy > p,.sendout-wide .workflow-main .fd-intake-summary .workflow-owner-tag,.sendout-wide .workflow-main .fd-intake-expand-label,.sendout-wide .workflow-main .fd-intake-collapse-label {display:none!important}
+ .sendout-wide .workflow-main .fd-intake-summary-copy {flex:1;min-width:0}
+ .sendout-wide .workflow-main .fd-intake-title-row {margin:0;padding:0}
+ .sendout-wide .workflow-main .fd-intake-title-row h3 {font-size:1rem;font-weight:700;line-height:1.4}
+ .sendout-wide .workflow-main .fd-intake-summary-actions {flex:none;margin-left:auto}
+ .sendout-wide .workflow-main .fd-intake-summary-control {border:0;background:none;padding:0;box-shadow:none}
+ .sendout-wide .workflow-main .fd-intake-details-body {padding:14px 17px}
+ .sendout-wide .workflow-main .workflow-phase-label {margin:20px 0 12px;font-size:.8rem;letter-spacing:.095em}
+ .sendout-wide .workflow-main :is(.requisition-intake,.branch-panel,.workflow-step,.collection-handoff-card) {scroll-margin-top:88px;padding:22px 23px}
+ .sendout-wide .workflow-main .workflow-step-rail {padding:15px 12px}
+ .sendout-wide .workflow-step-rail .workflow-rail-copy > small {display:none}
+ .sendout-wide .workflow-rail-phase button {min-height:39px;padding:8px 7px;line-height:1.45;gap:8px;font-size:.89rem}
+ .sendout-wide .workflow-rail-phase button[aria-current="step"] {background:#edf0f4;box-shadow:none;color:#192131}
+ .sendout-wide .workflow-main .requisition-source-options {display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 20px}
+ .sendout-wide .workflow-main .requisition-source-option {display:flex;align-items:center;gap:8px;min-height:42px;border-radius:11px;padding:10px 13px;background:white;border:1px solid #d9dde4;text-align:left}
+ .sendout-wide .workflow-main .requisition-source-option .requisition-source-icon {display:grid;place-items:center;width:20px;height:20px;color:#536173;background:none;border:0}
+ .sendout-wide .workflow-main .requisition-source-option .requisition-source-copy {display:block}
+ .sendout-wide .workflow-main .requisition-source-option .requisition-source-copy strong {font-size:.95rem;line-height:1.3;color:#192131}
+ .sendout-wide .workflow-main .requisition-source-option .requisition-source-copy small {display:none}
+ .sendout-wide .workflow-main .requisition-source-option[aria-pressed="true"] {background:#1b2333;border-color:#1b2333;box-shadow:none;color:white}
+ .sendout-wide .workflow-main .requisition-source-option[aria-pressed="true"] :is(.requisition-source-icon,.requisition-source-copy strong) {color:white}
+ .sendout-wide .workflow-main .req-intake-primary .requisition-source-instructions {margin-top:15px}
+ .sendout-wide .workflow-main .req-intake-primary .req-intake-checklist {gap:15px}
+ .sendout-wide .workflow-main .req-intake-primary .req-intake-checklist > li {line-height:1.65;font-size:.94rem}
+ .sendout-wide .workflow-main .req-intake-primary .req-intake-checklist > li > div {min-width:0}
+ .sendout-wide .workflow-main .nc-pickup-card {padding:22px 20px}
+ .sendout-wide .workflow-main .nc-pickup-body {display:grid;grid-template-columns:minmax(170px, min(37%,250px)) minmax(0,1fr);align-items:start;gap:15px}
+ .sendout-wide .workflow-main .nc-pickup-labs .workflow-filter-options {grid-template-columns:minmax(0,1fr)!important}
+ .sendout-wide .workflow-main .nc-pickup-labs .workflow-filter-options > button {padding:11px;min-height:64px;gap:10px;border-radius:10px}
+ .sendout-wide .workflow-main .nc-pickup-labs .pickup-lab-label strong {font-size:.91rem;line-height:1.35}
+ .sendout-wide .workflow-main .nc-pickup-labs .pickup-lab-label small {font-size:.82rem;line-height:1.35;font-weight:450}
+ .sendout-wide .workflow-main .nc-pickup-layout {align-self:stretch}
+ .sendout-wide .workflow-main .nc-pickup-placeholder {min-height:235px;height:100%}
+ @container (min-width:48rem) {
+  .sendout-wide .workflow-step-layout:not(.workflow-rail-collapsed) {grid-template-columns:minmax(205px,24%) minmax(0,1fr);gap:23px}
+  .sendout-wide .workflow-step-layout.workflow-rail-collapsed {grid-template-columns:46px minmax(0,1fr);gap:14px}
+ }
+ @container pickup (max-width:27rem) {
+  .sendout-wide .workflow-main .nc-pickup-body {grid-template-columns:minmax(0,1fr)}
+ }
+ @media(max-width:1100px) {
+  .sendout-wide .workflow-filters > .workflow-filter-group {display:block;padding:12px 0!important}
+  .sendout-wide .workflow-filters > fieldset.workflow-filter-group {padding-left:0!important}
+  .sendout-wide .workflow-filters > fieldset.workflow-filter-group > legend {position:static;transform:none;float:none;margin-bottom:8px}
+  .sendout-wide .workflow-filters > .workflow-filter-group > h2 {margin-bottom:8px}
+ }
+ @media(max-width:650px) {
+  .sendout-wide .workflow-filters {padding:4px 14px}
+  .sendout-wide .workflow-filters .workflow-filter-options,.sendout-wide .workflow-filters fieldset:has([data-orders-role]) .workflow-filter-options {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sendout-wide .workflow-filters .order-workflow-tabs {grid-template-columns:minmax(0,1fr)}
+  .sendout-wide .workflow-filters .order-workflow-tabs > .tab {text-align:left;min-height:55px}
+  .sendout-wide .workflow-main :is(.requisition-intake,.branch-panel,.workflow-step,.collection-handoff-card) {padding:15px 13px}
+  .sendout-wide .workflow-main .nc-pickup-body {grid-template-columns:minmax(0,1fr)}
+ }
+}
