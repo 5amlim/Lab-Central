@@ -521,7 +521,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 @media(prefers-reduced-motion:reduce){.sidebar,.workspace{transition:none!important}}
 @media print{html.lc-sidebar-collapsed .workspace{margin:0!important}}
 </style>
-<link rel="stylesheet" href="lab-requests-workflow.css">
+<link rel="stylesheet" href="lab-requests-workflow.css?v=pickup-placeholder">
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -2873,7 +2873,9 @@ function regionalPickupPanel(region){
  const l=labs.find(x=>x.id===selection.lab);
  const picker='<fieldset class="workflow-filter-group nc-pickup-labs"><legend>Receiving lab</legend><div class="workflow-filter-options">'+
   labs.map(lab=>'<button type="button" aria-pressed="'+(lab===l)+'" data-nc-pickup-lab="'+lab.id+'">'+labTile(lab.id,'package')+safeHtml(lab.name)+'</button>').join('')+'</div></fieldset>';
- if(!l)return picker;
+ if(!l)return picker+'<div class="nc-pickup-layout nc-pickup-placeholder">'+
+  '<div class="nc-pickup-empty-art" aria-hidden="true"><span>'+svg('package')+'</span><span class="nc-pickup-empty-route"></span><span>'+svg('truck')+'</span></div>'+
+  '<h4>Choose a receiving lab</h4><p>Pickup and drop-off instructions will appear here, along with contact details and clinic schedules where available.</p></div>';
  const keys=Object.keys(l.modes),mid=keys.includes(selection.modes[l.id])?selection.modes[l.id]:keys[0],m=l.modes[mid];
 
  const readyHtml=m.ready?.length?'<div class="nc-galleri-ready"><strong>Have ready</strong><ul>'+m.ready.map(t=>'<li>'+safeHtml(t)+'</li>').join('')+'</ul></div>':'';
@@ -4464,7 +4466,7 @@ function removeCompactPrint(){
 function currentPrintView(){
  const main=el('mainContent');
  const clone=main.cloneNode(true);
- clone.querySelectorAll('[hidden],.workflow-filters,.socal-scheduled-nav,.nc-pickup-labs,.nc-pickup-seg,.specialty-kit-nav,script,iframe,video,dialog').forEach(node=>node.remove());
+ clone.querySelectorAll('[hidden],.workflow-filters,.socal-scheduled-nav,.nc-pickup-labs,.nc-pickup-seg,.nc-pickup-placeholder,.specialty-kit-nav,script,iframe,video,dialog').forEach(node=>node.remove());
  clone.querySelectorAll('details:not([open])').forEach(details=>{
   [...details.children].filter(child=>child.tagName!=='SUMMARY').forEach(child=>child.remove());
  });

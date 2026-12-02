@@ -128,6 +128,44 @@
     min-width: 0;
     margin: 0;
   }
+  .sendout-wide .workflow-main .nc-pickup-placeholder {
+    display: grid;
+    align-self: stretch;
+    align-content: center;
+    justify-items: center;
+    gap: 8px;
+    min-height: 180px;
+    padding: 24px 18px;
+    border: 1px dashed #bbd3dc;
+    border-radius: 14px;
+    background: #f7fafb;
+    text-align: center;
+  }
+  .nc-pickup-empty-art {
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px;
+    color: #2c7077;
+  }
+  .nc-pickup-empty-art > span:not(.nc-pickup-empty-route) {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border: 1px solid #cfe4e4;
+    border-radius: 14px;
+    background: #e6f2f1;
+  }
+  .nc-pickup-empty-art svg {width: 26px; height: 26px}
+  .nc-pickup-empty-route {width: 30px; border-top: 2px dotted #89b5ba}
+  .nc-pickup-placeholder h4 {margin: 0; color: #254758; font-size: 1.05rem}
+  .sendout-wide .workflow-main .nc-pickup-placeholder p {
+    max-width: 35ch;
+    margin: 0;
+    color: var(--request-muted);
+    font-size: .875rem;
+    line-height: 1.5;
+  }
   @container (max-width: 40rem) {
     .sendout-wide .workflow-main .nc-pickup-labs {flex-basis: 100%}
   }
@@ -154,6 +192,7 @@
 @media print {
   .workflow-filters, .socal-scheduled-nav, .workflow-main .nc-pickup-labs, .workflow-main .nc-pickup-seg {display: none !important}
   .workflow-main .nc-pickup-layout, .workflow-main .nc-pickup-panel {display: block !important; break-inside: auto}
+  .workflow-main .nc-pickup-placeholder {display: none !important}
   .workflow-main .nc-pickup-card {break-inside: auto}
   .workflow-main .nc-pickup-steps li {break-inside: avoid}
 }
