@@ -340,3 +340,19 @@
  .reference-box{flex:1;border:1px solid #CBD2DC;padding:10px}
  .reference-note{border:1px solid #CBD2DC;padding:10px;margin:8px 0}
 }
+
+
+@media screen {
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .branch-review-question>p{margin:0 0 14px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .branch-review-question>strong{display:block;margin:0 0 10px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .branch-choice{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .branch-choice svg{width:18px;height:18px;flex:none}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-print-guide .color-print-guide-body{display:grid;gap:12px;margin:12px 0 0;padding:0;border:0;background:none;box-shadow:none}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-print-guide .color-print-alert{background:var(--warnbg);border:1px solid var(--warnline);color:#4d3300;border-radius:12px;padding:11px 14px;font-size:15px;line-height:1.55}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-print-guide .color-print-illustration{max-width:520px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-print-guide .color-print-guide-body>ol{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:print-action}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-print-guide .color-print-guide-body>ol::before{content:"Do these in order";font-size:13px;font-weight:700;color:var(--mute)}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-print-guide .color-print-guide-body>ol>li{position:relative;counter-increment:print-action;padding:0 0 0 32px;margin:0;background:none;border:0;color:var(--ink);font-size:16px;line-height:1.55}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-print-guide .color-print-guide-body>ol>li::before{content:counter(print-action);position:absolute;top:1px;left:0;width:22px;height:22px;border-radius:50%;background:#e7ebf1;color:#2a364a;font-size:12.5px;font-weight:700;display:grid;place-items:center}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-print-guide .color-print-note{font-size:15px;line-height:1.55;color:var(--mute)}
+}
