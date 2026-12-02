@@ -78,7 +78,7 @@ const kits={
   title:'Mononucleosis',name:'McKesson Consult Mono',ref:'5012',icon:'droplet',
   specimen:'Whole blood for routine clinic testing',read:'8 minutes',storage:'Verify storage on kit label',target:'Heterophile antibodies',
   insert:'https://imgcdn.mckesson.com/CumulusWeb/Click_and_learn/Consult_MFR_5012_CLSI_Procedure_2022.pdf',
-  insertLabel:'Manufacturer procedure PDF',product:'https://mms.mckesson.com/product/951314/McKesson-Brand-5012',
+  insertLabel:'Open instruction pamphlet (PDF)',product:'https://mms.mckesson.com/product/951314/McKesson-Brand-5012',
   run:[
    ['Prepare the cassette','Use the site-approved whole-blood workflow and the red-line 25 µL pipette for patient specimens.'],
    ['Add specimen and developer','Apply the measured whole blood and 2–3 drops of developer per the procedure card.'],
@@ -117,7 +117,7 @@ function relaymed(kit,open){
   '<div class="poc-action-row">'+external('https://portal.myrelaymed.com/','Open my.relaymed')+external('https://relaymed.com/features/manual-test-entry/','Relaymed manual entry reference')+'</div></div></details>';
 }
 function kitMarkup(kit,orders){
- return '<article class="poc-kit-detail" aria-label="'+esc(kit.name)+'"><div class="poc-kit-header"><div><h2>'+esc(kit.name)+'</h2><p>REF '+esc(kit.ref)+' · '+esc(kit.target)+'</p></div><div class="poc-action-row">'+external(kit.insert,kit.insertLabel||'Open package insert PDF','poc-action-primary')+external(kit.product,'Manufacturer reference')+'</div></div>'+
+ return '<article class="poc-kit-detail" aria-label="'+esc(kit.name)+'"><div class="poc-kit-header"><div><h2>'+esc(kit.name)+'</h2><p>REF '+esc(kit.ref)+' · '+esc(kit.target)+'</p></div><div class="poc-action-row">'+external(kit.insert,kit.insertLabel||'Open instruction pamphlet (PDF)','poc-action-primary')+external(kit.product,'Manufacturer reference')+'</div></div>'+
   '<div class="poc-kit-facts">'+rows([['Specimen',kit.specimen],['Read time',kit.read],['Kit storage',kit.storage]])+'</div>'+
   (kit.notice?'<aside class="poc-kit-notice"><strong>'+esc(kit.notice[0])+'</strong><p>'+esc(kit.notice[1])+'</p>'+external(kit.notice[2],'FDA reference')+'</aside>':'')+
   '<div class="poc-kit-columns"><section class="poc-guide-card"><h3>Run the test</h3>'+steps(kit.run)+'</section><section class="poc-guide-card"><h3>Read the result</h3>'+rows(kit.results)+'</section>'+
@@ -141,7 +141,7 @@ function render(tab,{orders,icon,favorite}){
  const content=kit?kitMarkup(kit,orders.filter(order=>order.kit===tab)):
   tab==='relaymed'?relaymed(null,true):
   tab==='order-sets'?'<section class="poc-guide-card"><h2>Athena orders</h2>'+ordersMarkup(orders)+'</section>':
-  '<section class="poc-guide-card poc-kit-prompt"><h2>Choose a test</h2><p>Open a kit for its collection instructions, timing, QC, Athena orders, and package insert.</p><div class="poc-action-row"><a class="poc-action" href="#sofia">Sofia 2 guide</a><a class="poc-action" href="#coagsense">Coag-Sense guide</a></div></section>';
+  '<section class="poc-guide-card poc-kit-prompt"><h2>Choose a test</h2><p>Open a kit for its collection instructions, timing, QC, Athena orders, and instruction pamphlet.</p><div class="poc-action-row"><a class="poc-action" href="#sofia">Sofia 2 guide</a><a class="poc-action" href="#coagsense">Coag-Sense guide</a></div></section>';
  return '<div class="poc-kit-page"><button type="button" class="back-link" data-go="home">‹ &nbsp;Back to all references</button>'+
   '<header class="poc-page-header"><div><h1 class="page-h1">Other POC tests</h1><div class="poc-action-row">'+sectionLink('order-sets','Athena orders')+sectionLink('relaymed','Relaymed manual entry')+'</div></div>'+
   '<button type="button" class="icon-button" data-favorite="poc" aria-label="Favorite Other POC tests" aria-pressed="'+favorite+'">'+(favorite?'★':'☆')+'</button></header>'+
