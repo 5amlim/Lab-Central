@@ -103,13 +103,15 @@ function enhance(guide){
 /* Dedicated complete reference workflows share the same rail without
    rewriting clinical instructions or moving individual steps out of context. */
 const staticGuides=[
+ {root:".ao-guide",anchor:".ao-guide-grid",targets:".ao-guide-grid > .ao-guide-card",tone:"lab",keep:".ao-print-sheet"},
+ {root:".api2-submission",anchor:".api2-phase-list",targets:".api2-step-grid > .api2-step",tone:"qc"},
  {root:".envi-guide",anchor:".ev-step-viewport",targets:".ev-step-viewport > .ev-step",tone:"lab"},
  {root:".poc-kit-detail",anchor:".poc-kit-columns",targets:".poc-kit-columns .poc-guide-card:first-child .poc-guide-steps > li,.poc-kit-columns .poc-guide-card:nth-child(2),.poc-kit-columns .poc-guide-card:nth-child(3) .poc-guide-steps > li,.poc-kit-columns .poc-guide-card:nth-child(4)",tone:"lab"},
  {root:".pfm-page",anchor:".pfm-grid",targets:".pfm-card .pfm-list > li,.pfm-misc,.pfm-document",tone:"maintenance"},
  {root:".pfl-page",anchor:".pfl-section:has(.pfl-steps)",targets:".pfl-steps > li,.pfl-audit-tour > li",tone:"qc"}
 ];
 function staticLabel(target){
- const heading=target.querySelector("h2,h3,h4,strong");
+ const heading=target.querySelector("h2,h3,h4,h5")||target.querySelector("strong");
  if(heading)return heading.textContent.trim().replace(/^Step\s*\d+\s*[:.\-–]\s*/i,"");
  if(target.matches(".pfm-list > li")){
   const frequency=target.closest(".pfm-card")?.querySelector(".pfm-frequency")?.textContent.trim();
@@ -139,7 +141,7 @@ function enhanceStatic(guide,config){
   number.textContent=String(index+1);text.textContent=label;
   button.append(number,text);track.append(button);
  });
- const nodes=[];for(let node=anchor;node;node=node.nextElementSibling)nodes.push(node);
+ const nodes=[];for(let node=anchor;node;node=node.nextElementSibling){if(!config.keep||!node.matches(config.keep))nodes.push(node);}
  guide.insertBefore(layout,anchor);layout.append(rail,content);nodes.forEach(node=>content.append(node));
  const key=routeKey(guide)+"|static";setCollapsed(layout,collapseState.get(key)===true);
  toggle.addEventListener("click",()=>{const next=!layout.classList.contains("is-collapsed");collapseState.set(key,next);setCollapsed(layout,next);if(!next)requestAnimationFrame(()=>updateActive(layout));});
