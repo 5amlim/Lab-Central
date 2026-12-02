@@ -356,6 +356,13 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 .lc-common-resource[data-common-resource="cedars"]{--lc-accent:#98636a;--lc-accent-soft:#faf1f2;--lc-accent-line:#e3cdd0}
 .lc-common-resource[data-common-resource="pathmd"]{--lc-accent:#74668f;--lc-accent-soft:#f3f0f8;--lc-accent-line:#d9d0e7}
 .lc-common-resource-icon{background:var(--lc-accent-soft);color:var(--lc-accent);width:40px;height:40px;border:1px solid var(--lc-accent-line)}
+.lc-common-resource-logo{background:#fff;overflow:hidden}
+.lc-common-resource-logo img{width:76%;height:76%;object-fit:contain;display:block}
+.lc-common-resource-logo .lc-common-logo-fallback{display:grid;place-items:center}
+.lc-common-resource-logo [hidden]{display:none!important}
+.lc-common-resource-logo.lc-common-logo-wordmark{width:84px;padding:4px}
+.lc-common-logo-wordmark img{width:100%;height:auto;max-height:100%}
+
 .lc-common-lettermark{font-size:15px;font-weight:800;letter-spacing:-.055em;line-height:1;font-variant-numeric:normal}.lc-common-lettermark[data-mark="quest"]{font-size:23px}.lc-common-lettermark[data-mark="pathmd"]{font-size:13px}.lc-common-lettermark[data-mark="labcorp"]{font-size:18px}
 .lc-common-resource .lc-common-actions :is(a,button,summary){display:inline-flex;align-items:center;justify-content:space-between;gap:8px;min-height:39px;max-width:100%}
 .lc-common-resource .lc-common-actions a.lc-common-link{background:var(--lc-accent-soft);border-color:var(--lc-accent-line);color:var(--lc-accent)}
@@ -3062,7 +3069,7 @@ function collectionProcessingHandoff(immediate=false,startNumber=1,pickupOnly=fa
  '<div class="collection-handoff-heading"><h2>'+(pickupOnly?'Specimen pickup and handoff':immediate?'Collect and send out':'Appointment day · Collection and sendout')+'</h2></div>'+
  '<div class="collection-handoff-grid">'+items.map((x,i)=>
   '<article class="collection-handoff-card'+(['Schedule specimen pickup','Place bags for pickup','Confirm specimen pickup'].includes(x[2])?' collection-handoff-card--full':'')+(x[2]==='Schedule specimen pickup'?' nc-pickup-card':'')+(x[2]==='Place bags for pickup'?' nc-place-card':'')+'"'+({'Collect specimens':' id="sendout-handoff-collect" tabindex="-1"','Process specimens':' id="sendout-handoff-process" tabindex="-1"','Document and hand off':' id="sendout-handoff-document" tabindex="-1"','Prepare transport bags':' id="sendout-handoff-bags" tabindex="-1"','Confirm billing paperwork':' id="sendout-handoff-billing" tabindex="-1"','Complete the Sendout Log':' id="sendout-handoff-log" tabindex="-1"','Schedule specimen pickup':' id="sendout-handoff-schedule-pickup" tabindex="-1"','Place bags for pickup':' id="sendout-handoff-stage" tabindex="-1"','Confirm specimen pickup':' id="sendout-handoff-pickup" tabindex="-1"'}[x[2]]||'')+(norcal&&x[2]==='Confirm specimen pickup'?' data-norcal-pickup="true"':'')+workflowRoleAttr(workflowRolesFor(x[0]))+'><div class="collection-handoff-copy"><div class="handoff-step-header"><span class="handoff-step-number" data-number-tone="'+workflowNumberTone(x[0])+'">'+String(i+startNumber).padStart(2,'0')+'</span><span class="collection-handoff-icon">'+svg(x[1])+'</span><h3>'+safeHtml(x[2]==='Schedule specimen pickup'?pickupStepTitle(region):x[2])+'</h3>'+handoffOwnerBadge(x[0])+'</div><div class="handoff-step-body">'+(x[2]==='Place bags for pickup'?placeBagsForPickup(x[3]):x[2]==='Schedule specimen pickup'?('<p class="handoff-pickup-lead">'+(norcal?'Lab personnel notify FDC when specimens are processed, packed and logged. Review the NorCal Sendout Log for the receiving lab, urgency and temperature.':'Verify the standing pickup or arrange a courier when needed. Do not submit a duplicate pickup request.')+'</p><div class="nc-pickup-body" data-pickup-region="'+safeHtml(region)+'">'+regionalPickupPanel(region)+'</div><p class="handoff-pickup-reminder">Record any confirmation or tracking number and maintain the required specimen temperature until handoff.</p>'):'<ul class="collection-handoff-list">'+
-  x[3].map((point,j)=>'<li><strong>'+safeHtml(point[0])+'</strong> '+(x[2]==='Confirm specimen pickup'?safeHtml(point[1]).replace('NoCal Sendout Log','<strong>NoCal Sendout Log</strong>'):safeHtml(point[1]))+(x[2]==='Schedule specimen pickup'&&point[2]?' <a class="collection-handoff-inline-guide" href="'+safeHtml(point[2])+'" target="_blank" rel="noopener noreferrer">Open portal <span aria-hidden="true">↗</span></a>':'')+(x[2]==='Complete the Sendout Log'&&j===1?' <a class="collection-handoff-inline-guide" href="#sendout-log">See Sendout Log instructions <span aria-hidden="true">↗</span></a>':'')+'</li>').join('')+
+  x[3].map((point,j)=>'<li><strong>'+safeHtml(point[0])+'</strong> '+(x[2]==='Confirm specimen pickup'?safeHtml(point[1]).replace('NoCal Sendout Log','<strong>NoCal Sendout Log</strong>'):safeHtml(point[1]))+(x[2]==='Schedule specimen pickup'&&point[2]?' <a class="collection-handoff-inline-guide" href="'+safeHtml(point[2])+'" target="_blank" rel="noopener noreferrer">Open portal <span aria-hidden="true">↗</span></a>':'')+(x[2]==='Complete the Sendout Log'&&j===1?' <a class="collection-handoff-inline-guide" href="#sendout-log" data-sendout-log-guide>See Sendout Log instructions <span aria-hidden="true">↗</span></a>':'')+'</li>').join('')+
   '</ul>')+(['Collect specimens','Process specimens','Prepare transport bags'].includes(x[2])?'<span class="collection-handoff-tag collection-handoff-required-badge" role="note" aria-label="Required: use Lab Calculator printout"><span class="collection-handoff-required-kicker">REQUIRED</span><span>Use Lab Calculator printout</span></span>':'')+'</div></div></article>').join('')+'</div>'+
  '</section>';
 }
@@ -3823,7 +3830,13 @@ function sharedMarketView(route){
  };
  const ids=route.id==='calculators'?['quest','labcorp','cedars','pathmd']:route.id==='supplies'?['mckesson','quest','labcorp','cedars','pathmd']:['sendout','sendout-log','orders','order-sets','outside'].includes(route.id)?['quest','labcorp','cedars','pathmd','cpmc','galleri','wyndly']:[];
  const lettermarks={quest:'Q',labcorp:'Lc',cedars:'CS',pathmd:'PMD',cpmc:'CP',galleri:'G',wyndly:'W',mckesson:'M'};
- const head=(name,market,icon,id)=>'<div class="lc-common-resource-head">'+(route.id==='orders'?labTile(id,icon):'<span class="lc-common-resource-icon" aria-hidden="true">'+(lettermarks[id]?'<span class="lc-common-lettermark" data-mark="'+safeHtml(id)+'">'+lettermarks[id]+'</span>':svg(icon))+'</span>')+'<div class="lc-common-resource-copy"><strong>'+safeHtml(name)+'</strong><span class="lc-common-market">'+safeHtml(market)+'</span></div></div>';
+ const resourceLogo=(id,icon)=>{
+  const fallback=lettermarks[id]?'<span class="lc-common-lettermark" data-mark="'+safeHtml(id)+'">'+lettermarks[id]+'</span>':svg(icon);
+  const source=labsWithLogos.has(id)?'assets/lab-logos/'+id+'.png':id==='mckesson'?'https://upload.wikimedia.org/wikipedia/commons/d/d9/McKesson_logo.svg':null;
+  if(!source)return '<span class="lc-common-resource-icon" aria-hidden="true">'+fallback+'</span>';
+  return '<span class="lc-common-resource-icon lc-common-resource-logo'+(id==='mckesson'?' lc-common-logo-wordmark':'')+'" aria-hidden="true"><img src="'+safeHtml(source)+'" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="lc-common-logo-fallback" hidden>'+fallback+'</span></span>';
+ };
+ const head=(name,market,icon,id)=>'<div class="lc-common-resource-head">'+(route.id==='orders'?labTile(id,icon):resourceLogo(id,icon))+'<div class="lc-common-resource-copy"><strong>'+safeHtml(name)+'</strong><span class="lc-common-market">'+safeHtml(market)+'</span></div></div>';
  const forward='<span class="lab-shared-chevron lc-common-forward" aria-hidden="true"></span>';
  const external='<svg class="lc-common-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
  const marketLabel=m=>window.LAB_MARKET.markets.find(x=>x.id===m)[route.id==='orders'?'name':'short'];
@@ -4047,6 +4060,20 @@ function updateGuidedProcedureInPlace(button){
  if(athenaExpand){toggleAthenaDocumentGuide(athenaExpand.dataset.athenaDocExpand);return;}
  const athenaClose=e.target.closest('[data-athena-doc-close]');
  if(athenaClose){toggleAthenaDocumentGuide(null);return;}
+ const logGuide=e.target.closest('[data-sendout-log-guide]');
+ if(logGuide&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){
+  e.preventDefault();
+  const resetLogScroll=()=>requestAnimationFrame(()=>{
+   if(sectionFromHash().id!=='sendout-log')return;
+   window.scrollTo({top:0,left:0,behavior:'instant'});
+   el('mainContent')?.focus({preventScroll:true});
+  });
+  const alreadyThere=location.hash===urlFor('sendout-log','overview');
+  if(!alreadyThere)window.addEventListener('hashchange',resetLogScroll,{once:true});
+  navigate('sendout-log');
+  if(alreadyThere)resetLogScroll();
+  return;
+ }
  const nav=e.target.closest('[data-go]');if(nav){navigate(nav.dataset.go,nav.dataset.targetTab||'overview');return}
  const workflowTab=e.target.closest('[data-workflowtab]');if(workflowTab){navigate('orders',workflowTab.dataset.workflowtab);return}
  const patientRoute=e.target.closest('[data-sollis-patient]');if(patientRoute){
