@@ -559,3 +559,14 @@
   .dqc-page .dqc-reference-layout :is(.dqc-sections,.dqc-daily-qc-grid,.dqc-monthly-grid) .dqc-item.has-task-badges>.dqc-task-actions {margin-top:10px}
  }
 }
+
+/* Scan-friendly reminders rather than a single dense paragraph. */
+.dqc-monthly-reminder .dqc-reminder-title{font-weight:850;color:#315f65;margin-bottom:8px}
+.dqc-monthly-reminder dl{display:grid;gap:6px;margin:0}
+.dqc-monthly-reminder dl>div{display:grid;grid-template-columns:105px minmax(0,1fr);gap:10px;align-items:baseline}
+.dqc-monthly-reminder dt{font-weight:800;color:#326f70}
+.dqc-monthly-reminder dd{margin:0;min-width:0}
+@media(max-width:540px){
+ .dqc-monthly-reminder dl{gap:9px}
+ .dqc-monthly-reminder dl>div{grid-template-columns:minmax(0,1fr);gap:1px}
+}
