@@ -504,6 +504,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 </style>
 <link rel="stylesheet" href="lab-requests-workflow.css?v=reference-motion-20261201">
 <link rel="stylesheet" href="poc-kit-guide.css">
+<link rel="stylesheet" href="sendout-reference-theme.css?v=20261201-exact">
 <link rel="stylesheet" href="instrument-step-sidebar.css?v=20261201-smooth">
 </head>
 <body>
@@ -2677,31 +2678,40 @@ function orderWorkflowTabs(tab){
 }
 function orderRegionSelector(){
  const market=window.LAB_MARKET.get();
- const options=[{id:'all',name:'All markets'},...['ny','fl','socal','norcal'].map(id=>orderMarkets.find(m=>m.id===id)).filter(Boolean)];
+ const options=['ny','fl','socal','norcal'].map(id=>orderMarkets.find(m=>m.id===id)).filter(Boolean);
  return '<fieldset class="workflow-filter-group"><legend>Your market</legend><div class="workflow-filter-options">'+
-  options.map(m=>'<button type="button" data-orders-market="'+m.id+'" aria-pressed="'+((market||'all')===m.id)+'">'+svg(m.id==='all'?'globe':'map-pin')+'<span>'+safeHtml(m.name)+'</span></button>').join('')+
+  options.map(m=>'<button type="button" data-orders-market="'+m.id+'" aria-pressed="'+((market||'all')===m.id)+'">'+safeHtml(m.name)+'</button>').join('')+
   '</div></fieldset>';
 }
 function orderWorkflowControls(tab){
  return '<section class="orders-setup-panel workflow-filters" aria-label="Workflow filters">'+orderRegionSelector()+
   '<div class="workflow-filter-group"><h2>Type of request</h2>'+orderWorkflowTabs(tab)+'</div>'+
   '<fieldset class="workflow-filter-group"><legend>Your role <span class="workflow-filter-optional">(optional)</span></legend><div class="workflow-filter-options">'+
-  workflowRoles.map(([id,label])=>'<button type="button" data-orders-role="'+id+'" aria-pressed="'+(state.ordersRole===id)+'">'+svg(({all:'users',fdc:'user',lab:'test-tubes',provider:'clipboard-check'})[id]||'user')+'<span>'+safeHtml(label)+'</span></button>').join('')+
+  workflowRoles.filter(([id])=>id!=='all').map(([id,label])=>'<button type="button" data-orders-role="'+id+'" aria-pressed="'+(state.ordersRole===id)+'">'+safeHtml(label)+'</button>').join('')+
   '</div></fieldset></section>';
 }
 function applyOrdersRole(root){
  const role=state.ordersRole;
+ const cardSelector='.requisition-intake,.branch-panel,.workflow-step,.collection-handoff-card';
  root.querySelectorAll('[data-workflow-roles]').forEach(node=>{
-  node.hidden=role!=='all'&&!node.dataset.workflowRoles.split(' ').includes(role);
+  const matches=role==='all'||node.dataset.workflowRoles.split(' ').includes(role);
+  if(node.matches(cardSelector)&&node.closest('.workflow-step-details')&&!node.matches('.fd-requisition-intake')){
+   node.hidden=false;node.classList.toggle('workflow-role-muted',!matches);node.classList.remove('workflow-role-peek');
+   const head=node.querySelector(':scope > .requisition-intake-header,:scope > .branch-title,:scope > .workflow-step-content > .workflow-step-heading,:scope > .collection-handoff-copy > .handoff-step-header');
+   if(head){head.classList.toggle('workflow-role-peek-trigger',!matches);if(!matches){head.setAttribute('role','button');head.setAttribute('tabindex','0');head.setAttribute('aria-expanded','false');}else{if(head.getAttribute('role')==='button')head.removeAttribute('role');head.removeAttribute('aria-expanded');if(head.getAttribute('tabindex')==='0')head.removeAttribute('tabindex');}}
+  }else if(node.matches('li')&&node.closest('.workflow-step-rail')){node.hidden=false;node.classList.toggle('workflow-role-muted',!matches);}
+  else node.hidden=!matches;
  });
- root.querySelectorAll('.workflow-step-rail,.workflow-rail-phase,.collection-handoff').forEach(group=>{
-  group.hidden=![...group.querySelectorAll('[data-workflow-roles]')].some(step=>!step.hidden);
- });
- const hasSteps=[...root.querySelectorAll('.workflow-main [data-workflow-roles]')].some(node=>!node.hidden);
- const message=root.querySelector('.workflow-role-empty');
- if(message)message.hidden=hasSteps;
+ root.querySelectorAll('.workflow-step-rail,.workflow-rail-phase,.collection-handoff').forEach(group=>{group.hidden=false;});
+ const message=root.querySelector('.workflow-role-empty');if(message)message.hidden=true;
  updateWorkflowRail();
 }
+function toggleWorkflowRolePeek(head,force){
+ const card=head.closest('.workflow-role-muted');if(!card)return;
+ const open=force===true||!card.classList.contains('workflow-role-peek');card.classList.toggle('workflow-role-peek',open);head.setAttribute('aria-expanded',String(open));
+}
+document.addEventListener('click',e=>{const head=e.target.closest?.('.workflow-role-peek-trigger');if(head&&!e.target.closest('button,a,input,select'))toggleWorkflowRolePeek(head);});
+document.addEventListener('keydown',e=>{if(!['Enter',' '].includes(e.key)||!e.target.matches?.('.workflow-role-peek-trigger'))return;e.preventDefault();toggleWorkflowRolePeek(e.target);});
 function frontDeskRequisitionIntake(){
  return `<section class="requisition-intake fd-requisition-intake" data-workflow-roles="fdc" aria-labelledby="fd-requisition-intake-title">
  <details class="fd-intake-details">
@@ -2796,13 +2806,13 @@ function workflowRailPhases(tab){
 let workflowRailCollapsed=false;
 function requisitionQuickNav(tab){
  let number=0;
- return '<nav class="workflow-step-rail" aria-label="Workflow steps"><div class="workflow-rail-heading"><h2>Steps</h2><button type="button" class="workflow-rail-toggle" data-workflow-rail-toggle aria-controls="workflow-rail-body" aria-expanded="'+(!workflowRailCollapsed)+'" aria-label="'+(workflowRailCollapsed?'Expand steps':'Minimize steps')+'" title="'+(workflowRailCollapsed?'Expand steps':'Minimize steps')+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 9l-3 3 3 3"/></svg><span>Show steps</span></button></div><div id="workflow-rail-body"'+(workflowRailCollapsed?' hidden':'')+'>'+
+ return '<nav class="workflow-step-rail" aria-label="Workflow steps"><div class="workflow-rail-heading"><h2>Steps</h2><button type="button" class="workflow-rail-toggle" data-workflow-rail-toggle aria-controls="workflow-rail-body" aria-expanded="'+(!workflowRailCollapsed)+'" aria-label="'+(workflowRailCollapsed?'Expand steps':'Minimize steps')+'" title="'+(workflowRailCollapsed?'Expand steps':'Minimize steps')+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 9l-3 3 3 3"/></svg><span>Show steps</span></button></div><div id="workflow-rail-body"'+(workflowRailCollapsed?' hidden':'')+'><div class="workflow-rail-phases">'+
   workflowRailPhases(tab).map(([phase,actions])=>'<section class="workflow-rail-phase"><h3>'+phase+'</h3><ol>'+
    actions.map(([id,label,owner,roles=workflowRolesFor(owner)])=>{
     const tone=workflowNumberTone(owner);
     return '<li'+workflowRoleAttr(roles)+'><button type="button" data-scheduled-jump="'+id+'" data-owner-tone="'+tone+'">'+
      '<span class="workflow-rail-number">'+(++number)+'</span><span class="workflow-rail-copy">'+safeHtml(label)+'<small>'+safeHtml(owner)+'</small></span><i class="workflow-rail-dot" aria-hidden="true"></i></button></li>';
-   }).join('')+'</ol></section>').join('')+'<div class="workflow-rail-legend" aria-label="Role color legend"><span><i data-tone="fdc"></i>FDC</span><span><i data-tone="lab"></i>Lab Personnel / RN</span><span><i data-tone="rn"></i>RN / Collector</span><span><i data-tone="provider"></i>Provider</span></div></div></nav>';
+   }).join('')+'</ol></section>').join('')+'</div><div class="workflow-rail-legend" aria-label="Role color legend"><span><i data-tone="fdc"></i>FDC</span><span><i data-tone="lab"></i>Lab Personnel / RN</span><span><i data-tone="rn"></i>RN / Collector</span><span><i data-tone="provider"></i>Provider</span></div></div></nav>';
 }
 document.addEventListener("click",e=>{
  const button=e.target.closest?.("[data-workflow-rail-toggle]");if(!button)return;
@@ -2836,9 +2846,10 @@ function updateWorkflowRail(preferred){
  rail.querySelector('[aria-current="step"]')?.removeAttribute('aria-current');
  active.setAttribute('aria-current','step');
  if(getComputedStyle(rail).position==='sticky'){
-  const box=rail.getBoundingClientRect(),item=active.getBoundingClientRect();
-  if(item.bottom>box.bottom)rail.scrollTop+=item.bottom-box.bottom+8;
-  else if(item.top<box.top)rail.scrollTop-=box.top-item.top+8;
+  const pane=rail.querySelector('.workflow-rail-phases')||rail;
+  const box=pane.getBoundingClientRect(),item=active.getBoundingClientRect();
+  if(item.bottom>box.bottom)pane.scrollTop+=item.bottom-box.bottom+8;
+  else if(item.top<box.top)pane.scrollTop-=box.top-item.top+8;
  }
 }
 let workflowRailFrame=0;
@@ -4047,6 +4058,7 @@ function updateGuidedProcedureInPlace(button){
    if(!target.hasAttribute('tabindex'))target.tabIndex=-1;
    target.focus({preventScroll:true});
    const card=target.closest('.requisition-intake,.branch-panel,.workflow-step,.collection-handoff-card')||target;
+   const peek=card.querySelector('.workflow-role-peek-trigger');if(peek&&card.classList.contains('workflow-role-muted'))toggleWorkflowRolePeek(peek,true);
    card.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
    updateWorkflowRail(scheduledJump);
   }
@@ -4094,10 +4106,10 @@ document.addEventListener('click',e=>{
  }
  const role=e.target.closest('[data-orders-role]');
  if(!role)return;
- state.ordersRole=role.dataset.ordersRole;
+ state.ordersRole=state.ordersRole===role.dataset.ordersRole?'all':role.dataset.ordersRole;
  const root=el('mainContent');
  root.querySelectorAll('[data-orders-role]').forEach(button=>{
-  button.setAttribute('aria-pressed',String(button===role));
+  button.setAttribute('aria-pressed',String(button.dataset.ordersRole===state.ordersRole));
  });
  applyOrdersRole(root);
  const pickup=root.querySelector('.nc-pickup-body');
