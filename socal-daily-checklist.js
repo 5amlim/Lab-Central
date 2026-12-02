@@ -9,7 +9,7 @@ const socalTasks=[
  {id:'fridge',group:'Environment & logs',title:'Refrigerator temperature',desc:'Read, record and assess current/min/max where applicable. Escalate excursions, quarantine affected material as directed, and document corrective action.',role:'Lab personnel / RN'},
  {id:'freezer',group:'Environment & logs',title:'Freezer temperature',desc:'Verify required freezer checks and out-of-range alarms. Do not assume thawed reagents or controls are usable without review.',role:'Lab personnel / RN'},
  {id:'room',group:'Environment & logs',title:'Room temperature and humidity',desc:'Record the room conditions and compare them with all active instrument/reagent allowable operating ranges. Report excursions.',role:'Lab personnel / RN'},
- {id:'clinitek',group:'Instrument QC & readiness',title:'Siemens Clinitek cleaning and readiness',desc:'Inspect and clean the test table and correct strip/cassette insert per SOP. Confirm controls are current under the SoCal monthly and event-triggered QC schedule; routine daily UA/hCG external QC is not required in SoCal.',role:'Trained lab personnel / RN'},
+ {id:'clinitek',group:'Instrument QC & readiness',title:'Siemens Clinitek cleaning and readiness',desc:'Inspect and clean the test table and correct strip/cassette insert per SOP. Confirm controls are current under the approved monthly and event-triggered QC schedule.',role:'Trained lab personnel / RN'},
  {id:'sysmex',group:'Instrument QC & readiness',badges:['QC','Printouts Needed'],qcGuide:{instrument:'sysmex',tab:'daily-qc'},logUrl:'assets/lab-templates/Pochi_Daily_Blank_Check_and_Control_Log.pdf?v=20261202-natural-fonts',logLabel:'Open Pochi Daily Blank Check and Control Log (PDF)',title:'Sysmex pocH daily QC and blank check',desc:'Run/verify three-level EIGHTCHECK control and approved blank/background check. Confirm acceptable results, complete the combined Pochi Daily Blank Check and Control Log, then file all three QC printouts and the blank-check printout.',role:'Trained lab personnel / RN'},
  {id:'triage',group:'Instrument QC & readiness',badges:['QC','Printouts Needed'],qcGuide:{instrument:'triage',tab:'daily-qc'},logUrl:'assets/lab-templates/Triage-MeterPro-Daily-QC-Log.pdf?v=20261202-natural-fonts',logLabel:'Open Triage Daily QC Log (PDF)',title:'Triage electronic QC Device',desc:'Run the reusable electronic QC Device daily when patient testing is performed. Separately review each active assay lot liquid-QC due date and new shipment/lot requirements.',role:'Trained lab personnel / RN'},
  {id:'rapid',group:'Instrument QC & readiness',title:'Rapid POC station and test-kit QC',desc:'Check supplies, stock, expiry and required new shipment/lot QC for QuickVue, Sofia, FebriDx and other active POC kits. Document any failed controls or unavailable kits.',role:'Lab personnel / RN'},
@@ -22,7 +22,7 @@ const sharedTasks=[
  {id:'fridge',group:'Environment & logs',title:'Refrigerator temperature',desc:'Record and assess current/min/max temperatures as applicable. Escalate excursions and document corrective actions.',role:'Lab personnel / RN'},
  {id:'freezer',group:'Environment & logs',title:'Freezer temperature',desc:'Review freezer readings and alarms. Escalate excursions before using affected reagents or controls.',role:'Lab personnel / RN'},
  {id:'room',group:'Environment & logs',title:'Room temperature and humidity',desc:'Record ambient conditions and check against the required ranges for active instruments and reagents.',role:'Lab personnel / RN'},
- {id:'clinitek',group:'Instrument QC & readiness',title:'Siemens Clinitek daily UA and hCG QC',desc:'Perform daily external QC for UA strips and hCG controls per market SOP. Confirm acceptable results and print/file required QC records in the daily binder. Repeat QC for new bottles or lots when required.',role:'Trained lab personnel / RN',badges:['QC','Printouts Needed'],qcGuide:{instrument:'clinitek',tab:'combined-qc'},logUrl:'assets/lab-templates/CLINITEK-UA-hCG-Control-Log.pdf?v=20261202-wordmark',logLabel:'Open UA + hCG Control Log (PDF)'},
+ {id:'clinitek',group:'Instrument QC & readiness',title:'Siemens Clinitek cleaning and readiness',desc:'Inspect and clean the test table and correct strip/cassette insert per SOP. Confirm controls are current under the approved monthly and event-triggered QC schedule.',role:'Trained lab personnel / RN'},
  {id:'sysmex',group:'Instrument QC & readiness',title:'Sysmex pocH daily QC and blank check',desc:'If installed, run or verify three EIGHTCHECK QC levels and the blank/background check. Complete the Pochi Daily Blank Check and Control Log, and file all three QC printouts plus the blank-check printout in the daily binder.',role:'Trained lab personnel / RN',badges:['QC','Printouts Needed'],qcGuide:{instrument:'sysmex',tab:'daily-qc'},logUrl:'assets/lab-templates/Pochi_Daily_Blank_Check_and_Control_Log.pdf?v=20261202-natural-fonts',logLabel:'Open Pochi Daily Blank Check and Control Log (PDF)'},
  {id:'triage',group:'Instrument QC & readiness',title:'Triage electronic QC Device',desc:'If installed, run the electronic QC Device daily when testing is performed. Check liquid-QC due dates and new-lot or new-shipment requirements. Print/file the daily QC record.',role:'Trained lab personnel / RN',badges:['QC','Printouts Needed'],qcGuide:{instrument:'triage',tab:'daily-qc'},logUrl:'assets/lab-templates/Triage-MeterPro-Daily-QC-Log.pdf?v=20261202-natural-fonts',logLabel:'Open Triage Daily QC Log (PDF)'},
  {id:'rapid',group:'Instrument QC & readiness',title:'Rapid POC station and test-kit QC',desc:'Check supplies, stock, expiry and new shipment/lot QC requirements for active POC kits. Document failed controls or unavailable kits.',role:'Lab personnel / RN'},
@@ -64,7 +64,7 @@ const monthlyQcTasks=[
  {id:'pathfast-monthly-maint',group:'Routine instrument maintenance',title:'PATHFAST monthly maintenance',frequency:'Every month',desc:'Clean the outside of the instrument; clean the piercing nozzle edges; clean the tip holder.',note:'Record completion on the same original PATHFAST Operational & Maintenance Schedule (Attachment K).',role:'Authorized trained personnel',logUrl:'assets/lab-templates/PATHFAST-Operational-and-Maintenance-Schedule.pdf?v=20261202-wordmark'},
   {id:'piccolo-30d',group:'Recurring QC & calibration',title:'Piccolo Xpress external QC',frequency:'Every month or new lot/shipment',desc:'Run the required control levels for panels in use according to the clinic panel schedule. Complete new-lot or new-shipment checks as specified, and attach both analyzer printouts to the Piccolo Monthly QC Log.',role:'Authorized trained personnel',badges:['QC','Printouts Needed'],qcGuide:{instrument:'piccolo',tab:'monthly-qc'},logUrl:'assets/lab-templates/Piccolo_Monthly_QC_Log.pdf?v=20261202-natural-fonts',logLabel:'Open Piccolo Monthly QC Log (PDF)'},
  {id:'triage-30d',group:'Recurring QC & calibration',title:'Quidel Triage liquid QC',frequency:'Every month or new lot/shipment',desc:'Run the required liquid QC for active assay lots monthly and when a new lot or shipment is received. This is separate from the daily electronic QC Device.',role:'Authorized trained personnel',badges:['QC','Printouts Needed'],qcGuide:{instrument:'triage',tab:'liquid-qc-every-30-days'},logUrl:'assets/lab-templates/Triage-MeterPro-Control-Log.pdf?v=20261202-natural-fonts',logLabel:'Open Triage Monthly QC Log (PDF)'},
- {id:'clinitek-monthly',group:'Recurring QC & calibration',title:'Siemens Clinitek UA / hCG QC',frequency:'Monthly where required',desc:'Complete urine dipstick and hCG external QC on the approved market schedule and for applicable new-bottle or new-lot events.',note:'Daily UA/hCG QC is required in some markets. SoCal follows the approved monthly and event-triggered QC schedule.',role:'Trained lab personnel / RN',badges:['QC','Printouts Needed'],qcGuide:{instrument:'clinitek',tab:'combined-qc'},logUrl:'assets/lab-templates/CLINITEK-UA-hCG-Control-Log.pdf?v=20261202-wordmark',logLabel:'Open UA + hCG QC Log (PDF)'},
+ {id:'clinitek-monthly',group:'Recurring QC & calibration',title:'Siemens Clinitek UA / hCG QC',frequency:'Monthly and as required',desc:'Complete urine dipstick and hCG external QC on the approved market schedule and for applicable new-bottle or new-lot events.',role:'Trained lab personnel / RN',badges:['QC','Printouts Needed'],qcGuide:{instrument:'clinitek',tab:'combined-qc'},logUrl:'assets/lab-templates/CLINITEK-UA-hCG-Control-Log.pdf?v=20261202-wordmark',logLabel:'Open UA + hCG QC Log (PDF)'},
  {id:'sofia-cal-30d',group:'Recurring QC & calibration',title:'Sofia 2 optical calibration check',frequency:'Every 30 days',desc:'Run the optical calibration check with the dedicated calibration cassette. Document the calibration result in the approved QC log. Separately perform and document assay external QC for new shipments or lots when required by the IFU.',role:'Trained lab personnel / RN',badges:['QC'],qcGuide:{instrument:'sofia',tab:'calibration-scan-ma'},logUrl:GENERATED_PRINTABLE_PDFS['sofia-cal'],logLabel:'Open Sofia 2 Calibration Log (PDF)'},
  {id:'fire-extinguisher',group:'Safety & Facilities',title:'Fire extinguisher monthly inspection',frequency:'Every month',desc:'Verify the monthly visual inspection was completed for each clinic extinguisher. Confirm it is mounted and accessible, pressure gauge is in range when present, pin/seal intact, and no damage, corrosion, leaks or blocked nozzle.',note:'If Facilities already completed the check, verify its dated tag, checklist or electronic record. Otherwise arrange an inspection with Facilities or assigned staff, document date/initials and escalate defects immediately. Annual servicing is separate.',role:'Facilities / designated clinic staff'}
 ];
@@ -75,7 +75,7 @@ const monthlyBinder=[
  {"id":"triage-liquid","title":"Triage MeterPro Liquid QC Control Log","desc":"Record scheduled liquid controls for active assay lots and file corresponding QC printouts, separate from daily electronic QC.","role":"Trained lab personnel / RN","template":"triage-liquid","badges":["Printouts Needed"]},
  {"id":"sofia-cal","title":"Sofia 2 Calibration Check Log","desc":"Record the 30-day optical calibration check result, date and operator. Sofia 2 does not require a printout.","role":"Trained lab personnel / RN","template":"sofia-cal"},
  {"id":"sofia-qc","title":"Sofia 2 Quality Control Log","desc":"Document positive and negative external QC for new shipments, new lots or other approved triggers. No printout is required.","role":"Trained lab personnel / RN","template":"sofia-qc"},
- {"id":"clinitek-combined","title":"CLINITEK UA + hCG Control Log","desc":"SoCal: document monthly and event-triggered UA low/high controls and hCG negative/positive controls on the same form. Attach the corresponding QC printouts.","role":"Trained lab personnel / RN","template":"clinitek-combined","badges":["Printouts Needed"]},
+ {"id":"clinitek-combined","title":"CLINITEK UA + hCG Control Log","desc":"Document monthly and event-triggered UA low/high controls and hCG negative/positive controls on the same form. Attach the corresponding QC printouts.","role":"Trained lab personnel / RN","template":"clinitek-combined","badges":["Printouts Needed"]},
  {"id":"waived-qc","title":"Waived Test Quality Control Log","desc":"As needed, record rapid-test kit controls for new shipments, new lots and other SOP-triggered QC events.","role":"Trained lab personnel / RN","template":"waived-qc","badges":["As needed"]},
  {"id":"febridx-qc","title":"FebriDx Quality Control Log","desc":"As needed, document external controls for new kit boxes, lots or other required QC events, including failed controls.","role":"Trained lab personnel / RN","template":"febridx-qc","badges":["As needed"]},
  {"id":"remedial","title":"Comprehensive Remedial Action Log","desc":"As needed, document failed QC, specimen or instrument issues, corrective actions and resolution. Complete this log when an incident occurs.","role":"Lab personnel / RN","template":"remedial","badges":["As needed"]},
@@ -89,13 +89,8 @@ const sharedBinder=[
  {"id":"sysmex-maint","title":"pocH-100i Maintenance Log","desc":"Use the original Sysmex maintenance log for daily status, shutdown and QC; biweekly/150-sample and quarterly/1,500-sample maintenance; reagent replacement, as-needed tasks and supervisor review.","role":"Trained lab personnel / RN","template":"sysmex-maint"},
  {"id":"triage-daily","title":"Triage MeterPro Daily QC Log","desc":"If installed, document the daily electronic QC Device result when required and file its QC printout. Keep liquid QC in the monthly binder.","role":"Trained lab personnel / RN","template":"triage-daily","badges":["Printouts Needed"]},
  {"id":"clinitek-maint","title":"Siemens Urinalysis Maintenance and Cleaning Log","desc":"Record Clinitek test-table/platform cleaning and maintenance according to the site SOP. Keep this separate from the environmental and general cleaning logs.","role":"Trained lab personnel / RN","template":"clinitek-maint"},
- {"id":"clinitek-ua","title":"Siemens Urinalysis Control Log","desc":"Record daily UA strip control results and new-bottle or new-lot checks as required. File any applicable QC printouts with this log.","role":"Trained lab personnel / RN","template":"clinitek-ua","badges":["Printouts Needed"]},
- {"id":"clinitek-hcg","title":"Siemens hCG Pregnancy Control Log","desc":"Record daily hCG positive and negative control results and event-triggered QC. File any applicable printouts with this log.","role":"Trained lab personnel / RN","template":"clinitek-hcg","badges":["Printouts Needed"]},
  {"id":"eyewash","title":"Eyewash Station Maintenance Log","desc":"Record required eyewash checks and flushing on the approved schedule, with initials and any corrective actions.","role":"Lab personnel / RN","template":"eyewash"}
 ];
-// Non-SoCal markets document Clinitek QC daily, so it does not appear as a separate monthly task.
-const otherMarketsMonthlyQcTasks=monthlyQcTasks.filter(t=>t.id!=='clinitek-monthly');
-const otherMarketsMonthlyBinder=monthlyBinder.filter(t=>t.id!=='clinitek-combined');
 const markets=[
  {id:'socal',name:'Southern California',short:'SoCal',tasks:socalTasks,monthly:monthlyQcTasks,binder:socalBinder,clinics:[
   {id:'bh',name:'Beverly Hills'},
@@ -103,11 +98,11 @@ const markets=[
   {id:'sm',name:'Santa Monica'},
   {id:'mb',name:'Manhattan Beach'}
  ]},
- {id:'norcal',name:'Northern California',short:'NorCal',tasks:sharedTasks,monthly:otherMarketsMonthlyQcTasks,monthlyBinder:otherMarketsMonthlyBinder,binder:sharedBinder,clinics:[
+ {id:'norcal',name:'Northern California',short:'NorCal',tasks:sharedTasks,monthly:monthlyQcTasks,monthlyBinder:monthlyBinder,binder:sharedBinder,clinics:[
   {id:'sf',name:'San Francisco'},
   {id:'palo-alto',name:'Palo Alto'}
  ]},
- {id:'ny',name:'New York',short:'New York',tasks:sharedTasks,monthly:otherMarketsMonthlyQcTasks,monthlyBinder:otherMarketsMonthlyBinder,binder:sharedBinder,clinics:[
+ {id:'ny',name:'New York',short:'New York',tasks:sharedTasks,monthly:monthlyQcTasks,monthlyBinder:monthlyBinder,binder:sharedBinder,clinics:[
   {id:'ues',name:'Upper East Side'},
   {id:'tribeca',name:'Tribeca'},
   {id:'hamptons',name:'Hamptons'},
@@ -115,7 +110,7 @@ const markets=[
   {id:'gramercy',name:'Gramercy'},
   {id:'hudson-yards',name:'Hudson Yards'}
  ]},
- {id:'fl',name:'Florida',short:'Florida',tasks:sharedTasks,monthly:otherMarketsMonthlyQcTasks,monthlyBinder:otherMarketsMonthlyBinder,binder:sharedBinder,clinics:[
+ {id:'fl',name:'Florida',short:'Florida',tasks:sharedTasks,monthly:monthlyQcTasks,monthlyBinder:monthlyBinder,binder:sharedBinder,clinics:[
   {id:'boca',name:'Boca Raton'},
   {id:'palm-beach',name:'Palm Beach'},
   {id:'coral-gables',name:'Coral Gables'}
@@ -210,17 +205,12 @@ const monthlyTemplateCatalog=[
  {id:'remedial',title:'Comprehensive Remedial Action Log',detail:'QC failures, incidents and corrective action documentation',group:'As needed'},
  {id:'fire-extinguisher',title:'Fire Extinguisher Monthly Inspection Log',detail:'Optional log only if Facilities has no approved inspection record',group:'Safety & Facilities'}
 ];
-const clinitekDailyTemplateCatalog=[
- {id:'clinitek-ua',title:'Siemens Urinalysis QC Log',detail:'Low and high UA controls',group:'Clinitek'},
- {id:'clinitek-hcg',title:'Siemens hCG Pregnancy QC Log',detail:'Negative and positive pregnancy controls',group:'Clinitek'}
-];
 const clinitekMonthlyTemplateCatalog=[
  {id:'clinitek-combined',title:'CLINITEK UA + hCG Control Log',detail:'UA low/high and hCG negative/positive controls on one PDF',group:'Clinitek'}
 ];
 function templatesForMarket(market,page){
  const base=(page==='monthly'?monthlyTemplateCatalog:dailyTemplateCatalog);
- return page==='monthly'?(market.id==='socal'?[...base,...clinitekMonthlyTemplateCatalog]:base)
- :market.id==='socal'?base:[...base,...clinitekDailyTemplateCatalog];
+ return page==='monthly'?[...base,...clinitekMonthlyTemplateCatalog]:base;
 }
 function renderTemplatePanel(market,page){
  const records=templatesForMarket(market,page);
@@ -251,7 +241,7 @@ function renderDailySections(market,dailyQcTasks){
  '<dl><div><dt>Applicability</dt><dd>Only perform checks for instruments and tests available at your clinic.</dd></div>'+
  '<div><dt>QC schedule</dt><dd>Follow the approved daily, new-lot, new-shipment or other QC schedule.</dd></div>'+
  '<div><dt>Readiness</dt><dd>Readiness checks do not replace required external QC.</dd></div>'+
- '<div><dt>'+ (market.id==='socal'?'SoCal UA/hCG':'Clinitek UA/hCG')+'</dt><dd>'+(market.id==='socal'?'External QC is monthly and event-triggered, not routinely daily.':'External QC is required daily. File printouts in the daily binder.')+'</dd></div></dl></div>'+
+ '<div><dt>Clinitek UA/hCG</dt><dd>External QC is monthly and event-triggered per approved site SOP, not routinely daily.</dd></div></dl></div>'+
  '<div class="dqc-daily-qc-grid">'+previewGroup('Daily instrument controls',dailyQcTasks,taskItem)+'</div></section>'+
  '<section id="dqc-panel-binder" role="tabpanel" class="dqc-workstream dqc-binder-workstream" aria-labelledby="dqc-tab-binder"'+(selectedView==='binder'?'':' hidden')+'><header class="dqc-workstream-header"><div><span class="dqc-workstream-index">'+dqcSectionIcon('binder')+'</span><div><h2 id="dqc-binder-title">Binder Documentation</h2><p>File or verify completed records in the clinic-approved binder or electronic log</p></div></div><span class="dqc-check-count">'+market.binder.length+' record groups</span></header>'+
  '<div class="dqc-binder-grid">'+groupedBinder(market.binder,market,'daily')+'</div>'+
@@ -272,7 +262,7 @@ function renderMonthlySections(market,monthlyTasks){
  '<dl><div><dt>Documentation</dt><dd>File required printouts in the monthly binder. Use signed QC logs for Sofia 2 and checks without printouts.</dd></div>'+
  '<div><dt>Timing</dt><dd>PATHFAST: every 28 days. Other checks: follow the required interval and actual due date, not the calendar month.</dd></div>'+
  '<div><dt>Applicability</dt><dd>Only perform checks for instruments installed at your clinic.</dd></div>'+
- (market.id==='socal'?'':'<div><dt>Clinitek</dt><dd>UA/hCG QC is daily in this market. File printouts in the daily binder.</dd></div>')+'</dl></div>'+
+ '</dl></div>'+
  '<div class="dqc-monthly-grid">'+previewGroup('Recurring QC & calibration',qcTasks,monthlyCard)+'</div>'+
  ' <section class="dqc-monthly-safety dqc-monthly-maintenance" aria-label="Routine instrument maintenance"><header class="dqc-monthly-safety-heading"><h3>Routine Instrument Maintenance</h3><span>Weekly &amp; monthly</span></header><p>PATHFAST maintenance is documented separately from 28-day calibration and QC. Perform each task on its stated weekly or monthly schedule.</p><div class="dqc-monthly-grid">'+maintenanceTasks.map(monthlyCard).join('')+'</div></section>'+
  ' <section class="dqc-monthly-safety" aria-label="Monthly safety and facilities checks"><header class="dqc-monthly-safety-heading"><h3>Safety &amp; Facilities</h3><span>Monthly verification</span></header><p>Verify the existing Facilities record first; an approved current inspection record does not need to be duplicated.</p><div class="dqc-monthly-grid">'+safetyTasks.map(monthlyCard).join('')+'</div></section></section>'+
@@ -285,7 +275,7 @@ function render(page='daily'){
  currentPage=page==='monthly'?'monthly':'daily';
  const market=markets.find(m=>m.id===selectedMarket)||markets[0];
  const clinic=market.clinics.find(c=>c.id===siteByMarket[market.id])||market.clinics[0];
- const dailyQcTasks=market.tasks.filter(t=>t.group==='Instrument QC & readiness' && t.id!=='rapid' && !(market.id==='socal' && t.id==='clinitek'));
+ const dailyQcTasks=market.tasks.filter(t=>t.group==='Instrument QC & readiness' && t.id!=='rapid' && t.id!=='clinitek');
  const monthlyTasks=market.monthly||[];
  return '<section class="dqc-page" aria-label="'+(currentPage==='monthly'?'Lab Monthly Checklist':'Lab Daily Checklist')+' reference">'+
  '<header class="dqc-hero"><div><span class="dqc-eyebrow">'+(currentPage==='monthly'?'LAB OPERATIONS / RECURRING LAB QC':'LAB OPERATIONS / DAILY LAB TASKS')+'</span><h1>'+(currentPage==='monthly'?'Lab Monthly Checklist':'Lab Daily Checklist')+'</h1><p>'+(currentPage==='monthly'?'Recurring QC/calibration tasks and monthly binder documentation by clinic.':'Daily readiness tasks, QC and binder documentation by clinic.')+'</p></div><span class="dqc-readonly">REFERENCE ONLY</span></header>'+

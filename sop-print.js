@@ -497,7 +497,7 @@ function checklist(route){
  if(!data||!data.groups.length)return null;
  let h=header(monthly?'Lab Monthly Checklist':'Lab Daily Checklist',monthly?'Recurring QC, calibration, maintenance and binder documentation.':'Daily opening, readiness, QC and binder documentation.',data.market+' · '+data.clinic,'Lab personnel / RN · authorized trained personnel');
  h+=note('Reference only','Use the approved site SOP and perform only checks applicable to installed equipment and required or due tasks. Record actual results, exceptions and operator initials in the approved log. This printout is not a signed QC record.');
- const clinitek=data.marketId==='socal'?'SoCal: UA and hCG external QC is monthly and event-triggered, not routine daily QC.':'UA and hCG external QC is required daily in this market; file its printouts in the daily binder.';
+ const clinitek='UA and hCG external QC is monthly and event-triggered per approved site SOP, not routine daily QC. File QC printouts in the monthly binder.';
  h+=note('QC schedule',E(monthly?'Follow actual due dates and stated frequencies. PATHFAST calibration and QC is every 28 days; weekly and monthly maintenance are separate. '+clinitek:clinitek+' Readiness checks do not replace required external QC.'));
  function row(t){
   const meta=[t.frequency,...(t.badges||[])].filter(Boolean).map(E).join(' · ');
