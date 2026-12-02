@@ -46,7 +46,7 @@ const socalBinder=[
 // Recurring 28-day checks are shown separately from calendar-month checks.
 const GENERATED_PRINTABLE_PDFS = {
   "temperature": "assets/lab-templates/generated/Daily-Temperature-Log.pdf?v=20261202-wordmark",
-  "cleaning": "assets/lab-templates/generated/Daily-Cleaning-and-Disinfection-Log.pdf?v=20261202-wordmark",
+  "cleaning": "assets/lab-templates/generated/Daily-Cleaning-and-Disinfection-Log.pdf?v=20261202-surface-cleaning",
   "clinitek-ua": "assets/lab-templates/CLINITEK-UA-hCG-Control-Log.pdf?v=20261202-wordmark",
   "clinitek-hcg": "assets/lab-templates/CLINITEK-UA-hCG-Control-Log.pdf?v=20261202-wordmark",
   "clinitek-maint": "assets/lab-templates/generated/Siemens-Urinalysis-Maintenance-Log.pdf?v=20261202-wordmark",
