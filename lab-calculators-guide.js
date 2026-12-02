@@ -515,7 +515,6 @@ const functionGuides=[
  ["Save or print","Use the print dialog to print or Save as PDF. Download spreadsheet is available for a spreadsheet copy of the summary; it does not replace the required flowsheet."],
  ["Upload and hand off","Upload the PDF to Athena as a Clinical Document labeled LAB FLOWSHEET. For color printing from Athena, open View Original Image first. Follow local requisition, labeling, packaging, pickup and Sendout Log instructions."]],tip:"Use the final reviewed flowsheet for collection and handoff. Follow your clinic’s actual ordering and documentation workflow."}
 ];
-const rememberedFunction={quest:"start",labcorp:"start"};
 function functionPanelContent(item){
  return '<div class="calc-fn-intro"><h3>'+E(item.title)+'</h3><p>'+E(item.intro)+'</p></div>'+
  '<ol class="calc-fn-steps">'+item.steps.map((s,i)=>'<li><span class="calc-fn-step-no" aria-hidden="true">'+String(i+1).padStart(2,"0")+'</span><div><h4>'+E(s[0])+'</h4><p>'+E(s[1])+'</p></div></li>').join("")+'</ol>'+
@@ -523,34 +522,9 @@ function functionPanelContent(item){
 }
 function functionGuide(){
  const lab=selectedLab();if(!["quest","labcorp"].includes(lab))return "";
- const active=rememberedFunction[lab]||"start",item=functionGuides.find(x=>x.id===active)||functionGuides[0];
  return '<section class="calc-fn-guide" aria-labelledby="calculator-usage-heading" data-calc-fn-lab="'+E(lab)+'">'+
- '<header class="calc-fn-heading"><div><span class="calc-guide-eyebrow">LAB CALCULATOR · USER GUIDE</span><h2 id="calculator-usage-heading">How to use the '+E(names[lab])+' calculator</h2><p>Choose a function for step-by-step instructions.</p></div><span class="calc-fn-count">'+functionGuides.length+' topics</span></header>'+
- '<div class="calc-fn-tabs" role="tablist" aria-label="Calculator functions">'+functionGuides.map((x,i)=>'<button type="button" role="tab" id="calc-fn-tab-'+x.id+'" data-calc-fn-tab="'+x.id+'" aria-controls="calc-fn-panel" aria-selected="'+(x.id===item.id)+'" tabindex="'+(x.id===item.id?"0":"-1")+'"><span class="calc-fn-tab-no" aria-hidden="true">'+String(i+1).padStart(2,"0")+'</span>'+E(x.tab)+'</button>').join("")+'</div>'+
- '<div id="calc-fn-panel" class="calc-fn-panel" role="tabpanel" tabindex="0" aria-labelledby="calc-fn-tab-'+item.id+'">'+functionPanelContent(item)+'</div></section>';
+ '<header class="calc-fn-heading"><div><span class="calc-guide-eyebrow">LAB CALCULATOR · USER GUIDE</span><h2 id="calculator-usage-heading">How to use the '+E(names[lab])+' calculator</h2><p>Review the complete guide or jump to a topic using the sidebar.</p></div><span class="calc-fn-count">'+functionGuides.length+' topics</span></header>'+
+ '<div class="calc-fn-topic-list">'+functionGuides.map(item=>'<section class="calc-fn-topic" data-calc-fn-topic="'+E(item.id)+'" aria-label="'+E(item.tab)+'">'+functionPanelContent(item)+'</section>').join('')+'</div></section>';
 }
-function chooseFunction(tab){
- const root=tab.closest(".calc-fn-guide"),id=tab.dataset.calcFnTab,item=functionGuides.find(x=>x.id===id);
- if(!root||!item||tab.getAttribute("aria-selected")==="true")return;
- rememberedFunction[root.dataset.calcFnLab]=id;
- for(const b of root.querySelectorAll("[data-calc-fn-tab]")){const active=b===tab;b.setAttribute("aria-selected",String(active));b.tabIndex=active?0:-1;}
- const panel=root.querySelector(".calc-fn-panel");
- panel.setAttribute("aria-labelledby",tab.id);
- panel.innerHTML=functionPanelContent(item);
- tab.focus({preventScroll:true});
- if(!window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches){
-  panel.getAnimations?.().forEach(a=>a.cancel());
-  panel.animate?.([{opacity:.4,transform:"translateY(7px)"},{opacity:1,transform:"translateY(0)"}],{duration:220,easing:"ease-out"});
- }
-}
-document.addEventListener("click",event=>{const tab=event.target.closest?.("[data-calc-fn-tab]");if(tab)chooseFunction(tab);});
-document.addEventListener("keydown",event=>{
- const tab=event.target.closest?.("[data-calc-fn-tab]");
- if(!tab||!["ArrowLeft","ArrowRight","Home","End"].includes(event.key))return;
- const tabs=[...tab.closest('[role="tablist"]').querySelectorAll("[data-calc-fn-tab]")],i=tabs.indexOf(tab);
- const next=event.key==="Home"?0:event.key==="End"?tabs.length-1:event.key==="ArrowRight"?(i+1)%tabs.length:(i-1+tabs.length)%tabs.length;
- event.preventDefault();chooseFunction(tabs[next]);
-});
-
 window.LAB_CALCULATORS_GUIDE={functionTopicsForPrint:()=>["quest","labcorp"].includes(selectedLab())?functionGuides:[],selector,tabs,functionGuide,molecularFinder,searchSendouts:molecularMatches,selectSendoutSearchResult,scrollToSearchResult,panel,nextActions,isCalculator,selectedLab,selectLab,allows,market,count};
 })();
