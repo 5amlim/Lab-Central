@@ -275,7 +275,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 <link rel="stylesheet" href="pathfast-visual-refresh.css?v=20261105-inplace-navigation" media="all">
 <link rel="stylesheet" href="home-device-cards.css?v=20261104" media="all">
 <link rel="stylesheet" href="triage-meterpro-visual.css?v=20261104" media="all">
-<link rel="stylesheet" href="athena-ordering-guide.css?v=20261113-purple-green-availability" media="all">
+<link rel="stylesheet" href="athena-ordering-guide.css?v=20261202-visible-order-catalog" media="all">
 <script src="athena-ordering-guide.js?v=20261130-sop-sync"></script>
 <link rel="stylesheet" href="envi-ordering-guide.css?v=20261104" media="all">
 <link rel="stylesheet" href="tube-reference.css?v=20261104" media="all">
@@ -3340,9 +3340,29 @@ function renderOrderSetDirectory(tab){
  '</nav>';
  if(active==='in-house'){
   h+='<section class="ao-directory-panel" aria-label="In-house order sets">';
-  h+='<div class="ao-directory-panel-title"><div><h2>In-house orders</h2><p>Browse the verified Athena Point of Care Tests and Order Sets by instrument.</p></div><span class="ao-directory-panel-count">'+inst.length+' INSTRUMENTS</span></div>';
- h+=`<div class="grid-cards order-directory-grid">${inst.map(s=>{const c=orderSetsFor(s).length;return `<button type="button" class="item-card order-directory-item" data-goorderset="${safeHtml(s.id)}"><div class="card-head"><span class="card-icon">${sectionSvg(s)}</span><span class="${c?'published-tag':'pending-tag'}">${c?c+' AVAILABLE':'NOT LISTED'}</span></div><strong>${safeHtml(s.title)}</strong><p>${safeHtml(s.subtitle)}</p><span class="card-trailing">View order sets &nbsp;›</span></button>`}).join('')}</div>`;
-
+  const catalog=inst.map(section=>({section,orders:orderSetsFor(section)}));
+  const total=catalog.reduce((sum,item)=>sum+item.orders.length,0);
+  h+='<div class="ao-directory-panel-title"><div><h2>In-house orders</h2><p>Exact Athena order names, grouped by category and instrument. Open an instrument for more details.</p></div><span class="ao-directory-panel-count">'+total+' VERIFIED ENTRIES</span></div>';
+  h+='<div class="ao-catalog">';
+  for(const category of instrumentCategories){
+   const items=catalog.filter(item=>item.section.category===category);
+   if(!items.length)continue;
+   const count=items.reduce((sum,item)=>sum+item.orders.length,0);
+   h+='<section class="ao-catalog-category"><header class="ao-catalog-heading"><div><h3>'+safeHtml(category==='Point of care'?'Point-of-care tests':category)+'</h3><span>'+items.length+' instruments / tests</span></div><span class="ao-catalog-count">'+count+' entries</span></header><div class="ao-catalog-grid">';
+   for(const {section:s,orders} of items){
+    h+='<article class="ao-catalog-instrument"><button type="button" class="ao-catalog-instrument-link" data-goorderset="'+safeHtml(s.id)+'" aria-label="View '+safeHtml(s.title)+' Athena order details"><span class="ao-catalog-icon">'+sectionSvg(s)+'</span><span class="ao-catalog-instrument-title"><strong>'+safeHtml(s.title)+'</strong><small>'+safeHtml(s.subtitle)+'</small></span><span class="ao-catalog-chevron" aria-hidden="true">›</span></button>';
+    if(!orders.length)h+='<p class="ao-catalog-empty">No verified Athena order listed.</p>';
+    for(const [kind,label] of [['poc','Point of Care Tests'],['set','Order Sets']]){
+     const entries=orders.filter(x=>(x.kind||'set')===kind);
+     if(!entries.length)continue;
+     h+='<div class="ao-catalog-order-group"><h4>'+label+'</h4><ul>'+entries.map(x=>'<li><span>'+athenaOrderName(x)+'</span>'+(x.note?'<small>'+safeHtml(x.note)+'</small>':'')+'</li>').join('')+'</ul></div>';
+    }
+    if(s.id==='pathfast')h+='<p class="ao-catalog-note">Follow the approved troponin pathway. Order names do not authorize alternative timing.</p>';
+    h+='</article>';
+   }
+   h+='</div></section>';
+  }
+  h+='</div>';
   h+='<p class="source-footnote">Use the current Athena order and approved instrument workflow.</p></section>';
  }else{
   h+='<section class="ao-directory-panel" aria-label="Sendout laboratory ordering">';
