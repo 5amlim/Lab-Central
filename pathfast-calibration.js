@@ -511,7 +511,7 @@ function render(){
    '<div class="pf-qc-vertical-layout"><div class="pf-rack-box">'+rack(filled,group,withVials)+'</div>'+laneList+'</div>'+
    '<p class="pf-workflow-note"><strong>Important:</strong> Both CAL 2 cartridges use the same single reconstituted CAL 2 vial. This is a training layout for two CAL 1, two CAL 2 and two QC levels. Confirm each actual lane assignment on PATHFAST before dispensing. Calibration replicate and QC-lockout settings can change the analyzer-assigned order.</p>';
   h+='<div class="pf-selected-panel"><span class="pf-selected-dot"></span><strong>'+x+'</strong><span>CAL + QC · REVIEW 6 LANES</span></div>'+
-   '<div class="pfux-cal-toolbar"><div><strong>Step '+currentStep+' of '+total+'</strong><span>Select a step in the sidebar to jump to its instructions</span></div><div class="pfux-cal-toolbar-actions"><button type="button" data-pf-toggle-all>'+(showAllSteps?'Focused view':'View all steps')+'</button></div></div>'+
+   '<div class="pfux-cal-toolbar"><div><strong>Step '+currentStep+' of '+total+'</strong><span>Select a step in the sidebar to jump to its instructions</span></div><div class="pfux-cal-toolbar-actions"><div class="pfux-cal-mode-switch" role="group" aria-label="Calibration procedure display mode"><button type="button" data-pf-view="guided" aria-pressed="'+(!showAllSteps)+'">Step by step</button><button type="button" data-pf-view="all" aria-pressed="'+showAllSteps+'">All steps</button></div></div></div>'+
    '<nav class="pfux-stage-nav pfux-cal-stage-nav" aria-label="PATHFAST calibration and quality control steps"><div class="pfux-stage-track" role="group" aria-label="Select a calibration step">'+[
     'Gather kits and QC','Prepare CAL and QC','Load six cartridges','Dispense CAL and QC','Load rack and tips',
     'Close analyzer hood','Check assay status','Return to ASSAY menu','Select CAL/QC and assay','Verify six lanes',
@@ -585,12 +585,14 @@ if(typeof document!=='undefined' && typeof document.addEventListener==='function
   const jump=e.target.closest('[data-pf-jump]');
   const browse=e.target.closest('[data-pf-browse]');
   const toggleAll=e.target.closest('[data-pf-toggle-all]');
-  if(next||prev||jump||browse||toggleAll){
+  const view=e.target.closest('[data-pf-view]');
+  if(view&&showAllSteps===(view.dataset.pfView==='all'))return;
+  if(next||prev||jump||browse||toggleAll||view){
    if(next)currentStep=Math.min(14,currentStep+1);
    if(prev)currentStep=Math.max(1,currentStep-1);
    if(jump){const n=Number(jump.getAttribute('data-pf-jump'));if(n>=1&&n<=14)currentStep=n;showAllSteps=false;stepMenuOpen=false;}
    if(browse)stepMenuOpen=!stepMenuOpen;
-   if(toggleAll){showAllSteps=!showAllSteps;stepMenuOpen=false;}
+   if(toggleAll||view){showAllSteps=view?view.dataset.pfView==='all':!showAllSteps;stepMenuOpen=false;}
    repaintPanel(!!(next||prev));
    // Step rail jumps may navigate to the toolbar. Previous/Next never do.
    if(jump&&!e.target.closest('.instrument-step-rail')){const head=document.querySelector('.pfux-cal-toolbar');if(head&&head.scrollIntoView)head.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}

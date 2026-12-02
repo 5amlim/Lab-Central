@@ -312,7 +312,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 <script src="market-context.js?v=20261130-market-confirm"></script>
 <link rel="stylesheet" href="athena-ehr-guides.css?v=20261112-dymo-print" media="all">
 <link rel="stylesheet" href="guide-howto-navigation.css?v=20261112-athena-inline-tabs-v2" media="all">
-  <link rel="stylesheet" href="interaction-motion.css?v=20261202-press-feedback" media="screen">
+  <link rel="stylesheet" href="interaction-motion.css?v=20261202-mode-slider" media="screen">
   <link rel="stylesheet" href="sysmex-insight-visual.css?v=20261125-1">
   <style>.sx-realistic-screen .qc-poch-qc-main svg{display:block;width:100%;height:auto;max-width:440px;margin:auto}.lc-poc-art svg[viewBox="0 0 424 324"]{max-width:470px;margin:auto;display:block;width:100%;height:auto}</style>
 <style>
@@ -716,7 +716,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="sendout-form-config.js?v=20261104"></script>
 <script src="sendout-visual.js?v=20261104"></script>
 <script src="quality-reference.js?v=20261130-common-market"></script>
-<script src="pt-testing-guide.js?v=20261202-step-numbers"></script>
+<script src="pt-testing-guide.js?v=20261202-mode-slider"></script>
 <script src="api-submission.js?v=20261202-pickup-rail-lacienega"></script>
 <script src="cedars-test-data.js?v=20261109-cedars-v1"></script>
   <script src="cedars-test-directory.js?v=20261109-cedars-v1"></script>
@@ -726,12 +726,12 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="socal-daily-checklist.js?v=20261202-pickup-rail-lacienega"></script>
 <script src="training-competency.js?v=20261202-pickup-rail-lacienega"></script>
 <script src="instrument-qc-overview.js?v=20261104"></script>
-<script src="pathfast-calibration.js?v=20261202-step-numbers"></script>
+<script src="pathfast-calibration.js?v=20261202-mode-slider"></script>
 <script src="pathfast-maintenance.js?v=20261202-step-numbers"></script>
 <script src="pathfast-linearity.js?v=20261202-step-numbers"></script>
 <script src="pathfast-screen-guide.js?v=20261125-stop-control"></script>
 <script src="pathfast-interactive.js?v=20261104"></script>
-<script src="pathfast-clinical.js?v=20261202-step-numbers"></script>
+<script src="pathfast-clinical.js?v=20261202-mode-slider"></script>
 <script src="sysmex-lcd.js?v=20261125-menu-gallery"></script>
 <script src="clinitek-lcd.js?v=20261125-siemens-screen-reference"></script>
 <script src="equipment-art.js?v=20261202-step-numbers"></script>
@@ -2360,9 +2360,9 @@ function renderGuidedProcedure(group,sec){
  
  if(window.LAB_EQUIPMENT_ART?.specimenGuide&&['Analyzers','Point of care'].includes(sec.category)&&!/QC|calibration|maintenance|cleaning/i.test(group.title))h+=window.LAB_EQUIPMENT_ART.specimenGuide(sec);
  const patientVisual=sec.id==='pathfast'&&group.id==='patient'?window.LAB_PATHFAST_SCREEN.patientStep:null;
- if(isPathfastPatient)h+='<div class="pfux-patient-toolbar" id="procedureTop"><strong>Step '+(current+1)+' of '+total+'</strong><span>'+safeHtml(steps[current].root.text)+'</span><div class="pfux-view-toggle"><button type="button" data-guide-mode="guided" class="'+(state.guideMode==='guided'?'active':'')+'">Step by step</button><button type="button" data-guide-mode="all" class="'+(state.guideMode==='all'?'active':'')+'">All steps</button></div></div>';
+ if(isPathfastPatient)h+='<div class="pfux-patient-toolbar" id="procedureTop"><strong>Step '+(current+1)+' of '+total+'</strong><span>'+safeHtml(steps[current].root.text)+'</span><div class="pfux-view-toggle" role="group" aria-label="Procedure display mode"><button type="button" data-guide-mode="guided" aria-pressed="'+(state.guideMode==='guided')+'" class="'+(state.guideMode==='guided'?'active':'')+'">Step by step</button><button type="button" data-guide-mode="all" aria-pressed="'+(state.guideMode==='all')+'" class="'+(state.guideMode==='all'?'active':'')+'">All steps</button></div></div>';
  else h+='<div class="guide-toolbar" id="procedureTop"><div class="guide-toolbar-info"><span class="guide-toolbar-dot" aria-hidden="true"></span><span>'+total+' '+(topicMode?(total===1?'topic':'topics'):(total===1?'step':'steps'))+' · '+(state.guideMode==='guided'?'Focused step view':'Complete procedure')+'</span></div>';
- if(!isPathfastPatient)h+='<div class="guide-toolbar-actions"><div class="guide-mode-switch" role="group" aria-label="Procedure display mode"><button type="button" data-guide-mode="guided" aria-pressed="'+(state.guideMode==='guided')+'">Guided view</button><button type="button" data-guide-mode="all" aria-pressed="'+(state.guideMode==='all')+'">All steps</button></div></div></div>';
+ if(!isPathfastPatient)h+='<div class="guide-toolbar-actions"><div class="guide-mode-switch" role="group" aria-label="Procedure display mode"><button type="button" data-guide-mode="guided" aria-pressed="'+(state.guideMode==='guided')+'">Step by step</button><button type="button" data-guide-mode="all" aria-pressed="'+(state.guideMode==='all')+'">All steps</button></div></div></div>';
  if(total>1){
   if(isPathfastPatient){
    const shortNames=['Verify tube and draw time','Retrieve cartridges','Prepare sample rack','Dispense specimen','Load rack and tips','Close hood','Sign in if required','Check assay status','Return to ASSAY menu','Select SAMPLE','Select occupied lane','Enter patient SID','Start analysis','Monitor run','Review results'];
@@ -3600,7 +3600,7 @@ function supplyVendorCard(group){
   '<div class="svendor-foot">Confirm current ordering contacts, clinic access, and vendor-specific supply rules before submitting a request.</div></section>';
 }
 function supplyVendorLogo(id){
- const source=labsWithLogos.has(id)?'assets/lab-logos/'+id+'.png':id==='mckesson'?'https://upload.wikimedia.org/wikipedia/commons/d/d9/McKesson_logo.svg':id==='envi'?'https://marketplace.intacct.com/services/apexrest/marketplace/file/00PRn000007LHjTMAW':null;
+ const source=labsWithLogos.has(id)?'assets/lab-logos/'+id+'.png':id==='mckesson'?'https://upload.wikimedia.org/wikipedia/commons/d/d9/McKesson_logo.svg':id==='envi'?'assets/lab-logos/envi.svg':null;
  if(!source)return '<span class="card-icon">'+svg('package')+'</span>';
  return '<span class="card-icon supply-vendor-logo'+(['mckesson','envi'].includes(id)?' supply-vendor-wordmark':'')+'" aria-hidden="true"><img src="'+safeHtml(source)+'" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="supply-vendor-fallback" hidden>'+(id==='envi'?'<strong style="color:#e95723;font-size:14px;font-weight:800">envi</strong>':svg('package'))+'</span></span>';
 }
@@ -4080,8 +4080,9 @@ function updateGuidedProcedureInPlace(button){
  const modeButton=e.target.closest('[data-guide-mode]');
  if(modeButton&&state.section){
   if(modeButton.dataset.guideMode==='guided'||modeButton.dataset.guideMode==='all'){
+   if(state.guideMode===modeButton.dataset.guideMode)return;
    state.guideMode=modeButton.dataset.guideMode;render();
-   const top=el('procedureTop');if(top)top.scrollIntoView({behavior:'smooth',block:'start'});
+   const top=el('procedureTop');if(top)top.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
   }
   return;
  }
@@ -4757,6 +4758,6 @@ render();
 </script>
 <script src="instrument-step-sidebar.js?v=20261202-pickup-rail-lacienega"></script>
 <script src="guide-scroll-cues.js?v=20261201-sidebar"></script>
-<script src="interaction-motion.js?v=20261202-press-feedback"></script>
+<script src="interaction-motion.js?v=20261202-mode-slider"></script>
 </body>
 </html>

@@ -478,7 +478,7 @@ function workflow(id,sequence){
   ' title="'+e(stepTitle(item,i))+'" aria-label="Step '+(i+1)+': '+e(stepTitle(item,i))+'">'+
   '<span class="ptg-step-num">'+String(i+1)+'</span><span class="ptg-step-name">'+e(stepTitle(item,i))+'</span></button>').join("");
  const controls='<div class="ptg-controls" role="group" aria-label="PT procedure display mode">'+
-  '<button type="button" data-ptg-mode="guided" aria-pressed="'+(!all)+'" class="'+(!all?'is-active':'')+'">Guided view</button>'+
+  '<button type="button" data-ptg-mode="guided" aria-pressed="'+(!all)+'" class="'+(!all?'is-active':'')+'">Step by step</button>'+
   '<button type="button" data-ptg-mode="all" aria-pressed="'+all+'" class="'+(all?'is-active':'')+'">All steps</button></div>';
  return '<div class="ptg-workflow-head"><div class="ptg-workflow-status"><span class="ptg-status-dot" aria-hidden="true"></span><strong>'+
   sequence.length+' steps · '+(all?'Complete procedure':'Focused step view')+'</strong></div>'+controls+'</div>'+

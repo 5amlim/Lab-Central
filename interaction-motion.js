@@ -281,11 +281,35 @@
   // overlays or changes to the portal's existing selection backgrounds.
   const groupSelector = '.tab-strip,.api-guide-tabs,.ao-directory-tabs,.pfux-primary-nav,.pfux-supporting,.dqc-view-switch,.tc-view-switch,.calc2-tabs,.dqc-market-buttons,.tc-market-buttons,.lcr-filter-buttons,.lcr-categories,.branch-options,.pfux-view-toggle,.guide-mode-switch';
   const currentSelector = 'button[aria-selected="true"],button[aria-pressed="true"],button[aria-current="page"],button.active,button.is-selected,button.selected';
+  const modeGroups='.guide-mode-switch,.pfux-view-toggle,.ptg-controls,.pfux-cal-mode-switch';
+  let modeToken=0;
+  document.addEventListener('click',event=>{
+    const button=event.target.closest?.('button');
+    const group=button?.closest(modeGroups);
+    if(!group||reduced.matches||printing.matches)return;
+    const buttons=[...group.querySelectorAll(':scope > button')],nextIndex=buttons.indexOf(button);
+    const previous=buttons.findIndex(b=>b.matches('[aria-pressed="true"],.active,.is-active'));
+    if(nextIndex<0||previous<0||nextIndex===previous)return;
+    const selector=modeGroups.split(',').find(x=>group.matches(x));
+    const index=[...main.querySelectorAll(selector)].indexOf(group);
+    const token=++modeToken;
+    requestAnimationFrame(()=>{
+      if(token!==modeToken)return;
+      const next=group.isConnected?group:main.querySelectorAll(selector)[index];
+      if(!next)return;
+      const current=[...next.querySelectorAll(':scope > button')].findIndex(b=>b.matches('[aria-pressed="true"],.active,.is-active'));
+      if(current!==nextIndex)return;
+      next.removeAttribute('data-lc-mode-slide');
+      void next.offsetWidth;
+      next.setAttribute('data-lc-mode-slide',nextIndex===1?'right':'left');
+      next.addEventListener('animationend',e=>{if(e.animationName.startsWith('lc-mode-slide'))next.removeAttribute('data-lc-mode-slide');},{once:true});
+    });
+  },true);
   let selectionToken = 0;
   function captureSelection(button) {
     if (reduced.matches || printing.matches) return;
     const group = button.closest(groupSelector);
-    if (!group || button.matches(currentSelector)) return;
+    if (!group || group.matches(modeGroups) || button.matches(currentSelector)) return;
     const selector = groupSelector.split(',').find(value => group.matches(value));
     const index = [...main.querySelectorAll(selector)].indexOf(group);
     const label = group.getAttribute('aria-label');
@@ -340,7 +364,7 @@
     if (!button) return;
     const isStep = button.matches('[data-guide-step]');
     const customInstrumentStep = button.matches('[data-pcr-rn-step],[data-pf-jump],[data-pf-prev],[data-pf-next],[data-ptg-step]');
-    const isMode = button.matches('[data-guide-mode]');
+    const isMode = button.matches('[data-guide-mode],[data-pcr-rn-mode],[data-ptg-mode],[data-pf-view]');
     const isBranch = button.matches('[data-sollis-patient], [data-orders-market-option]');
     const oldStep = main.querySelector('#guideStageDetails .guide-card-index')?.textContent;
     const controls = (button.getAttribute('aria-controls') || '').split(/\s+/).filter(Boolean);

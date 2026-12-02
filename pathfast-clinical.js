@@ -34,7 +34,7 @@ function rnGuide(){
  const articles=rnSteps.map((step,i)=>'<article class="pcr-step pcr-rn-step" '+(!rnAllSteps&&i!==rnStep?'hidden ':'')+'aria-label="RN collection step '+(i+1)+' of '+count+'"><span class="pcr-step-index">'+String(i+1)+'</span><div><h3>'+step.name+'</h3><p>'+step.text+'</p></div></article>').join('');
  let h='<section class="pcr-rn-guide procedure-flow" aria-label="RN collection step-by-step procedure">'+
  '<div class="guide-toolbar"><div class="guide-toolbar-info"><span class="guide-toolbar-dot" aria-hidden="true"></span><span>'+count+' steps · '+(rnAllSteps?'Complete procedure':'Focused step view')+'</span></div>'+
- '<div class="guide-mode-switch" role="group" aria-label="RN workflow display mode"><button type="button" data-pcr-rn-mode="guided" aria-pressed="'+(!rnAllSteps)+'">Guided view</button><button type="button" data-pcr-rn-mode="all" aria-pressed="'+rnAllSteps+'">All steps</button></div></div>'+
+ '<div class="guide-mode-switch" role="group" aria-label="RN workflow display mode"><button type="button" data-pcr-rn-mode="guided" aria-pressed="'+(!rnAllSteps)+'">Step by step</button><button type="button" data-pcr-rn-mode="all" aria-pressed="'+rnAllSteps+'">All steps</button></div></div>'+
  '<div class="guide-stepper" role="group" aria-label="Go directly to an RN collection step">'+buttons+'</div>';
  if(!rnAllSteps)h+='<div class="guide-progress" role="progressbar" aria-label="RN steps viewed" aria-valuemin="0" aria-valuemax="'+count+'" aria-valuenow="'+number+'"><span style="width:'+(number/count*100)+'%"></span></div>';
  if(!rnAllSteps){
