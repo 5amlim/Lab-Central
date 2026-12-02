@@ -120,7 +120,7 @@ function relaymed(kit,open){
  const figure=([file,caption,alt])=>'<figure><a href="assets/relaymed-manual/'+file+'.webp" target="_blank" rel="noopener"><img src="assets/relaymed-manual/'+file+'.webp" alt="'+esc(alt)+'"></a><figcaption>'+esc(caption)+'</figcaption></figure>';
  const images=[figures.slice(0,3),[],figures.slice(3),[]];
  const body='<div class="poc-relay-body"><div class="poc-relay-steps">'+instructions.map(([title,copy],i)=>'<article class="poc-relay-step"><div class="poc-relay-step-heading"><span class="poc-relay-step-no" aria-hidden="true">'+(i+1)+'</span><div><h3>'+esc(title)+'</h3><p>'+esc(copy)+'</p></div></div>'+(images[i].length?'<div class="poc-relay-figures'+(i===2?' poc-relay-result-example':'')+'">'+images[i].map(figure).join('')+'</div>':'')+'</article>').join('')+'</div><div class="poc-action-row">'+external('https://portal.myrelaymed.com/','Open my.relaymed')+external('https://relaymed.com/features/manual-test-entry/','Relaymed manual entry reference')+'</div></div>';
- return open?'<section class="poc-guide-card poc-relay poc-relay-standalone"><header class="poc-relay-header"><h2>Enter results manually in Relaymed</h2><p>Dashboard → Manual Tests</p></header>'+body+'</section>':'<details class="poc-guide-card poc-relay"><summary><strong>Enter results manually in Relaymed</strong><span>Dashboard → Manual Tests</span></summary>'+body+'</details>';
+ return open?'<section class="poc-guide-card poc-relay poc-relay-standalone"><header class="poc-relay-header">'+pocBrand('relaymed')+'<h2>Enter results manually in Relaymed</h2><p>Dashboard → Manual Tests</p></header>'+body+'</section>':'<details class="poc-guide-card poc-relay"><summary><strong>Enter results manually in Relaymed</strong><span>Dashboard → Manual Tests</span></summary>'+body+'</details>';
 }
 const procedureCards={
   "flu": {
@@ -170,7 +170,7 @@ document.addEventListener('toggle',event=>{
  if(viewer&&!viewer.hasAttribute('src'))viewer.setAttribute('src',viewer.dataset.pdfSrc);
 },true);
 function kitMarkup(kit,orders){
- return '<article class="poc-kit-detail" aria-label="'+esc(kit.name)+'"><div class="poc-kit-header"><div><h2>'+esc(kit.name)+'</h2><p>REF '+esc(kit.ref)+' · '+esc(kit.target)+'</p></div><div class="poc-action-row">'+external(kit.product,'Manufacturer reference')+'</div></div>'+
+ return '<article class="poc-kit-detail" aria-label="'+esc(kit.name)+'"><div class="poc-kit-header"><div class="poc-kit-heading-copy">'+pocBrand(kit.name.startsWith('McKesson')?'mckesson':'quidel')+'<h2>'+esc(kit.name)+'</h2><p>REF '+esc(kit.ref)+' · '+esc(kit.target)+'</p></div><div class="poc-action-row">'+external(kit.product,'Manufacturer reference')+'</div></div>'+
   '<div class="poc-kit-facts">'+rows([['Specimen',kit.specimen],['Read time',kit.read],['Kit storage',kit.storage]])+'</div>'+
   (kit.notice?'<aside class="poc-kit-notice"><strong>'+esc(kit.notice[0])+'</strong><p>'+esc(kit.notice[1])+'</p>'+external(kit.notice[2],'FDA reference')+'</aside>':'')+
   pamphletMarkup(kit)+
@@ -187,18 +187,23 @@ function kitMarkup(kit,orders){
   ])+'</div></details>'+relaymed(kit,false)+
   '<p class="poc-reference-links">'+external(docs,'QuidelOrtho document library')+'</p></article>';
 }
+const pocBrandUrls={quidel:'https://upload.wikimedia.org/wikipedia/commons/2/27/QuidelOrtho_logo.svg',mckesson:'https://upload.wikimedia.org/wikipedia/commons/d/d9/McKesson_logo.svg',relaymed:'https://relaymed.com/wp-content/uploads/2024/02/Relaymed_Master-Icon.png'};
+function pocBrand(id,fallback=''){
+ const src=pocBrandUrls[id];if(!src)return fallback;
+ return '<span class="poc-brand-image poc-brand-'+id+'"><img src="'+esc(src)+'" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>'+fallback+'</span></span>';
+}
 function render(tab,{orders,icon,favorite}){
  const kit=Object.hasOwn(kits,tab)?kits[tab]:null;
  const chevron='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
- const utility=(id,label,caption,glyph)=>'<a class="poc-utility" href="#poc/'+id+'"'+(tab===id?' aria-current="page"':'')+'><span class="poc-utility-icon" aria-hidden="true">'+icon(glyph)+'</span><span><strong>'+esc(label)+'</strong><small>'+esc(caption)+'</small></span>'+chevron+'</a>';
+ const utility=(id,label,caption,glyph)=>'<a class="poc-utility" href="#poc/'+id+'"'+(tab===id?' aria-current="page"':'')+'><span class="poc-utility-icon" aria-hidden="true">'+pocBrand(id==='relaymed'?'relaymed':'athena',icon(glyph))+'</span><span><strong>'+esc(label)+'</strong><small>'+esc(caption)+'</small></span>'+chevron+'</a>';
  const nav='<section class="poc-selector-section" aria-labelledby="poc-selector-heading"><div class="poc-section-heading"><h2 id="poc-selector-heading">Select a test</h2><span>'+Object.keys(kits).length+' available guides</span></div><nav class="poc-kit-selector" aria-label="Choose a point-of-care test">'+Object.entries(kits).map(([id,k])=>
-  '<button type="button" data-gotab="'+id+'"'+(kit===k?' aria-current="page"':'')+'><span class="poc-kit-symbol" aria-hidden="true">'+icon(k.icon)+'</span><span class="poc-kit-choice-copy"><strong>'+esc(k.title)+'</strong><small>'+esc(k.specimen)+'</small></span><span class="poc-kit-chevron">'+chevron+'</span></button>'
+  '<button type="button" data-gotab="'+id+'"'+(kit===k?' aria-current="page"':'')+'><span class="poc-kit-symbol" aria-hidden="true">'+pocBrand(id==='mono'?'mckesson':'quidel',icon(k.icon))+'</span><span class="poc-kit-choice-copy"><strong>'+esc(k.title)+'</strong><small>'+esc(k.specimen)+'</small></span><span class="poc-kit-chevron">'+chevron+'</span></button>'
  ).join('')+'</nav></section>';
  const related='<section class="poc-related" aria-labelledby="poc-related-title"><div class="poc-section-heading"><h2 id="poc-related-title">Related instrument guides</h2></div><div class="poc-related-grid"><a href="#sofia"><span><strong>Sofia 2</strong><small>Instrument-based testing</small></span>'+chevron+'</a><a href="#coagsense"><span><strong>Coag-Sense</strong><small>PT/INR testing</small></span>'+chevron+'</a></div></section>';
  const content=kit?kitMarkup(kit,orders.filter(order=>order.kit===tab)):
   tab==='relaymed'?relaymed(null,true):
   tab==='order-sets'?'<section class="poc-guide-card"><h2>Athena orders</h2>'+ordersMarkup(orders)+'</section>':
-  '<section class="poc-kit-prompt"><span class="poc-prompt-icon" aria-hidden="true">'+icon('test-tube-2')+'</span><div><h2>Choose a test to get started</h2><p>Select a test above for collection instructions, read times, quality control, Athena orders and its illustrated procedure card.</p></div></section>'+related;
+  '<aside class="poc-kit-prompt" aria-label="Test selection instructions"><div><h2>Choose a test to get started</h2><p>Select a test above for collection instructions, read times, quality control, Athena orders and its illustrated procedure card.</p></div></aside>'+related;
  return '<div class="poc-kit-page"><button type="button" class="back-link" data-go="home">‹ &nbsp;Back to all references</button>'+
   '<header class="poc-page-header"><div><h1 class="page-h1">Other POC tests</h1><p class="poc-page-intro">Rapid test procedures, quality control and result entry.</p></div>'+
   '<button type="button" class="icon-button" data-favorite="poc" aria-label="Favorite Other POC tests" aria-pressed="'+favorite+'">'+(favorite?'★':'☆')+'</button></header>'+
