@@ -99,7 +99,7 @@ const otherMarketsMonthlyBinder=monthlyBinder.filter(t=>t.id!=='clinitek-combine
 const markets=[
  {id:'socal',name:'Southern California',short:'SoCal',tasks:socalTasks,monthly:monthlyQcTasks,binder:socalBinder,clinics:[
   {id:'bh',name:'Beverly Hills'},
-  {id:'bh-satellite',name:'Beverly Hills Satellite'},
+  {id:'bh-satellite',name:'Beverly Hills La Cienega'},
   {id:'sm',name:'Santa Monica'},
   {id:'mb',name:'Manhattan Beach'}
  ]},

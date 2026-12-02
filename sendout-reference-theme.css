@@ -37,7 +37,7 @@
  #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-heading h2{margin:0;color:var(--ink);font-size:14px;font-weight:650}
  #mainContent.sendout-wide:not(.orders-overview) #workflow-rail-body{display:flex;flex-direction:column;min-height:0;flex:1}
  #mainContent.sendout-wide:not(.orders-overview) #workflow-rail-body[hidden]{display:none!important}
- #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-phases{overflow:auto;min-height:0;scrollbar-width:thin;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;padding:0 18px 14px;box-shadow:var(--shadow)}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-phases{overflow:auto;overscroll-behavior:auto;min-height:0;scrollbar-width:thin;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;padding:0 18px 14px;box-shadow:var(--shadow)}
  #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-phase{margin:0!important;padding:0}
  #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-phase h3{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin:16px 0 6px}
  #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-phase:first-child h3{margin-top:0}

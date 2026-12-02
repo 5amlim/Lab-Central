@@ -533,8 +533,8 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 </style>
 <link rel="stylesheet" href="lab-requests-workflow.css?v=reference-motion-20261201">
 <link rel="stylesheet" href="poc-kit-guide.css?v=20261202-round-badges-branding">
-<link rel="stylesheet" href="sendout-reference-theme.css?v=20261202-inset-petrol">
-<link rel="stylesheet" href="instrument-step-sidebar.css?v=20261202-inset-petrol">
+<link rel="stylesheet" href="sendout-reference-theme.css?v=20261202-pickup-rail-lacienega">
+<link rel="stylesheet" href="instrument-step-sidebar.css?v=20261202-pickup-rail-lacienega">
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -717,14 +717,14 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="sendout-visual.js?v=20261104"></script>
 <script src="quality-reference.js?v=20261130-common-market"></script>
 <script src="pt-testing-guide.js?v=20261202-step-numbers"></script>
-<script src="api-submission.js?v=20261118-market-hiv"></script>
+<script src="api-submission.js?v=20261202-pickup-rail-lacienega"></script>
 <script src="cedars-test-data.js?v=20261109-cedars-v1"></script>
   <script src="cedars-test-directory.js?v=20261109-cedars-v1"></script>
-  <script src="lab-calculators-guide.js?v=20261202-relaymed-topic-rails"></script>
+  <script src="lab-calculators-guide.js?v=20261202-pickup-rail-lacienega"></script>
 <script src="pathmd-reference.js?v=20261130-sop-sync"></script>
-<script src="operations-guides.js?v=20261130-sop-sync"></script>
-<script src="socal-daily-checklist.js?v=20261130-pathmd-lockbox"></script>
-<script src="training-competency.js?v=20261118-market-hiv"></script>
+<script src="operations-guides.js?v=20261202-pickup-rail-lacienega"></script>
+<script src="socal-daily-checklist.js?v=20261202-pickup-rail-lacienega"></script>
+<script src="training-competency.js?v=20261202-pickup-rail-lacienega"></script>
 <script src="instrument-qc-overview.js?v=20261104"></script>
 <script src="pathfast-calibration.js?v=20261202-step-numbers"></script>
 <script src="pathfast-maintenance.js?v=20261202-step-numbers"></script>
@@ -755,7 +755,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="biofire-step-refinement.js?v=20261104"></script>
 <script src="biofire-polished-steps.js?v=20261104"></script>
 <script src="biofire-reference-polish.js?v=20261125-biofire-qc-screen-priority"></script>
-<script src="sendout-market-guide.js?v=20261202-kit-order"></script>
+<script src="sendout-market-guide.js?v=20261202-pickup-rail-lacienega"></script>
 <script src="assay-catalog.js?v=20261125-gip-sage"></script>
 <script src="instrument-troubleshooting.js?v=20261202-step-numbers"></script>
 <script src="triage-meterpro-visual.js?v=20261202-step-numbers"></script>
@@ -2859,28 +2859,42 @@ function workflowSummary(tab){
  return '<div class="workflow-summary-bar" aria-hidden="true" inert><div class="workflow-summary-inner"><span>'+safeHtml(market)+'</span><span>'+safeHtml(type)+'</span><span data-workflow-summary-role>'+safeHtml(role)+'</span><button type="button" data-workflow-change-filters>Change</button></div></div>';
 }
 document.addEventListener('click',e=>{if(!e.target.closest?.('[data-workflow-change-filters]'))return;const filters=document.querySelector('#mainContent.sendout-wide .workflow-filters');filters?.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
-function updateWorkflowRail(preferred){
+const workflowRailManual=new WeakMap();
+ function clearWorkflowRailManual(){const rail=document.querySelector('.workflow-step-rail');if(rail)workflowRailManual.delete(rail);}
+ for(const type of ['wheel','touchstart','pointerdown'])window.addEventListener(type,clearWorkflowRailManual,{passive:true,capture:true});
+ window.addEventListener('keydown',event=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key))clearWorkflowRailManual();});
+ function updateWorkflowRail(preferred){
  updateWorkflowSummary();
  const rail=document.querySelector('.workflow-step-rail:not([hidden])');
  if(!rail||workflowRailCollapsed)return;
  const rows=[...rail.querySelectorAll('li:not([hidden]) [data-scheduled-jump]')];
  if(!rows.length)return;
  const marker=(document.querySelector('.topbar')?.getBoundingClientRect().bottom||0)+(document.querySelector('.workflow-summary-visible')?160:110);
- let active=preferred||rows[0];
+ if(preferred&&rows.includes(preferred))workflowRailManual.set(rail,preferred);
+ const manual=workflowRailManual.get(rail);
+ let active=rows.includes(manual)?manual:rows[0];
  let latest=-Infinity;
- if(!preferred){
+ const targetFor=row=>{const node=el(row.dataset.scheduledJump);return node?.closest('.requisition-intake,.branch-panel,.workflow-step,.collection-handoff-card')||node;};
+ if(!rows.includes(manual)){
   for(const row of rows){
-   const node=el(row.dataset.scheduledJump);const top=(node?.closest('.requisition-intake,.branch-panel,.workflow-step,.collection-handoff-card')||node)?.getBoundingClientRect().top;
+   const target=targetFor(row);const top=target?.getClientRects().length?target.getBoundingClientRect().top:undefined;
    if(top===undefined||top>marker)continue;
    if(top>latest+4||Math.abs(top-latest)<=4&&row.hasAttribute('aria-current')){
     active=row;
     latest=top;
    }
   }
+  const visible=rows.filter(row=>targetFor(row)?.getClientRects().length);
+  const first=targetFor(visible[0]||rows[0])?.getBoundingClientRect(),lastRow=visible[visible.length-1],last=lastRow&&targetFor(lastRow)?.getBoundingClientRect();
+  const header=document.querySelector('.topbar')?.getBoundingClientRect().bottom||69,viewport=window.innerHeight,doc=document.scrollingElement;
+  const pageEnd=doc&&doc.scrollHeight>doc.clientHeight+2&&doc.scrollHeight-doc.scrollTop-doc.clientHeight<=3;
+  const details=rail.closest('.workflow-step-layout')?.querySelector('.workflow-step-details');
+  if(last&&last.bottom<=viewport+3&&last.bottom>header&&(pageEnd||(first?.top<header&&details?.getBoundingClientRect().bottom<=viewport+3)))active=lastRow;
  }
- if(active.hasAttribute('aria-current'))return;
- rail.querySelector('[aria-current="step"]')?.removeAttribute('aria-current');
- active.setAttribute('aria-current','step');
+ if(!active.hasAttribute('aria-current')){
+  rail.querySelector('[aria-current="step"]')?.removeAttribute('aria-current');
+  active.setAttribute('aria-current','step');
+ }
  if(getComputedStyle(rail).position==='sticky'){
   const pane=rail.querySelector('.workflow-rail-phases')||rail;
   const box=pane.getBoundingClientRect(),item=active.getBoundingClientRect();
@@ -2989,7 +3003,7 @@ const regionalPickupSelections=Object.fromEntries(['socal','norcal','fl','ny'].m
 function pickupLabsFor(region){return region==='norcal'?norcalPickupLabs:window.LAB_SENDOUT_MARKETS?.pickupSchedulingLabs(region)||[];}
 window.LAB_PICKUP_LABS=pickupLabsFor;
 function pickupPointsFor(region){return region==='norcal'?norcalPickupSchedulingPoints():window.LAB_SENDOUT_MARKETS?.pickupSchedulingPoints(region)||[];}
-const norcalPickupLead='Lab personnel notify FDC when specimens are processed, packed and logged. Review the NoCal Sendout Log for the receiving lab, urgency and temperature. Use the approved clinic account, confirm pickup arrangements and notify lab personnel. Keep specimens at the required temperature until handoff; escalate any unconfirmed or missed pickup.';
+const norcalPickupLead='Lab personnel notify FDC when specimens are processed, packed and logged. Review the NoCal Sendout Log for the receiving lab, urgency and temperature. Use the approved clinic account, confirm pickup arrangements. Keep specimens at the required temperature until handoff; escalate any unconfirmed or missed pickup.';
 function norcalPickupSchedulingPoints(){
  return [['Schedule the appropriate pickup',norcalPickupLead],...norcalPickupLabs.flatMap(l=>Object.values(l.modes).map(m=>[l.name+(m.label?' · '+m.label:''),'Owner: '+window.LAB_SENDOUT_MARKETS.pickupOwner('norcal',l.id)+'. '+window.LAB_SENDOUT_MARKETS.pickupModeText(m),m.url]))];
 }
@@ -4739,7 +4753,7 @@ render();
 })();
 
 </script>
-<script src="instrument-step-sidebar.js?v=20261202-relaymed-topic-rails"></script>
+<script src="instrument-step-sidebar.js?v=20261202-pickup-rail-lacienega"></script>
 <script src="guide-scroll-cues.js?v=20261201-sidebar"></script>
 <script src="interaction-motion.js?v=20261202-press-feedback"></script>
 </body>

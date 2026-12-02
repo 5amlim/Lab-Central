@@ -19,7 +19,7 @@ const badge=(text,tone)=>'<span class="api2-badge '+(tone||"")+'">'+x(text)+'</s
 /* Clinic reference selector. Uses the same market, clinic and custom listbox conventions
    as Daily/Monthly Checklists. Selection never changes the external API account. */
 const ptMarkets=[
- {id:'socal',short:'SoCal',name:'Southern California',clinics:[{id:'bh',name:'Beverly Hills'},{id:'bh-satellite',name:'Beverly Hills Satellite'},{id:'sm',name:'Santa Monica'},{id:'mb',name:'Manhattan Beach'}]},
+ {id:'socal',short:'SoCal',name:'Southern California',clinics:[{id:'bh',name:'Beverly Hills'},{id:'bh-satellite',name:'Beverly Hills La Cienega'},{id:'sm',name:'Santa Monica'},{id:'mb',name:'Manhattan Beach'}]},
  {id:'norcal',short:'NorCal',name:'Northern California',clinics:[{id:'sf',name:'San Francisco'},{id:'palo-alto',name:'Palo Alto'}]},
  {id:'ny',short:'New York',name:'New York',clinics:[{id:'ues',name:'Upper East Side'},{id:'tribeca',name:'Tribeca'},{id:'hamptons',name:'Hamptons'},{id:'fifth',name:'5th Avenue'},{id:'gramercy',name:'Gramercy'},{id:'hudson-yards',name:'Hudson Yards'}]},
  {id:'fl',short:'Florida',name:'Florida',clinics:[{id:'boca',name:'Boca Raton'},{id:'palm-beach',name:'Palm Beach'},{id:'coral-gables',name:'Coral Gables'}]}

@@ -95,7 +95,7 @@ return h+'</section>';
 function dropoff(){
 var h=heading('HOME COLLECTION / RETURN ENCOUNTER','Specimen drop-off','Document every returned home-collected stool or urine specimen through a new Athena drop-off appointment and a new provider order.');
 h+='<div class="ops-tabs"><button type="button" data-go="outside">← Home collection</button><button type="button" class="active" data-go="specimen-dropoff">Specimen drop-off</button></div>';
-h+='<div class="ops-print-panel"><strong>Patient specimen return handout</strong><p>Instructions for labeling, double-bagging and returning stool or urine to clinic staff.</p><div class="ops-print-links">'+handout('dropoff','Print specimen drop-off')+'</div></div>';
+h+='<div class="ops-print-panel"><strong>Patient specimen return handout</strong><p>Instructions for labeling, double-bagging and returning stool or urine to clinic staff.</p><div class="ops-print-links">'+handout('dropoff','Print specimen drop-off instructions')+'</div></div>';
 h+=notice('<strong>Required before processing:</strong> FDC creates an Athena appointment for the drop-off; the provider places a <strong>new order</strong> for the returned specimen. Do not rely only on the previous encounter.','amber');
 h+=steps([
 ['FDC','Create a drop-off appointment in Athena','Set up the specimen drop-off appointment so the return can be documented in a chart encounter.'],
@@ -122,7 +122,7 @@ function sendout(){
  ['Lab personnel','Complete the regional Sendout Log','Select your market, then choose the clinic in the secure Microsoft Form. Enter the receiving lab, specimen and bag details. Under Confirmation Number in the form, enter the pickup confirmation or reference number for STAT/special pickups. For carrier test kits, enter the carrier, tracking number and pickup or drop-off confirmation there. Attach your photos.'],
  ['Lab personnel','Submit the form and verify the entry','Check that the requisition, specimens, temperature groups and documentation match. Submit the form and confirm it was received. Verify any applicable pickup or shipping details.'],
  ['Lab personnel','Place the bags or kits in the approved handoff area','Use the appropriate refrigerated or frozen sleeve when required by the Lab Calculator or receiving-lab instructions. For confirmed lockbox pickups, place sealed bags in the designated lockbox. Where couriers pick up inside the lab, place bags in the appropriate receiving-lab collection bin. For STAT/special pickups or carrier kits, follow the approved courier handoff or drop-off procedure and retain the confirmation or tracking reference.'],
- [(window.LAB_MARKET?.get()==='norcal'?'FDC':'Lab Personnel / RN · FDC (Galleri / Wyndly)'),'Schedule specimen pickup','Verify the standing pickup or request a courier. Galleri and Wyndly: FDC schedules pickup and notifies lab personnel. Record the pickup confirmation and tracking number as applicable; maintain required temperature until arrangements are confirmed.']
+ [(window.LAB_MARKET?.get()==='norcal'?'FDC':'Lab Personnel / RN · FDC (Galleri / Wyndly)'),'Schedule specimen pickup','Verify the standing pickup or request a courier. Galleri and Wyndly: FDC schedules pickup. Record the pickup confirmation and tracking number as applicable; maintain required temperature until arrangements are confirmed.']
  ];
  h+='<div class="ops-sendout-photo-route">';
  h+='<div class="ops-sendout-first-steps">'+steps(sendoutSteps.slice(0,2))+'</div>';

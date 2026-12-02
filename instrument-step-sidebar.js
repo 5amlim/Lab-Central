@@ -5,6 +5,10 @@ const root=document.getElementById("mainContent");
 if(!root)return;
 const selectors=".instrument-sticky-guide,.pcr-rn-guide,.pf-calibration-guide,.ptg-workflow";
 const collapseState=new Map();
+ const manualSteps=new WeakMap();
+ function clearManualSteps(){root.querySelectorAll(layoutSelector).forEach(layout=>manualSteps.delete(layout));}
+ for(const type of ['wheel','touchstart','pointerdown'])window.addEventListener(type,clearManualSteps,{passive:true,capture:true});
+ window.addEventListener('keydown',event=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key))clearManualSteps();});
 const layoutSelector=".instrument-step-layout";
 let queued=false,scrollQueued=false;
 const routeKey=(guide)=>location.hash+"|"+(guide.matches(".pcr-rn-guide")?"rn":guide.matches(".pf-calibration-guide")?"cal":guide.matches(".ptg-workflow")?"pt":"procedure");
@@ -56,8 +60,15 @@ function setActive(layout,index){
 function updateActive(layout){
  if(allMode(layout)){
   const list=cards(layout);if(!list.length)return;
-  const marker=(document.querySelector(".topbar")?.getBoundingClientRect().bottom||69)+110;
+  const header=document.querySelector(".topbar")?.getBoundingClientRect().bottom||69;
+  const marker=header+110,viewport=window.innerHeight;
+  const manual=manualSteps.get(layout);
+  if(Number.isInteger(manual)&&manual>=0&&manual<list.length){setActive(layout,manual);return;}
   let index=0;list.forEach((card,i)=>{if(card.getBoundingClientRect().top<=marker)index=i;});
+  const first=list[0].getBoundingClientRect(),last=list[list.length-1].getBoundingClientRect();
+  const doc=document.scrollingElement;
+  const pageEnd=doc&&doc.scrollHeight>doc.clientHeight+2&&doc.scrollHeight-doc.scrollTop-doc.clientHeight<=3;
+  if(last.bottom<=viewport+3&&last.bottom>header&&(pageEnd||(first.top<header&&layout.getBoundingClientRect().bottom<=viewport+3)))index=list.length-1;
   setActive(layout,index);
  }else{
   const rows=buttons(layout),index=rows.findIndex(b=>b.getAttribute("aria-current")==="step");
@@ -165,7 +176,7 @@ document.addEventListener("click",event=>{
  const button=event.target.closest?.(".instrument-step-rail .guide-step-pill,.instrument-step-rail .pfux-stage-button,.instrument-step-rail .ptg-step-tab");
  const layout=button?.closest(layoutSelector);if(!layout||!allMode(layout))return;
  const index=buttons(layout).indexOf(button),card=cards(layout)[index];if(!card)return;
- event.preventDefault();event.stopPropagation();setActive(layout,index);
+ event.preventDefault();event.stopPropagation();manualSteps.set(layout,index);setActive(layout,index);
  card.scrollIntoView({behavior:reduce()?"instant":"smooth",block:"start"});
 },true);
 document.addEventListener("click",event=>{

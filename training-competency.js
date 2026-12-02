@@ -86,7 +86,7 @@ function renderSchedule(){
 /* Portal navigation mirrors the market and clinic structure used by Lab checklists.
    Training forms are method-specific and do not replace formal competency records. */
 const trainingMarkets=[
- {id:'socal',short:'SoCal',name:'Southern California',clinics:[['bh','Beverly Hills'],['bh-satellite','Beverly Hills Satellite'],['sm','Santa Monica'],['mb','Manhattan Beach']]},
+ {id:'socal',short:'SoCal',name:'Southern California',clinics:[['bh','Beverly Hills'],['bh-satellite','Beverly Hills La Cienega'],['sm','Santa Monica'],['mb','Manhattan Beach']]},
  {id:'norcal',short:'NorCal',name:'Northern California',clinics:[['sf','San Francisco'],['pa','Palo Alto']]},
  {id:'ny',short:'New York',name:'New York',clinics:[['ues','Upper East Side'],['tribeca','Tribeca'],['hamptons','Hamptons'],['fifth','5th Avenue'],['gramercy','Gramercy'],['hy','Hudson Yards']]},
  {id:'fl',short:'Florida',name:'Florida',clinics:[['boca','Boca Raton'],['palm','Palm Beach'],['cg','Coral Gables']]}
