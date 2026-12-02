@@ -42,7 +42,7 @@ function setActive(layout,index){
   if(b.classList.contains("pfux-stage-button")){b.classList.toggle("is-current",i===index);b.classList.toggle("is-previous",i<index);}
  });
  const count=layout.querySelector(".instrument-step-count");
- if(count)count.textContent=(index+1)+" of "+rows.length;
+ if(count&&count.textContent!==(index+1)+" of "+rows.length)count.textContent=(index+1)+" of "+rows.length;
  const rail=layout.querySelector(".instrument-step-rail"),item=rows[index];
  if(rail&&item&&!layout.classList.contains("is-collapsed")){
   const box=rail.getBoundingClientRect(),r=item.getBoundingClientRect();
@@ -60,7 +60,7 @@ function updateActive(layout){
   const rows=buttons(layout),index=rows.findIndex(b=>b.getAttribute("aria-current")==="step");
   if(index>=0){
    const count=layout.querySelector(".instrument-step-count");
-   if(count)count.textContent=(index+1)+" of "+rows.length;
+   if(count&&count.textContent!==(index+1)+" of "+rows.length)count.textContent=(index+1)+" of "+rows.length;
    const rail=layout.querySelector(".instrument-step-rail"),item=rows[index];
    if(rail&&item&&!layout.classList.contains("is-collapsed")){
     const b=rail.getBoundingClientRect(),r=item.getBoundingClientRect();
