@@ -122,7 +122,7 @@ function kitPickupLabs(region){return [
    'Read and accept the Terms & Conditions, then complete the request. Record the confirmation or tracking number.'+' Notify lab personnel once pickup is confirmed.'],cues:{1:['Quick Tools','Track a Package · Find USPS Locations','Schedule a Pickup'],6:['Package details','Estimate the total weight (lbs)']}}}}
 ];}
 
-function specialtyTesting(){
+function specialtyTesting(selectedKit){
  const guideData={
   galleri:{title:"Galleri",subtitle:"Multi-cancer early detection · FedEx",recommendation:"Monday through Friday, with same-day FedEx shipment confirmed. Avoid routine weekend draws and collections before shipping holidays. On Fridays, verify the clinic’s cutoff and transit arrangements before the draw.",
    steps:[
@@ -142,7 +142,7 @@ function specialtyTesting(){
  };
  const shots={galleri:{1:["fedex-todays-pickups.webp","FedEx pickup menu"],2:["fedex-pickup-address.png","FedEx pickup address"],7:["fedex-schedule-pickup.webp","FedEx schedule pickup"]},wyndly:{1:["usps-quick-tools.webp","USPS Quick Tools"],6:["usps-package-weight.webp","USPS package weight"]}};
 
- const esc=E, kits=kitPickupLabs();
+ const esc=E, kits=kitPickupLabs(), active=kits.find(k=>k.id===selectedKit);
  const methodPanel=(l,key,m)=>{
   return '<div class="specialty-method-content" data-specialty-method-panel="'+key+'"'+(key===Object.keys(l.modes)[0]?'':' hidden')+'>'+
    (m.url?'<a class="nc-pickup-portal" href="'+esc(m.url)+'" target="_blank" rel="noopener noreferrer">Open '+(l.id==="galleri"?"FedEx":"USPS")+' portal ↗</a>':'')+
@@ -152,7 +152,7 @@ function specialtyTesting(){
    '<ol class="nc-pickup-steps">'+m.steps.map((step,i)=>{const shot=key!=="phone"&&shots[l.id]?.[i];return '<li><span aria-hidden="true">'+(i+1)+'</span><div>'+esc(step)+(shot?'<div class="nc-pickup-cue"><small>ACTUAL PORTAL SCREEN · MAY 2026</small><a href="assets/pickup-screens/'+shot[0]+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/pickup-screens/'+shot[0]+'" alt="'+esc(shot[1])+'" style="display:block;max-width:100%;height:auto"></a></div>':'')+'</div></li>';}).join('')+'</ol>'+
    (m.after?'<div class="nc-galleri-after"><strong>After scheduling</strong><p>'+esc(m.after)+'</p></div>':'')+'</div>';
  };
- const kitPanel=l=>{const g=guideData[l.id],keys=Object.keys(l.modes);return '<section class="specialty-kit" data-specialty-kit-panel="'+l.id+'"'+(l.id==="galleri"?'':' hidden')+' aria-label="'+esc(g.title)+'">'+
+ const kitPanel=l=>{const g=guideData[l.id],keys=Object.keys(l.modes);return '<section class="specialty-kit" data-specialty-kit-panel="'+l.id+'" aria-label="'+esc(g.title)+'">'+
   '<div class="specialty-kit-heading"><div><h3>'+esc(g.title)+'</h3><p>'+esc(g.subtitle)+'</p></div><span class="specialty-carrier">'+(l.id==="galleri"?"FedEx":"USPS")+'</span></div>'+
   '<div class="specialty-recommendation"><strong>Collection recommendation</strong><p>'+esc(g.recommendation)+'</p></div>'+
   '<section class="nc-pickup-panel specialty-section"><header class="nc-pickup-head"><div><h4>Collection &amp; handoff</h4><span class="specialty-owner">Lab Personnel / RN</span></div><button type="button" class="specialty-log-link" data-go="sendout-log">Sendout Log ↗</button></header>'+
@@ -161,27 +161,26 @@ function specialtyTesting(){
   (keys.length>1?'<div class="nc-pickup-seg" role="group" aria-label="Scheduling method">'+keys.map((key,i)=>'<button type="button" data-specialty-method="'+key+'" aria-pressed="'+(i===0)+'">'+esc(l.modes[key].label)+'</button>').join('')+'</div>':'<span class="specialty-carrier">Online request</span>')+'</header>'+
   keys.map(key=>methodPanel(l,key,l.modes[key])).join('')+'</section>'+
   '<section class="specialty-resources"><h4>Manufacturer resources</h4><p>'+esc(g.support)+'</p><div>'+g.resources.map(([t,u])=>'<a class="nc-pickup-portal" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(t)+' ↗</a>').join('')+'</div></section></section>';};
+
+ const kitNav='<nav class="specialty-kit-nav" aria-label="Specialty testing pages">'+kits.map(l=>{
+  const g=guideData[l.id],selected=active?.id===l.id;
+  const desc=l.id==="galleri"?"Multi-cancer early detection · FedEx":"Environmental allergy testing · USPS";
+  const symbol=l.id==="galleri"?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3c0 8 16 10 16 18M20 3C20 11 4 13 4 21M7 6h10M5 10h14M5 14h14M7 18h10"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3S5 11 5 15a7 7 0 0 0 14 0c0-4-7-12-7-12Z"/><path d="M9 16a3 3 0 0 0 3 3"/></svg>';
+  return '<button type="button" class="specialty-page-button'+(selected?' is-selected':'')+'" data-specialty-nav="'+l.id+'" data-go="sendout" data-target-tab="specialty-testing/'+l.id+'"'+(selected?' aria-current="page"':'')+'><span class="specialty-page-icon">'+symbol+'</span><span class="specialty-page-copy"><strong>'+esc(g.title)+'</strong><small>'+esc(desc)+'</small></span><span class="specialty-page-chevron" aria-hidden="true">'+chevron+'</span></button>';
+ }).join('')+'</nav>';
  return '<div class="lc-sendout specialty-testing" data-specialty-testing><div class="lc-guide-intro"><span class="lc-guide-eyebrow">ALL MARKETS · SPECIALTY TEST KITS</span><h2>Galleri &amp; Wyndly testing</h2><p>Collection, packaging, documentation and carrier pickup. Confirm the current kit and clinic procedure before use.</p></div>'+
-  '<div class="nc-pickup-seg specialty-kit-toggle" role="group" aria-label="Select test">'+kits.map((l,i)=>'<button type="button" data-specialty-kit="'+l.id+'" aria-pressed="'+(i===0)+'">'+esc(guideData[l.id].title)+'</button>').join('')+'</div>'+
-  kits.map(kitPanel).join('')+'</div>';
+  '<div class="specialty-body">'+kitNav+(active?kitPanel(active):'<div class="specialty-select-note">Select a test above to open its collection and pickup reference.</div>')+'</div></div>';
 }
 document.addEventListener("click",e=>{
- const b=e.target.closest?.("[data-specialty-kit],[data-specialty-method]");
+ const b=e.target.closest?.("[data-specialty-method]");
  if(!b)return;
  const root=b.closest("[data-specialty-testing]");
  if(!root)return;
- if(b.dataset.specialtyKit){
-  const key=b.dataset.specialtyKit;
-  if(!Array.from(root.querySelectorAll("[data-specialty-kit-panel]")).some(p=>p.dataset.specialtyKitPanel===key))return;
-  root.querySelectorAll("[data-specialty-kit]").forEach(t=>t.setAttribute("aria-pressed",String(t===b)));
-  root.querySelectorAll("[data-specialty-kit-panel]").forEach(p=>p.hidden=p.dataset.specialtyKitPanel!==key);
- }else{
-  const section=b.closest("[data-specialty-scheduling]"),key=b.dataset.specialtyMethod;
-  if(!section)return;
-  if(!Array.from(section.querySelectorAll("[data-specialty-method-panel]")).some(p=>p.dataset.specialtyMethodPanel===key))return;
-  section.querySelectorAll("[data-specialty-method]").forEach(t=>t.setAttribute("aria-pressed",String(t===b)));
-  section.querySelectorAll("[data-specialty-method-panel]").forEach(p=>p.hidden=p.dataset.specialtyMethodPanel!==key);
- }
+ const section=b.closest("[data-specialty-scheduling]"),key=b.dataset.specialtyMethod;
+ if(!section)return;
+ if(!Array.from(section.querySelectorAll("[data-specialty-method-panel]")).some(p=>p.dataset.specialtyMethodPanel===key))return;
+ section.querySelectorAll("[data-specialty-method]").forEach(t=>t.setAttribute("aria-pressed",String(t===b)));
+ section.querySelectorAll("[data-specialty-method-panel]").forEach(p=>p.hidden=p.dataset.specialtyMethodPanel!==key);
 });
 function pickupSchedulingLabs(region){
  if(!["socal","fl","ny"].includes(region))return [];
