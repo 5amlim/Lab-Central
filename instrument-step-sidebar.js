@@ -103,6 +103,8 @@ function enhance(guide){
 /* Dedicated complete reference workflows share the same rail without
    rewriting clinical instructions or moving individual steps out of context. */
 const staticGuides=[
+ {root:".ae-guide",anchor:".ae-step-grid",targets:".ae-step-grid > .ae-step",tone:"lab"},
+ {root:".sx-insight-reference",anchor:".sx-insight-items",targets:".sx-insight-items > .sx-insight-item",tone:"qc"},
  {root:".ao-guide",anchor:".ao-guide-grid",targets:".ao-guide-grid > .ao-guide-card",tone:"lab",keep:".ao-print-sheet"},
  {root:".api2-submission",anchor:".api2-phase-list",targets:".api2-step-grid > .api2-step",tone:"qc"},
  {root:".envi-guide",anchor:".ev-step-viewport",targets:".ev-step-viewport > .ev-step",tone:"lab"},
