@@ -441,3 +441,16 @@
   #mainContent.sendout-wide:not(.orders-overview) .workflow-main .requisition-source-option .requisition-source-copy strong {font-size:14px}
  }
 }
+
+/* Maintain breathing room between cards and adjacent callouts in every market. */
+@media screen {
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-labs .workflow-filter-options {gap:12px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .handoff-step-body > .nc-pickup-body + .handoff-pickup-reminder {margin-top:16px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .collection-handoff-grid {gap:16px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.reference-split,.ny-decision-grid,.ny-checklist-grid,.ny-schedule-grid,.fd-intake-options,.nc-place-tiles,.sollis-route-choices,.ad-guide-grid) {gap:14px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.reference-split,.ny-decision-grid,.ny-checklist-grid,.ny-schedule-grid,.fd-intake-options,.nc-place-tiles,.sollis-route-choices,.ad-guide-grid,.reference-box,.branch-action,.nc-pickup-body) + :is(.reference-note,.ny-callout,.resolution-note,.walkin-review-note,.walkin-document-reminder,.fd-intake-skip-notice) {margin-top:14px}
+ @media(max-width:620px) {
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-main .collection-handoff-grid {gap:14px}
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-main .handoff-step-body > .nc-pickup-body + .handoff-pickup-reminder {margin-top:14px}
+ }
+}
