@@ -23,12 +23,9 @@
     motion.addEventListener('finish', cleanup, { once: true });
     motion.addEventListener('cancel', cleanup, { once: true });
   }
-  const fade = element => animate(element, [{ opacity: .78 }, { opacity: 1 }], 230);
+  const fade = element => animate(element, [{ opacity: .94 }, { opacity: 1 }], 160);
   const reveal = element => animate(element, [
-    { opacity: .7, translate: '0 5px' }, { opacity: 1, translate: '0 0' }
-  ], 240);
-  const pulse = element => animate(element, [
-    { scale: '1' }, { scale: '.975', offset: .3 }, { scale: '1' }
+    { opacity: .92, translate: '0 3px' }, { opacity: 1, translate: '0 0' }
   ], 180);
   const stop = () => { for (const motion of [...running]) motion.cancel(); };
   window.addEventListener('beforeprint', stop);
@@ -42,9 +39,9 @@
     cancelAnimationFrame(routeFrame);
     routeFrame = requestAnimationFrame(() => {
       animate(main, [
-        { opacity: .28, translate: '0 10px' },
+        { opacity: .94, translate: '0 3px' },
         { opacity: 1, translate: '0 0' }
-      ], 300);
+      ], 180);
     });
   }
   document.addEventListener('labcentral:navigation-rendered', pageMotion);
@@ -92,8 +89,8 @@
         // Keep staggering short and do not animate stale, disconnected cards.
         setTimeout(() => {
           if (card.isConnected && document.getElementById('currentCrumb')?.textContent === 'Search')
-            animate(card,[{opacity:.55,translate:'0 6px'},{opacity:1,translate:'0 0'}],210);
-        },i*15);
+            animate(card,[{opacity:.92,translate:'0 3px'},{opacity:1,translate:'0 0'}],160);
+        },i*8);
       });
     },90);
   });
@@ -106,7 +103,7 @@
     if (!event.detail?.opened) return;
     const popup = document.getElementById('searchSuggestions');
     if (popup && !popup.hidden) animate(popup,[
-      {opacity:.6,translate:'0 -4px'},{opacity:1,translate:'0 0'}
+      {opacity:.94,translate:'0 -2px'},{opacity:1,translate:'0 0'}
     ],180);
   });
 
@@ -202,8 +199,8 @@
   const selected = button => button?.getAttribute('aria-pressed') === 'true' ||
     button?.getAttribute('aria-selected') === 'true' || button?.classList.contains('active');
   const positive = element => animate(element, [
-    { scale: '1' }, { scale: '1.10', offset: .44 }, { scale: '1' }
-  ], 300);
+    { scale: '1' }, { scale: '1.04', offset: .44 }, { scale: '1' }
+  ], 180);
   function matchingControl(button, attributes) {
     const key = attributes.find(name => button.hasAttribute(name));
     if (!key) return null;
@@ -345,7 +342,6 @@
     const customInstrumentStep = button.matches('[data-pcr-rn-step],[data-pf-jump],[data-pf-prev],[data-pf-next],[data-ptg-step]');
     const isMode = button.matches('[data-guide-mode]');
     const isBranch = button.matches('[data-sollis-patient], [data-orders-market-option]');
-    const segment = button.closest('.pfux-view-toggle,.guide-mode-switch');
     const oldStep = main.querySelector('#guideStageDetails .guide-card-index')?.textContent;
     const controls = (button.getAttribute('aria-controls') || '').split(/\s+/).filter(Boolean);
     const opening = button.getAttribute('aria-expanded') === 'false';
@@ -363,7 +359,7 @@
       } else if (isMode) {
         fade(main.querySelector('#guideStageDetails') || main.querySelector('.procedure-flow'));
       } else if (isBranch) {
-        fade(main.querySelector('.sollis-patient-branch') || main);
+        fade(main.querySelector('.sollis-patient-branch'));
       }
       if (opening) {
         for (const id of controls) {
@@ -372,9 +368,6 @@
             reveal(panel);
           }
         }
-      }
-      if (!segment && button.matches('.guide-button,.back-link,.primary-button,.soft-button,.lc-print-trigger,.lc-global-market-trigger')) {
-        pulse(button);
       }
     });
   }, true);

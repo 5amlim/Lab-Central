@@ -1,11 +1,11 @@
 /* Lab Central: restrained, screen-only interaction motion.
    No animation changes clinical state, timing, focus or print output. */
 @keyframes lc-menu-enter {
-  from { opacity: .35; translate: 0 5px; }
+  from { opacity: .90; translate: 0 3px; }
   to { opacity: 1; translate: 0 0; }
 }
 @keyframes lc-dialog-enter {
-  from { opacity: .55; scale: .98; }
+  from { opacity: .90; scale: .99; }
   to { opacity: 1; scale: 1; }
 }
 @keyframes lc-backdrop-enter { from { opacity: 0; } to { opacity: 1; } }
@@ -120,4 +120,51 @@
 }
 @media print {
  #mainContent details::details-content {transition:none!important;opacity:1}
+}
+
+/* Portal-wide interaction fallback. No layout shifts, delayed actions, or new
+   colors. Specific component transitions continue to take precedence. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  :where(button, a[href], summary, [role="button"], [role="tab"], [role="menuitem"]):not(:disabled):not([aria-disabled="true"]):not([inert]) {
+    transition: background-color 150ms ease, border-color 150ms ease,
+                color 150ms ease, box-shadow 150ms ease, filter 100ms ease,
+                scale 120ms ease;
+  }
+  /* Color/surface feedback works even for small controls or sticky navigation,
+     where scaling would make adjacent controls appear to jump. */
+  :where(button, summary, [role="button"], [role="tab"], [role="menuitem"], a[href]):not(:disabled):not([aria-disabled="true"]):not([inert]):active {
+    filter: brightness(.95);
+  }
+  :is(.nav-link,.tab,.ao-directory-tab,.guide-step-pill,.pfux-stage-button,
+      .ptg-step-tab,.workflow-rail-phase button,.workflow-filters button,
+      .nc-pickup-labs button,.requisition-source-option,.branch-choice,
+      [role="tab"],[aria-pressed],[aria-current="step"]) {
+    transition: background-color 150ms ease,border-color 150ms ease,
+                color 150ms ease,box-shadow 150ms ease,filter 100ms ease;
+  }
+  :is(.nav-link,.tab,.ao-directory-tab,.guide-step-pill,.pfux-stage-button,
+      .ptg-step-tab,.workflow-rail-phase button,.workflow-filters button,
+      .nc-pickup-labs button,.requisition-source-option,.branch-choice,
+      [role="tab"],[aria-pressed],[aria-current="step"]):active {scale:1}
+  :is(.workflow-rail-toggle,.instrument-step-toggle) > svg {
+    transition: transform 180ms cubic-bezier(.2,.75,.3,1);
+  }
+  :is(.guide-pill-number,.pfux-stage-number,.ptg-step-num,.workflow-rail-num) {
+    transition: background-color 150ms ease,color 150ms ease,border-color 150ms ease;
+  }
+  /* Only intentional presses on action cards move; never move the list on
+     hover or change the size of a selected tab. */
+  :is(.home-tool-card,.workflow-resource,.feature-primary,.workflow-step-action,
+      .lab-panel-open,.lab-panel-athena,.guide-button,.primary-button,.soft-button):not(:disabled):not([aria-disabled="true"]) {
+    transition: background-color 150ms ease,border-color 150ms ease,
+      color 150ms ease,box-shadow 150ms ease,filter 100ms ease,scale 120ms ease;
+  }
+  :is(.home-tool-card,.workflow-resource,.feature-primary,.workflow-step-action,
+      .lab-panel-open,.lab-panel-athena,.guide-button,.primary-button,.soft-button):not(:disabled):not([aria-disabled="true"]):active {
+    scale:.985;
+  }
+  /* Animate completion markers, not their surrounding clinical text. */
+  :where(input[type="checkbox"],input[type="radio"]) {
+    transition: background-color 120ms ease,border-color 120ms ease,box-shadow 120ms ease;
+  }
 }
