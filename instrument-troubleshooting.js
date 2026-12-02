@@ -480,7 +480,7 @@ function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;',
 function card(item,num){
  const urgent=item.level==='hold';
  return '<details class="lt-issue'+(urgent?' lt-hold':'')+'">'+
-  '<summary><span class="lt-no">'+String(num).padStart(2,'0')+'</span><span class="lt-main"><strong>'+esc(item.title)+'</strong><small>'+esc(item.signal)+'</small></span><span class="lt-status '+(urgent?'lt-status-hold':item.level==='service'?'lt-status-service':'lt-status-check')+'">'+(urgent?'HOLD RESULT':item.level==='service'?'SUPPORT':'CHECK')+'</span><span class="lt-chevron" aria-hidden="true"></span></summary>'+
+  '<summary><span class="lt-no">'+String(num)+'</span><span class="lt-main"><strong>'+esc(item.title)+'</strong><small>'+esc(item.signal)+'</small></span><span class="lt-status '+(urgent?'lt-status-hold':item.level==='service'?'lt-status-service':'lt-status-check')+'">'+(urgent?'HOLD RESULT':item.level==='service'?'SUPPORT':'CHECK')+'</span><span class="lt-chevron" aria-hidden="true"></span></summary>'+
   '<div class="lt-issue-content"><div class="lt-subhead">Corrective action</div><ol>'+item.actions.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ol><p class="lt-escalate"><b>If unresolved / stop:</b> '+esc(item.escalate)+'</p><p class="lt-record"><strong>Record:</strong> exact error or printout flag, sample/lot ID in the approved system, QC status, action performed, repeat result and who was notified. Do not enter patient information in this reference page.</p></div></details>';
 }
 function supportCard(id){

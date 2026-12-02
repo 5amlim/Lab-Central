@@ -944,7 +944,7 @@ function clinitekVisualGuide(sec){
    else if(i===1)visual=clinitekKit(type,false);
    else if(i===steps.length-1)visual=clinitekDeviceSvg("reading");
    else visual=clinitekDeviceSvg(type==="hcg"?"cassette":"strip");
-   return '<article class="device-gallery-step"><div class="device-gallery-step-head"><span>'+String(i+1).padStart(2,"0")+'</span><strong>'+visualEsc(st[0])+'</strong></div>'+
+   return '<article class="device-gallery-step"><div class="device-gallery-step-head"><span>'+String(i+1)+'</span><strong>'+visualEsc(st[0])+'</strong></div>'+
    '<div class="device-gallery-image">'+visual+'</div><p>'+visualEsc(st[1])+'</p></article>';
   }).join('');
   return '<details class="clinitek-visual-track" '+(open?'open':'')+'><summary><span class="clinitek-track-icon '+color+'">'+(type==="hcg"?"hCG":"UA")+'</span>'+
@@ -1594,7 +1594,7 @@ function sysmexVisualGuide(sec){
  ];
  return '<section class="device-gallery sysmex-gallery" aria-label="Sysmex pocH-100i specimen to analyzer training steps">'+
   '<div class="device-gallery-heading"><div><span>VISUAL TRAINING REFERENCE</span><h2>Sysmex pocH-100i · sample testing</h2><p>EDTA whole blood → Patient ID → Sample compartment → Analysis</p></div><span class="device-gallery-count">4 STEPS</span></div>'+
-  '<div class="device-gallery-grid">'+cards.map((step,i)=>'<article class="device-gallery-step"><div class="device-gallery-step-head"><span>'+String(i+1).padStart(2,'0')+'</span><strong>'+visualEsc(step[0])+'</strong></div>'+step[1]+'<p>'+visualEsc(step[2])+'</p></article>').join('')+'</div>'+
+  '<div class="device-gallery-grid">'+cards.map((step,i)=>'<article class="device-gallery-step"><div class="device-gallery-step-head"><span>'+String(i+1)+'</span><strong>'+visualEsc(step[0])+'</strong></div>'+step[1]+'<p>'+visualEsc(step[2])+'</p></article>').join('')+'</div>'+
   '<p class="device-gallery-note"><strong>Tube cap safety:</strong> Closed-tube aspiration is permitted only with a compatible pierceable rubber cap. Do not use non-pierceable caps with the piercer. For open-tube mode, remove the cap before loading. Diagrams are schematic, not exact instrument screen or adapter replicas. Follow the manufacturer IFU and approved site SOP.</p>'+
   '</section>';
 }
@@ -1610,7 +1610,7 @@ function febridxVisualGuide(sec){
  const cards=steps.map(([title,stage,note],i)=>{
   const images='<div class="device-gallery-image febridx-step-picture">'+febridxDeviceSvg(stage)+'</div>'+
    (stage==="transfer"?'<div class="device-gallery-image febridx-step-picture">'+febridxDeviceSvg("buffer")+'</div>':'');
-  return '<article class="device-gallery-step febridx-device-step"><div class="device-gallery-step-head"><span>'+String(i+1).padStart(2,"0")+'</span><strong>'+visualEsc(title)+'</strong></div>'+images+'<p>'+visualEsc(note)+'</p></article>';
+  return '<article class="device-gallery-step febridx-device-step"><div class="device-gallery-step-head"><span>'+String(i+1)+'</span><strong>'+visualEsc(title)+'</strong></div>'+images+'<p>'+visualEsc(note)+'</p></article>';
  }).join("");
  return '<section class="device-gallery febridx-visual-gallery" aria-label="FebriDx step-by-step device reference">'+
   '<div class="device-gallery-heading"><div><span>VISUAL TRAINING REFERENCE</span><h2>FebriDx · sample testing</h2><p>Collection stem → Transfer area → Blue activation → Vertical result window</p></div><span class="device-gallery-count">4 STEPS</span></div>'+
@@ -1633,7 +1633,7 @@ function visualGuide(sec){
    else if(i===2)visual='<div class="device-gallery-image">'+(id==="torch"||id==="spotfire"?(window.LAB_BIOFIRE_ART?.station?.("ready")||""):kitShape(id,true,"patient"))+'</div>';
    else visual='<div class="device-gallery-image device-gallery-analyzer">'+
      ((id==="torch"||id==="spotfire")?window.LAB_BIOFIRE_ART?.analyzer?.(id):illustratedSvg(body(specs[id].shape,specs[id].accent),id+" device representation",id==="pathfast"?"0 0 740 350":"0 0 740 310"))+'</div>';
-   return '<article class="device-gallery-step"><div class="device-gallery-step-head"><span>'+String(i+1).padStart(2,"0")+'</span><strong>'+visualEsc(step[0])+'</strong></div>'+
+   return '<article class="device-gallery-step"><div class="device-gallery-step-head"><span>'+String(i+1)+'</span><strong>'+visualEsc(step[0])+'</strong></div>'+
    visual+'<p>'+visualEsc(step[1])+'</p></article>';
  }).join('');
  return '<section class="device-gallery" aria-label="Step-by-step illustrated '+visualEsc(sec.title)+' reference">'+

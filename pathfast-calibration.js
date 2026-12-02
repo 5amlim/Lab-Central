@@ -486,7 +486,7 @@ function render(){
   const guided=!showAllSteps&&n===currentStep;
   // Main step cards are static. Only explicit step navigation buttons change stages.
   return '<article class="pf-workflow-step pf-workflow-static'+(guided?' pf-workflow-has-nav':'')+'">'+
-    '<header class="pf-workflow-head"><span class="pf-workflow-no">'+String(n).padStart(2,"0")+'</span>'+
+    '<header class="pf-workflow-head"><span class="pf-workflow-no">'+String(n)+'</span>'+
     '<span class="pf-workflow-label"><strong>'+title+'</strong><small>'+desc+'</small></span>'+
     (guided?calHeaderNavigation():'')+'</header>'+
     '<div class="pf-workflow-detail">'+(inner||"")+'</div></article>'+calQcTemplateFooter();
@@ -516,7 +516,7 @@ function render(){
     'Gather kits and QC','Prepare CAL and QC','Load six cartridges','Dispense CAL and QC','Load rack and tips',
     'Close analyzer hood','Check assay status','Return to ASSAY menu','Select CAL/QC and assay','Verify six lanes',
     'Start CAL and QC','Monitor run','Review CAL and QC','File and store materials'
-   ].map((label,i)=>'<button type="button" data-pf-jump="'+(i+1)+'" class="pfux-stage-button'+(currentStep===i+1?' is-current':i+1<currentStep?' is-previous':'')+'" aria-label="Step '+(i+1)+' of '+total+': '+esc(label)+'" '+(currentStep===i+1?'aria-current="step"':'')+'><span class="pfux-stage-number">'+String(i+1).padStart(2,'0')+'</span><span class="pfux-stage-name">'+esc(label)+'</span></button>').join('')+'</div></nav>'+
+   ].map((label,i)=>'<button type="button" data-pf-jump="'+(i+1)+'" class="pfux-stage-button'+(currentStep===i+1?' is-current':i+1<currentStep?' is-previous':'')+'" aria-label="Step '+(i+1)+' of '+total+': '+esc(label)+'" '+(currentStep===i+1?'aria-current="step"':'')+'><span class="pfux-stage-number">'+String(i+1)+'</span><span class="pfux-stage-name">'+esc(label)+'</span></button>').join('')+'</div></nav>'+
    '<p class="pfux-cal-scroll-hint">Scroll horizontally to view all 14 steps →</p>'+
    '<div class="pfux-cal-meter" role="progressbar" aria-label="Calibration procedure progress" aria-valuemin="1" aria-valuemax="'+total+'" aria-valuenow="'+currentStep+'"><span style="width:'+(currentStep/total*100)+'%"></span></div>';
   h+=step(1,'Gather assay cartridges, calibrators and Bio-Rad controls','Confirm the exact QC levels and vials for '+x,

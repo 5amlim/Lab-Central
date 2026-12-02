@@ -135,7 +135,7 @@ function enhanceStatic(guide,config){
   const label=staticLabel(target),button=el("button","guide-step-pill");
   button.type="button";button.setAttribute("aria-label","Step "+(index+1)+": "+label);
   const number=el("span","guide-pill-number"),text=el("span","guide-pill-label");
-  number.textContent=String(index+1).padStart(2,"0");text.textContent=label;
+  number.textContent=String(index+1);text.textContent=label;
   button.append(number,text);track.append(button);
  });
  const nodes=[];for(let node=anchor;node;node=node.nextElementSibling)nodes.push(node);

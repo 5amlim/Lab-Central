@@ -241,7 +241,7 @@ function figure(title,mode,extra,note){
 }
 
 function actionPanel(heading,actions,warning="",label="ON THE METER"){
- const items=actions.map((item,i)=>'<div class="triage-action-row"><span class="triage-action-no">'+String(i+1).padStart(2,"0")+'</span><span>'+E(item)+'</span></div>').join("");
+ const items=actions.map((item,i)=>'<div class="triage-action-row"><span class="triage-action-no">'+String(i+1)+'</span><span>'+E(item)+'</span></div>').join("");
  return '<div class="triage-action-panel"><span class="triage-action-label">'+E(label)+'</span>'+
   '<h4>'+E(heading)+'</h4><div class="triage-action-rows">'+items+'</div>'+
   (warning?'<div class="triage-action-warning"><strong>Important</strong><span>'+E(warning)+'</span></div>':'')+
@@ -253,7 +253,7 @@ function conditionalScreens(){
   {title:"SELECT TESTS",lines:["CARDIAC","CKMB  |  MYO  |  TNI"],note:"Only if analyte selection is enabled. The actual analytes depend on your test device."}
  ];
  return '<div class="triage-conditional-screens"><strong>Conditional MeterPro prompts</strong>'+
- boxes.map((box,i)=>'<div class="triage-conditional-screen"><span class="triage-conditional-num">'+String(i+1).padStart(2,"0")+'</span><div class="triage-conditional-lcd">'+
+ boxes.map((box,i)=>'<div class="triage-conditional-screen"><span class="triage-conditional-num">'+String(i+1)+'</span><div class="triage-conditional-lcd">'+
  '<b>'+E(box.title)+'</b>'+box.lines.map(x=>'<span>'+E(x)+'</span>').join('')+
  '</div><p>'+E(box.note)+'</p></div>').join('')+
  '<div class="triage-conditional-note">On the SELECT TESTS screen, press a numbered key to toggle an available analyte, then Enter to continue. At least one analyte must remain selected.</div></div>';
@@ -479,7 +479,7 @@ if(oldVisualGuide)A.visualGuide=function(sec){
  ];
  return '<section class="device-gallery triage-device-gallery" aria-label="Triage MeterPro step-by-step visual reference">'+
   '<div class="device-gallery-heading"><div><span>VISUAL TRAINING REFERENCE</span><h2>Specimen to MeterPro · visual steps</h2><p>Quidel Triage · select the exact cardiac assay before preparation</p></div><span class="device-gallery-count">4 STEPS</span></div>'+
-  '<div class="device-gallery-grid">'+steps.map((x,i)=>'<article class="device-gallery-step"><div class="device-gallery-step-head"><span>'+String(i+1).padStart(2,"0")+'</span><strong>'+E(x[0])+'</strong></div><div class="device-gallery-image">'+x[1]+'</div><p>'+E(x[2])+'</p></article>').join("")+'</div>'+
+  '<div class="device-gallery-grid">'+steps.map((x,i)=>'<article class="device-gallery-step"><div class="device-gallery-step-head"><span>'+String(i+1)+'</span><strong>'+E(x[0])+'</strong></div><div class="device-gallery-image">'+x[1]+'</div><p>'+E(x[2])+'</p></article>').join("")+'</div>'+
   '<p class="device-gallery-note">The meter is illustrated from the supplied photo. Always verify the installed assay kit, lot, package insert and actual instrument prompts.</p></section>';
 };
 const oldInline=A.inlineKitVisual?.bind(A);

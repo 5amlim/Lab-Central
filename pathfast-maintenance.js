@@ -7,7 +7,7 @@ function logButton(label){
 }
 function list(items){
  return '<ol class="pfm-list">'+items.map(function(label,i){
-  return '<li><span class="pfm-count">'+String(i+1).padStart(2,'0')+'</span><span>'+label+'</span></li>';
+  return '<li><span class="pfm-count">'+String(i+1)+'</span><span>'+label+'</span></li>';
  }).join('')+'</ol>';
 }
 function render(){

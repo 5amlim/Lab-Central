@@ -401,7 +401,7 @@ function documentation(id,phase){
   ["Retain","Binder tab: year, event, kit/shipment, test code. Add the signed attestation, transmitted forms and later evaluation."]
  ];
  return '<div class="ptg-fileline ptg-fileline-detail">'+cards.map((c,i)=>
-  '<div class="ptg-file-instruction"><b>'+String(i+1).padStart(2,"0")+'</b><div><strong>'+e(c[0])+'</strong><p>'+e(c[1])+'</p></div></div>').join('')+'</div>';
+  '<div class="ptg-file-instruction"><b>'+String(i+1)+'</b><div><strong>'+e(c[0])+'</strong><p>'+e(c[1])+'</p></div></div>').join('')+'</div>';
 }
 function recordVisual(id,phase){
  const capture=phase==="capture",hiv=id==="hiv";
@@ -431,7 +431,7 @@ function methodVisual(id,i,choice){
  }[id]?.[i];
  if(!flow)return "";
  return '<figure class="ptg-method-visual"><div class="ptg-record-top"><b>ASSAY-SPECIFIC TEST SEQUENCE</b><span>Workflow reference, not an analyzer screenshot</span></div>'+
- '<div class="ptg-method-steps">'+flow.map((x,j)=>'<div class="ptg-method-step"><b>'+String(j+1).padStart(2,"0")+'</b><span>'+e(x)+'</span></div>').join('<div class="ptg-method-chevron" aria-hidden="true">→</div>')+
+ '<div class="ptg-method-steps">'+flow.map((x,j)=>'<div class="ptg-method-step"><b>'+String(j+1)+'</b><span>'+e(x)+'</span></div>').join('<div class="ptg-method-chevron" aria-hidden="true">→</div>')+
  '</div></figure>';
 }
 function ptVisual(id,i,length,item,choice){
@@ -462,7 +462,7 @@ function workflow(id,sequence){
    "Match the CRP proficiency vial to the API event and prepare the CRP-capable disc specified on its worksheet.":
    "Match the CH chemistry vial to the API event. Prepare and run both MetLyte Plus CRP and MetLac 12 reagent discs as assigned."):item[1];
   return '<article class="ptg-stage'+(i===sequence.length-1?' ptg-stage-final':'')+'">'+
-   '<header class="ptg-stage-head"><span class="ptg-number">'+String(i+1).padStart(2,"0")+'</span>'+
+   '<header class="ptg-stage-head"><span class="ptg-number">'+String(i+1)+'</span>'+
    '<div class="ptg-stage-heading"><span class="ptg-stage-kicker">STEP '+(i+1)+' OF '+sequence.length+'</span><h3>'+e(stepTitle(item,i))+'</h3></div>'+
    (focused?nav:"")+'</header>'+
    '<div class="ptg-stage-body"><p class="ptg-stage-description">'+e(desc)+'</p>'+
@@ -476,7 +476,7 @@ function workflow(id,sequence){
   '<button type="button" data-ptg-step="'+i+'" class="ptg-step-tab'+(st.step===i&&!all?' is-active':'')+'" '+
   (st.step===i&&!all?'aria-current="step"':'')+
   ' title="'+e(stepTitle(item,i))+'" aria-label="Step '+(i+1)+': '+e(stepTitle(item,i))+'">'+
-  '<span class="ptg-step-num">'+String(i+1).padStart(2,"0")+'</span><span class="ptg-step-name">'+e(stepTitle(item,i))+'</span></button>').join("");
+  '<span class="ptg-step-num">'+String(i+1)+'</span><span class="ptg-step-name">'+e(stepTitle(item,i))+'</span></button>').join("");
  const controls='<div class="ptg-controls" role="group" aria-label="PT procedure display mode">'+
   '<button type="button" data-ptg-mode="guided" aria-pressed="'+(!all)+'" class="'+(!all?'is-active':'')+'">Guided view</button>'+
   '<button type="button" data-ptg-mode="all" aria-pressed="'+all+'" class="'+(all?'is-active':'')+'">All steps</button></div>';

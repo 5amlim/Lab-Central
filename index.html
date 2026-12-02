@@ -687,7 +687,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="sendout-form-config.js?v=20261104"></script>
 <script src="sendout-visual.js?v=20261104"></script>
 <script src="quality-reference.js?v=20261130-common-market"></script>
-<script src="pt-testing-guide.js?v=20261118-market-hiv"></script>
+<script src="pt-testing-guide.js?v=20261202-step-numbers"></script>
 <script src="api-submission.js?v=20261118-market-hiv"></script>
 <script src="cedars-test-data.js?v=20261109-cedars-v1"></script>
   <script src="cedars-test-directory.js?v=20261109-cedars-v1"></script>
@@ -697,15 +697,15 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="socal-daily-checklist.js?v=20261130-pathmd-lockbox"></script>
 <script src="training-competency.js?v=20261118-market-hiv"></script>
 <script src="instrument-qc-overview.js?v=20261104"></script>
-<script src="pathfast-calibration.js?v=20261201-smooth"></script>
-<script src="pathfast-maintenance.js?v=20261106"></script>
-<script src="pathfast-linearity.js?v=20261113-auditor-illustrations"></script>
+<script src="pathfast-calibration.js?v=20261202-step-numbers"></script>
+<script src="pathfast-maintenance.js?v=20261202-step-numbers"></script>
+<script src="pathfast-linearity.js?v=20261202-step-numbers"></script>
 <script src="pathfast-screen-guide.js?v=20261125-stop-control"></script>
 <script src="pathfast-interactive.js?v=20261104"></script>
-<script src="pathfast-clinical.js?v=20261119-cutoff-4-1"></script>
+<script src="pathfast-clinical.js?v=20261202-step-numbers"></script>
 <script src="sysmex-lcd.js?v=20261125-menu-gallery"></script>
 <script src="clinitek-lcd.js?v=20261125-siemens-screen-reference"></script>
-<script src="equipment-art.js?v=20261125-norcal-clinitek-refresh"></script>
+<script src="equipment-art.js?v=20261202-step-numbers"></script>
 <script src="step-illustrations.js?v=20261107-black-case"></script>
 <script src="sysmex-maintenance-art.js?v=20261104"></script>
 <script src="pathfast-accurate-details.js?v=20261104"></script>
@@ -728,8 +728,8 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="biofire-reference-polish.js?v=20261125-biofire-qc-screen-priority"></script>
 <script src="sendout-market-guide.js?v=20261201-kit-photos"></script>
 <script src="assay-catalog.js?v=20261125-gip-sage"></script>
-<script src="instrument-troubleshooting.js?v=20261118-market-hiv"></script>
-<script src="triage-meterpro-visual.js?v=20261119-screen-review"></script>
+<script src="instrument-troubleshooting.js?v=20261202-step-numbers"></script>
+<script src="triage-meterpro-visual.js?v=20261202-step-numbers"></script>
 <script src="lab-container-art.js?v=20261104"></script>
 <script src="lab-container-photos.js?v=20261104"></script>
 <script src="lab-container-photo-updates.js?v=20261104"></script>
@@ -1781,7 +1781,7 @@ function drawNodes(nodes,depth=0){
   }
   idx++;
   const child=n.children.length>0;const id='children-'+(++treeId);
-  h+=`<li class="step-row"><div class="step-main"><span class="step-marker">${depth===0?String(idx).padStart(2,'0'):'•'}</span><span class="step-text">${markText(n.text)}</span>`;
+  h+=`<li class="step-row"><div class="step-main"><span class="step-marker">${depth===0?String(idx):'•'}</span><span class="step-text">${markText(n.text)}</span>`;
   if(child)h+=`<button class="step-toggle" type="button" aria-controls="${id}" aria-expanded="true" data-toggle="${id}">${n.children.length} ${n.children.length===1?'detail':'details'} <span class="chevron" aria-hidden="true"></span></button>`;
   h+='</div>';
   if(child)h+=`<div class="step-children" id="${id}">${drawNodes(n.children,depth+1)}</div>`;
@@ -2254,8 +2254,8 @@ function guideStepCard(entry,index,total,visualizer,label='Step',sec=null,groupI
  const navClass=headerNav?' guide-card-has-nav':'';
  const nav=headerNav?'<div class="guide-card-header-actions">'+headerNav+'</div>':'';
  // Main step cards do not collapse; navigation is handled by explicit step buttons.
- if(isPathfast)return '<article class="guide-card pf-static-step'+navClass+'"><header class="guide-card-head"><span class="guide-card-index">'+String(index+1).padStart(2,'0')+'</span><div class="guide-card-title"><span class="guide-card-kicker">'+label+' '+(index+1)+' of '+total+'</span><h3>'+title+'</h3></div>'+nav+'</header><div class="pf-step-collapse-body">'+stepBody+'</div></article>';
- return '<article class="guide-card'+navClass+'"><header class="guide-card-head"><span class="guide-card-index">'+String(index+1).padStart(2,'0')+'</span><div class="guide-card-title"><span class="guide-card-kicker">'+label+' '+(index+1)+' of '+total+'</span><h3>'+title+'</h3></div>'+nav+'</header>'+stepBody+'</article>';
+ if(isPathfast)return '<article class="guide-card pf-static-step'+navClass+'"><header class="guide-card-head"><span class="guide-card-index">'+String(index+1)+'</span><div class="guide-card-title"><span class="guide-card-kicker">'+label+' '+(index+1)+' of '+total+'</span><h3>'+title+'</h3></div>'+nav+'</header><div class="pf-step-collapse-body">'+stepBody+'</div></article>';
+ return '<article class="guide-card'+navClass+'"><header class="guide-card-head"><span class="guide-card-index">'+String(index+1)+'</span><div class="guide-card-title"><span class="guide-card-kicker">'+label+' '+(index+1)+' of '+total+'</span><h3>'+title+'</h3></div>'+nav+'</header>'+stepBody+'</article>';
 }
 function renderFebridxReferences(){
  const ifu='https://arcview-lumosdiagnostics.s3.ap-southeast-2.amazonaws.com/lumosdiagnostics.com/assets/documents/2026/04/PM-127.5-IFU-FebriDx-US.pdf';
@@ -2279,7 +2279,7 @@ function renderClinitekReferenceCards(group){
  return '<section class="clinitek-reference-page" aria-label="Clinitek references and SOP">'+
   '<header class="clinitek-reference-intro"><span class="clinitek-reference-kicker">REFERENCE MATERIALS</span><h2>References &amp; SOP</h2><p>Review the manufacturer instructions and local training materials whenever you need to verify a procedure.</p></header>'+
   '<div class="clinitek-reference-grid">'+items.map(function(item,i){
-   return '<article class="clinitek-reference-card"><span class="clinitek-reference-number">'+String(i+1).padStart(2,'0')+'</span><div><h3>'+safeHtml(item.title)+'</h3>'+item.details.map(function(note){return '<p>'+safeHtml(note)+'</p>';}).join('')+'</div></article>';
+   return '<article class="clinitek-reference-card"><span class="clinitek-reference-number">'+String(i+1)+'</span><div><h3>'+safeHtml(item.title)+'</h3>'+item.details.map(function(note){return '<p>'+safeHtml(note)+'</p>';}).join('')+'</div></article>';
   }).join('')+'</div></section>';
 }
 function renderSysmexInsightReference(group){
@@ -2295,7 +2295,7 @@ function renderSysmexInsightReference(group){
   '<a class="sx-insight-link" href="https://www.sysmex.com/insight/" target="_blank" rel="noopener noreferrer">Open Sysmex Insight <span aria-hidden="true">↗</span></a></header>'+
   '<div class="sx-insight-levels" aria-label="Required quality control levels"><span>QC1 <b>Low</b></span><span>QC2 <b>Normal</b></span><span>QC3 <b>High</b></span></div>'+
   '<div class="sx-insight-items">'+items.map((item,i)=>
-   '<article class="sx-insight-item"><span class="sx-insight-item-number">'+String(i+1).padStart(2,'0')+'</span><div><h3>'+safeHtml(item.title)+'</h3>'+
+   '<article class="sx-insight-item"><span class="sx-insight-item-number">'+String(i+1)+'</span><div><h3>'+safeHtml(item.title)+'</h3>'+
    item.details.map(detail=>'<p>'+markText(detail)+'</p>').join('')+(window.LAB_SYSMEX_INSIGHT_VISUAL?.render(i)||'')+'</div></article>'
   ).join('')+'</div>'+
   (window.LAB_SYSMEX_INSIGHT_VISUAL?.source()||'')+'</section>';
@@ -2338,7 +2338,7 @@ function renderGuidedProcedure(group,sec){
    const shortNames=['Verify tube and draw time','Retrieve cartridges','Prepare sample rack','Dispense specimen','Load rack and tips','Close hood','Sign in if required','Check assay status','Return to ASSAY menu','Select SAMPLE','Select occupied lane','Enter patient SID','Start analysis','Monitor run','Review results'];
    h+='<nav class="pfux-stage-nav" aria-label="PATHFAST patient testing stages"><div class="pfux-stage-track" role="group" aria-label="Select any patient testing stage">'+steps.map(function(entry,i){
      const name=shortNames[i]||entry.root.text;
-     return '<button type="button" class="pfux-stage-button'+(i===current?' is-current':i<current?' is-previous':'')+'" data-guide-step="'+i+'" '+(i===current?'aria-current="step"':'')+' title="'+safeHtml(entry.root.text)+'" aria-label="Step '+(i+1)+' of '+total+': '+safeHtml(entry.root.text)+'"><span class="pfux-stage-number">'+String(i+1).padStart(2,'0')+'</span><span class="pfux-stage-name">'+safeHtml(name)+'</span></button>';
+     return '<button type="button" class="pfux-stage-button'+(i===current?' is-current':i<current?' is-previous':'')+'" data-guide-step="'+i+'" '+(i===current?'aria-current="step"':'')+' title="'+safeHtml(entry.root.text)+'" aria-label="Step '+(i+1)+' of '+total+': '+safeHtml(entry.root.text)+'"><span class="pfux-stage-number">'+String(i+1)+'</span><span class="pfux-stage-name">'+safeHtml(name)+'</span></button>';
    }).join('')+'</div></nav>';
   }else{
   h+='<div class="guide-stepper" role="group" aria-label="Jump to a procedure step">';
@@ -2348,7 +2348,7 @@ function renderGuidedProcedure(group,sec){
     const monoShort=['Verify order + kit','Whole blood · 25 µL','Prepare cassette','Blood → upper S','Developer → lower S','Read at 8 min'];
     const navLabel=sec.id==='mono'&&group.id==='patient-testing'?(monoShort[i]||name):isInstrumentProcedure?instrumentStepNavLabel(name,sec.id):name;
      const vialFrequency=sec.id==='sysmex'&&group.id==='daily-qc'&&/^Replace QC vials/i.test(name)?'<small class="guide-pill-frequency">14 DAYS / AS NEEDED</small>':'';
-    return '<button type="button" class="guide-step-pill" data-guide-step="'+i+'" '+(i===current?'aria-current="step"':'')+' title="'+safeHtml(name)+'" aria-label="Step '+(i+1)+': '+safeHtml(name)+'"><span class="guide-pill-number">'+String(i+1).padStart(2,'0')+'</span><span class="guide-pill-label">'+(isInstrumentProcedure?safeHtml(navLabel):guideStepTitle(parts))+vialFrequency+'</span></button>';
+    return '<button type="button" class="guide-step-pill" data-guide-step="'+i+'" '+(i===current?'aria-current="step"':'')+' title="'+safeHtml(name)+'" aria-label="Step '+(i+1)+': '+safeHtml(name)+'"><span class="guide-pill-number">'+String(i+1)+'</span><span class="guide-pill-label">'+(isInstrumentProcedure?safeHtml(navLabel):guideStepTitle(parts))+vialFrequency+'</span></button>';
   }).join('');
   h+='</div>';
   }
@@ -2633,7 +2633,7 @@ function workflowOwnerTag(role){
 function workflowNumberTone(owner=""){return /^fdc/i.test(owner)?"fdc":/^(?:triage )?provider/i.test(owner)?"provider":/^rn(?:\s|$|\/)/i.test(owner)?"rn":"lab";}
 function workflowSteps(steps,start=1){
  const stepIcon=title=>/calculat|upload/i.test(title)?'file-text':/schedule|appointment/i.test(title)?'calendar':/print/i.test(title)?'file-text':'clipboard-check';
- return `<div class="workflow-steps">${steps.map((step,i)=>`<article${step[5]?' id="'+safeHtml(step[5])+'" tabindex="-1"':""} ${workflowRoleAttr(workflowRolesFor(step[4])+(step[5]==='inhouse-route-step'?' fdc':step[5]==='scheduled-calculator'?' provider':''))} class="workflow-step${step[2]==='sollis-patient'?' sollis-patient-branch':''}"><span class="workflow-step-number" data-number-tone="${workflowNumberTone(step[4])}">${String(i+start).padStart(2,'0')}</span><div class="workflow-step-content"><div class="workflow-step-heading"><h3><span class="workflow-title-icon" aria-hidden="true">${svg(stepIcon(step[0]))}</span><span>${safeHtml(step[0])}</span></h3>${workflowOwnerTag(step[4])}</div>${(step[1]||step[3])?`<p>${step[3]?`<strong>${safeHtml(step[3])}</strong> `:""}${safeHtml(step[1])}</p>`:""}${workflowStepExtras(step[2])}</div></article>`).join('')}</div>`;
+ return `<div class="workflow-steps">${steps.map((step,i)=>`<article${step[5]?' id="'+safeHtml(step[5])+'" tabindex="-1"':""} ${workflowRoleAttr(workflowRolesFor(step[4])+(step[5]==='inhouse-route-step'?' fdc':step[5]==='scheduled-calculator'?' provider':''))} class="workflow-step${step[2]==='sollis-patient'?' sollis-patient-branch':''}"><span class="workflow-step-number" data-number-tone="${workflowNumberTone(step[4])}">${String(i+start)}</span><div class="workflow-step-content"><div class="workflow-step-heading"><h3><span class="workflow-title-icon" aria-hidden="true">${svg(stepIcon(step[0]))}</span><span>${safeHtml(step[0])}</span></h3>${workflowOwnerTag(step[4])}</div>${(step[1]||step[3])?`<p>${step[3]?`<strong>${safeHtml(step[3])}</strong> `:""}${safeHtml(step[1])}</p>`:""}${workflowStepExtras(step[2])}</div></article>`).join('')}</div>`;
 }
 const orderMarkets=window.LAB_MARKET.markets;
 const labsWithLogos=new Set(['quest','labcorp','galleri','cedars','pathmd','cpmc','wyndly']);
@@ -4483,7 +4483,7 @@ function compactPathfastCalibration(sec){
   const title=card.querySelector('.pf-workflow-label strong');
   const desc=card.querySelector('.pf-workflow-label small');
   const detail=card.querySelector('.pf-workflow-detail');
-  out+='<article class="lc-compact-step"><div class="lc-compact-step-head"><span class="lc-compact-step-number">'+String(i+1).padStart(2,'0')+'</span><h2>'+safeHtml(title?.textContent||'Calibration/QC step')+'</h2></div>';
+  out+='<article class="lc-compact-step"><div class="lc-compact-step-head"><span class="lc-compact-step-number">'+String(i+1)+'</span><h2>'+safeHtml(title?.textContent||'Calibration/QC step')+'</h2></div>';
   if(desc?.textContent?.trim())out+='<p>'+safeHtml(desc.textContent.trim())+'</p>';
   const content=textFromCompactElement(detail);
   if(content)out+='<p>'+safeHtml(content)+'</p>';
@@ -4509,7 +4509,7 @@ function compactPathfastRN(sec){
   out+='<aside class="lc-compact-note"><strong>'+safeHtml(title)+'</strong> '+safeHtml(detail)+'</aside>';
  }
  cards.forEach(function(card,i){
-  out+='<article class="lc-compact-step"><div class="lc-compact-step-head"><span class="lc-compact-step-number">'+String(i+1).padStart(2,'0')+'</span><h2>'+safeHtml(card.querySelector('h3')?.textContent||'Collection step')+'</h2></div>';
+  out+='<article class="lc-compact-step"><div class="lc-compact-step-head"><span class="lc-compact-step-number">'+String(i+1)+'</span><h2>'+safeHtml(card.querySelector('h3')?.textContent||'Collection step')+'</h2></div>';
   const detail=card.querySelector('p');
   if(detail)out+='<p>'+safeHtml(detail.textContent.trim())+'</p>';
   out+='</article>';
@@ -4541,7 +4541,7 @@ function buildCompactPrint(){
   for(const note of entry.leading||[])content+=compactNote(note);
   content+=compactChildren(entry.root.children||[]);
   for(const note of entry.notes||[])content+=compactNote(note);
-  list+='<article class="lc-compact-step"><div class="lc-compact-step-head"><span class="lc-compact-step-number">'+String(i+1).padStart(2,'0')+'</span><h2>'+markText(entry.root.text||'')+'</h2></div>'+content+'</article>';
+  list+='<article class="lc-compact-step"><div class="lc-compact-step-head"><span class="lc-compact-step-number">'+String(i+1)+'</span><h2>'+markText(entry.root.text||'')+'</h2></div>'+content+'</article>';
  });
  // Some Sysmex QC control handling details are supplied separately from the base procedure blocks.
  if(sec.id==='sysmex'&&/\bQC\b/i.test(group.title)&&window.LAB_QC_GUIDE?.controlNotes){
@@ -4683,7 +4683,7 @@ render();
 })();
 
 </script>
-<script src="instrument-step-sidebar.js?v=20261202-all-steps"></script>
+<script src="instrument-step-sidebar.js?v=20261202-step-numbers"></script>
 <script src="guide-scroll-cues.js?v=20261201-sidebar"></script>
 <script src="interaction-motion.js?v=20261202-press-feedback"></script>
 </body>
