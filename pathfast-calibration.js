@@ -593,7 +593,7 @@ if(typeof document!=='undefined' && typeof document.addEventListener==='function
    if(toggleAll){showAllSteps=!showAllSteps;stepMenuOpen=false;}
    repaintPanel(!!(next||prev));
    // Step rail jumps may navigate to the toolbar. Previous/Next never do.
-   if(jump){const head=document.querySelector('.pfux-cal-toolbar');if(head&&head.scrollIntoView)head.scrollIntoView({block:'start',behavior:'instant'});}
+   if(jump&&!e.target.closest('.instrument-step-rail')){const head=document.querySelector('.pfux-cal-toolbar');if(head&&head.scrollIntoView)head.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
    return;
   }
   const trigger=e.target.closest('[data-pf-panel-trigger]');
