@@ -239,3 +239,31 @@
  .poc-relay-step {break-inside:avoid;margin-bottom:12px}
  .poc-relay-step-no {display:inline-block;margin-right:8px;font-weight:700}
 }
+
+/* Brand artwork in reference cards, not interactive-looking empty states. */
+@media screen {
+ .poc-kit-page .poc-kit-selector button{grid-template-columns:88px minmax(0,1fr) 18px}
+ .poc-kit-page .poc-kit-symbol{width:88px;height:42px;padding:7px;background:#fff;border:1px solid var(--poc-line);box-sizing:border-box}
+ .poc-kit-page .poc-kit-selector button[aria-current="page"] .poc-kit-symbol{background:#fff}
+ .poc-brand-image{display:grid;place-items:center;min-width:0;width:100%;height:100%;color:var(--poc-teal)}
+ .poc-brand-image img{display:block;width:100%;height:100%;max-height:30px;object-fit:contain}
+ .poc-brand-image [hidden]{display:none!important}
+ .poc-utility-icon:has(.poc-brand-image){background:#fff;border:1px solid var(--poc-line);padding:4px;box-sizing:border-box}
+ .poc-kit-heading-copy>.poc-brand-image{width:124px;height:25px;margin:0 0 9px}
+ .poc-kit-heading-copy>.poc-brand-image img{object-position:left center}
+ .poc-relay-header>.poc-brand-image{width:36px;height:36px;margin-bottom:10px}
+ .poc-branded-title{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+ .poc-branded-title>.poc-brand-image{width:42px;height:34px;flex:none}
+ .poc-branded-title h2{margin:0!important}
+ .poc-related-grid>a{grid-template-columns:88px minmax(0,1fr) 18px}
+ .poc-related-brand{display:grid;place-items:center;width:88px;height:38px;background:#fff;border:1px solid var(--poc-line);border-radius:8px;padding:7px;box-sizing:border-box}
+ .poc-kit-page .poc-kit-prompt{display:block;padding:16px 0 16px 15px;background:transparent;border:0;border-left:3px solid #b5d6d6;border-radius:0;box-shadow:none;cursor:default}
+ .poc-kit-page .poc-kit-prompt h2{font-size:15px;font-weight:650;color:var(--poc-ink)}
+ .poc-kit-page .poc-kit-prompt p{font-size:13px;max-width:none}
+ @media(max-width:620px){
+  .poc-kit-page .poc-kit-selector button{grid-template-columns:minmax(0,1fr);gap:9px;align-content:center;min-height:114px}
+  .poc-kit-page .poc-kit-symbol{width:88px;height:28px;padding:4px}
+  .poc-related-grid>a{grid-template-columns:72px minmax(0,1fr) 18px}
+  .poc-related-brand{width:72px}
+ }
+}
