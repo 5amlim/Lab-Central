@@ -502,7 +502,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 @media(prefers-reduced-motion:reduce){.sidebar,.workspace{transition:none!important}}
 @media print{html.lc-sidebar-collapsed .workspace{margin:0!important}}
 </style>
-<link rel="stylesheet" href="lab-requests-workflow.css?v=role-tones-20261201">
+<link rel="stylesheet" href="lab-requests-workflow.css?v=collapsible-steps-20261201">
 <link rel="stylesheet" href="poc-kit-guide.css">
 </head>
 <body>
@@ -2792,19 +2792,30 @@ function workflowRailPhases(tab){
   ]]
  ];
 }
+let workflowRailCollapsed=false;
 function requisitionQuickNav(tab){
  let number=0;
- return '<nav class="workflow-step-rail" aria-label="Workflow steps"><h2>Steps</h2>'+
+ return '<nav class="workflow-step-rail" aria-label="Workflow steps"><div class="workflow-rail-heading"><h2>Steps</h2><button type="button" class="workflow-rail-toggle" data-workflow-rail-toggle aria-controls="workflow-rail-body" aria-expanded="'+(!workflowRailCollapsed)+'" aria-label="'+(workflowRailCollapsed?'Expand steps':'Minimize steps')+'" title="'+(workflowRailCollapsed?'Expand steps':'Minimize steps')+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 9l-3 3 3 3"/></svg><span>Show steps</span></button></div><div id="workflow-rail-body"'+(workflowRailCollapsed?' hidden':'')+'>'+
   workflowRailPhases(tab).map(([phase,actions])=>'<section class="workflow-rail-phase"><h3>'+phase+'</h3><ol>'+
    actions.map(([id,label,owner,roles=workflowRolesFor(owner)])=>{
     const tone=workflowNumberTone(owner);
     return '<li'+workflowRoleAttr(roles)+'><button type="button" data-scheduled-jump="'+id+'" data-owner-tone="'+tone+'">'+
      '<span class="workflow-rail-number">'+(++number)+'</span><span class="workflow-rail-copy">'+safeHtml(label)+'<small>'+safeHtml(owner)+'</small></span><i class="workflow-rail-dot" aria-hidden="true"></i></button></li>';
-   }).join('')+'</ol></section>').join('')+'<div class="workflow-rail-legend" aria-label="Role color legend"><span><i data-tone="fdc"></i>FDC</span><span><i data-tone="lab"></i>Lab Personnel / RN</span><span><i data-tone="rn"></i>RN / Collector</span><span><i data-tone="provider"></i>Provider</span></div></nav>';
+   }).join('')+'</ol></section>').join('')+'<div class="workflow-rail-legend" aria-label="Role color legend"><span><i data-tone="fdc"></i>FDC</span><span><i data-tone="lab"></i>Lab Personnel / RN</span><span><i data-tone="rn"></i>RN / Collector</span><span><i data-tone="provider"></i>Provider</span></div></div></nav>';
 }
+document.addEventListener("click",e=>{
+ const button=e.target.closest?.("[data-workflow-rail-toggle]");if(!button)return;
+ const layout=button.closest(".workflow-step-layout");const body=layout?.querySelector("#workflow-rail-body");if(!layout||!body)return;
+ workflowRailCollapsed=!workflowRailCollapsed;
+ layout.classList.toggle("workflow-rail-collapsed",workflowRailCollapsed);
+ body.hidden=workflowRailCollapsed;
+ const label=workflowRailCollapsed?"Expand steps":"Minimize steps";
+ button.setAttribute("aria-expanded",String(!workflowRailCollapsed));button.setAttribute("aria-label",label);button.title=label;
+ if(!workflowRailCollapsed)requestAnimationFrame(()=>updateWorkflowRail());
+});
 function updateWorkflowRail(preferred){
  const rail=document.querySelector('.workflow-step-rail:not([hidden])');
- if(!rail)return;
+ if(!rail||workflowRailCollapsed)return;
  const rows=[...rail.querySelectorAll('li:not([hidden]) [data-scheduled-jump]')];
  if(!rows.length)return;
  const marker=(document.querySelector('.topbar')?.getBoundingClientRect().bottom||0)+110;
@@ -3080,7 +3091,7 @@ function renderOrders(tab='external'){
  tab=['external','walk-in','in-house'].includes(tab)?tab:'external';el('currentCrumb').textContent='Lab Sendout Workflow';
  const details=tab==='external'?externalFlow():tab==='walk-in'?walkinFlow():inhouseFlow();
  let h=workflowTitle()+orderWorkflowControls(tab);
- h+=`<div class="workflow-main"><div class="workflow-step-layout">${requisitionQuickNav(tab)}<div class="workflow-step-details">${details}</div></div></div>`;
+ h+=`<div class="workflow-main"><div class="workflow-step-layout${workflowRailCollapsed?' workflow-rail-collapsed':''}">${requisitionQuickNav(tab)}<div class="workflow-step-details">${details}</div></div></div>`;
  h+='<p class="workflow-role-empty" role="status" hidden>No steps are assigned to this role for this request.</p>';
  el('mainContent').innerHTML=h;
  applyOrdersRole(el('mainContent'));
