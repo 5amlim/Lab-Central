@@ -106,3 +106,21 @@
  #mainContent .instrument-step-rail-body :is(.guide-pill-label,.pfux-stage-name,.ptg-step-name){padding:0!important}
  @media(max-width:620px){#mainContent :is(.guide-card-index,.ptg-number,.ev-step-number){--step-badge-size:36px}}
 }
+
+/* Inset illustrations and nested panels from their parent procedure card. */
+@media screen {
+ #mainContent .guide-card-art{min-width:0;max-width:100%;padding:0 20px 20px;display:grid;gap:14px}
+ #mainContent .guide-card-art:first-child{padding-top:20px}
+ #mainContent .guide-card-art > *{min-width:0;max-width:100%;margin:0!important;box-sizing:border-box}
+ #mainContent .guide-card-head + .guide-card-art,
+ #mainContent .pf-step-collapse-body > .guide-card-art:first-child{padding-top:20px}
+ #mainContent .guide-card-art + .guide-card-body{padding-top:0}
+ #mainContent .guide-card-art :is(.lc-piccolo-disc-pair,.pic-vis-grid,.device-collection-guide,.lc-piccolo-one-visual){gap:14px}
+ #mainContent .guide-card-body > :is(.guide-group,.guide-note,.guide-callout,.device-collection-guide){margin-block:4px}
+ @media(max-width:620px){
+  #mainContent .guide-card-art{padding:0 13px 14px;gap:12px}
+  #mainContent .guide-card-head + .guide-card-art,
+  #mainContent .pf-step-collapse-body > .guide-card-art:first-child{padding-top:14px}
+ }
+}
+@media print{.guide-card-art{display:contents}}
