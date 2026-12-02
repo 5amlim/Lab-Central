@@ -96,7 +96,12 @@ const rows=items=>'<dl class="poc-guide-rows">'+items.map(([label,value])=>'<div
 const steps=items=>'<ol class="poc-guide-steps">'+items.map(([label,value])=>'<li><strong>'+esc(label)+'</strong><p>'+esc(value)+'</p></li>').join('')+'</ol>';
 function ordersMarkup(orders){
  if(!orders.length)return '<p>No kit-specific Athena display name has been verified for conjunctivitis. Confirm the approved entry with the lab team.</p>';
- return '<ul class="poc-verified-orders">'+orders.map(order=>'<li><span>'+((order.kind||'set')==='poc'?'Point of Care Test':'Order Set')+'</span><strong>'+esc(order.name)+'</strong>'+(order.code?'<small>Athena order code: '+esc(order.code)+'</small>':'')+'</li>').join('')+'</ul>';
+ const groups=[['poc','Point Of Care Tests'],['set','Order Sets']];
+ return '<div class="athena-order-groups poc-athena-order-groups">'+groups.map(([kind,label])=>{
+  const entries=orders.filter(order=>(order.kind||'set')===kind);
+  if(!entries.length)return '';
+  return '<section class="athena-order-group" aria-label="'+esc(label)+'"><h3 class="athena-order-group-title">'+esc(label)+' <span>('+entries.length+')</span></h3><div class="athena-order-rows">'+entries.map(order=>'<div class="athena-order-row"><span class="athena-order-name">'+esc(order.name)+'</span>'+(order.code?'<small>Athena order code: '+esc(order.code)+'</small>':'')+'</div>').join('')+'</div></section>';
+ }).join('')+'</div>';
 }
 const figures=[
  ['dashboard','Open Dashboard','Relaymed navigation with Dashboard selected'],
