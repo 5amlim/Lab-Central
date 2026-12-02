@@ -478,14 +478,15 @@ function market(root){
  const market=nodeText(root.querySelector('.lc-guide-intro h2'))||'Selected market';
  h+=note('Selected location',E(market));
  const targets=Array.from(root.querySelectorAll('.lc-lab-detail'));
- if(!targets.length)return null;
- h+=fork('Which receiving lab is responsible for the specimen?',targets.map(el=>{
+ if(!targets.length&&!root.querySelector('.logistics-pickup-reference'))return null;
+ if(targets.length)h+=fork('Which receiving lab is responsible for the specimen?',targets.map(el=>{
   const name=nodeText(el.querySelector('summary strong'))||nodeText(el.querySelector('summary'));
   const rules=Array.from(el.querySelectorAll('.lc-lab-content li')).map(li=>li.innerHTML);
   const site=el.querySelector('.lc-site-note');
   return [name,bullet(...rules)+(site?note(nodeText(site.querySelector('strong')),htmlText(site.querySelector('p'))):'')];
  }));
- const region=window.LAB_MARKET?.get();
+ const region=window.LAB_MARKET?.get()||window.LAB_SENDOUT_MARKETS?.getSelection?.().market;
+ if(!targets.length){const selection=window.LAB_SENDOUT_MARKETS?.getSelection?.();const references=(window.LAB_PICKUP_LABS?.(region)||[]).map(l=>window.LAB_SENDOUT_MARKETS.receivingLabReference(l.id,region,selection?.site)).filter(Boolean);if(references.length)h+=fork('Collection and packaging by receiving lab',references.map(r=>[r.title,bullet(...r.steps.map(E))+(r.schedule?note('Selected clinic pickup',E(r.schedule)):'')]));}
  h+=step(pickupStepLabel(region),pickupBody(region),pickupRole(region),1).replace('class="lc-sop-step"','class="lc-sop-step lc-sop-pickup-all"');
  if(region==='norcal')h+=section('FDC · Pickup confirmation','NorCal only')+norcalConfirmation();
  return h+finish(note('Site verification required','Receiving laboratory services, courier cutoffs and approved labs can change. Confirm current pickup instructions.',true));
@@ -521,7 +522,7 @@ function supports(route,procedure){
  if(procedure)return true;
  if(['orders','calculators','specimen-dropoff','sendout-log','outside','envi-ordering','socal-daily','lab-monthly-checklist'].includes(route.id))return true;
  if(route.id==='order-sets'&&route.tab==='sendout')return true;
- if(route.id==='sendout'&&route.tab==='clinics')return true;
+ if(route.id==='sendout'&&['overview','clinics','collection','lockbox'].includes(route.tab))return true;
  return false;
 }
 function build(route,root){
@@ -532,7 +533,7 @@ function build(route,root){
   if(route.id==='envi-ordering'||(route.id==='supplies'&&route.tab==='envi'))return window.LAB_ENVI_ORDERING?.compactSop?.()||null;
  if(route.id==='order-sets'&&route.tab==='sendout')return athena(root);
  if(['outside','specimen-dropoff','sendout-log'].includes(route.id))return ops(root,route);
- if(route.id==='sendout'&&route.tab==='clinics')return market(root);
+ if(route.id==='sendout'&&['overview','clinics','collection','lockbox'].includes(route.tab))return market(root);
  return null;
 }
 window.LAB_SOP_PRINT={supports:supports,build:build,pickupBody,decorateOwners,preparePaper};

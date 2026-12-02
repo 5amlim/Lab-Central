@@ -35,6 +35,11 @@ function selection(mode="guide"){
  '<div class="lc-picker-fields">'+(window.LAB_MARKET?.get()?'':dropdown("market","Market",markets[market].name,Object.entries(markets).map(([k,v])=>[k,v.name])))+
  (logOnly?'':dropdown("site","Clinic location",selectedSite(),markets[market].sites))+'</div></div>';
 }
+function receivingLabReference(l,region=market,clinic=site){
+ const m=labs[l];if(!m)return null;
+ const row=region==='socal'?socalPickupSchedule(l).find(r=>r[0]===clinic):null;
+ return {title:m.title,description:m.desc,steps:m.steps,href:m.href||'',schedule:row?.[2]||''};
+}
 function labInfo(l){
  const m=labs[l],regional=market==="socal";
  let extra="";
@@ -258,11 +263,12 @@ function pickupConfirmation(){
 }
 function guide(){
  const f=form(),l=markets[market].labs;
+ const pickup=window.LAB_LOGISTICS_PICKUP?.(market,site,markets[market].sites);
  return '<div class="lc-sendout" id="lcSendoutGuide">'+selection()+
  '<div class="lc-guide-intro"><span class="lc-guide-eyebrow">SELECTED SITE · '+E(markets[market].name)+'</span><h2>'+E(selectedSite())+' sendouts</h2>'+
  '<p>Begin with the Lab Calculator, verify the receiving laboratory and test-specific instructions, then use the relevant lab section below. These sections are independent, not one combined sendout procedure.</p></div>'+
  '<div class="lc-sendout-actions"><button type="button" data-go="calculators">Open Lab Calculators ↗</button><button type="button" data-go="sendout-log">Open Lab Sendout Log ↗</button></div>'+
- '<div class="lc-lab-accordions"><div class="lc-guide-eyebrow">RECEIVING LABS · SELECT ONE</div>'+l.map(labInfo).join("")+'</div>'+
+ (pickup||'<div class="lc-lab-accordions"><div class="lc-guide-eyebrow">RECEIVING LABS · SELECT ONE</div>'+l.map(labInfo).join("")+'</div>')+
  pickupConfirmation()+
  '<p class="lc-guide-warning">Not every receiving lab is activated at every clinic. Verify current site approval, collection requirements and pickup arrangements before processing.</p></div>';
 }
@@ -312,5 +318,5 @@ document.addEventListener('labcentral:marketchange',event=>{
  open='';
  focusedLab=null;
 });
-window.LAB_SENDOUT_MARKETS={render,select,specialtyTesting,pickupConfirmation,pickupSchedulingPoints,pickupSchedulingHtml,pickupSchedulingLabs,pickupSchedulingLead,kitPickupLabs,socalPickupSchedule,socalPickupText,pickupModeText,pickupOwner};
+window.LAB_SENDOUT_MARKETS={render,select,receivingLabReference,getSelection:()=>({market,site,sites:markets[market].sites}),specialtyTesting,pickupConfirmation,pickupSchedulingPoints,pickupSchedulingHtml,pickupSchedulingLabs,pickupSchedulingLead,kitPickupLabs,socalPickupSchedule,socalPickupText,pickupModeText,pickupOwner};
 })();

@@ -191,7 +191,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
   <link rel="stylesheet" href="procedure-guide.css?v=20261119-instrument-steps" media="all">
   <link rel="stylesheet" href="operations-guides.css?v=20261119-scrollable-quick-nav" media="all">
   <link rel="stylesheet" href="mono-visual.css?v=20261113-stepper-art-v2" media="all">
-<link rel="stylesheet" href="socal-daily-checklist.css?v=20261107-stacked-qc-links" media="all">
+<link rel="stylesheet" href="socal-daily-checklist.css?v=20261202-location-logistics" media="all">
 <link rel="stylesheet" href="training-competency.css?v=20261104" media="all">
 <link rel="stylesheet" href="instrument-qc-overview.css?v=20261104" media="all">
   <link rel="stylesheet" href="quality-reference.css?v=20261104" media="all">
@@ -283,7 +283,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 <link rel="stylesheet" href="supply-vendor-reference.css?v=20261104" media="all">
 <script src="envi-ordering-guide.js?v=20261202-all-workflow-rails"></script>
 <link rel="stylesheet" href="sop-print.css?v=20261130-indent" media="all">
-<script src="sop-print.js?v=20261202-envi-norcal"></script>
+<script src="sop-print.js?v=20261202-location-logistics"></script>
 <script src="ny-scheduled-workflow.js?v=20261201-reference-cards"></script>
 <style id="lab-central-athena-icon-theme">
 /* Athena monogram uses the same tile and glyph dimensions as other sidebar icons. */
@@ -533,7 +533,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 </style>
 <link rel="stylesheet" href="lab-requests-workflow.css?v=reference-motion-20261201">
 <link rel="stylesheet" href="poc-kit-guide.css?v=20261202-round-badges-branding">
-<link rel="stylesheet" href="sendout-reference-theme.css?v=20261202-pickup-rail-lacienega">
+<link rel="stylesheet" href="sendout-reference-theme.css?v=20261202-location-logistics">
 <link rel="stylesheet" href="instrument-step-sidebar.css?v=20261202-pickup-rail-lacienega">
 </head>
 <body>
@@ -723,7 +723,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
   <script src="lab-calculators-guide.js?v=20261202-pickup-rail-lacienega"></script>
 <script src="pathmd-reference.js?v=20261130-sop-sync"></script>
 <script src="operations-guides.js?v=20261202-envi-norcal"></script>
-<script src="socal-daily-checklist.js?v=20261202-pickup-rail-lacienega"></script>
+<script src="socal-daily-checklist.js?v=20261202-location-logistics"></script>
 <script src="training-competency.js?v=20261202-pickup-rail-lacienega"></script>
 <script src="instrument-qc-overview.js?v=20261104"></script>
 <script src="pathfast-calibration.js?v=20261202-mode-slider"></script>
@@ -755,7 +755,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="biofire-step-refinement.js?v=20261104"></script>
 <script src="biofire-polished-steps.js?v=20261104"></script>
 <script src="biofire-reference-polish.js?v=20261125-biofire-qc-screen-priority"></script>
-<script src="sendout-market-guide.js?v=20261202-envi-norcal"></script>
+<script src="sendout-market-guide.js?v=20261202-location-logistics"></script>
 <script src="assay-catalog.js?v=20261125-gip-sage"></script>
 <script src="instrument-troubleshooting.js?v=20261202-step-numbers"></script>
 <script src="triage-meterpro-visual.js?v=20261202-step-numbers"></script>
@@ -3008,7 +3008,7 @@ function norcalPickupSchedulingPoints(){
  return [['Schedule the appropriate pickup',norcalPickupLead],...norcalPickupLabs.flatMap(l=>Object.values(l.modes).map(m=>[l.name+(m.label?' · '+m.label:''),'Owner: '+window.LAB_SENDOUT_MARKETS.pickupOwner('norcal',l.id)+'. '+window.LAB_SENDOUT_MARKETS.pickupModeText(m),m.url]))];
 }
 window.LAB_NORCAL_PICKUP_POINTS=norcalPickupSchedulingPoints;
-function regionalPickupPanel(region){
+function regionalPickupPanel(region,clinic=null,clinicOptions=[]){
  const selection=regionalPickupSelections[region];
  const labs=pickupLabsFor(region);
  if(!labs.length||!selection)return '';
@@ -3026,7 +3026,12 @@ function regionalPickupPanel(region){
  const afterHtml=m.after?'<div class="nc-galleri-after"><strong>After scheduling</strong><p>'+safeHtml(m.after)+'</p></div>':'';
  const timingHtml=m.timing?'<div class="nc-galleri-timing"><strong>Collection &amp; shipping recommendation</strong><p>'+safeHtml(m.timing)+'</p></div>':'';
  const schedule=region==='socal'?window.LAB_SENDOUT_MARKETS.socalPickupSchedule(l.id):[];
- const scheduleHtml=schedule.length?'<div class="nc-pickup-schedules"><strong>Pickup by clinic</strong><dl>'+schedule.map(r=>'<div><dt>'+svg('map-pin')+'<span>'+safeHtml(r[1])+'</span></dt><dd>'+safeHtml(r[2])+'</dd></div>').join('')+'</dl></div>':'';
+ const selectedClinic=clinicOptions.find(r=>r[0]===clinic);
+ const siteSchedule=schedule.find(r=>r[0]===clinic);
+ const siteContext=clinic&&!['galleri','wyndly','kits'].includes(l.id)?'<div class="nc-pickup-schedules logistics-selected-clinic"><strong>Selected clinic · '+safeHtml(selectedClinic?.[1]||clinic)+'</strong><p>'+safeHtml(siteSchedule?.[2]||'No verified clinic-specific pickup time is recorded in this reference. Confirm the local approved courier schedule, staffed cutoff and handoff location before booking.')+'</p></div>':'';
+ const reference=clinic?window.LAB_SENDOUT_MARKETS.receivingLabReference(l.id,region,clinic):null;
+ const referenceHtml=reference?'<details class="logistics-lab-reference"><summary>Collection &amp; packaging requirements</summary><p>'+safeHtml(reference.description)+'</p><ul>'+reference.steps.map(t=>'<li>'+safeHtml(t)+'</li>').join('')+'</ul>'+(reference.href?'<a class="nc-pickup-portal" href="'+safeHtml(reference.href)+'" target="_blank" rel="noopener noreferrer">Open receiving lab directory ↗</a>':'')+(l.id==='quest'?'<div class="logistics-quest-links"><a class="nc-pickup-portal" href="https://testdirectory.questdiagnostics.com/test/home" target="_blank" rel="noopener noreferrer">Quest Test Directory ↗</a><button type="button" class="collection-handoff-inline-guide" data-go="lab-container-gallery">Lab Container Gallery →</button></div><details class="logistics-lockbox"><summary>Quest lockbox guidance (if applicable)</summary>'+tubeReferencePanel('for-lockbox-pickups')+'</details>':'')+'</details>':'';
+ const scheduleHtml=schedule.length?'<div class="nc-pickup-schedules"><strong>Pickup by clinic</strong><dl>'+schedule.map(r=>'<div'+(r[0]===clinic?' class="is-current-clinic"':'')+'><dt>'+svg('map-pin')+'<span>'+safeHtml(r[1])+'</span></dt><dd>'+safeHtml(r[2])+'</dd></div>').join('')+'</dl></div>':'';
  const screenshots={galleri:{1:['fedex-todays-pickups.webp','FedEx Today’s pickups and Schedule a pickup'],2:['fedex-pickup-address.png','FedEx pickup address form (prefilled details removed)'],7:['fedex-schedule-pickup.webp','FedEx Schedule pickup button']},wyndly:{1:['usps-quick-tools.webp','USPS Quick Tools: Schedule a Pickup'],6:['usps-package-weight.webp','USPS estimated total weight field']}};
  const cue=(i)=>{const shot=screenshots[l.id]?.[i];if(!shot)return '';const src='assets/pickup-screens/'+shot[0];return '<div class="nc-pickup-cue"><small>ACTUAL PORTAL SCREEN · MAY 2026</small><a href="'+src+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="'+src+'" alt="'+safeHtml(shot[1])+'" style="display:block;max-width:100%;height:auto"></a></div>';};
  return picker+'<div class="nc-pickup-layout"><section class="nc-pickup-panel" aria-label="Pickup instructions"><header class="nc-pickup-head"><div><h4>'+safeHtml(l.name)+'</h4></div>'+
@@ -3034,13 +3039,21 @@ function regionalPickupPanel(region){
  (m.phone?'<div class="nc-pickup-key"><small>'+(l.id==='galleri'?'FEDEX PICKUP':'PHONE')+'</small><a href="tel:'+m.phone+'">'+m.phone+'</a> <button type="button" data-nc-pickup-copy="'+m.phone+'">Copy</button><span role="status" class="nc-pickup-status"></span></div>':'')+
  (m.address?'<div class="nc-pickup-key"><small>GO TO</small><b>'+safeHtml(m.address)+'</b></div>':'')+
  (m.url?'<a class="nc-pickup-portal" href="'+safeHtml(m.url)+'" target="_blank" rel="noopener noreferrer">Open '+safeHtml(l.name)+' portal ↗</a>':'')+
- timingHtml+(['galleri','wyndly'].includes(l.id)?'<p><button type="button" class="collection-handoff-inline-guide" data-go="sendout" data-target-tab="'+l.id+'">Open '+safeHtml(l.id==='galleri'?'Galleri':'Wyndly')+' testing guide ↗</button></p>':'')+readyHtml+scriptHtml+'<ol class="nc-pickup-steps">'+m.steps.map((t,i)=>'<li><span aria-hidden="true">'+(i+1)+'</span><div>'+safeHtml(t)+(m.cues?.[i]?cue(i):'')+'</div></li>').join('')+'</ol>'+afterHtml+scheduleHtml+'</section></div>';
+ siteContext+timingHtml+(['galleri','wyndly'].includes(l.id)?'<p><button type="button" class="collection-handoff-inline-guide" data-go="sendout" data-target-tab="'+l.id+'">Open '+safeHtml(l.id==='galleri'?'Galleri':'Wyndly')+' testing guide ↗</button></p>':'')+readyHtml+scriptHtml+'<ol class="nc-pickup-steps">'+m.steps.map((t,i)=>'<li><span aria-hidden="true">'+(i+1)+'</span><div>'+safeHtml(t)+(m.cues?.[i]?cue(i):'')+'</div></li>').join('')+'</ol>'+afterHtml+scheduleHtml+referenceHtml+'</section></div>';
 }
+window.LAB_LOGISTICS_PICKUP=(region,clinic,sites)=>{
+ const selection=regionalPickupSelections[region],labs=pickupLabsFor(region);
+ if(!selection||!labs.length)return '';
+ if(!labs.some(l=>l.id===selection.lab))selection.lab=labs[0].id;
+ const lead=region==='norcal'?norcalPickupLead:window.LAB_SENDOUT_MARKETS.pickupSchedulingLead(region);
+ return '<section class="logistics-pickup-reference"><header class="logistics-pickup-heading"><span>COURIER &amp; HANDOFF</span><h3>Pickup instructions by receiving lab</h3><p>'+safeHtml(lead)+'</p></header><div class="nc-pickup-body logistics-pickup-body" data-pickup-region="'+safeHtml(region)+'" data-logistics-clinic="'+safeHtml(clinic)+'">'+regionalPickupPanel(region,clinic,sites)+'</div></section>';
+};
 function placeBagsForPickup(points){
  return '<div class="nc-place-flow"><div class="nc-place-cold"><span aria-hidden="true">'+svg('thermometer-sun')+'</span><div><b>'+safeHtml(points[0][0])+'</b><p>'+safeHtml(points[0][1])+'</p></div></div><p class="nc-place-then">THEN PLACE SEALED BAGS AT THE APPROVED PICKUP LOCATION</p><div class="nc-place-tiles"><div><span aria-hidden="true">'+svg('archive')+'</span><div><b>'+safeHtml(points[1][0])+'</b><p>'+safeHtml(points[1][1])+'</p></div></div><div><span aria-hidden="true">'+svg('package')+'</span><div><b>'+safeHtml(points[2][0])+'</b><p>Place sealed bags in the appropriate receiving-lab collection bin.</p><dl><dt>Refrigerated bags</dt><dd>Refrigerator</dd><dt>Frozen bags</dt><dd>Freezer</dd></dl><p>As needed; maintain the required temperature.</p></div></div></div></div>';
 }
 function refreshNorcalPickup(root,selector){
- root.innerHTML=regionalPickupPanel(root.dataset.pickupRegion);
+ const clinic=root.dataset.logisticsClinic||null;
+ root.innerHTML=regionalPickupPanel(root.dataset.pickupRegion,clinic,clinic?window.LAB_SENDOUT_MARKETS.getSelection().sites:[]);
  root.querySelector(selector)?.focus({preventScroll:true});
 }
 document.addEventListener('click',async e=>{
@@ -3651,6 +3664,7 @@ function sectionRender(sec,tab){
  if(sec.id==='sendout'){
   const legacyKit=/^specialty-testing\/(galleri|wyndly)$/.exec(tab);
   if(legacyKit)tab=legacyKit[1];
+  if(['overview','collection','lockbox'].includes(tab)){if(['collection','lockbox'].includes(tab)){const region=window.LAB_SENDOUT_MARKETS.getSelection().market;regionalPickupSelections[region].lab='quest';}tab='clinics';}
  }
  const specialtyKit=sec.id==='sendout'&&['galleri','wyndly'].includes(tab)?tab:null;
  treeId=0;
@@ -3659,12 +3673,9 @@ function sectionRender(sec,tab){
  const hasVideo=sec.id==='pathfast';const hasGallery=false;const hasResources=!!sources[sec.id]&&sec.id!=='mono';const hasOrderSets=instrumentCategories.includes(sec.category)&&!sec.archived;
  const hasVisualGuide=window.LAB_EQUIPMENT_ART?.ids?.includes(sec.id)&&!!window.LAB_EQUIPMENT_ART?.visualGuide;
  const tabs=sec.id==='sendout'?[
-  {id:'overview',title:'Overview'},
-  {id:'clinics',title:'By market'},
+  {id:'clinics',title:'Pickup by location'},
   {id:'galleri',title:'Galleri'},
   {id:'wyndly',title:'Wyndly'},
-  {id:'collection',title:'Collection notes'},
-  {id:'lockbox',title:'Quest lockbox'},
   {id:'resources',title:'Resources'}
  ]:[{id:'overview',title:'Overview'},...(sec.id==='drug-screen'?[{id:'interpretation',title:'How to interpret results'}]:[]),...(sec.id==='febridx'?[{id:'result-interpretation',title:'Result interpretation'}]:[]),...(sec.id==='pathfast'?[{id:'rn-collection',title:'RN collection & timing'}]:[]),...groups.map(g=>({id:g.id,title:sec.id==='tubes'?(g.id==='general'?'Collection notes':g.id==='for-lockbox-pickups'?'Lockbox pickups':g.title):instrumentCategories.includes(sec.category)?instrumentTabTitle(g.title):g.title,fullTitle:g.title})),...(sec.id==='pathfast'?[{id:'chest-pain',title:'Chest pain pathway'},{id:'weekly-monthly-maint',title:'Weekly / monthly maintenance'},{id:'six-month-linearity',title:'6-month linearity'}]:[]),...(['piccolo','sysmex','pathfast','clinitek'].includes(sec.id)?[{id:'result-interpretation',title:'Result interpretation'}]:[]),...(sec.id==='piccolo'?[{id:'egfr-calculator',title:'eGFR calculator'}]:[]),...(hasOrderSets&&window.LAB_TROUBLESHOOTING?.ids?.includes(sec.id)?[{id:'troubleshooting',title:'Troubleshooting'}]:[]),...(hasOrderSets?[{id:'order-sets',title:'Order sets'}]:[]),...(hasVideo?[{id:'videos',title:'Training videos'}]:[]),...(hasGallery?[{id:'gallery',title:'Container gallery'}]:[]),...(hasResources?[{id:'resources',title:'Resources'}]:[])];
  // Patient testing is second for active instruments except PATHFAST, where RN collection comes first.
@@ -3701,7 +3712,7 @@ function sectionRender(sec,tab){
   tab='pt-handling';
   }
  }
- if(!tabs.find(x=>x.id===tab))tab='overview';state.tab=tab;
+ if(!tabs.find(x=>x.id===tab))tab=sec.id==='sendout'?'clinics':'overview';state.tab=tab;
  el('currentCrumb').textContent=sec.title;
  // Show the same CLIA badge style as assay cards, based on the actual tests in this guide.
  // Mixed or kit-dependent menus must not be labeled wholly waived or moderate.
@@ -3761,7 +3772,7 @@ function sectionRender(sec,tab){
  else if(tab==='interpretation'&&sec.id==='drug-screen')h+=drugScreenInterpretation();
  else if(tab==='result-interpretation'&&sec.id==='febridx')h+=febridxResultInterpretation();
  else if(sec.id==='sendout'&&tab==='overview')h+=sendoutLogisticsOverview();
- else if(sec.id==='sendout'&&tab==='clinics')h+='<div class="sendout-logistics-clinic-intro"><h2>Receiving labs by market</h2><p>Review regional receiving labs, pickup guidance and transport rules. Confirm the exact clinic schedule with your team.</p></div>'+window.LAB_SENDOUT_MARKETS.render('guide');
+ else if(sec.id==='sendout'&&tab==='clinics')h+='<div class="sendout-logistics-clinic-intro"><h2>Pickup schedules &amp; instructions</h2><p>Select a clinic and receiving lab to review courier scheduling, handoff and packaging instructions.</p></div>'+window.LAB_SENDOUT_MARKETS.render('guide');
  else if(specialtyKit)h+=window.LAB_SENDOUT_MARKETS.specialtyTesting(specialtyKit,labTile);
  else if(sec.id==='sendout'&&tab==='collection')h+=tubeReferencePanel('general');
  else if(sec.id==='sendout'&&tab==='lockbox')h+=tubeReferencePanel('for-lockbox-pickups');
@@ -3842,7 +3853,7 @@ function renderContainerGallery(tab='overview'){
 const sharedMarketRoutes=new Set(['calculators','orders','order-sets','socal-daily','lab-monthly-checklist','training-competency','envi-ordering','sendout-log','outside','supplies','api','calver']);
 function isSharedMarketRoute(route){
  if(route.id==='poc')return false;
- return !window.LAB_MARKET?.get()&&(sharedMarketRoutes.has(route.id)||(route.id==='sendout'&&['clinics','resources'].includes(route.tab))||(route.id==='api'&&['submit-results','units-reporting','pt-exceptions'].includes(route.tab))||(route.id==='hemocue'&&route.tab==='available-locations')||route.tab==='order-sets'||route.tab==='pt-testing'||(route.id==='lab-container-gallery'&&route.tab==='cedars-urine'));
+ return !window.LAB_MARKET?.get()&&(sharedMarketRoutes.has(route.id)||(route.id==='sendout'&&route.tab==='resources')||(route.id==='api'&&['submit-results','units-reporting','pt-exceptions'].includes(route.tab))||(route.id==='hemocue'&&route.tab==='available-locations')||route.tab==='order-sets'||route.tab==='pt-testing'||(route.id==='lab-container-gallery'&&route.tab==='cedars-urine'));
 }
 function sharedMarketView(route){
  const title=({calculators:'Lab calculators/guides',orders:'Lab Sendout Workflow','order-sets':'Athena order directory','socal-daily':'Lab Daily Checklist','lab-monthly-checklist':'Lab Monthly Checklist','training-competency':'Training & Competency','envi-ordering':'Envi Ordering','sendout-log':'Lab Sendout Log',outside:'Home specimen collection',supplies:'Supply ordering',api:'Proficiency testing (API)',calver:'Calibration verification',sendout:'Receiving labs and send-outs','lab-container-gallery':'Lab Container Gallery'})[route.id]||all.find(x=>x.id===route.id)?.title||'Laboratory reference';
@@ -4757,7 +4768,7 @@ render();
 
 </script>
 <script src="instrument-step-sidebar.js?v=20261202-pickup-rail-lacienega"></script>
-<script src="guide-scroll-cues.js?v=20261201-sidebar"></script>
+<script src="guide-scroll-cues.js?v=20261202-location-logistics"></script>
 <script src="interaction-motion.js?v=20261202-mode-slider"></script>
 </body>
 </html>
