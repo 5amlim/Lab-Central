@@ -313,7 +313,7 @@ var steps=[
   "id": "step-31"
  }
 ];
-var mode='guided',index=0;
+var mode='all',index=0;
 
 function tag(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 
@@ -486,8 +486,6 @@ function render(){
  return '<section id="envi-ordering-guide" class="envi-guide" aria-labelledby="ev-heading">'+
  '<header class="ev-header"><div><span class="ev-eyebrow">LAB OPERATIONS / INVENTORY PURCHASING</span><h1 id="ev-heading">Envi Ordering</h1><p>Create an order entry, add inventory items, verify quantities and submit purchase orders as <strong>Pending</strong>.</p></div><span class="ev-app-badge"><span>e</span> envi · ORDER ENTRY</span></header>'+
  '<div class="ev-overview"><div><strong>START</strong><span>Purchasing<br>Order Entry</span></div><b>›</b><div><strong>SET UP</strong><span>Facility &amp;<br>reference</span></div><b>›</b><div><strong>BUILD</strong><span>Add inventory<br>items</span></div><b>›</b><div><strong>REVIEW</strong><span>Check item<br>quantities</span></div><b>›</b><div><strong>SUBMIT</strong><span>Pending &amp;<br>market handoff</span></div></div>'+
- '<div class="ev-guide-toolbar"><div class="ev-guide-toolbar-label"><strong>Step-by-step instructions</strong><span>'+steps.length+' visual steps · Screens recreated from the supplied Envi workflow</span></div><div class="ev-mode-control" role="group" aria-label="Choose guide view"><button type="button" data-ev-mode="guided" aria-pressed="'+(mode==='guided')+'" class="'+(mode==='guided'?'ev-mode-on':'')+'">One step at a time</button><button type="button" data-ev-mode="all" aria-pressed="'+(mode==='all')+'" class="'+(mode==='all'?'ev-mode-on':'')+'">View all steps</button></div></div>'+
- '<div class="ev-step-map-heading"><strong>Jump to any step</strong><small>Choose a number to open that screen</small></div><div class="ev-jump-strip" aria-label="Jump to a step">'+steps.map(function(s,i){return '<button type="button" data-ev-step="'+i+'" class="'+(i===index?'ev-current-step':'')+'" '+(i===index?'aria-current="step"':'')+' title="'+tag(s.title)+'">'+String(i+1).padStart(2,'0')+'</button>';}).join('')+'</div>'+
  '<div class="ev-step-viewport">'+steps.map(renderStep).join('')+'</div>'+
 
  '<dialog id="evScreenZoom" class="ev-screen-zoom" aria-label="Expanded Envi screen illustration"><div class="ev-screen-zoom-header"><div><small>ENVI SCREEN REFERENCE</small><strong id="evScreenZoomTitle">Illustrated step</strong></div><button type="button" data-ev-close-zoom>Close ×</button></div><div class="ev-screen-zoom-content"></div><p class="ev-screen-zoom-foot">Training illustration, not a live Envi screen. Follow the highlighted action in the actual application.</p></dialog>'+
