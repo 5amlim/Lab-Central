@@ -731,3 +731,11 @@
 .calc2-tab-mark{align-self:center}
 @media(max-width:760px){.calc2-tab{flex:1 0 auto;min-width:104px;padding:9px 12px}}
 @media print{.calc2-tab{min-width:0}}
+
+/* Receiving laboratory selector: retain market colors, replace dots with brand marks. */
+.calc2-tab .calc2-tab-logo{display:grid;place-items:center;flex:none;width:36px;height:36px;border:1px solid #dce7ec;border-radius:9px;background:#fff;overflow:hidden}
+.calc2-tab-logo img{display:block;width:76%;height:76%;object-fit:contain}
+.calc2-tab-logo [hidden]{display:none!important}
+.calc2-tab.is-selected .calc2-tab-logo{border-color:var(--tab-accent)}
+.calc2-tab .calc2-tab-copy{min-width:0}
+@media(max-width:620px){.calc2-tab .calc2-tab-logo{width:30px;height:30px}.calc2-tab{gap:8px}}
