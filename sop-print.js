@@ -166,6 +166,7 @@ function pickupBody(market){
  }).join('')+'</div>';
 }
 function pickupRole(market){return market==='norcal'?'FDC':'Lab Personnel / RN · FDC (Galleri / Wyndly)';}
+function pickupStepLabel(market){return 'Schedule specimen pickup'+(['socal','ny'].includes(market)?' (if applicable)':'');}
 function norcalConfirmation(){
  return bullet('React with a ⏰ to each corresponding entry in the <b>NoCal Sendout Log</b> group chat once pickup is scheduled.','Reply to the bot with the tracking number or pickup confirmation number, if applicable.','React with a ✅ to each corresponding entry once specimens are picked up.');
 }
@@ -180,7 +181,7 @@ function handoff(start,pickupOnly=false){
  ['Place bags for pickup','Lab personnel',bullet('Use the appropriate cold or frozen sleeve as needed, following the Lab Calculator printout and receiving-lab requirements.','Lockbox pickup (if applicable): use the designated lockbox for confirmed pickups only when authorized for the receiving lab, clinic and specimen temperature. Until then, hold bags in the approved pickup area at the required temperature.','For pickup inside the lab, place sealed bags in the correct receiving-lab collection bin. Place refrigerated bags in the refrigerator and frozen bags in the freezer as needed.','For special courier pickups and shipped kits, follow the site-specific approved handoff procedure.')]
  ];
  const market=window.LAB_MARKET?.get();
- if(pickupPoints(market).length)steps.push(['Schedule specimen pickup',pickupRole(market),pickupBody(market)]);
+ if(pickupPoints(market).length)steps.push([pickupStepLabel(market),pickupRole(market),pickupBody(market)]);
  if(market==='norcal'){
   steps.push(['Confirm specimen pickup','FDC',bullet(
   'Once pickup has been scheduled, react with a ⏰ to each corresponding entry in the <b>NoCal Sendout Log</b> group chat.',
@@ -189,7 +190,7 @@ function handoff(start,pickupOnly=false){
  )]);
  }
  if(pickupOnly)steps.splice(0,5);
- return section(pickupOnly?'Specimen pickup and handoff':'Specimen collection, processing and handoff',pickupOnly?'Stage processed specimens at the required temperature, then confirm pickup.':'Required after the order and collection plan are ready.')+steps.map((v,i)=>{const html=step(v[0],v[2],v[1],i+(start||1));return v[0]==='Schedule specimen pickup'?html.replace('class="lc-sop-step"','class="lc-sop-step lc-sop-pickup-all"'):html;}).join('');
+ return section(pickupOnly?'Specimen pickup and handoff':'Specimen collection, processing and handoff',pickupOnly?'Stage processed specimens at the required temperature, then confirm pickup.':'Required after the order and collection plan are ready.')+steps.map((v,i)=>{const html=step(v[0],v[2],v[1],i+(start||1));return v[0]===pickupStepLabel(market)?html.replace('class="lc-sop-step"','class="lc-sop-step lc-sop-pickup-all"'):html;}).join('');
 }
 function scheduled(){
  const email=E(window.LAB_ORDER_INTAKE_EMAILS?.[window.LAB_MARKET?.get()]);
@@ -485,7 +486,7 @@ function market(root){
   return [name,bullet(...rules)+(site?note(nodeText(site.querySelector('strong')),htmlText(site.querySelector('p'))):'')];
  }));
  const region=window.LAB_MARKET?.get();
- h+=step('Schedule specimen pickup',pickupBody(region),pickupRole(region),1).replace('class="lc-sop-step"','class="lc-sop-step lc-sop-pickup-all"');
+ h+=step(pickupStepLabel(region),pickupBody(region),pickupRole(region),1).replace('class="lc-sop-step"','class="lc-sop-step lc-sop-pickup-all"');
  if(region==='norcal')h+=section('FDC · Pickup confirmation','NorCal only')+norcalConfirmation();
  return h+finish(note('Site verification required','Receiving laboratory services, courier cutoffs and approved labs can change. Confirm current pickup instructions.',true));
 }
