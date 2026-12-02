@@ -111,15 +111,16 @@ const figures=[
 ];
 function relaymed(kit,open){
  const entry=kit?.entry||'Select the authorized manual test mapping for the assay you ran. The screenshots show an influenza example.';
- return '<details class="poc-guide-card poc-relay"'+(open?' open':'')+'><summary><strong>Enter results manually in Relaymed</strong><span>Dashboard → Manual Tests</span></summary><div class="poc-relay-body">'+
-  steps([
+ const instructions=[
    ['Verify the Athena order and patient','Confirm the patient using two identifiers and check the corresponding Athena order. In Relaymed’s Dashboard, find Manual Tests. Enter the correct Patient ID and choose Enter results. The ID in the screenshot is an example.'],
    ['Confirm the patient match','If Relaymed cannot find the patient in the EHR, stop and verify the ID, order and site before sending anything. Use the clinic’s escalation workflow if the match cannot be resolved.'],
    ['Enter the test and the observed result','Confirm Location and Operator. Select the mapped test and enter the actual test date and time. '+(kit?.relay?'For flu, the screenshot shows '+kit.relay+'. ':'')+entry],
    ['Review and send','Cross-check the result and internal control against the original read and confirm the specimen source. Send the entry once, then verify it posted to the intended Athena order. If it does not post, check the Relaymed status and resolve the issue before re-entering.']
-  ])+
-  '<div class="poc-relay-figures">'+figures.map(([file,caption,alt])=>'<figure><a href="assets/relaymed-manual/'+file+'.webp" target="_blank" rel="noopener"><img src="assets/relaymed-manual/'+file+'.webp" alt="'+esc(alt)+'"></a><figcaption>'+esc(caption)+'</figcaption></figure>').join('')+'</div>'+
-  '<div class="poc-action-row">'+external('https://portal.myrelaymed.com/','Open my.relaymed')+external('https://relaymed.com/features/manual-test-entry/','Relaymed manual entry reference')+'</div></div></details>';
+  ];
+ const figure=([file,caption,alt])=>'<figure><a href="assets/relaymed-manual/'+file+'.webp" target="_blank" rel="noopener"><img src="assets/relaymed-manual/'+file+'.webp" alt="'+esc(alt)+'"></a><figcaption>'+esc(caption)+'</figcaption></figure>';
+ const images=[figures.slice(0,3),[],figures.slice(3),[]];
+ const body='<div class="poc-relay-body"><div class="poc-relay-steps">'+instructions.map(([title,copy],i)=>'<article class="poc-relay-step"><div class="poc-relay-step-heading"><span class="poc-relay-step-no" aria-hidden="true">'+(i+1)+'</span><div><h3>'+esc(title)+'</h3><p>'+esc(copy)+'</p></div></div>'+(images[i].length?'<div class="poc-relay-figures'+(i===2?' poc-relay-result-example':'')+'">'+images[i].map(figure).join('')+'</div>':'')+'</article>').join('')+'</div><div class="poc-action-row">'+external('https://portal.myrelaymed.com/','Open my.relaymed')+external('https://relaymed.com/features/manual-test-entry/','Relaymed manual entry reference')+'</div></div>';
+ return open?'<section class="poc-guide-card poc-relay poc-relay-standalone"><header class="poc-relay-header"><h2>Enter results manually in Relaymed</h2><p>Dashboard → Manual Tests</p></header>'+body+'</section>':'<details class="poc-guide-card poc-relay"><summary><strong>Enter results manually in Relaymed</strong><span>Dashboard → Manual Tests</span></summary>'+body+'</details>';
 }
 const procedureCards={
   "flu": {
