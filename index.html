@@ -504,6 +504,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 </style>
 <link rel="stylesheet" href="lab-requests-workflow.css?v=collapsible-steps-20261201">
 <link rel="stylesheet" href="poc-kit-guide.css">
+<link rel="stylesheet" href="instrument-step-sidebar.css?v=20261201">
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -2319,7 +2320,7 @@ function renderGuidedProcedure(group,sec){
  const unit=topicMode?'Topic':'Step';
  const isPathfastPatient=sec.id==='pathfast'&&group.id==='patient';
  const isInstrumentProcedure=instrumentCategories.includes(sec.category)&&!sec.archived;
- let h='<section class="procedure-flow'+(isPathfastPatient?' pfux-patient':'')+(sec.id==='mono'&&group.id==='patient-testing'?' mono-patient-flow':'')+'" aria-label="'+safeHtml(group.title)+' procedure">';
+ let h='<section class="procedure-flow'+(isInstrumentProcedure?' instrument-sticky-guide':'')+(isPathfastPatient?' pfux-patient':'')+(sec.id==='mono'&&group.id==='patient-testing'?' mono-patient-flow':'')+'" aria-label="'+safeHtml(group.title)+' procedure">';
  if(isPathfastPatient)h+='<header class="pcr-heading pf-patient-heading"><div><span class="pcr-eyebrow">PATHFAST / PATIENT TESTING</span><h2>Patient sample testing</h2><p>Verify the correct patient specimen and serial draw time, then prepare cartridges, confirm SID and start the run.</p></div><span class="pcr-role-label">Lab tech</span></header><div class="pfux-patient-body">'+pathfastTrainingVideoLink('patient');
  else if(isInstrumentProcedure){
   const qc=/\bqc\b|\bcontrols?\b|calibrat/i.test(group.title);
@@ -4666,7 +4667,8 @@ render();
 })();
 
 </script>
-<script src="guide-scroll-cues.js?v=20261112-no-howto"></script>
+<script src="instrument-step-sidebar.js?v=20261201"></script>
+<script src="guide-scroll-cues.js?v=20261201-sidebar"></script>
 <script src="interaction-motion.js?v=20261126-search-motion"></script>
 </body>
 </html>
