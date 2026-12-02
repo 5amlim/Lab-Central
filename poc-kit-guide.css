@@ -213,3 +213,29 @@
  @media(prefers-reduced-motion:reduce) {.poc-utility,.poc-related-grid>a,.poc-kit-page .poc-kit-selector button,.poc-kit-chevron {transition:none}}
 }
 @media print {.poc-selector-section,.poc-utility-grid,.poc-related,.poc-kit-prompt {display:none!important}}
+
+/* Manual entry: numbered cards and screenshots stay together in the sticky guide. */
+@media screen {
+ .poc-relay-header h2 {margin:0 0 5px;font-size:22px;letter-spacing:-.025em}
+ .poc-relay-header p {margin:0;color:var(--poc-muted);font-size:14px}
+ .poc-relay .poc-relay-body {margin-top:16px}
+ .poc-relay-steps {display:grid;gap:16px;min-width:0}
+ .poc-relay-step {padding:18px;border:1px solid var(--poc-line);border-radius:12px;background:#fff;min-width:0}
+ .poc-relay-step-heading {display:flex;gap:12px;align-items:flex-start}
+ .poc-relay-step-no {display:grid;place-items:center;flex:0 0 32px;height:32px;border:1px solid var(--step-line,#cbe4dc);border-radius:50%;background:var(--step-soft,#e0f2ec);color:var(--step-ink,#197b6c);font-weight:750}
+ .poc-relay-step-heading h3 {margin:0 0 5px!important;font-size:16px;line-height:1.4}
+ .poc-relay-step-heading p {margin:0;color:var(--poc-muted);line-height:1.6}
+ .poc-relay-step .poc-relay-figures {grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:12px;margin:16px 0 0}
+ .poc-relay-step .poc-relay-figures figure:last-child {grid-column:auto}
+ .poc-relay-step .poc-relay-figures img,.poc-relay-step .poc-relay-figures figure:last-child img {height:180px;max-height:none;object-fit:contain}
+ .poc-relay-step .poc-relay-result-example {grid-template-columns:minmax(0,1fr)}
+ .poc-relay-step .poc-relay-result-example figure img {height:auto;max-height:620px}
+ .poc-relay-step figcaption {font-size:12px;line-height:1.45}
+ .poc-relay-body .poc-action-row {margin-top:12px}
+ .poc-kit-detail .poc-relay .instrument-step-layout {gap:12px}
+ @media(max-width:620px) {.poc-relay-step{padding:13px}.poc-relay-step .poc-relay-figures img,.poc-relay-step .poc-relay-figures figure:last-child img{height:auto;max-height:220px}.poc-relay-step .poc-relay-result-example figure img{max-height:none}}
+}
+@media print {
+ .poc-relay-step {break-inside:avoid;margin-bottom:12px}
+ .poc-relay-step-no {display:inline-block;margin-right:8px;font-weight:700}
+}
