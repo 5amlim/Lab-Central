@@ -116,10 +116,28 @@ function relaymed(kit,open){
   '<div class="poc-relay-figures">'+figures.map(([file,caption,alt])=>'<figure><a href="assets/relaymed-manual/'+file+'.webp" target="_blank" rel="noopener"><img src="assets/relaymed-manual/'+file+'.webp" alt="'+esc(alt)+'"></a><figcaption>'+esc(caption)+'</figcaption></figure>').join('')+'</div>'+
   '<div class="poc-action-row">'+external('https://portal.myrelaymed.com/','Open my.relaymed')+external('https://relaymed.com/features/manual-test-entry/','Relaymed manual entry reference')+'</div></div></details>';
 }
+function pamphletMarkup(kit){
+ return '<details class="poc-guide-card poc-pamphlet" data-poc-pamphlet><summary>'+
+  '<span class="poc-pamphlet-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg></span>'+
+  '<span class="poc-pamphlet-copy"><strong>Instruction pamphlet</strong><small>Manufacturer PDF · view within Lab Central</small></span>'+
+  '<svg class="poc-pamphlet-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>'+
+  '<div class="poc-pamphlet-body"><div class="poc-pamphlet-toolbar"><span>REF '+esc(kit.ref)+' · '+esc(kit.name)+'</span>'+external(kit.insert,'Open PDF in new tab ↗')+'</div>'+
+  '<iframe class="poc-pamphlet-viewer" title="'+esc(kit.name)+' instruction pamphlet" data-pdf-src="'+esc(kit.insert)+'" referrerpolicy="no-referrer"></iframe>'+
+  '<p class="poc-pamphlet-note">If the preview is unavailable or your browser only shows the first page, open the original PDF in a new tab. Confirm the instructions match the kit REF and current revision.</p></div></details>';
+}
+// Native details keyboard and pointer interaction both dispatch toggle.
+// Load the external PDF only when explicitly opened; keep the original link.
+document.addEventListener('toggle',event=>{
+ const panel=event.target;
+ if(!panel.matches?.('details[data-poc-pamphlet]')||!panel.open)return;
+ const viewer=panel.querySelector('iframe[data-pdf-src]');
+ if(viewer&&!viewer.hasAttribute('src'))viewer.setAttribute('src',viewer.dataset.pdfSrc);
+},true);
 function kitMarkup(kit,orders){
- return '<article class="poc-kit-detail" aria-label="'+esc(kit.name)+'"><div class="poc-kit-header"><div><h2>'+esc(kit.name)+'</h2><p>REF '+esc(kit.ref)+' · '+esc(kit.target)+'</p></div><div class="poc-action-row">'+external(kit.insert,kit.insertLabel||'Open instruction pamphlet (PDF)','poc-action-primary')+external(kit.product,'Manufacturer reference')+'</div></div>'+
+ return '<article class="poc-kit-detail" aria-label="'+esc(kit.name)+'"><div class="poc-kit-header"><div><h2>'+esc(kit.name)+'</h2><p>REF '+esc(kit.ref)+' · '+esc(kit.target)+'</p></div><div class="poc-action-row">'+external(kit.product,'Manufacturer reference')+'</div></div>'+
   '<div class="poc-kit-facts">'+rows([['Specimen',kit.specimen],['Read time',kit.read],['Kit storage',kit.storage]])+'</div>'+
   (kit.notice?'<aside class="poc-kit-notice"><strong>'+esc(kit.notice[0])+'</strong><p>'+esc(kit.notice[1])+'</p>'+external(kit.notice[2],'FDA reference')+'</aside>':'')+
+  pamphletMarkup(kit)+
   '<div class="poc-kit-columns"><section class="poc-guide-card"><h3>Run the test</h3>'+steps(kit.run)+'</section><section class="poc-guide-card"><h3>Read the result</h3>'+rows(kit.results)+'</section>'+
   '<section class="poc-guide-card"><h3>Quality control</h3>'+steps([
    ['Before testing','Confirm the kit, lot, expiry, package integrity, and approved specimen. Run positive and negative controls for new lots and shipments per the approved SOP and insert.'],
