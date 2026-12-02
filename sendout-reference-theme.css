@@ -498,3 +498,36 @@
  .logistics-lockbox .tube-ref{max-width:100%;margin:14px 0 0}
  @media(max-width:900px){.logistics-pickup-body{grid-template-columns:minmax(0,1fr)}.logistics-pickup-body .nc-pickup-labs{position:static}.logistics-pickup-body .workflow-filter-options{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))!important}}
 }
+
+/* Stack step icon directly below the number in the left gutter.
+   Screen only: preserve the existing printable SOP layout. */
+@media screen{
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.requisition-intake-header,.branch-title,.handoff-step-header){
+  position:relative;align-items:flex-start;min-height:30px;
+ }
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.requisition-intake-header,.branch-title,.handoff-step-header)>:is(.req-intake-number,.branch-number,.handoff-step-number),
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .workflow-step>.workflow-step-number{
+  margin:0;align-self:flex-start;
+ }
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.requisition-intake-header>.req-intake-heading-icon,.branch-title .branch-title-symbol,.handoff-step-header>.collection-handoff-icon){
+  position:absolute;left:0;top:38px;width:30px;height:30px;display:grid;place-items:center;margin:0;border-radius:8px;
+ }
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .workflow-step-content{
+  position:relative;
+ }
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .workflow-step-heading .workflow-title-icon{
+  position:absolute;left:-42px;top:38px;width:30px;height:30px;display:grid;place-items:center;margin:0;border-radius:8px;
+ }
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.workflow-step,.requisition-intake:has(.req-intake-heading-icon),.branch-panel:has(.branch-title-symbol),.collection-handoff-card:has(.collection-handoff-icon)){
+  min-height:calc(68px + var(--wf-card-pad,24px)*2);
+ }
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .workflow-step-heading h3{min-height:30px;align-items:flex-start}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-card .handoff-step-header{min-height:68px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .workflow-role-muted:not(.workflow-role-peek) :is(.requisition-intake-header,.branch-title,.handoff-step-header,.workflow-step-heading){min-height:68px}
+ @container(max-width:760px){
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.requisition-intake-header,.branch-title,.handoff-step-header){min-height:68px}
+ }
+ @media(max-width:620px){
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.requisition-intake-header,.branch-title,.handoff-step-header){min-height:68px}
+ }
+}
