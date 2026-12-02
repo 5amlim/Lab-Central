@@ -3355,3 +3355,20 @@
  .color-print-mock-toolbar .color-print-mock-correct {padding:7px 9px}
  .color-print-mock-toolbar .color-print-mock-wrong {margin-inline:4px}
 }
+
+/* Athena order catalog: use the EHR's purple section labels and compact, readable list rhythm. */
+@media screen {
+ #mainContent .athena-order-groups{gap:18px;margin:18px 0}
+ #mainContent .athena-order-group{border:1px solid #dcd8e7;border-radius:9px;box-shadow:0 2px 6px rgba(67,49,98,.04)}
+ #mainContent .athena-order-group-title{justify-content:space-between;gap:12px;padding:13px 18px;background:#f1edf7;border-bottom:1px solid #ddd4eb;color:#563a83;font-size:16px;font-weight:750;letter-spacing:0}
+ #mainContent .athena-order-group-title span{color:#725b92;font-size:13px;font-weight:650}
+ #mainContent .athena-order-rows{padding:0}
+ #mainContent .athena-order-row{padding:12px 18px;gap:16px;min-height:44px;align-items:center;border-color:#e5e3eb;font-size:14px;line-height:1.5;color:#363345}
+ #mainContent .athena-order-row:nth-child(even){background:#faf9fc}
+ #mainContent .athena-order-row small{color:#68597c;font-size:12px;line-height:1.45;max-width:45%;text-align:right}
+ #mainContent .athena-order-name strong{color:#322c41;font-weight:750}
+ #mainContent .order-directory-grid{gap:16px}
+ #mainContent .order-directory-item{padding:18px;min-height:148px;border-top-color:#7961a3}
+ #mainContent .order-directory-item .card-icon{background:#f0ebf7;color:#7052a0}
+ @media(max-width:620px){#mainContent .athena-order-group-title{padding:12px 14px}#mainContent .athena-order-row{align-items:flex-start;flex-wrap:wrap;gap:4px 12px;padding:11px 14px}#mainContent .athena-order-name{flex:1 1 100%}#mainContent .athena-order-row small{max-width:100%;text-align:left}}
+}
