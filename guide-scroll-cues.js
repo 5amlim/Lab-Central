@@ -71,7 +71,7 @@ function updatePage(){
    !!document.querySelector("dialog[open]");
 }
 function setup(node){
- if(!node||initialized.has(node)||!node.parentNode||node.closest(".instrument-step-rail")||(node.matches(".guide-stepper,.pfux-stage-track")&&node.closest(".instrument-sticky-guide,.pcr-rn-guide,.pf-calibration-guide")))return;
+ if(!node||initialized.has(node)||!node.parentNode||node.closest(".instrument-step-rail")||(node.matches(".guide-stepper,.pfux-stage-track,.ptg-step-strip")&&node.closest(".instrument-sticky-guide,.pcr-rn-guide,.pf-calibration-guide,.ptg-workflow")))return;
  initialized.add(node);
  const compliance=node.matches(".api-guide-tabs, .dqc-page .dqc-view-switch, .tc-portal .tc-view-switch, .sendout-reference-layout .sendout-reference-tabs");
  const pathfastNavigation=node.matches(".pfux-primary-nav");
@@ -165,7 +165,7 @@ const root=document.getElementById("mainContent");
 if(root&&typeof MutationObserver!=="undefined"){
  const controls="button,[role='button'],[role='tab'],summary";
  const intentional="a[href],[data-go],[data-gotab],[data-goorderset],[data-workflowtab],"+
-  "[data-guide-step],[data-guide-mode],[data-pcr-rn-step],[data-pcr-rn-mode],[data-pf-jump],[data-pf-next],[data-pf-prev],[data-pf-toggle-all],.instrument-step-toggle,[data-ev-step],[data-calc2-search-lab],"+
+  "[data-guide-step],[data-guide-mode],[data-pcr-rn-step],[data-pcr-rn-mode],[data-pf-jump],[data-pf-next],[data-pf-prev],[data-pf-toggle-all],[data-ptg-step],[data-ptg-mode],.instrument-step-toggle,[data-ev-step],[data-calc2-search-lab],"+
   "[data-calc2-open-menu],[data-pf-panel-trigger],"+
   ".lc-scroll-cue-left,.lc-scroll-cue-right,.lc-page-scroll-cue";
  const label=node=>String(node.getAttribute("aria-label")||node.textContent||"")
