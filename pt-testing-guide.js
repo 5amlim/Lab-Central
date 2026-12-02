@@ -49,7 +49,7 @@ function patientGroup(sec,groups){
  return x?(sec.id==="clinitek"?"ua-strip":x.id):null;
 }
 function stateFor(id,length){
- const v=remembered.get(id)||{step:0,mode:"guided",code:"",material:""};
+ const v=remembered.get(id)||{step:0,mode:"all",code:"",material:""};
  return {...v,step:Math.max(0,Math.min(length-1,v.step))};
 }
 

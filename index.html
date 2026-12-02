@@ -505,7 +505,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 <link rel="stylesheet" href="lab-requests-workflow.css?v=reference-motion-20261201">
 <link rel="stylesheet" href="poc-kit-guide.css">
 <link rel="stylesheet" href="sendout-reference-theme.css?v=20261201-padding">
-<link rel="stylesheet" href="instrument-step-sidebar.css?v=20261201-smooth">
+<link rel="stylesheet" href="instrument-step-sidebar.css?v=20261202-all-steps">
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -665,14 +665,11 @@ window.LAB_ORDER_SETS = {
     {name:'mononucleosis, heterophile Ab, blood',kind:'poc',emphasis:'mononucleosis',note:'McKesson Consult mononucleosis cassette #5012'}
   ],
   poc: [
-    {kit:'flu',name:'rapid flu (A+B)',kind:'poc',emphasis:'rapid flu',note:'QuickVue Influenza A+B'},
-    {kit:'rsv',name:'respiratory syncytial virus Ag, QL, IF, nasopharynx',kind:'poc',emphasis:'respiratory syncytial virus Ag',note:'QuickVue RSV order reference'},
-    {kit:'strep',name:'rapid strep group A, throat',kind:'poc',emphasis:'rapid strep group A',note:'QuickVue Strep A'},
-    {kit:'sars',name:'rapid SARS CoV 2 Ag, QL IA, respiratory specimen',kind:'poc',emphasis:'rapid SARS CoV 2 Ag',note:'QuickVue SARS Antigen'},
+    {kit:'flu',code:'342184',name:'rapid flu (A+B)',kind:'poc',emphasis:'rapid flu',note:'QuickVue Influenza A+B'},
+    {kit:'rsv',code:'390488',name:'respiratory syncytial virus Ag, QL, IF, nasopharynx',kind:'poc',emphasis:'respiratory syncytial virus Ag',note:'QuickVue RSV order reference'},
+    {kit:'strep',code:'342069',name:'rapid strep group A, throat',kind:'poc',emphasis:'rapid strep group A',note:'QuickVue Strep A'},
+    {kit:'sars',code:'437258',name:'rapid SARS CoV 2 Ag, QL IA, respiratory specimen',kind:'poc',emphasis:'rapid SARS CoV 2 Ag',note:'QuickVue SARS Antigen'},
     {kit:'mono',name:'mononucleosis, heterophile Ab, blood',kind:'poc',emphasis:'mononucleosis',note:'Generic heterophile antibody order. Match it to the clinic’s approved mono kit.'},
-    {kit:'rsv',name:'RSV (IH) (1)',kind:'set',emphasis:'RSV',note:'QuickVue'},
-    {kit:'strep',name:'Strep Throat screen (IH) (1)',kind:'set',emphasis:'Strep Throat screen',note:'QuickVue'},
-    {kit:'sars',name:'COVID-19 Antigen (IH) (1)',kind:'set',emphasis:'COVID-19 Antigen',note:'QuickVue'}
   ],
   sofia: [
     {name:'Sofia - Flu/Covid (2)',kind:'set',emphasis:'Sofia'},
@@ -742,7 +739,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="sidebar-icons.js?v=20261104"></script>
 <script src="lab-smart-search.js?v=20261130-pathmd-lockbox"></script>
 <script src="lab-search.js?v=20261201-poc-kits"></script>
-<script src="poc-kit-guide.js"></script>
+<script src="poc-kit-guide.js?v=20261202-athena"></script>
 <script>
 (()=>{
 'use strict';
@@ -1196,16 +1193,13 @@ const labPanelAthenaNames={
       "rapid flu (A+B)"
     ],
     "Rapid SARS-CoV-2 test": [
-      "rapid SARS CoV 2 Ag, QL IA, respiratory specimen",
-      "COVID-19 Antigen (IH) (1)"
+      "rapid SARS CoV 2 Ag, QL IA, respiratory specimen"
     ],
     "Rapid respiratory syncytial virus test": [
-      "respiratory syncytial virus Ag, QL, IF, nasopharynx",
-      "RSV (IH) (1)"
+      "respiratory syncytial virus Ag, QL, IF, nasopharynx"
     ],
     "Rapid group A Streptococcus test": [
-      "rapid strep group A, throat",
-      "Strep Throat screen (IH) (1)"
+      "rapid strep group A, throat"
     ]
   },
   "hiv": {
@@ -2308,7 +2302,7 @@ function renderSysmexInsightReference(group){
 }
 function renderGuidedProcedure(group,sec){
  const key=sec.id+'/'+group.id;
- if(state.guideRoute!==key){state.guideRoute=key;state.guideStep=0;state.guideMode='guided';state.guideDetailsExpanded=true;}
+ if(state.guideRoute!==key){state.guideRoute=key;state.guideStep=0;state.guideMode=instrumentCategories.includes(sec.category)&&!sec.archived?'all':'guided';state.guideDetailsExpanded=true;}
  const isQcWorkflow=Boolean(window.LAB_QC_GUIDE?.isQcGroup(sec,group));
  const procedureBlocks=isQcWorkflow?group.blocks.filter(b=>!(b.type==='list'&&b.level===1&&/^(Put printouts?\b|Review automatically printed QC results\b|Record the QC in the QC binder\b)/i.test(b.text))):group.blocks;
  const steps=guideStepData(makeTree(procedureBlocks));
@@ -4689,7 +4683,7 @@ render();
 })();
 
 </script>
-<script src="instrument-step-sidebar.js?v=20261201-smooth"></script>
+<script src="instrument-step-sidebar.js?v=20261202-all-steps"></script>
 <script src="guide-scroll-cues.js?v=20261201-sidebar"></script>
 <script src="interaction-motion.js?v=20261202-press-feedback"></script>
 </body>

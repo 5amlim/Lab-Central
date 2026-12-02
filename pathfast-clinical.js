@@ -21,7 +21,7 @@ return '<svg class="pcr-tube-svg" viewBox="0 0 420 250" xmlns="http://www.w3.org
 }
 /* Nurse collection uses the same numbered, previous/next guided control as instrument procedures.
    Group related actions instead of stacking six independent cards. */
-let rnStep=0,rnAllSteps=false;
+let rnStep=0,rnAllSteps=true;
 const rnSteps=[
  {name:"Confirm the 0/1-hour pathway",text:"Use the 0/1-hour PATHFAST hs-Troponin I pathway as the standard collection workflow. The 0/2-hour pathway is a fallback only if the approved 1-hour collection window is missed and the provider authorizes the switch."},
  {name:"Collect, label and gently invert",text:"Collect lithium-heparin whole blood, document the exact baseline collection date and time, and gently invert 8–10 times immediately. Do not shake or leave the tube unmixed. Keep serial sample types consistent."},

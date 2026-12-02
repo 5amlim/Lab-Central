@@ -56,3 +56,11 @@
  .instrument-step-layout .instrument-step-rail {display:none!important}
  .instrument-step-layout .instrument-step-content {display:block!important}
 }
+
+@media screen {
+ .instrument-static-layout [data-instrument-static-step] {scroll-margin-top:100px;min-width:0}
+ .instrument-static-layout .poc-kit-columns,.instrument-static-layout .pfm-grid {grid-template-columns:minmax(0,1fr)}
+ .instrument-step-layout .instrument-step-rail {overscroll-behavior:contain}
+ .instrument-step-layout:not(.is-narrow) .instrument-step-rail {align-self:start}
+ .instrument-step-layout .instrument-step-rail-body button:focus-visible {outline:2px solid var(--step-ink);outline-offset:-2px}
+}

@@ -28,9 +28,11 @@ function buttons(layout){
  return [...layout.querySelectorAll(".instrument-step-rail .guide-step-pill,.instrument-step-rail .pfux-stage-button,.instrument-step-rail .ptg-step-tab")];
 }
 function cards(layout){
+ if(layout.classList.contains("instrument-static-layout"))return [...layout.querySelectorAll("[data-instrument-static-step]")];
  return [...layout.querySelectorAll(".instrument-step-content .guide-card,.instrument-step-content .pcr-rn-step,.instrument-step-content .pf-workflow-step.pf-workflow-static,.instrument-step-content .ptg-focused-stage .ptg-stage")].filter(x=>!x.hidden);
 }
 function allMode(layout){
+ if(layout.classList.contains("instrument-static-layout"))return true;
  if(layout.querySelector(".guide-view-all,.ptg-all-steps"))return true;
  if(layout.closest(".pcr-rn-guide"))return layout.closest(".pcr-rn-guide").querySelector('[data-pcr-rn-mode="all"][aria-pressed="true"]')!==null;
  return layout.closest(".pf-calibration-guide")!==null&&cards(layout).length>1;
@@ -98,8 +100,56 @@ function enhance(guide){
  resize();if(typeof ResizeObserver!=="undefined"){const ro=new ResizeObserver(()=>{if(!layout.isConnected){ro.disconnect();return;}resize();});ro.observe(layout);}
  requestAnimationFrame(()=>updateActive(layout));
 }
+/* Dedicated complete reference workflows share the same rail without
+   rewriting clinical instructions or moving individual steps out of context. */
+const staticGuides=[
+ {root:".poc-kit-detail",anchor:".poc-kit-columns",targets:".poc-kit-columns .poc-guide-card:first-child .poc-guide-steps > li,.poc-kit-columns .poc-guide-card:nth-child(2),.poc-kit-columns .poc-guide-card:nth-child(3) .poc-guide-steps > li,.poc-kit-columns .poc-guide-card:nth-child(4)",tone:"lab"},
+ {root:".pfm-page",anchor:".pfm-grid",targets:".pfm-card .pfm-list > li,.pfm-misc,.pfm-document",tone:"maintenance"},
+ {root:".pfl-page",anchor:".pfl-section:has(.pfl-steps)",targets:".pfl-steps > li,.pfl-audit-tour > li",tone:"qc"}
+];
+function staticLabel(target){
+ const heading=target.querySelector("h3,h4,strong");
+ if(heading)return heading.textContent.trim();
+ if(target.matches(".pfm-list > li")){
+  const frequency=target.closest(".pfm-card")?.querySelector(".pfm-frequency")?.textContent.trim();
+  return [frequency,target.lastElementChild?.textContent.trim()].filter(Boolean).join(": ");
+ }
+ return target.textContent.trim().slice(0,90);
+}
+function enhanceStatic(guide,config){
+ if(guide.querySelector(layoutSelector))return;
+ const anchor=guide.querySelector(config.anchor);
+ const targets=[...guide.querySelectorAll(config.targets)];
+ if(!anchor||anchor.parentElement!==guide||targets.length<2)return;
+ const layout=el("div","instrument-step-layout instrument-static-layout");layout.dataset.stepTone=config.tone;
+ const rail=el("nav","instrument-step-rail");rail.setAttribute("aria-label","Procedure steps");
+ const head=el("div","instrument-step-rail-head"),copy=el("div","instrument-step-rail-title");
+ const title=el("strong");title.textContent="Steps";
+ const count=el("small","instrument-step-count");count.textContent=targets.length+" steps";copy.append(title,count);
+ const toggle=makeToggle(),body=el("div","instrument-step-rail-body"),track=el("div","guide-stepper");
+ body.id="instrument-static-steps-"+Math.random().toString(36).slice(2,10);toggle.setAttribute("aria-controls",body.id);
+ head.append(copy,toggle);body.append(track);rail.append(head,body);
+ const content=el("div","instrument-step-content");
+ targets.forEach((target,index)=>{
+  target.setAttribute("data-instrument-static-step",String(index));
+  const label=staticLabel(target),button=el("button","guide-step-pill");
+  button.type="button";button.setAttribute("aria-label","Step "+(index+1)+": "+label);
+  const number=el("span","guide-pill-number"),text=el("span","guide-pill-label");
+  number.textContent=String(index+1).padStart(2,"0");text.textContent=label;
+  button.append(number,text);track.append(button);
+ });
+ const nodes=[];for(let node=anchor;node;node=node.nextElementSibling)nodes.push(node);
+ guide.insertBefore(layout,anchor);layout.append(rail,content);nodes.forEach(node=>content.append(node));
+ const key=routeKey(guide)+"|static";setCollapsed(layout,collapseState.get(key)===true);
+ toggle.addEventListener("click",()=>{const next=!layout.classList.contains("is-collapsed");collapseState.set(key,next);setCollapsed(layout,next);if(!next)requestAnimationFrame(()=>updateActive(layout));});
+ function resize(){layout.classList.toggle("is-narrow",layout.clientWidth<720);}
+ resize();if(typeof ResizeObserver!=="undefined"){const observer=new ResizeObserver(()=>{if(!layout.isConnected){observer.disconnect();return;}resize();});observer.observe(layout);}
+ requestAnimationFrame(()=>updateActive(layout));
+}
 function scan(){
- queued=false;root.querySelectorAll(selectors).forEach(enhance);root.querySelectorAll(layoutSelector).forEach(updateActive);
+ queued=false;root.querySelectorAll(selectors).forEach(enhance);
+ staticGuides.forEach(config=>root.querySelectorAll(config.root).forEach(guide=>enhanceStatic(guide,config)));
+ root.querySelectorAll(layoutSelector).forEach(updateActive);
 }
 function schedule(){if(!queued){queued=true;requestAnimationFrame(scan);}}
 /* In complete procedure mode, the rail jumps to the corresponding rendered card

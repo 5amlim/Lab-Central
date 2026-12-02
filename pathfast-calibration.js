@@ -391,7 +391,7 @@ function returnMaterials(group){
 let selectedPanel=null;
 let panelDropdownOpen=false;
 let currentStep=1;
-let showAllSteps=false;
+let showAllSteps=true;
 let stepMenuOpen=false;
 function selectedGroup(){return groups.find(g=>g.id===selectedPanel)||null;}
 function panelPicker(){
@@ -511,7 +511,7 @@ function render(){
    '<div class="pf-qc-vertical-layout"><div class="pf-rack-box">'+rack(filled,group,withVials)+'</div>'+laneList+'</div>'+
    '<p class="pf-workflow-note"><strong>Important:</strong> Both CAL 2 cartridges use the same single reconstituted CAL 2 vial. This is a training layout for two CAL 1, two CAL 2 and two QC levels. Confirm each actual lane assignment on PATHFAST before dispensing. Calibration replicate and QC-lockout settings can change the analyzer-assigned order.</p>';
   h+='<div class="pf-selected-panel"><span class="pf-selected-dot"></span><strong>'+x+'</strong><span>CAL + QC · REVIEW 6 LANES</span></div>'+
-   '<div class="pfux-cal-toolbar"><div><strong>Step '+currentStep+' of '+total+'</strong><span>Select any step below, like the patient testing workflow</span></div><div class="pfux-cal-toolbar-actions"><button type="button" data-pf-toggle-all>'+(showAllSteps?'Focused view':'View all steps')+'</button></div></div>'+
+   '<div class="pfux-cal-toolbar"><div><strong>Step '+currentStep+' of '+total+'</strong><span>Select a step in the sidebar to jump to its instructions</span></div><div class="pfux-cal-toolbar-actions"><button type="button" data-pf-toggle-all>'+(showAllSteps?'Focused view':'View all steps')+'</button></div></div>'+
    '<nav class="pfux-stage-nav pfux-cal-stage-nav" aria-label="PATHFAST calibration and quality control steps"><div class="pfux-stage-track" role="group" aria-label="Select a calibration step">'+[
     'Gather kits and QC','Prepare CAL and QC','Load six cartridges','Dispense CAL and QC','Load rack and tips',
     'Close analyzer hood','Check assay status','Return to ASSAY menu','Select CAL/QC and assay','Verify six lanes',
@@ -602,7 +602,7 @@ if(typeof document!=='undefined' && typeof document.addEventListener==='function
   if(option){
    const id=option.getAttribute('data-pf-panel-option');
    if(groups.some(g=>g.id===id)){
-    selectedPanel=id;panelDropdownOpen=false;currentStep=1;showAllSteps=false;stepMenuOpen=false;repaintPanel();
+    selectedPanel=id;panelDropdownOpen=false;currentStep=1;stepMenuOpen=false;repaintPanel();
     const newTrigger=document.querySelector('[data-pf-panel-trigger]');if(newTrigger)newTrigger.focus();
    }
    return;
