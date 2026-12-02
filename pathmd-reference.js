@@ -67,7 +67,7 @@ const categoryOptions=["All","Respiratory","Gastrointestinal","Urinary","Sexual 
 const tabOptions=[["menu","Test menu"],["ordering","Ordering"],["shipping","Collection & shipping"],["results","Results"],["rates","Cash-pay rates"]];
 const groupNames={bacterial:"Bacterial",viral:"Viral",fungal:"Fungal / yeast",parasitic:"Parasite / protozoal",resistance:"Resistance markers"};
 let tab="menu",category="All",query="",selectedPanelId="";
-let selectedMarket="socal",selectedClinic="bh";
+let selectedMarket="socal",selectedClinic=null;
 function setLocation(market,clinic){selectedMarket=market;selectedClinic=clinic;}
 
 function safeSearch(s){return String(s).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/\be\.?\s*coli\b/g,"escherichia coli").replace(/\bstrep a\b/g,"streptococcus pyogenes");}
@@ -207,6 +207,8 @@ function ordering(){
 }
 function shipping(){
  const local=selectedMarket==="socal";
+ const schedules=window.LAB_SENDOUT_MARKETS?.socalPickupSchedule("pathmd")||[];
+ const pickupSteps=selectedClinic?[["Confirm clinic pickup",window.LAB_SENDOUT_MARKETS?.socalPickupText("pathmd",selectedClinic)||"Confirm the clinic’s approved pickup schedule."]]:schedules.map(row=>[row[1]+" pickup",row[2]]);
  const base=[
   ["Collect into a PathMD white-top tube","Use one white-top tube for the ordered panel. For urine, mix the thick swab in a sterile urine cup 10 times and place the swab in the tube, without a pipette. For GI, collect stool on the thick swab and put the swab with stool into the tube. See each test menu for illustrated steps."],
   ["Label the tube","Write patient first and last name, DOB, collection date and time, specimen source, and collector initials directly on the tube. Do not cover the barcode."],
@@ -215,7 +217,7 @@ function shipping(){
  ];
  const steps=local?base.concat([
   ["Use the local courier","SoCal PathMD specimens use the clinic's local courier pickup, not an assumed FedEx handoff."],
-  ["Confirm clinic pickup",window.LAB_SENDOUT_MARKETS?.socalPickupText("pathmd",selectedClinic)||"Confirm the clinic’s approved pickup schedule."],
+  ...(pickupSteps.length?pickupSteps:[["Confirm clinic pickup","Confirm the clinic’s approved pickup schedule."]]),
   ["Document transfer","Log the receiving lab, specimen bag and pickup confirmation under the Lab Sendout Log."]
  ]):base.concat([
   ["Verify service activation","Confirm whether PathMD and the courier service are activated at this clinic."],

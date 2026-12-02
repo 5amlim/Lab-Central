@@ -720,8 +720,8 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="api-submission.js?v=20261202-pickup-rail-lacienega"></script>
 <script src="cedars-test-data.js?v=20261109-cedars-v1"></script>
   <script src="cedars-test-directory.js?v=20261109-cedars-v1"></script>
-  <script src="lab-calculators-guide.js?v=20261202-pickup-rail-lacienega"></script>
-<script src="pathmd-reference.js?v=20261130-sop-sync"></script>
+  <script src="lab-calculators-guide.js?v=20261202-market-only"></script>
+<script src="pathmd-reference.js?v=20261202-market-only"></script>
 <script src="operations-guides.js?v=20261202-envi-norcal"></script>
 <script src="socal-daily-checklist.js?v=20261202-clinitek-cadence"></script>
 <script src="training-competency.js?v=20261202-clinitek-cadence"></script>
@@ -2528,7 +2528,7 @@ function renderCalculators(){
   ?'<li>Check <strong>STAT routing info</strong> and verify the local clinic’s available STAT menu.</li>'
   :'<li>Confirm urgent or STAT acceptance and courier cutoff with Cedars. Do not assume a routine test is available as STAT.</li>';
  el('currentCrumb').textContent='Lab calculators/guides';
- let h=toolHeader('COLLECTION & SEND-OUT TOOLS','Lab calculators/guides',window.LAB_MARKET?.get()?'Browse receiving lab calculators, collection guides and molecular sendout references for the selected market.':'Select a market and clinic to find receiving lab calculators, collection guides and molecular sendout references.');
+ let h=toolHeader('COLLECTION & SEND-OUT TOOLS','Lab calculators/guides',window.LAB_MARKET?.get()?'Browse receiving lab calculators, collection guides and molecular sendout references for the selected market.':'Select a market to find receiving lab calculators, collection guides and molecular sendout references.');
  h+=window.LAB_CALCULATORS_GUIDE?.selector()||'';
  h+=window.LAB_CALCULATORS_GUIDE?.tabs()||'';
  if(calcLab==='pathmd')h+=window.LAB_CALCULATORS_GUIDE?.molecularFinder()||'';

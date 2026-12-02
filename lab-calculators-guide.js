@@ -3,36 +3,25 @@
 "use strict";
 const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const markets=[
- {id:"socal",short:"SoCal",name:"Southern California",clinics:[["bh","Beverly Hills"],["bh-satellite","Beverly Hills La Cienega"],["sm","Santa Monica"],["mb","Manhattan Beach"]]},
- {id:"norcal",short:"NorCal",name:"Northern California",clinics:[["sf","San Francisco"],["palo-alto","Palo Alto"]]},
- {id:"ny",short:"New York",name:"New York",clinics:[["ues","Upper East Side"],["tribeca","Tribeca"],["hamptons","Hamptons"],["fifth","5th Avenue"],["gramercy","Gramercy"],["hudson-yards","Hudson Yards"]]},
- {id:"fl",short:"Florida",name:"Florida",clinics:[["boca","Boca Raton"],["palm-beach","Palm Beach"],["coral-gables","Coral Gables"]]}
+ {id:"socal",short:"SoCal",name:"Southern California"},
+ {id:"norcal",short:"NorCal",name:"Northern California"},
+ {id:"ny",short:"New York",name:"New York"},
+ {id:"fl",short:"Florida",name:"Florida"}
 ];
 let activeMarket=window.LAB_MARKET?.get()||"socal";
-const selectedClinics=Object.fromEntries(markets.map(m=>[m.id,m.clinics[0][0]]));
 function current(){
- const market=markets.find(m=>m.id===activeMarket)||markets[0];
- const clinic=market.clinics.find(c=>c[0]===selectedClinics[market.id])||market.clinics[0];
- return {market,clinic};
+ return {market:markets.find(m=>m.id===activeMarket)||markets[0]};
 }
 function allows(vendor){return vendor!=="cedars"||activeMarket==="socal";}
 function market(){return activeMarket;}
 function count(){return availableLabs().length;}
 function selector(){
- const {market:m,clinic:c}=current();
- return '<section id="calc2-site-selector" class="calc2-site-selector" aria-label="Lab calculators and guides market and clinic">'+
-  (!window.LAB_MARKET?.get()?('<nav class="dqc-market-picker" aria-label="Select market for lab calculators and guides"><span class="dqc-picker-label">MARKET</span><div class="dqc-market-buttons">'+
+ if(window.LAB_MARKET?.get())return '';
+ const {market:m}=current();
+ return '<section id="calc2-site-selector" class="calc2-site-selector" aria-label="Lab calculators and guides market">'+
+  '<nav class="dqc-market-picker" aria-label="Select market for lab calculators and guides"><span class="dqc-picker-label">MARKET</span><div class="dqc-market-buttons">'+
    markets.map(item=>'<button type="button" class="dqc-market-choice'+(item.id===m.id?' is-selected':'')+'" data-calc2-market="'+E(item.id)+'" aria-pressed="'+(item.id===m.id)+'">'+E(item.short)+'</button>').join('')+
-  '</div></nav>'):'')+
-  '<div class="dqc-location-bar"><span class="dqc-location-label" id="calc2-clinic-label">Clinic location</span>'+
-  '<div class="dqc-location-picker"><button type="button" class="dqc-location-trigger" data-calc2-toggle aria-haspopup="listbox" aria-expanded="false" aria-controls="calc2-location-options" aria-labelledby="calc2-clinic-label calc2-clinic-value">'+
-   '<span id="calc2-clinic-value">'+E(c[1])+'</span><span class="dqc-location-chevron" aria-hidden="true"></span></button>'+
-   '<div class="dqc-location-options" id="calc2-location-options" role="listbox" aria-labelledby="calc2-clinic-label" hidden>'+
-    m.clinics.map(cl=>'<button type="button" role="option" data-calc2-clinic="'+E(cl[0])+'" class="dqc-location-option'+(cl[0]===c[0]?' is-selected':'')+'" aria-selected="'+(cl[0]===c[0])+'" tabindex="-1">'+E(cl[1])+(cl[0]===c[0]?'<span class="dqc-location-check" aria-hidden="true">✓</span>':'')+'</button>').join('')+
-   '</div></div><span class="dqc-location-hint">Select a clinic to view its reference tools</span></div>'+
-  '<div class="dqc-market-heading"><div><span class="dqc-market-overline">LAB REFERENCE TOOLS / '+E(m.short).toUpperCase()+'</span>'+
-   '<h2>'+E(c[1])+'</h2><p>'+E(m.name)+' · Confirm individual lab account activation, panels, collection kits and courier details for this clinic before sending specimens.</p></div></div>'+
- '</section>';
+  '</div></nav></section>';
 }
 function moleculeIcon(){
  return '<svg viewBox="0 0 52 52" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">'+
@@ -44,7 +33,7 @@ function moleculeIcon(){
 }
 function molecular(){
  if(activeMarket==="ny")return '';
- const {market:m,clinic:c}=current();
+ const {market:m}=current();
  const entries=[
   {id:"pathmd",name:"PathMD",tag:"PATHMD",title:"Molecular testing guide",tone:"pathmd",desc:"White-top tube collection, illustrated panel instructions and courier routing. Site activation may still be pending.",tips:["Use one PathMD white-top tube for the ordered panel and confirm the approved specimen source.","For urine, mix the thick swab in a sterile cup 10 times; for GI, collect stool on the thick swab. No transfer pipette for urine.","Label tubes with patient identifiers, date and time, specimen source, and collector initials."]}
  ].filter(v=>availableLabs().includes(v.id));
@@ -54,7 +43,7 @@ function molecular(){
    '<div class="calculator-top"><span class="calculator-tag">'+E(v.tag)+'</span><span class="calc2-type-badge">MOLECULAR</span></div>'+
    '<div class="calculator-brand-title"><span class="calc2-molecule-icon">'+moleculeIcon()+'</span><h2>'+E(v.name)+'</h2></div>'+
    '<p>'+E(v.desc)+'</p>'+
-   '<div class="calc2-clinic-note"><strong>'+E(c[1])+'</strong><span>Verify approved panels, specimen media and courier arrangements.</span></div>'+
+   '<div class="calc2-clinic-note"><strong>'+E(m.name)+'</strong><span>Verify approved panels, specimen media and courier arrangements.</span></div>'+
    '<details class="calc2-guide-details"><summary>Collection &amp; sendout checkpoints <span class="calc2-detail-chevron" aria-hidden="true"></span></summary><ol>'+v.tips.map(t=>'<li>'+E(t)+'</li>').join('')+'</ol></details>'+
    '<button type="button" class="calculator-go calc2-molecular-go" data-calc2-sendout="'+E(v.id)+'">Open '+E(v.name)+' sendout guide <span aria-hidden="true">↗</span></button>'+
   '</article>').join('')+'</div>'+
@@ -284,16 +273,13 @@ function htrxReference(){
 }
 /* Shared panel shell across Quest, Cedars, Labcorp, HealthTrackRx and PathMD. */
 function panel(calculators,logo){
- const id=selectedLab(),item=labData[id],{market:m,clinic:c}=current();
+ const id=selectedLab(),item=labData[id],{market:m}=current();
  const molecular=id==="htrx"||id==="pathmd";
  const calc=(calculators||[]).find(v=>v.accent===id);
- if(id==="pathmd")window.LAB_PATHMD_REFERENCE?.setLocation?.(m.id,c[0]);
+ if(id==="pathmd")window.LAB_PATHMD_REFERENCE?.setLocation?.(m.id,null);
  const pathmdContent=id==="pathmd"?window.LAB_PATHMD_REFERENCE?.render()||"":"";
  const htrxContent=id==="htrx"?htrxReference():"";
  const cedarsContent=id==="cedars"&&m.id==="socal"?window.LAB_CEDARS_DIRECTORY?.render()||"":"";
- const pickup=(id==="pathmd"&&m.id==="socal")?
-  '<section class="calc2-pickup-note" aria-label="PathMD pickup details"><span class="calc-guide-eyebrow">SOCAL LOCAL COURIER</span><strong>Clinic pickup schedule</strong><p>'+E(window.LAB_SENDOUT_MARKETS?.socalPickupText("pathmd",c[0])||"Confirm the clinic’s approved pickup schedule.")+'</p>' +'</section>':'';
-
  const action=molecular?
   '<button type="button" class="calc2-primary-action" data-calc2-open-menu="'+id+'">Open '+E(names[id])+' test menu <span aria-hidden="true">↓</span></button>':
   id==="cedars"?'<button type="button" class="calc2-primary-action" data-calc2-open-menu="cedars">Search Cedars tests <span aria-hidden="true">↓</span></button>':
@@ -312,12 +298,12 @@ function panel(calculators,logo){
    '<div><strong>'+E(step[0])+'</strong><p>'+E(step[1])+'</p></div></div>').join("")+
   '</div></section>';
  return '<section id="calc2-lab-panel" role="tabpanel" aria-labelledby="calc2-tab-'+id+'" tabindex="0" class="calc2-panel calc2-panel-'+id+'">'+
-  '<div class="calc2-panel-top"><span>'+E(item.kind)+'</span><span class="calc2-selected-site">'+E(m.short)+' <i aria-hidden="true">·</i> '+E(c[1])+'</span></div>'+
+  '<div class="calc2-panel-top"><span>'+E(item.kind)+'</span><span class="calc2-selected-site">'+E(m.short)+'</span></div>'+
   '<div class="calc2-panel-intro">'+
    '<div class="calc2-panel-hero">'+visual+'<div><span class="calc2-panel-tag">'+E(item.tag)+'</span><h3>'+E(item.title)+'</h3><p>'+E(item.desc)+'</p></div></div>'+
    '<div class="calc2-panel-actions">'+action+extra+'</div>'+
   '</div>'+
-  pickup+cedarsPayerNote+(pathmdContent||htrxContent||quickSteps)+cedarsContent+
+  cedarsPayerNote+(pathmdContent||htrxContent||quickSteps)+cedarsContent+
   '<p class="calc2-panel-footnote">'+(molecular?
     'Before collection or dispatch, verify this clinic is activated and confirm approved panels, collection devices and transport arrangements.':
     'Always verify the current test directory, exact specimen requirements and local SOP before collection.')+'</p>'+
@@ -337,22 +323,10 @@ function nextActions(){
    '<button type="button" class="calc2-next-primary" data-go="sendout-log"><span>Sendout Log instructions</span><span aria-hidden="true">→</span></button>'+
   '</div></section>';
 }
-function setMenu(open,focusSelected=false,restore=false){
- const picker=document.querySelector('#calc2-site-selector .dqc-location-picker');
- if(!picker)return;
- const trigger=picker.querySelector('[data-calc2-toggle]');
- const list=picker.querySelector('[role="listbox"]');
- if(!trigger||!list)return;
- list.hidden=!open;trigger.setAttribute('aria-expanded',String(open));
- picker.classList.toggle('is-open',open);
- if(open&&focusSelected)(list.querySelector('[aria-selected="true"]')||list.querySelector('[role="option"]'))?.focus();
- if(!open&&restore)trigger.focus();
-}
 function updatePage(focus=""){
  document.dispatchEvent(new CustomEvent('lc-calculators-change'));
  const counter=document.getElementById('calc2-nav-count');
  if(counter)counter.textContent=String(count());
- if(focus==="clinic")document.querySelector('#calc2-site-selector [data-calc2-toggle]')?.focus({preventScroll:true});
  if(focus==="tab")document.querySelector('.calc2-tab.is-selected')?.focus({preventScroll:true});
 }
 document.addEventListener('click',event=>{
@@ -360,14 +334,6 @@ document.addEventListener('click',event=>{
  if(btn){
   const next=btn.dataset.calc2Market;
   if(markets.some(m=>m.id===next)&&next!==activeMarket){activeMarket=next;updatePage();}
-  return;
- }
- const toggle=event.target.closest('#calc2-site-selector [data-calc2-toggle]');
- if(toggle){setMenu(toggle.getAttribute('aria-expanded')!=='true');return;}
- const clinic=event.target.closest('#calc2-site-selector [data-calc2-clinic]');
- if(clinic){
-  const m=current().market,id=clinic.dataset.calc2Clinic;
-  if(m.clinics.some(c=>c[0]===id)){selectedClinics[m.id]=id;updatePage('clinic');}
   return;
  }
  const tab=event.target.closest('[data-calc2-lab]');
@@ -399,12 +365,12 @@ document.addEventListener('click',event=>{
  }
  const sendout=event.target.closest('[data-calc2-sendout]');
  if(sendout){
-  const {market:m,clinic:c}=current();
-  window.LAB_SENDOUT_MARKETS?.select?.(m.id,c[0],sendout.dataset.calc2Sendout);
+  const {market:m}=current();
+  const selection=window.LAB_SENDOUT_MARKETS?.getSelection?.();
+  window.LAB_SENDOUT_MARKETS?.select?.(m.id,selection?.market===m.id?selection.site:null,sendout.dataset.calc2Sendout);
   location.hash='#sendout';
   return;
  }
- if(!event.target.closest('#calc2-site-selector .dqc-location-picker'))setMenu(false);
 });
 document.addEventListener("input",event=>{
  if(!event.target?.matches?.("[data-calc2-molecular-search]"))return;
@@ -438,26 +404,6 @@ document.addEventListener('keydown',event=>{
   rememberedLab[activeMarket]=id;updatePage("tab");
   return;
  }
- const toggle=event.target.closest('#calc2-site-selector [data-calc2-toggle]');
- if(toggle&&['ArrowDown','ArrowUp','Enter',' '].includes(event.key)){
-  event.preventDefault();setMenu(true,true);
-  if(event.key==='ArrowUp'){
-   const options=[...document.querySelectorAll('#calc2-site-selector [data-calc2-clinic]')];
-   options[options.length-1]?.focus();
-  }
-  return;
- }
- if(toggle&&event.key==='Escape'){event.preventDefault();setMenu(false,false,true);return;}
- const clinic=event.target.closest('#calc2-site-selector [data-calc2-clinic]');
- if(!clinic)return;
- if(event.key==='Escape'){event.preventDefault();setMenu(false,false,true);return;}
- if(event.key==='Tab'){setMenu(false);return;}
- const options=[...document.querySelectorAll('#calc2-site-selector [data-calc2-clinic]')];
- const idx=options.indexOf(clinic);
- const next=event.key==='ArrowDown'?options[(idx+1)%options.length]:
-  event.key==='ArrowUp'?options[(idx-1+options.length)%options.length]:
-  event.key==='Home'?options[0]:event.key==='End'?options[options.length-1]:null;
- if(next){event.preventDefault();next.focus();}
 });
 document.addEventListener('labcentral:marketchange',event=>{
  if(markets.some(m=>m.id===event.detail?.market))activeMarket=event.detail.market;
@@ -466,7 +412,7 @@ document.addEventListener('labcentral:marketchange',event=>{
 /* Function-specific instructions for the two collection calculators. */
 const functionGuides=[
  {id:"start",tab:"Quick start",title:"Build a collection plan",intro:"Start here for a routine sendout.",steps:[
- ["Choose the receiving lab","Select your clinic and laboratory above, then open its calculator. Confirm the lab and exact ordered test codes before starting."],
+ ["Choose the receiving lab","Select your receiving laboratory above, then open its calculator. Confirm the lab and exact ordered test codes before starting."],
  ["Find and add tests","Use Find Tests to enter the ordered names or codes. Review the matches and add the correct tests."],
  ["Check the collection plan","Review the cart, tube quantities, collection alerts, processing and transport requirements."],
  ["Finalize the order","Verify STAT routing and regional turnaround time when relevant. Print or save the flowsheet, then follow your clinic’s sendout process."]],tip:"The calculator helps plan collection. It does not place orders in Athena or replace the official lab directory."},
