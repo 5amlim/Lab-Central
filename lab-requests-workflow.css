@@ -620,3 +620,152 @@
     .nc-pickup-labs .workflow-filter-options {grid-template-columns:minmax(0,1fr)}
   }
 }
+
+
+/* Reference layout: numbered cards, a compact decision panel, and a dedicated receiving-lab rail. */
+@media screen {
+ #mainContent.sendout-wide {
+  --request-ink:#17202f;--request-muted:#5c6677;--request-border:#e2e6ed;
+  --request-surface:#fff;--request-radius:14px;--request-number:#244c60;
+ }
+ #mainContent.sendout-wide .workflow-main {max-width:none}
+ .sendout-wide .workflow-filters {border:1px solid var(--request-border);border-radius:16px;padding:4px clamp(14px,2vw,24px);gap:0}
+ .sendout-wide .workflow-filters > .workflow-filter-group {
+  display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center;gap:10px 16px;padding:15px 0;margin:0;
+ }
+ .sendout-wide .workflow-filters > .workflow-filter-group + .workflow-filter-group {padding-top:15px;border-top:1px solid var(--request-border)}
+ .sendout-wide .workflow-filters > fieldset.workflow-filter-group {position:relative;display:block;padding-left:148px}
+ .sendout-wide .workflow-filters > fieldset.workflow-filter-group > legend {position:absolute;left:0;top:50%;transform:translateY(-50%);margin:0;float:left}
+ .sendout-wide .workflow-filters > .workflow-filter-group > h2 {margin:0}
+ .sendout-wide .workflow-filters .order-workflow-tabs {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .sendout-wide .workflow-filters .order-workflow-tabs > .tab {min-height:78px;align-items:center;grid-template-columns:minmax(0,1fr);text-align:center;padding:11px 9px;gap:4px}
+ .sendout-wide .workflow-filters .workflow-selector-icon {display:none}
+ .sendout-wide .workflow-filters .order-workflow-tabs .workflow-selector-copy strong {font-size:.93rem}
+ .sendout-wide .workflow-filters .order-workflow-tabs .workflow-selector-copy small {font-size:.81rem}
+ .sendout-wide .workflow-step-layout {gap:24px}
+ .sendout-wide .workflow-step-rail {padding:17px 13px;border-radius:16px}
+ .sendout-wide .workflow-step-rail h2 {margin:0 7px 15px}
+ .sendout-wide .workflow-rail-phase button {background:transparent;border-left:0;grid-template-columns:24px minmax(0,1fr) 8px;gap:9px;padding:9px 7px}
+ .sendout-wide .workflow-rail-phase button[aria-current="step"] {background:#edf1f5;color:#17202f;font-weight:750}
+ .sendout-wide .workflow-rail-phase button[aria-current="step"] .workflow-rail-number {background:#1c2436}
+ .sendout-wide .workflow-rail-number {background:#e7ebf1;color:#3b475b}
+ .workflow-rail-legend {display:flex;flex-wrap:wrap;gap:9px 13px;padding:13px 7px 2px;margin-top:14px;border-top:1px solid var(--request-border);font-size:.78rem;color:var(--request-ink)}
+ .workflow-rail-legend span {display:inline-flex;align-items:center;gap:6px}
+ .workflow-rail-legend i {width:8px;height:8px;border-radius:50%;background:#207d71}
+ .workflow-rail-legend i[data-tone="fdc"] {background:#337ba1}
+ .workflow-rail-legend i[data-tone="rn"] {background:#7354a0}
+ .workflow-rail-legend i[data-tone="provider"] {background:#9a6528}
+ .workflow-phase-label,.sendout-wide .workflow-main .collection-handoff-heading h2 {display:flex;align-items:center;gap:8px;margin:24px 0 11px;font-size:.79rem;line-height:1.4;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--request-muted)}
+ .workflow-phase-label:first-child {margin-top:0}
+ .workflow-phase-label svg {width:17px;height:17px;flex:none;color:#5c6677}
+ .sendout-wide .workflow-main .external-workflow-timeline::before,
+ .sendout-wide .workflow-main .ny-scheduled-timeline>.ny-flow-stage::before,
+ .sendout-wide .workflow-main .workflow-steps::before,
+ .sendout-wide .workflow-main .branch-panel::before,
+ .sendout-wide .workflow-main .workflow-step::after {display:none!important;content:none!important}
+ .sendout-wide .workflow-main :is(.external-workflow-timeline,.completion-steps,.workflow-steps,.branch-panel,.requisition-intake) {margin-left:0!important;min-width:0}
+ .sendout-wide .workflow-main :is(.requisition-intake,.branch-panel,.workflow-step,.collection-handoff-card) {
+  position:relative;box-sizing:border-box;background:#fff;border:1px solid var(--request-border)!important;
+  border-radius:14px;padding:20px 22px;margin-bottom:12px;box-shadow:0 1px 2px rgba(23,32,47,.05),0 2px 8px rgba(23,32,47,.035);min-width:0;
+ }
+ .sendout-wide .workflow-main .workflow-step {display:flex;align-items:flex-start;gap:12px}
+ .sendout-wide .workflow-main .workflow-step-content {flex:1}
+ .sendout-wide .workflow-main :is(.req-intake-number,.branch-number,.workflow-step-number,.handoff-step-number) {
+  position:static!important;display:inline-grid;place-items:center;flex:none;
+  width:30px;height:30px;min-width:30px;border:0!important;border-radius:50%;
+  background:#1c2436!important;color:white!important;font-size:.83rem;font-weight:750;
+  box-shadow:none!important;transform:none!important;
+ }
+ .sendout-wide .workflow-main .fd-intake-optional-symbol {background:#e8f0fa!important;color:#2b6cb0!important}
+ .sendout-wide .workflow-main :is(.requisition-intake-header,.branch-title,.workflow-step-heading,.handoff-step-header) {display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;min-width:0}
+ .sendout-wide .workflow-main :is(.requisition-intake-header,.branch-title)>div {flex:1 1 150px;min-width:0}
+ .sendout-wide .workflow-main :is(.requisition-intake-header h3,.branch-title strong,.workflow-step-heading h3,.handoff-step-header h3) {font-size:1.06rem;line-height:1.35;letter-spacing:0;font-weight:700;color:var(--request-ink)}
+ .sendout-wide .workflow-main .workflow-step-heading h3 {display:flex;align-items:center;gap:10px;flex:1 1 160px;margin:0;min-width:0}
+ .sendout-wide .workflow-main :is(.req-intake-heading-icon,.workflow-title-icon,.collection-handoff-icon) {width:34px;height:34px;flex:0 0 34px;display:inline-grid;place-items:center;border:0;border-radius:10px;background:#e6f4ef;color:#1f7a63}
+ .sendout-wide .workflow-main [data-workflow-roles="fdc"] :is(.req-intake-heading-icon,.workflow-title-icon,.collection-handoff-icon) {background:#e8f0fa;color:#2b6cb0}
+ .sendout-wide .workflow-main .branch-title-symbol {display:inline-grid;place-items:center;vertical-align:middle;width:34px;height:34px;margin-right:7px;background:#e6f4ef;border-radius:9px;color:#1f7a63}
+ .sendout-wide .workflow-main .workflow-owner-tag {flex:none;margin-left:auto;align-self:center;white-space:normal;font-size:.75rem;letter-spacing:0;text-transform:none;line-height:1.35;padding:4px 10px;border-radius:99px}
+ .sendout-wide .workflow-main .workflow-owner-tag--rn {background:#f0eaf8;color:#7b4fb0;border:1px solid #e6d9f3}
+ .sendout-wide .workflow-main .collection-handoff-grid {display:grid;grid-template-columns:minmax(0,1fr)!important;gap:12px}
+ .sendout-wide .workflow-main .collection-handoff-grid > .collection-handoff-card {display:block;grid-column:1/-1;margin:0;min-width:0}
+ .sendout-wide .workflow-main .collection-handoff-copy {display:block;min-width:0;width:100%}
+ .sendout-wide .workflow-main .handoff-step-header h3 {flex:1 1 150px;margin:0!important}
+ .sendout-wide .workflow-main .handoff-step-body {min-width:0;margin-left:40px}
+ .sendout-wide .workflow-main .collection-handoff-copy .collection-handoff-list {display:grid;grid-template-columns:minmax(0,1fr)!important;gap:12px;margin:0;list-style:none;padding:0;counter-reset:handoff}
+ .sendout-wide .workflow-main .collection-handoff-list li {position:relative;counter-increment:handoff;min-width:0;grid-column:auto!important;grid-row:auto!important;padding:0 0 0 31px;border:0;background:transparent;font-size:.93rem;line-height:1.55;color:var(--request-ink)}
+ .sendout-wide .workflow-main .collection-handoff-list li::before {content:counter(handoff)!important;position:absolute;left:0;top:1px;display:grid;place-items:center;width:22px;height:22px;border:0;border-radius:50%;background:#e7ebf1!important;color:#2a364a!important;font-size:.78rem;font-weight:750}
+ .sendout-wide .workflow-main .collection-handoff-card .collection-handoff-required-badge {position:static;left:auto;margin-top:13px;align-self:start}
+ .sendout-wide .workflow-main .handoff-pickup-lead {margin:0 0 14px;color:var(--request-muted);font-size:.9rem;line-height:1.55}
+ .sendout-wide .workflow-main .handoff-pickup-reminder {margin:14px 0 0;padding:10px 13px;background:#edf4fa;border:1px solid #d6e5f2;border-radius:10px;color:#254b70;font-size:.86rem;line-height:1.55}
+ .sendout-wide .workflow-main .nc-pickup-card {container-name:pickup;container-type:inline-size}
+ .sendout-wide .workflow-main .nc-pickup-body {display:grid;grid-template-columns:minmax(170px,215px) minmax(0,1fr);align-items:stretch;gap:13px;margin:0;min-width:0}
+ .sendout-wide .workflow-main .nc-pickup-labs {display:block;min-width:0;max-width:100%;width:100%;margin:0;padding:0}
+ .sendout-wide .workflow-main .nc-pickup-labs .workflow-filter-options {display:grid;grid-template-columns:minmax(0,1fr)!important;gap:7px}
+ .sendout-wide .workflow-main .nc-pickup-labs .workflow-filter-options > button {display:grid;grid-template-columns:36px minmax(0,1fr);gap:9px;align-items:center;width:100%;min-height:64px;padding:9px 10px;border-radius:10px;text-align:left}
+ .sendout-wide .workflow-main .nc-pickup-labs .pickup-lab-label strong {font-size:.89rem;line-height:1.3;overflow-wrap:break-word}
+ .sendout-wide .workflow-main .nc-pickup-labs .pickup-lab-label small {font-size:.8rem;line-height:1.4;color:#5c6677;font-weight:450}
+ .sendout-wide .workflow-main .nc-pickup-layout {min-width:0;max-width:100%;width:100%;margin:0}
+ .sendout-wide .workflow-main .nc-pickup-placeholder {min-height:235px}
+ .sendout-wide .workflow-main .nc-pickup-panel {min-width:0;padding:15px 14px}
+ .sendout-wide .workflow-main .nc-pickup-head {flex-wrap:wrap;gap:8px}
+ .sendout-wide .workflow-main .nc-pickup-seg {max-width:100%;flex-wrap:wrap}
+ .sendout-wide .workflow-main .nc-pickup-key {flex-wrap:wrap;overflow-wrap:anywhere}
+ .sendout-wide .workflow-main .nc-pickup-cue img {max-width:100%;height:auto}
+ .sendout-wide .workflow-main .ny-flow-overview {background:transparent;border:0;box-shadow:none;padding:0;margin:0 0 18px}
+ .sendout-wide .workflow-main .ny-overview-heading {margin:0 0 8px}
+ .sendout-wide .workflow-main .ny-overview-title {font-size:1.13rem;color:var(--request-ink)}
+ .sendout-wide .workflow-main .ny-overview-subtitle {font-size:.88rem;color:var(--request-muted);margin-bottom:12px}
+ .sendout-wide .workflow-main .ny-overview-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:10px}
+ .sendout-wide .workflow-main .ny-overview-grid>div {padding:12px;border:1px solid var(--request-border);box-shadow:0 1px 2px rgba(23,32,47,.04)}
+ .sendout-wide .workflow-main :is(.ny-overview-grid,.ny-schedule-tile) small {display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font-size:.8rem;color:var(--request-muted);font-weight:650}
+ .sendout-wide .workflow-main :is(.ny-overview-grid,.ny-schedule-tile) small svg {width:16px;height:16px;flex:none;color:#4c7183}
+ .sendout-wide .workflow-main .ny-overview-grid strong {font-size:.96rem;color:var(--request-ink);line-height:1.4}
+ .sendout-wide .workflow-main .ny-overview-grid p {font-size:.85rem;color:var(--request-muted);line-height:1.45}
+ .sendout-wide .workflow-main .ny-flow-stage .requisition-intake-header p {font-size:.85rem;line-height:1.4;color:var(--request-muted)}
+ .sendout-wide .workflow-main .ny-check-list {list-style:none;counter-reset:nystep;display:grid;gap:12px;padding:0;margin:0}
+ .sendout-wide .workflow-main .ny-check-list li {counter-increment:nystep;background:transparent;border:0;padding:0 0 0 31px;font-size:.93rem;line-height:1.55;color:var(--request-ink)}
+ .sendout-wide .workflow-main .ny-check-list li::before {content:counter(nystep);display:grid;place-items:center;position:absolute;top:1px;left:0;width:22px;height:22px;border-radius:50%;background:#e7ebf1;color:#2a364a;font-size:.78rem;font-weight:700}
+ .sendout-wide .workflow-main .ny-checklist-card {border:0;overflow:visible;background:transparent}
+ .sendout-wide .workflow-main .ny-checklist-heading {padding:6px 0 10px;background:transparent;border:0}
+ .sendout-wide .workflow-main .ny-checklist-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:9px}
+ .sendout-wide .workflow-main .ny-checklist-grid>.ny-checklist-item {padding:12px;border:1px solid var(--request-border);border-radius:10px}
+ .sendout-wide .workflow-main .ny-checklist-item strong {font-size:.9rem;color:var(--request-ink)}
+ .sendout-wide .workflow-main .ny-checklist-item p {font-size:.83rem;color:var(--request-muted);line-height:1.45}
+ .sendout-wide .workflow-main .ny-schedule-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+ .sendout-wide .workflow-main .ny-schedule-tile {background:#fff;border-color:var(--request-border)}
+ .sendout-wide .workflow-main .ny-schedule-tile strong {font-size:1rem;color:var(--request-ink)}
+ .sendout-wide .workflow-main .ny-schedule-tile span {font-size:.86rem;color:var(--request-muted)}
+ .sendout-wide .workflow-main :is(.ny-callout,.ny-review-summary,.ny-decision,.ny-message-body) p {font-size:.9rem;line-height:1.55}
+ .sendout-wide .workflow-main .ny-message-template summary {font-size:.9rem}
+ @container (min-width: 58rem) {
+  .sendout-wide .workflow-step-layout {display:grid;grid-template-columns:minmax(235px,26%) minmax(0,1fr);gap:24px}
+  .sendout-wide .workflow-step-rail {position:sticky;top:83px;max-height:calc(100dvh - 99px);overflow:auto;margin:0}
+  .sendout-wide .workflow-rail-phase ol {display:grid;overflow:visible}
+ }
+ @container pickup (max-width: 31rem) {
+  .sendout-wide .workflow-main .nc-pickup-body {grid-template-columns:minmax(0,1fr)}
+ }
+ @container (max-width: 46rem) {
+  .sendout-wide .workflow-main .handoff-step-body {margin-left:0}
+ }
+ @media(max-width:1100px) {
+  .sendout-wide .workflow-filters > .workflow-filter-group {display:block;padding:13px 0!important}
+  .sendout-wide .workflow-filters > fieldset.workflow-filter-group > legend {position:static;transform:none;float:none;margin-bottom:8px}
+  .sendout-wide .workflow-filters > .workflow-filter-group > h2 {margin-bottom:8px}
+ }
+ @media(max-width:650px) {
+  .sendout-wide .workflow-filters .order-workflow-tabs {grid-template-columns:minmax(0,1fr)}
+  .sendout-wide .workflow-filters .order-workflow-tabs > .tab {min-height:56px;text-align:left}
+  .sendout-wide .workflow-main :is(.requisition-intake,.branch-panel,.workflow-step,.collection-handoff-card) {padding:15px 13px}
+  .sendout-wide .workflow-main .handoff-step-body {margin-left:0}
+  .sendout-wide .workflow-main .nc-pickup-body {grid-template-columns:minmax(0,1fr)}
+  .sendout-wide .workflow-main .workflow-owner-tag {margin-left:0}
+  .sendout-wide .workflow-main .ny-decision-grid {grid-template-columns:minmax(0,1fr)}
+ }
+}
+@media print {
+ .handoff-step-header {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+ .handoff-step-header h3 {flex:1;margin:0!important}
+ .handoff-step-number {font-weight:750}
+ .workflow-rail-legend {display:none!important}
+}
