@@ -818,7 +818,7 @@ if(favs.includes('tubes')){
  favs=[...new Set(favs.map(id=>id==='tubes'?'sendout':id))];
  try{localStorage.setItem('labGuideFavorites',JSON.stringify(favs))}catch(_){}
 }
-const state={search:'',filter:'All',searchVisibleLimit:24,searchVisibleByLab:{},tab:'overview',section:null,editingSlot:null,reqSource:'message',ordersRegion:window.LAB_MARKET?.get()||'socal',ordersRole:'all',reqBranch:null,reqResolution:null,sollisPatientPath:'clinic',guideRoute:'',guideStep:0,guideMode:'guided',guideDetailsExpanded:true,clinitekQc:'ua-qc'};
+const state={search:'',filter:'All',searchVisibleLimit:24,searchVisibleByLab:{},tab:'overview',section:null,editingSlot:null,reqSource:'message',ordersRegion:window.LAB_MARKET?.get()||'socal',ordersRole:'all',reqBranch:null,reqResolution:null,sollisPatientPath:'clinic',guideRoute:'',guideStep:0,guideMode:'all',guideDetailsExpanded:true,clinitekQc:'ua-qc'};
 const iconMap={
  'test-tube':'<path d="m14 2 6 6M5 21l8-8M3 21h6l13-13-6-6L3 15v6Z"/>',
  'flask-conical':'<path d="M9 3h6M10 3v7l-6.5 9a2 2 0 0 0 1.6 3h13.8a2 2 0 0 0 1.6-3L14 10V3M7 16h10"/>',
@@ -2324,7 +2324,7 @@ function renderSysmexInsightReference(group){
 }
 function renderGuidedProcedure(group,sec){
  const key=sec.id+'/'+group.id;
- if(state.guideRoute!==key){state.guideRoute=key;state.guideStep=0;state.guideMode=instrumentCategories.includes(sec.category)&&!sec.archived?'all':'guided';state.guideDetailsExpanded=true;}
+ if(state.guideRoute!==key){state.guideRoute=key;state.guideStep=0;state.guideMode='all';state.guideDetailsExpanded=true;}
  const isQcWorkflow=Boolean(window.LAB_QC_GUIDE?.isQcGroup(sec,group));
  const procedureBlocks=isQcWorkflow?group.blocks.filter(b=>!(b.type==='list'&&b.level===1&&/^(Put printouts?\b|Review automatically printed QC results\b|Record the QC in the QC binder\b)/i.test(b.text))):group.blocks;
  const steps=guideStepData(makeTree(procedureBlocks));
@@ -2337,7 +2337,7 @@ function renderGuidedProcedure(group,sec){
  const unit=topicMode?'Topic':'Step';
  const isPathfastPatient=sec.id==='pathfast'&&group.id==='patient';
  const isInstrumentProcedure=instrumentCategories.includes(sec.category)&&!sec.archived;
- let h='<section class="procedure-flow'+(isInstrumentProcedure?' instrument-sticky-guide':'')+(isPathfastPatient?' pfux-patient':'')+(sec.id==='mono'&&group.id==='patient-testing'?' mono-patient-flow':'')+'" aria-label="'+safeHtml(group.title)+' procedure">';
+ let h='<section class="procedure-flow'+(total>1?' instrument-sticky-guide':'')+(isPathfastPatient?' pfux-patient':'')+(sec.id==='mono'&&group.id==='patient-testing'?' mono-patient-flow':'')+'" aria-label="'+safeHtml(group.title)+' procedure">';
  if(isPathfastPatient)h+='<header class="pcr-heading pf-patient-heading"><div><span class="pcr-eyebrow">PATHFAST / PATIENT TESTING</span><h2>Patient sample testing</h2><p>Verify the correct patient specimen and serial draw time, then prepare cartridges, confirm SID and start the run.</p></div><span class="pcr-role-label">Lab tech</span></header><div class="pfux-patient-body">'+pathfastTrainingVideoLink('patient');
  else if(isInstrumentProcedure){
   const qc=/\bqc\b|\bcontrols?\b|calibrat/i.test(group.title);
@@ -2370,14 +2370,14 @@ function renderGuidedProcedure(group,sec){
     const monoShort=['Verify order + kit','Whole blood · 25 µL','Prepare cassette','Blood → upper S','Developer → lower S','Read at 8 min'];
     const navLabel=sec.id==='mono'&&group.id==='patient-testing'?(monoShort[i]||name):isInstrumentProcedure?instrumentStepNavLabel(name,sec.id):name;
      const vialFrequency=sec.id==='sysmex'&&group.id==='daily-qc'&&/^Replace QC vials/i.test(name)?'<small class="guide-pill-frequency">14 DAYS / AS NEEDED</small>':'';
-    return '<button type="button" class="guide-step-pill" data-guide-step="'+i+'" '+(i===current?'aria-current="step"':'')+' title="'+safeHtml(name)+'" aria-label="Step '+(i+1)+': '+safeHtml(name)+'"><span class="guide-pill-number">'+String(i+1)+'</span><span class="guide-pill-label">'+(isInstrumentProcedure?safeHtml(navLabel):guideStepTitle(parts))+vialFrequency+'</span></button>';
+    return '<button type="button" class="guide-step-pill" data-guide-step="'+i+'" '+(i===current?'aria-current="step"':'')+' title="'+safeHtml(name)+'" aria-label="Step '+(i+1)+': '+safeHtml(name)+'"><span class="guide-pill-number">'+String(i+1)+'</span><span class="guide-pill-label">'+(isInstrumentProcedure?safeHtml(navLabel):safeHtml(String(parts.title||name).replace(/^Step\s*\d+\s*[:.\-–]\s*/i,'')))+vialFrequency+'</span></button>';
   }).join('');
   h+='</div>';
   }
   if(state.guideMode==='guided')h+='<div class="guide-progress" role="progressbar" aria-label="Current procedure step" aria-valuenow="'+(current+1)+'" aria-valuemin="1" aria-valuemax="'+total+'"><span style="width:'+((current+1)/total*100)+'%"></span></div>';
  }
  if(state.guideMode==='all'){
-  h+='<p class="guide-all-note">Complete procedure shown in sequence. Use Guided view to focus on one main step at a time.</p><div class="guide-stage guide-view-all" id="guideStageDetails">'+steps.map(function(entry,i){return guideStepCard(entry,i,total,patientVisual,unit,sec,group.id)}).join('')+'</div>';
+  h+='<p class="guide-all-note">Complete procedure shown in sequence. Select a step in the sidebar to jump to it.</p><div class="guide-stage guide-view-all" id="guideStageDetails">'+steps.map(function(entry,i){return guideStepCard(entry,i,total,patientVisual,unit,sec,group.id)}).join('')+'</div>';
  }else{
   // Controls sit beside the current step heading, not below the illustration.
   let headerNav='<div class="guide-transport guide-header-transport" role="group" aria-label="Procedure step navigation">';
