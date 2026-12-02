@@ -2,7 +2,7 @@
    Portal navigation, regional rules and the receiving-lab sidebar remain native to Lab Central. */
 @media screen {
  #mainContent.sendout-wide:not(.orders-overview) {
-  --page:#F4F6F9;--card:#fff;--soft:#F2F4F8;--ink:#17202F;--mute:#5C6677;--faint:#7a8596;--line:#E2E6ED;--line2:#CBD2DC;--navy:#1C2436;--link:#1F5FA8;--ok:#1F7A63;--okbg:#E8F5F0;--okline:#b9dccf;--warnbg:#FFF6E5;--warnline:#F0DDB0;--warntext:#6b4508;
+  --page:#F4F6F9;--card:#fff;--soft:#F2F4F8;--ink:#17202F;--mute:#5C6677;--faint:#7a8596;--line:#E2E6ED;--line2:#CBD2DC;--navy:#204C5D;--link:#1F5FA8;--ok:#1F7A63;--okbg:#E8F5F0;--okline:#b9dccf;--warnbg:#FFF6E5;--warnline:#F0DDB0;--warntext:#6b4508;
   --fdc:#2B6CB0;--fdcbg:#E8F0FA;--lab:#1F7A63;--labbg:#E6F4EF;--rn:#7B4FB0;--rnbg:#F0EAF8;--prov:#9A5A12;--provbg:#FBF0E1;--shadow:0 1px 2px rgba(23,32,47,.05),0 2px 8px rgba(23,32,47,.04);
   --request-ink:var(--ink);--request-muted:var(--mute);--request-border:var(--line);--request-surface:var(--card);--request-number:var(--navy);--request-radius:14px;--selector-ink:var(--navy);--request-accent:var(--navy);
   --num-fdc:var(--fdc);--num-fdc-bg:var(--fdcbg);--num-lab:var(--lab);--num-lab-bg:var(--labbg);--num-rn:var(--rn);--num-rn-bg:var(--rnbg);--num-provider:var(--prov);--num-provider-bg:var(--provbg);
@@ -463,4 +463,11 @@
  #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-calculator-steps > .reference-disclosure > summary {
   display:flex;width:100%;max-width:100%;box-sizing:border-box;text-align:left;
  }
+}
+
+/* Deep petrol controls and role-specific dark accents, without changing owner colors. */
+@media screen {
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-phase button[aria-current="step"]{background:#e5eff1;color:#204c5d}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-number{box-sizing:border-box;display:inline-grid;place-items:center;width:23px;height:23px;min-width:23px;max-width:23px;flex:0 0 23px;padding:0;border-radius:50%;line-height:1}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .requisition-source-option[aria-pressed="true"]{background:#204c5d;border-color:#204c5d;color:#fff}
 }
