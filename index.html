@@ -502,7 +502,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 @media(prefers-reduced-motion:reduce){.sidebar,.workspace{transition:none!important}}
 @media print{html.lc-sidebar-collapsed .workspace{margin:0!important}}
 </style>
-<link rel="stylesheet" href="lab-requests-workflow.css?v=sendout-step-rail">
+<link rel="stylesheet" href="lab-requests-workflow.css?v=receiving-lab-buttons">
 <link rel="stylesheet" href="poc-kit-guide.css">
 </head>
 <body>
@@ -2660,13 +2660,9 @@ function workflowRoleAttr(roles){
  return ' data-workflow-roles="'+roles+'"';
 }
 function orderWorkflowTabs(tab){
- const options=[
-  ['external','External Requisition (Scheduled)','Outside orders for a scheduled visit'],
-  ['walk-in','External Requisition (Walk-in)','Outside orders brought to the clinic'],
-  ['in-house','Ordered at Sollis','Orders placed by a Sollis provider']
- ];
+ const options=[['external','External Requisition (Scheduled)'],['walk-in','External Requisition (Walk in)'],['in-house','Ordered at Sollis']];
  return '<div class="tab-strip order-workflow-tabs" role="tablist" aria-label="Sendout order workflow">'+
-  options.map(([id,label,detail])=>'<button type="button" role="tab" aria-selected="'+(tab===id)+'" class="tab '+(tab===id?'active':'')+'" data-workflowtab="'+id+'"><strong>'+label+'</strong><small>'+detail+'</small></button>').join('')+
+  options.map(([id,label])=>'<button type="button" role="tab" aria-selected="'+(tab===id)+'" class="tab '+(tab===id?'active':'')+'" data-workflowtab="'+id+'">'+label+'</button>').join('')+
   '</div>';
 }
 function orderRegionSelector(){
@@ -2934,7 +2930,8 @@ function regionalPickupPanel(region){
  if(!labs.length||!selection)return '';
  const l=labs.find(x=>x.id===selection.lab);
  const picker='<fieldset class="workflow-filter-group nc-pickup-labs"><legend>Receiving lab</legend><div class="workflow-filter-options">'+
-  labs.map(lab=>'<button type="button" aria-pressed="'+(lab===l)+'" data-nc-pickup-lab="'+lab.id+'">'+labTile(lab.id,'package')+safeHtml(lab.name)+'</button>').join('')+'</div></fieldset>';
+  labs.map(lab=>'<button type="button" aria-pressed="'+(lab===l)+'" data-nc-pickup-lab="'+lab.id+'">'+labTile(lab.id,'package')+
+   '<span class="pickup-lab-label"><strong>'+safeHtml(lab.name)+'</strong><small>'+safeHtml(lab.method)+'</small></span></button>').join('')+'</div></fieldset>';
  if(!l)return picker+'<div class="nc-pickup-layout nc-pickup-placeholder">'+
   '<div class="nc-pickup-empty-art" aria-hidden="true"><span>'+svg('package')+'</span><span class="nc-pickup-empty-route"></span><span>'+svg('truck')+'</span></div>'+
   '<h4>Choose a receiving lab</h4><p>View pickup or drop-off instructions, contact details, and clinic schedules for the selected lab.</p></div>';
@@ -4543,7 +4540,7 @@ function currentPrintView(){
  });
  const filters=[window.LAB_MARKET.label()];
  if(sectionFromHash().id==='orders'&&window.LAB_MARKET.get()){
-  filters.push(main.querySelector('[data-workflowtab][aria-selected="true"] strong')?.textContent,
+  filters.push(main.querySelector('[data-workflowtab][aria-selected="true"]')?.textContent,
    main.querySelector('[data-orders-role][aria-pressed="true"]')?.textContent);
  }
  const heading=clone.querySelector('h1');
