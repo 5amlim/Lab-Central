@@ -504,7 +504,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 </style>
 <link rel="stylesheet" href="lab-requests-workflow.css?v=reference-motion-20261201">
 <link rel="stylesheet" href="poc-kit-guide.css">
-<link rel="stylesheet" href="sendout-reference-theme.css?v=20261201-exact">
+<link rel="stylesheet" href="sendout-reference-theme.css?v=20261201-exact2">
 <link rel="stylesheet" href="instrument-step-sidebar.css?v=20261201-smooth">
 </head>
 <body>
@@ -2824,12 +2824,27 @@ document.addEventListener("click",e=>{
  button.setAttribute("aria-expanded",String(!workflowRailCollapsed));button.setAttribute("aria-label",label);button.title=label;
  if(!workflowRailCollapsed)requestAnimationFrame(()=>updateWorkflowRail());
 });
+function updateWorkflowSummary(){
+ const main=el('mainContent'),bar=main?.querySelector('.workflow-summary-bar'),filters=main?.querySelector('.workflow-filters');if(!bar||!filters)return;
+ const header=document.querySelector('.topbar')?.getBoundingClientRect().bottom||69;
+ const active=filters.getBoundingClientRect().bottom<=header;
+ main.classList.toggle('workflow-summary-visible',active);bar.setAttribute('aria-hidden',String(!active));bar.inert=!active;
+ const role=workflowRoles.find(([id])=>id===state.ordersRole)?.[1]||'All roles';const label=bar.querySelector('[data-workflow-summary-role]');if(label&&label.textContent!==role)label.textContent=role;
+}
+function workflowSummary(tab){
+ const market=orderMarkets.find(m=>m.id===state.ordersRegion)?.name||'';
+ const type=({external:'External requisition (scheduled)','walk-in':'External requisition (walk-in)','in-house':'Ordered at Sollis'})[tab];
+ const role=workflowRoles.find(([id])=>id===state.ordersRole)?.[1]||'All roles';
+ return '<div class="workflow-summary-bar" aria-hidden="true" inert><div class="workflow-summary-inner"><span>'+safeHtml(market)+'</span><span>'+safeHtml(type)+'</span><span data-workflow-summary-role>'+safeHtml(role)+'</span><button type="button" data-workflow-change-filters>Change</button></div></div>';
+}
+document.addEventListener('click',e=>{if(!e.target.closest?.('[data-workflow-change-filters]'))return;const filters=document.querySelector('#mainContent.sendout-wide .workflow-filters');filters?.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
 function updateWorkflowRail(preferred){
+ updateWorkflowSummary();
  const rail=document.querySelector('.workflow-step-rail:not([hidden])');
  if(!rail||workflowRailCollapsed)return;
  const rows=[...rail.querySelectorAll('li:not([hidden]) [data-scheduled-jump]')];
  if(!rows.length)return;
- const marker=(document.querySelector('.topbar')?.getBoundingClientRect().bottom||0)+110;
+ const marker=(document.querySelector('.topbar')?.getBoundingClientRect().bottom||0)+(document.querySelector('.workflow-summary-visible')?160:110);
  let active=preferred||rows[0];
  let latest=-Infinity;
  if(!preferred){
@@ -2960,8 +2975,7 @@ function norcalPickupSchedulingPoints(){
 window.LAB_NORCAL_PICKUP_POINTS=norcalPickupSchedulingPoints;
 function regionalPickupPanel(region){
  const selection=regionalPickupSelections[region];
- const labs=pickupLabsFor(region).filter(lab=>state.ordersRole==='all'||
-  workflowRolesFor(window.LAB_SENDOUT_MARKETS.pickupOwner(region,lab.id)).includes(state.ordersRole));
+ const labs=pickupLabsFor(region);
  if(!labs.length||!selection)return '';
  const l=labs.find(x=>x.id===selection.lab);
  const picker='<fieldset class="workflow-filter-group nc-pickup-labs"><legend>Receiving lab</legend><div class="workflow-filter-options">'+
@@ -3103,7 +3117,7 @@ function inhouseFlow(){
 function renderOrders(tab='external'){
  tab=['external','walk-in','in-house'].includes(tab)?tab:'external';el('currentCrumb').textContent='Lab Sendout Workflow';
  const details=tab==='external'?externalFlow():tab==='walk-in'?walkinFlow():inhouseFlow();
- let h=workflowTitle()+orderWorkflowControls(tab);
+ let h=workflowTitle()+orderWorkflowControls(tab)+workflowSummary(tab);
  h+=`<div class="workflow-main"><div class="workflow-step-layout${workflowRailCollapsed?' workflow-rail-collapsed':''}">${requisitionQuickNav(tab)}<div class="workflow-step-details">${details}</div></div></div>`;
  h+='<p class="workflow-role-empty" role="status" hidden>No steps are assigned to this role for this request.</p>';
  el('mainContent').innerHTML=h;
