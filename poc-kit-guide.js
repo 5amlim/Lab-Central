@@ -116,14 +116,44 @@ function relaymed(kit,open){
   '<div class="poc-relay-figures">'+figures.map(([file,caption,alt])=>'<figure><a href="assets/relaymed-manual/'+file+'.webp" target="_blank" rel="noopener"><img src="assets/relaymed-manual/'+file+'.webp" alt="'+esc(alt)+'"></a><figcaption>'+esc(caption)+'</figcaption></figure>').join('')+'</div>'+
   '<div class="poc-action-row">'+external('https://portal.myrelaymed.com/','Open my.relaymed')+external('https://relaymed.com/features/manual-test-entry/','Relaymed manual entry reference')+'</div></div></details>';
 }
+const procedureCards={
+  "flu": {
+    "url": "https://www.vitalitymedical.com/pub/pdf/assets-1/instructions-quickvue-influenza-a-b-test.pdf",
+    "label": "Manufacturer illustrated procedure card"
+  },
+  "rsv": {
+    "url": "https://www.jantdx.com/wp-content/uploads/2022/11/QuickVue-RSV-Quick-Reference-Instructions.pdf",
+    "label": "Manufacturer quick reference instructions"
+  },
+  "strep": {
+    "url": "https://maxanim.com/content/quidel/quickvue-dipstick-strep-a-brochure.pdf#page=2",
+    "label": "Manufacturer illustrated procedure (brochure, page 2)",
+    "note": "The exact enclosed procedure card has not been verified online. This is the manufacturer's illustrated procedure for REF 20108, reproduced in its product brochure."
+  },
+  "sars": {
+    "url": "https://www.fda.gov/media/144668/download#page=19",
+    "label": "Manufacturer quick reference instructions (FDA PDF, page 19)",
+    "note": "The FDA-hosted document opens at the quick reference card on page 19; use the current kit labeling to verify applicability."
+  },
+  "adeno": {
+    "url": "https://s3.amazonaws.com/cdn.bernell.com/downloads/QVTK10_QuickReferenceInstructions.pdf",
+    "label": "Manufacturer quick reference instructions"
+  },
+  "mono": {
+    "url": "https://static.webareacontrol.com/CommonFile/mononucleosis-cassette-test-procedure-1677639286778.pdf",
+    "label": "Manufacturer REF 5012 illustrated procedure card"
+  }
+};
 function pamphletMarkup(kit){
+ const card=procedureCards[Object.keys(kits).find(key=>kits[key]===kit)];
+ if(!card)return '';
  return '<details class="poc-guide-card poc-pamphlet" data-poc-pamphlet><summary>'+
   '<span class="poc-pamphlet-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg></span>'+
-  '<span class="poc-pamphlet-copy"><strong>Instruction pamphlet</strong><small>Manufacturer PDF · view within Lab Central</small></span>'+
+  '<span class="poc-pamphlet-copy"><strong>Illustrated procedure card</strong><small>'+esc(card.label)+'</small></span>'+
   '<svg class="poc-pamphlet-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>'+
-  '<div class="poc-pamphlet-body"><div class="poc-pamphlet-toolbar"><span>REF '+esc(kit.ref)+' · '+esc(kit.name)+'</span>'+external(kit.insert,'Open PDF in new tab ↗')+'</div>'+
-  '<iframe class="poc-pamphlet-viewer" title="'+esc(kit.name)+' instruction pamphlet" data-pdf-src="'+esc(kit.insert)+'" referrerpolicy="no-referrer"></iframe>'+
-  '<p class="poc-pamphlet-note">If the preview is unavailable or your browser only shows the first page, open the original PDF in a new tab. Confirm the instructions match the kit REF and current revision.</p></div></details>';
+  '<div class="poc-pamphlet-body"><div class="poc-pamphlet-toolbar"><span>REF '+esc(kit.ref)+' · '+esc(kit.name)+'</span>'+external(card.url,'Open illustrated card ↗')+external(kit.insert,'Full manufacturer instructions ↗')+'</div>'+
+  '<iframe class="poc-pamphlet-viewer" title="'+esc(kit.name)+' instruction pamphlet" data-pdf-src="'+esc(card.url)+'" referrerpolicy="no-referrer"></iframe>'+
+  '<p class="poc-pamphlet-note">'+(card.note?esc(card.note)+' ':'')+'If the preview is unavailable, open the illustrated card in a new tab. Confirm the card matches the kit REF and current revision; use the complete manufacturer instructions for QC, limitations and full procedures.</p></div></details>';
 }
 // Native details keyboard and pointer interaction both dispatch toggle.
 // Load the external PDF only when explicitly opened; keep the original link.
@@ -159,7 +189,7 @@ function render(tab,{orders,icon,favorite}){
  const content=kit?kitMarkup(kit,orders.filter(order=>order.kit===tab)):
   tab==='relaymed'?relaymed(null,true):
   tab==='order-sets'?'<section class="poc-guide-card"><h2>Athena orders</h2>'+ordersMarkup(orders)+'</section>':
-  '<section class="poc-guide-card poc-kit-prompt"><h2>Choose a test</h2><p>Open a kit for its collection instructions, timing, QC, Athena orders, and instruction pamphlet.</p><div class="poc-action-row"><a class="poc-action" href="#sofia">Sofia 2 guide</a><a class="poc-action" href="#coagsense">Coag-Sense guide</a></div></section>';
+  '<section class="poc-guide-card poc-kit-prompt"><h2>Choose a test</h2><p>Open a kit for its collection instructions, timing, QC, Athena orders, and illustrated procedure card.</p><div class="poc-action-row"><a class="poc-action" href="#sofia">Sofia 2 guide</a><a class="poc-action" href="#coagsense">Coag-Sense guide</a></div></section>';
  return '<div class="poc-kit-page"><button type="button" class="back-link" data-go="home">‹ &nbsp;Back to all references</button>'+
   '<header class="poc-page-header"><div><h1 class="page-h1">Other POC tests</h1><div class="poc-action-row">'+sectionLink('order-sets','Athena orders')+sectionLink('relaymed','Relaymed manual entry')+'</div></div>'+
   '<button type="button" class="icon-button" data-favorite="poc" aria-label="Favorite Other POC tests" aria-pressed="'+favorite+'">'+(favorite?'★':'☆')+'</button></header>'+
