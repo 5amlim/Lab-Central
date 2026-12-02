@@ -419,3 +419,25 @@
   #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-body{gap:12px}
  }
 }
+
+/* Keep both requisition-source choices equal, with the same existing theme. */
+@media screen {
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .requisition-source-options {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+  width:min(100%,360px);align-items:stretch;
+ }
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .requisition-source-option {
+  width:100%;min-width:0;min-height:44px;justify-content:center;
+  text-align:center;box-sizing:border-box;
+ }
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-print-guide .color-print-illustration {
+  width:100%;max-width:640px;min-width:0;box-sizing:border-box;
+ }
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-print-guide .color-print-mock-toolbar {
+  flex-wrap:nowrap;overflow-x:auto;gap:clamp(6px,.9vw,12px);
+ }
+ @media(max-width:380px) {
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-main .requisition-source-option {padding-inline:8px}
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-main .requisition-source-option .requisition-source-copy strong {font-size:14px}
+ }
+}

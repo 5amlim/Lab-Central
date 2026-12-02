@@ -3344,3 +3344,14 @@
   max-width:none;
  }
 }
+
+/* Athena's viewer illustration is a single toolbar, not a second row of controls. */
+@media screen {
+ .color-print-mock-toolbar {
+  flex-wrap:nowrap;gap:clamp(6px,1vw,12px);padding:13px 16px;
+  overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;
+ }
+ .color-print-mock-toolbar > span {flex:none;white-space:nowrap}
+ .color-print-mock-toolbar .color-print-mock-correct {padding:7px 9px}
+ .color-print-mock-toolbar .color-print-mock-wrong {margin-inline:4px}
+}
