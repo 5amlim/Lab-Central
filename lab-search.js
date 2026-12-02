@@ -62,6 +62,8 @@ const items=[
 /* Directly searchable destinations for controls that are not data-driven guide tabs.
    Keep each hash aligned with an actual router tab, so typeahead can open it. */
 const quickGuideRoutes=[
+ ['Sendout testing','Galleri','Collection kit photos, specimen packing and FedEx pickup instructions','galleri grail multi cancer early detection mced blood specimen streck kit collection packing fedex courier shipping schedule pickup','#sendout/galleri'],
+ ['Sendout testing','Wyndly Allergy','Fingerstick kit photos, collection instructions and USPS pickup','wyndly allergy environmental allergens fingerstick collection card kit blood spot usps mail shipping schedule pickup','#sendout/wyndly'],
  ['Tools','Athena EHR guides','Print DYMO specimen labels and file lab documents','athena ehr guide quickview printer classify upload chart','#athena-ehr'],
  ['Workflows','Athena DYMO specimen label workflow','Quickview > Registration > Single Label > Label > Print','dymo patient labels specimen print hamburger menu single label print printer helpdesk software','#athena-ehr/labels'],
  ['Workflows','Athena document classification','Upload or reclassify lab requisitions and Lab Calculator PDFs','athena clinical document add document reclassify document upload fax pdf','#athena-ehr/documents'],
@@ -340,6 +342,8 @@ function find(q,ctx){
 }
 // Prioritize an unambiguous named destination without overriding assay/pathogen searches.
 const DIRECT_DESTINATIONS=[
+ {href:'#sendout/galleri',aliases:['galleri','galleri test','galleri kit','grail','galleri fedex']},
+ {href:'#sendout/wyndly',aliases:['wyndly','wyndly allergy','wyndly allergy test','wyndly kit','wyndly usps']},
  {href:'https://5amlim.github.io/Lab-Calculator/',aliases:['quest','quest diagnostics','quest lab','quest labs','quest calculator','quest lab calculator','quest specimen calculator']},
  {href:'https://5amlim.github.io/Lab-Calculator/labcorp.html',aliases:['labcorp','lab corp','labcorp lab','labcorp calculator','labcorp lab calculator','labcorp specimen calculator']},
  {href:'https://5amlim.github.io/Lab-Calculator/cedars.html',aliases:['cedars','cedars sinai','cedars lab','cedars calculator','cedars lab calculator','cedars specimen calculator']},
