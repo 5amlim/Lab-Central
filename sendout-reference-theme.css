@@ -193,3 +193,22 @@
  @container pickup (max-width:27rem){#mainContent.sendout-wide .workflow-main .nc-pickup-body{grid-template-columns:minmax(0,1fr)}}
  @media(max-width:620px){#mainContent.sendout-wide{padding:24px 14px 70px}#mainContent.sendout-wide .page-h1{font-size:28px}#mainContent.sendout-wide .workflow-main :is(.requisition-intake,.branch-panel,.workflow-step,.collection-handoff-card){padding:15px 13px}#mainContent.sendout-wide .workflow-filters{padding:2px 14px}}
 }
+
+
+@media screen {
+ #mainContent.sendout-wide .workflow-summary-bar{position:sticky;top:69px;height:0;z-index:24;pointer-events:none}
+ #mainContent.sendout-wide .workflow-summary-inner{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 24px;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);border-radius:0 0 12px 12px;box-shadow:var(--shadow);transform:translateY(-100%);visibility:hidden;opacity:0;transition:transform .2s,opacity .2s,visibility .2s}
+ #mainContent.sendout-wide.workflow-summary-visible .workflow-summary-inner{transform:none;visibility:visible;opacity:1;pointer-events:auto}
+ #mainContent.sendout-wide .workflow-summary-inner span{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600;color:var(--ink)}
+ #mainContent.sendout-wide .workflow-summary-inner button{margin-left:auto;min-height:36px;padding:0 14px;border:1px solid var(--line2);background:var(--card);border-radius:10px;color:var(--ink);font-size:14px;font-weight:600}
+ #mainContent.sendout-wide.workflow-summary-visible .workflow-step-rail{top:138px;max-height:calc(100dvh - 154px)}
+ #mainContent.sendout-wide .workflow-filters{scroll-margin-top:85px}
+ #mainContent.sendout-wide .workflow-main :is(.requisition-intake,.branch-panel,.workflow-step,.collection-handoff-card){scroll-margin-top:140px}
+ #mainContent.sendout-wide .workflow-main .workflow-step-content{min-width:0}
+ #mainContent.sendout-wide .workflow-main .workflow-step-content .workflow-step-heading{gap:12px}
+ #mainContent.sendout-wide .workflow-main .calculator-chart-upload .calculator-volume-standard>strong{color:var(--ok)}
+ #mainContent.sendout-wide .workflow-main .calculator-chart-upload .calculator-volume-triage>strong{color:var(--warntext)}
+ @container (max-width:760px){#mainContent.sendout-wide.workflow-summary-visible .workflow-step-rail{position:static;max-height:300px}#mainContent.sendout-wide .workflow-summary-bar{display:none}#mainContent.sendout-wide .workflow-main :is(.requisition-intake,.branch-panel,.workflow-step,.collection-handoff-card){scroll-margin-top:85px}}
+ @media(prefers-reduced-motion:reduce){#mainContent.sendout-wide .workflow-summary-inner{transition:none}}
+}
+@media print{.workflow-summary-bar{display:none!important}}
