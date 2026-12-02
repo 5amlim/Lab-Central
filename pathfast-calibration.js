@@ -470,7 +470,7 @@ function repaintPanel(keepNavigation=false){
  const active=rail?.querySelector('.pfux-stage-button.is-current');
  if(rail&&active)rail.scrollLeft=Math.max(0,active.offsetLeft-rail.offsetLeft-24);
 }
-function calQcTemplateFooter(){return '<div class="pfm-quicklink qc-step-template-footer"><div><strong>PATHFAST CAL + QC Log</strong><span>Complete the 28-day calibration and QC record and attach the required analyzer printouts.</span></div><a class="pfm-log-button" href="assets/lab-templates/PATHFAST%20CAL%20%2B%20QC%20Log.pdf?v=20261202-wordmark" target="_blank" rel="noopener noreferrer">Open CAL + QC log (PDF) ↗</a></div>';}
+function calQcTemplateFooter(){return '<div class="pfm-quicklink qc-step-template-footer"><div><strong>PATHFAST CAL + QC Log</strong><span>Complete the 28-day calibration and QC record and attach the required analyzer printouts.</span></div><a class="pfm-log-button" href="assets/lab-templates/PATHFAST%20CAL%20%2B%20QC%20Log.pdf?v=20261202-natural-fonts" target="_blank" rel="noopener noreferrer">Open CAL + QC log (PDF) ↗</a></div>';}
 function render(){
  const group=selectedGroup();
  const x=group?esc(group.label):"";

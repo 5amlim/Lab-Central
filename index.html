@@ -723,10 +723,10 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
   <script src="lab-calculators-guide.js?v=20261202-pickup-rail-lacienega"></script>
 <script src="pathmd-reference.js?v=20261130-sop-sync"></script>
 <script src="operations-guides.js?v=20261202-envi-norcal"></script>
-<script src="socal-daily-checklist.js?v=20261202-wordmark"></script>
+<script src="socal-daily-checklist.js?v=20261202-natural-fonts"></script>
 <script src="training-competency.js?v=20261202-pickup-rail-lacienega"></script>
 <script src="instrument-qc-overview.js?v=20261104"></script>
-<script src="pathfast-calibration.js?v=20261202-wordmark"></script>
+<script src="pathfast-calibration.js?v=20261202-natural-fonts"></script>
 <script src="pathfast-maintenance.js?v=20261202-wordmark"></script>
 <script src="pathfast-linearity.js?v=20261202-step-numbers"></script>
 <script src="pathfast-screen-guide.js?v=20261125-stop-control"></script>
@@ -2216,13 +2216,13 @@ function qcStepTemplateFooter(sec,groupId){
  if(id==='sysmex'&&g.includes('insight'))return '';
  let name='',note='',url='';
  if(id==='sysmex'&&(/qc|blank-check/.test(g))){
-  name='Pochi Daily Blank Check and Control Log';note='Document the blank check and three QC levels on the approved combined log.';url='assets/lab-templates/Pochi_Daily_Blank_Check_and_Control_Log.pdf?v=20261202-wordmark';
+  name='Pochi Daily Blank Check and Control Log';note='Document the blank check and three QC levels on the approved combined log.';url='assets/lab-templates/Pochi_Daily_Blank_Check_and_Control_Log.pdf?v=20261202-natural-fonts';
  }else if(id==='piccolo'&&g==='monthly-qc'){
-  name='Piccolo Monthly QC Log';note='Complete monthly or with a new lot/shipment. Attach both QC printouts.';url='assets/lab-templates/Piccolo_Monthly_QC_Log.pdf?v=20261202-wordmark';
+  name='Piccolo Monthly QC Log';note='Complete monthly or with a new lot/shipment. Attach both QC printouts.';url='assets/lab-templates/Piccolo_Monthly_QC_Log.pdf?v=20261202-natural-fonts';
  }else if(id==='triage'&&g==='daily-qc'){
-  name='Triage MeterPro Daily QC Log';note='Record the daily QC Device check and retain its printout.';url='assets/lab-templates/Triage-MeterPro-Daily-QC-Log.pdf?v=20261202-wordmark';
+  name='Triage MeterPro Daily QC Log';note='Record the daily QC Device check and retain its printout.';url='assets/lab-templates/Triage-MeterPro-Daily-QC-Log.pdf?v=20261202-natural-fonts';
  }else if(id==='triage'&&/liquid-qc|new-box-qc/.test(g)){
-  name='Triage MeterPro Monthly QC Log';note='Record liquid QC every month or with a new lot/shipment.';url='assets/lab-templates/Triage-MeterPro-Control-Log.pdf?v=20261202-wordmark';
+  name='Triage MeterPro Monthly QC Log';note='Record liquid QC every month or with a new lot/shipment.';url='assets/lab-templates/Triage-MeterPro-Control-Log.pdf?v=20261202-natural-fonts';
  }else if(id==='clinitek'&&g.includes('qc')){
   name='UA + hCG Control Log';note='Use the approved combined UA and hCG control log.';url='assets/lab-templates/CLINITEK-UA-hCG-Control-Log.pdf?v=20261202-wordmark';
  }else if(id==='sofia'&&g.includes('calibration')){
