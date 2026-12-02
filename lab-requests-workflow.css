@@ -737,12 +737,12 @@
  .sendout-wide .workflow-main .ny-schedule-tile span {font-size:.86rem;color:var(--request-muted)}
  .sendout-wide .workflow-main :is(.ny-callout,.ny-review-summary,.ny-decision,.ny-message-body) p {font-size:.9rem;line-height:1.55}
  .sendout-wide .workflow-main .ny-message-template summary {font-size:.9rem}
- @container (min-width: 58rem) {
-  .sendout-wide .workflow-step-layout {display:grid;grid-template-columns:minmax(235px,26%) minmax(0,1fr);gap:24px}
+ @container (min-width: 48rem) {
+  .sendout-wide .workflow-step-layout {display:grid;grid-template-columns:minmax(205px,25%) minmax(0,1fr);gap:20px}
   .sendout-wide .workflow-step-rail {position:sticky;top:83px;max-height:calc(100dvh - 99px);overflow:auto;margin:0}
   .sendout-wide .workflow-rail-phase ol {display:grid;overflow:visible}
  }
- @container pickup (max-width: 31rem) {
+ @container pickup (max-width: 27rem) {
   .sendout-wide .workflow-main .nc-pickup-body {grid-template-columns:minmax(0,1fr)}
  }
  @container (max-width: 46rem) {
@@ -768,4 +768,11 @@
  .handoff-step-header h3 {flex:1;margin:0!important}
  .handoff-step-number {font-weight:750}
  .workflow-rail-legend {display:none!important}
+}
+
+@media screen {
+ .sendout-wide .workflow-main .nc-pickup-card .handoff-step-body {margin-left:0}
+ .sendout-wide .workflow-main .nc-pickup-body {grid-template-columns:minmax(155px, min(38%,215px)) minmax(0,1fr)}
+ @container pickup (max-width: 27rem) { .sendout-wide .workflow-main .nc-pickup-body {grid-template-columns:minmax(0,1fr)} }
+ @media(max-width:650px){.sendout-wide .workflow-main .nc-pickup-body {grid-template-columns:minmax(0,1fr)}}
 }
