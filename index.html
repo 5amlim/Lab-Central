@@ -885,12 +885,34 @@ function sectionFromHash(){
  if(id==='sendout'&&tab==='containers')return {id:'lab-container-gallery',tab:'overview'};
  return {id,tab};
 }
+const sidebarScrollKey='labCentralSidebarScroll';
+let sidebarRenderedRoute=null;
+function sidebarSelection(route){
+ return route.id==='envi-ordering'||(route.id==='supplies'&&route.tab==='envi')?'envi-ordering':route.id;
+}
+function savedSidebarScroll(){
+ try{const value=JSON.parse(sessionStorage.getItem(sidebarScrollKey)||'null');return Number.isFinite(value?.top)?value:null;}catch(_){return null;}
+}
+function saveSidebarScroll(nav){
+ if(state.search.trim()||!sidebarRenderedRoute)return;
+ try{sessionStorage.setItem(sidebarScrollKey,JSON.stringify({route:sidebarRenderedRoute,top:nav.scrollTop}));}catch(_){}
+}
+function keepSidebarSelectionVisible(nav){
+ const active=nav.querySelector('.nav-link.active');
+ if(!active||!nav.clientHeight)return;
+ const bounds=nav.getBoundingClientRect(),item=active.getBoundingClientRect(),padding=12;
+ if(item.top<bounds.top+padding)nav.scrollTop+=item.top-bounds.top-padding;
+ else if(item.bottom>bounds.bottom-padding)nav.scrollTop+=item.bottom-bounds.bottom+padding;
+}
 function showNav(){
- const nav=el('sidebarNav');const r=sectionFromHash();
+ const nav=el('sidebarNav');const r=sectionFromHash(),selected=sidebarSelection(r);
+ const previousTop=nav.scrollTop,initial=sidebarRenderedRoute===null;
+ const routeChanged=sidebarRenderedRoute!==selected;
+ const saved=initial?savedSidebarScroll():null;
  const search=state.search.toLowerCase().trim();
  let out=`<div class="nav-section"><button class="nav-link ${r.id==='home'?'active':''}" data-go="home"><span class="nav-icon">${navIconSvg('home','book')}</span>Overview</button>`;
  const visibleFavs=favs.filter(id=>window.LAB_MARKET?.allowsSection?.(id)!==false);
- if(visibleFavs.length)out+=`<button class="nav-link" data-go="favorites"><span class="nav-icon">${navIconSvg('favorites','heart')}</span>Favorites <span class="nav-end">${visibleFavs.length}</span></button>`;
+ if(visibleFavs.length)out+=`<button class="nav-link ${selected==='favorites'?'active':''}" data-go="favorites"><span class="nav-icon">${navIconSvg('favorites','heart')}</span>Favorites <span class="nav-end">${visibleFavs.length}</span></button>`;
  out+='</div>';
  out+=`<div class="nav-section tool-navigation"><div class="nav-label"><span>TOOLS &amp; WORKFLOWS</span></div><button type="button" class="nav-link ${r.id==='calculators'?'active':''}" data-go="calculators"><span class="nav-icon calc-nav-icon">${calculatorLogo()}</span>Lab calculators/guides <span class="nav-end" id="calc2-nav-count">${window.LAB_CALCULATORS_GUIDE?.count()||3}</span></button><button type="button" class="nav-link ${r.id==='orders'?'active':''}" data-go="orders"><span class="nav-icon">${navIconSvg('orders','clipboard-check')}</span>Lab Sendout Workflow</button><button type="button" class="nav-link ${r.id==='order-sets'?'active':''}" data-go="order-sets"><span class="nav-icon athena-nav-icon">${navIconSvg('order-sets','file-text')}</span>Athena Order Sets</button><button type="button" class="nav-link ${r.id==='athena-ehr'?'active':''}" data-go="athena-ehr" data-target-tab="labels"><span class="nav-icon athena-nav-icon">${navIconSvg('order-sets','file-text')}</span>Athena EHR Guides</button></div>`;
  for(const cat of categories){
@@ -909,15 +931,28 @@ function showNav(){
   const expanded=!isArchive||Boolean(search)||list.some(item=>item.id===r.id);
   out+=isArchive?`<details class="nav-section archive-nav" ${expanded?'open':''}><summary class="nav-label archive-summary"><span>${safeHtml(cat)}</span><span class="archive-summary-end"><em>${list.length}</em><span class="lab-shared-chevron" aria-hidden="true"></span></span></summary><div class="archive-nav-content">`:`<div class="nav-section"><div class="nav-label"><span>${safeHtml(cat)}</span><em>${list.length+(cat==='Quality & compliance'?2:0)}</em></div>`;
   if(cat==='Quality & compliance')out+=`<button type="button" class="nav-link ${r.id==='socal-daily'?'active':''}" data-go="socal-daily"><span class="nav-icon">${navIconSvg('socal-daily','clipboard-check')}</span>Lab Daily Checklist</button><button type="button" class="nav-link ${r.id==='lab-monthly-checklist'?'active':''}" data-go="lab-monthly-checklist"><span class="nav-icon">${navIconSvg('lab-monthly-checklist','calendar-check')}</span>Lab Monthly Checklist</button>`;
-  for(const s of list){out+=`<button type="button" class="nav-link ${r.id===s.id?'active':''}" data-go="${safeHtml(s.id)}"><span class="nav-icon">${sectionSvg(s)}</span><span>${safeHtml(s.title)}</span>${s.archived?'<span class="nav-end">OLD</span>':''}</button>`;}
-  if(cat==='Operations'&&list.some(s=>s.id==='supplies'))out+=`<button type="button" class="nav-link ${r.id==='envi-ordering'?'active':''}" data-go="supplies" data-target-tab="envi"><span class="nav-icon">${navIconSvg('envi-ordering','package')}</span>Envi Ordering</button>`;
+  for(const s of list){out+=`<button type="button" class="nav-link ${selected===s.id?'active':''}" data-go="${safeHtml(s.id)}"><span class="nav-icon">${sectionSvg(s)}</span><span>${safeHtml(s.title)}</span>${s.archived?'<span class="nav-end">OLD</span>':''}</button>`;}
+  if(cat==='Operations'&&list.some(s=>s.id==='supplies'))out+=`<button type="button" class="nav-link ${selected==='envi-ordering'?'active':''}" data-go="supplies" data-target-tab="envi"><span class="nav-icon">${navIconSvg('envi-ordering','package')}</span>Envi Ordering</button>`;
   if(cat==='Home collection')out+=`<button type="button" class="nav-link ${r.id==='specimen-dropoff'?'active':''}" data-go="specimen-dropoff"><span class="nav-icon">${navIconSvg('specimen-dropoff','clipboard-check')}</span>Specimen drop-off</button>`;
   if(cat==='Send-outs')out+=`<button type="button" class="nav-link ${r.id==='lab-container-gallery'?'active':''}" data-go="lab-container-gallery"><span class="nav-icon">${navIconSvg('lab-container-gallery','test-tube-2')}</span>Lab Container Gallery</button>`;
   if(cat==='Send-outs')out+=`<button type="button" class="nav-link ${r.id==='sendout-log'?'active':''}" data-go="sendout-log"><span class="nav-icon">${navIconSvg('sendout-log','file-text')}</span>Lab Sendout Log</button>`;
   out+=isArchive?'</div></details>':'</div>';
  }
  nav.innerHTML=out;
+ const active=nav.querySelector('.nav-link.active');
+ if(active)active.setAttribute('aria-current','page');
+ // Preserve the user's independent sidebar scroll when its HTML is rebuilt.
+ nav.scrollTop=initial?(saved?.top||0):previousTop;
+ if(!search&&(initial||routeChanged||sidebarWasSearching)){
+  keepSidebarSelectionVisible(nav);
+  sidebarRenderedRoute=selected;
+  saveSidebarScroll(nav);
+ }
+ sidebarWasSearching=Boolean(search);
 }
+let sidebarWasSearching=false;
+el('sidebarNav').addEventListener('scroll',()=>saveSidebarScroll(el('sidebarNav')),{passive:true});
+window.addEventListener('pagehide',()=>saveSidebarScroll(el('sidebarNav')));
 // Index the assay catalogs as well as guide text, so staff can search by
 // individual analyte, panel, clinical test category, abbreviation, or device.
 const guideSearchTags={
