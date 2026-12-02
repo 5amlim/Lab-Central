@@ -776,3 +776,64 @@
  @container pickup (max-width: 27rem) { .sendout-wide .workflow-main .nc-pickup-body {grid-template-columns:minmax(0,1fr)} }
  @media(max-width:650px){.sendout-wide .workflow-main .nc-pickup-body {grid-template-columns:minmax(0,1fr)}}
 }
+
+
+/* Quiet handoff watermarks and consistent role-colored step numbers. */
+.sendout-wide .workflow-main .calculator-chart-upload .calculator-volume-path {
+ position:relative;isolation:isolate;overflow:hidden;
+}
+.sendout-wide .workflow-main .calculator-chart-upload .calculator-volume-path > .calculator-volume-watermark {
+ position:absolute;right:9px;bottom:-16px;width:122px;height:122px;
+ display:grid;place-items:center;pointer-events:none;z-index:-1;margin:0;
+ color:#248573;opacity:.095;transform:rotate(-9deg);
+}
+.sendout-wide .workflow-main .calculator-chart-upload .calculator-volume-triage > .calculator-volume-watermark {color:#a56b20}
+.sendout-wide .workflow-main .calculator-volume-watermark svg {width:100%;height:100%;stroke-width:1.3}
+.sendout-wide .workflow-main .calculator-volume-path > :not(.calculator-volume-watermark) {position:relative;z-index:1}
+.sendout-wide .workflow-main,.sendout-wide .workflow-step-rail {
+ --num-lab:#197b6c;--num-lab-bg:#e0f2ec;
+ --num-fdc:#2f729a;--num-fdc-bg:#e6f0f9;
+ --num-rn:#7354a0;--num-rn-bg:#f0eaf8;
+ --num-provider:#996322;--num-provider-bg:#fbefdd;
+}
+.sendout-wide .workflow-main :is(.req-intake-number,.branch-number,.workflow-step-number,.handoff-step-number) {
+ --number-ink:var(--num-lab);--number-bg:var(--num-lab-bg);
+ background:var(--number-bg)!important;color:var(--number-ink)!important;
+ border:1px solid color-mix(in srgb,var(--number-ink) 16%,transparent)!important;
+}
+.sendout-wide .workflow-main :is(.workflow-step-number,.handoff-step-number)[data-number-tone="fdc"],
+.sendout-wide .workflow-main .requisition-intake[data-workflow-roles="fdc"] .req-intake-number {
+ --number-ink:var(--num-fdc);--number-bg:var(--num-fdc-bg);
+}
+.sendout-wide .workflow-main :is(.workflow-step-number,.handoff-step-number)[data-number-tone="rn"],
+.sendout-wide .workflow-main .ny-flow-stage:has(>header #ny-stage-04) .req-intake-number {
+ --number-ink:var(--num-rn);--number-bg:var(--num-rn-bg);
+}
+.sendout-wide .workflow-main :is(.workflow-step-number,.handoff-step-number)[data-number-tone="provider"] {
+ --number-ink:var(--num-provider);--number-bg:var(--num-provider-bg);
+}
+.sendout-wide .workflow-main :is(.workflow-step,.collection-handoff-card):has([data-number-tone="fdc"]),
+.sendout-wide .workflow-main .requisition-intake[data-workflow-roles="fdc"] {--instruction-ink:var(--num-fdc);--instruction-bg:var(--num-fdc-bg)}
+.sendout-wide .workflow-main :is(.workflow-step,.collection-handoff-card):has([data-number-tone="rn"]),
+.sendout-wide .workflow-main .ny-flow-stage:has(>header #ny-stage-04) {--instruction-ink:var(--num-rn);--instruction-bg:var(--num-rn-bg)}
+.sendout-wide .workflow-main :is(.workflow-step,.collection-handoff-card):has([data-number-tone="provider"]) {--instruction-ink:var(--num-provider);--instruction-bg:var(--num-provider-bg)}
+.sendout-wide .workflow-main :is(.req-intake-checklist>li,.ny-check-list li,.collection-handoff-list li)::before {
+ background:var(--instruction-bg,var(--num-lab-bg))!important;color:var(--instruction-ink,var(--num-lab))!important;
+}
+.sendout-wide .workflow-main :is(.sollis-upload-step-num,.walkin-upload-number) {
+ background:var(--num-lab-bg)!important;color:var(--num-lab)!important;
+}
+.sendout-wide .workflow-main .nc-pickup-steps > li > span:first-child {
+ background:var(--instruction-bg,var(--num-lab-bg))!important;color:var(--instruction-ink,var(--num-lab))!important;
+}
+.sendout-wide .workflow-rail-phase button {--workflow-owner-color:var(--num-lab);--rail-number-bg:var(--num-lab-bg)}
+.sendout-wide .workflow-rail-phase button[data-owner-tone="fdc"] {--workflow-owner-color:var(--num-fdc);--rail-number-bg:var(--num-fdc-bg)}
+.sendout-wide .workflow-rail-phase button[data-owner-tone="rn"] {--workflow-owner-color:var(--num-rn);--rail-number-bg:var(--num-rn-bg)}
+.sendout-wide .workflow-rail-phase button[data-owner-tone="provider"] {--workflow-owner-color:var(--num-provider);--rail-number-bg:var(--num-provider-bg)}
+.sendout-wide .workflow-rail-phase button .workflow-rail-number {background:var(--rail-number-bg);color:var(--workflow-owner-color)}
+.sendout-wide .workflow-rail-phase button[aria-current="step"] .workflow-rail-number {background:var(--workflow-owner-color);color:#fff}
+.sendout-wide .workflow-rail-phase button[aria-current="step"] {background:var(--rail-number-bg);box-shadow:inset 3px 0 var(--workflow-owner-color)}
+@media print {
+ .calculator-volume-watermark {display:none!important}
+ .sendout-wide .workflow-main :is(.req-intake-number,.branch-number,.workflow-step-number,.handoff-step-number) {print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
