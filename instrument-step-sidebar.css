@@ -1,0 +1,58 @@
+/* Instrument guide rail. Scoped to the procedure content, never the portal sidebar. */
+@media screen {
+ .instrument-step-layout {--step-ink:#197b6c;--step-soft:#e0f2ec;--step-line:#cbe4dc;display:grid;grid-template-columns:minmax(205px,24%) minmax(0,1fr);align-items:start;gap:20px;min-width:0;max-width:100%;margin:8px 0 0}
+ .instrument-step-layout[data-step-tone="rn"] {--step-ink:#7354a0;--step-soft:#f0eaf8;--step-line:#e4d9f2}
+ .instrument-step-layout[data-step-tone="qc"] {--step-ink:#2f729a;--step-soft:#e6f0f9;--step-line:#d2e3f0}
+ .instrument-step-layout[data-step-tone="maintenance"] {--step-ink:#996322;--step-soft:#fbefdd;--step-line:#efdfc3}
+ .instrument-step-layout .instrument-step-rail {position:sticky;top:84px;max-height:calc(100dvh - 100px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;box-sizing:border-box;min-width:0;padding:13px 11px;background:#fff;border:1px solid #e2e6ed;border-radius:15px;box-shadow:0 2px 8px rgba(23,32,47,.045)}
+ .instrument-step-layout .instrument-step-rail-head {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 11px}
+ .instrument-step-rail-title {min-width:0;display:grid;gap:3px}
+ .instrument-step-rail-title strong {font-size:15px;font-weight:750;color:#233f53;line-height:1.3}
+ .instrument-step-rail-title small {font-size:12px;line-height:1.3;color:#637685}
+ .instrument-step-toggle {display:inline-flex;align-items:center;justify-content:center;flex:none;gap:7px;width:32px;height:32px;padding:0;border:1px solid #dce5ea;border-radius:8px;background:#f7fafb;color:#4b7080;cursor:pointer;transition:background .15s,border-color .15s}
+ .instrument-step-toggle:hover {background:var(--step-soft);border-color:var(--step-line);color:var(--step-ink)}
+ .instrument-step-toggle:focus-visible {outline:2px solid var(--step-ink);outline-offset:2px}
+ .instrument-step-toggle svg {flex:none}
+ .instrument-step-toggle span {display:none}
+ .instrument-step-layout .instrument-step-content {min-width:0;max-width:100%;display:grid;gap:12px}
+ .instrument-step-layout .instrument-step-rail-body :is(.guide-stepper,.pfux-stage-track) {display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-items:stretch;gap:4px;margin:0!important;padding:0!important;max-height:none!important;max-width:100%;overflow:visible!important;scroll-snap-type:none}
+ .instrument-step-layout .instrument-step-rail-body .pfux-stage-nav {margin:0!important;padding:0!important;border:0!important;background:none!important;overflow:visible!important;box-shadow:none!important;min-width:0}
+ .instrument-step-layout .instrument-step-rail-body :is(.guide-step-pill,.pfux-stage-button) {display:grid!important;grid-template-columns:27px minmax(0,1fr)!important;align-items:start;gap:9px;min-width:0!important;max-width:100%!important;width:100%!important;min-height:45px;height:auto!important;padding:9px 7px!important;text-align:left;border:1px solid transparent!important;border-radius:8px;background:transparent!important;box-shadow:none!important;transform:none!important;white-space:normal!important;line-height:1.35;cursor:pointer}
+ .instrument-step-layout .instrument-step-rail-body :is(.guide-step-pill,.pfux-stage-button)::before,.instrument-step-layout .instrument-step-rail-body :is(.guide-step-pill,.pfux-stage-button)::after {content:none!important;display:none!important}
+ .instrument-step-layout .instrument-step-rail-body :is(.guide-step-pill,.pfux-stage-button):hover {background:#f4f7f9!important}
+ .instrument-step-layout .instrument-step-rail-body :is(.guide-step-pill,.pfux-stage-button)[aria-current="step"] {background:var(--step-soft)!important;border-color:var(--step-line)!important;box-shadow:inset 3px 0 var(--step-ink)!important}
+ .instrument-step-layout .instrument-step-rail-body :is(.guide-pill-number,.pfux-stage-number) {display:grid;place-items:center;width:26px!important;height:26px!important;margin:0!important;border:0!important;border-radius:50%!important;background:var(--step-soft)!important;color:var(--step-ink)!important;font-size:12px!important;font-weight:750!important;line-height:1!important}
+ .instrument-step-layout .instrument-step-rail-body [aria-current="step"] :is(.guide-pill-number,.pfux-stage-number) {background:var(--step-ink)!important;color:#fff!important}
+ .instrument-step-layout .instrument-step-rail-body :is(.guide-pill-label,.pfux-stage-name) {display:block!important;min-width:0;max-width:100%;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word;-webkit-line-clamp:unset!important;font-size:13px!important;line-height:1.4!important;font-weight:550!important;text-align:left;color:#304b5c!important}
+ .instrument-step-layout .instrument-step-rail-body [aria-current="step"] :is(.guide-pill-label,.pfux-stage-name) {font-weight:750!important;color:var(--step-ink)!important}
+ .instrument-step-layout .instrument-step-rail-body .guide-pill-frequency {display:block;white-space:normal;color:#637685;font-size:10px;line-height:1.4;margin-top:4px}
+ .instrument-step-layout .instrument-step-rail-body :is(.lc-scroll-cue-left,.lc-scroll-cue-right,.lc-scroll-cue-bottom) {display:none!important}
+ .instrument-step-layout .instrument-step-content :is(.guide-stage,.guide-card,.pf-workflow-step,.pcr-rn-step) {min-width:0;max-width:100%}
+ .instrument-step-layout .instrument-step-content :is(.guide-card,.pf-workflow-step,.pcr-rn-step) {scroll-margin-top:88px}
+ .instrument-step-layout .instrument-step-content :is(.guide-card-index,.pf-workflow-no,.pcr-step-index) {background:var(--step-soft)!important;color:var(--step-ink)!important;border:1px solid var(--step-line)!important;border-radius:50%!important;box-shadow:none!important}
+ .instrument-step-layout .instrument-step-content .guide-card-head {background:#fff;border-left:4px solid var(--step-ink);flex-wrap:wrap;padding:17px 18px;gap:10px}
+ .instrument-step-layout .instrument-step-content .guide-card-head .guide-card-title {flex:1 1 180px;min-width:0}
+ .instrument-step-layout .instrument-step-content .guide-header-transport {flex-wrap:wrap;max-width:100%;gap:6px}
+ .instrument-step-layout .instrument-step-content .guide-card-body {min-width:0}
+ .instrument-step-layout .instrument-step-content :is(.guide-progress,.pfux-cal-meter) {margin:0!important}
+ .instrument-step-layout .instrument-step-content .guide-all-note {margin:0!important}
+ .instrument-step-layout.is-collapsed {grid-template-columns:46px minmax(0,1fr);gap:14px}
+ .instrument-step-layout.is-collapsed .instrument-step-rail {padding:5px;border-radius:11px}
+ .instrument-step-layout.is-collapsed .instrument-step-rail-head {margin:0;justify-content:center}
+ .instrument-step-layout.is-collapsed .instrument-step-rail-title {display:none}
+ .instrument-step-layout.is-collapsed .instrument-step-toggle {width:100%;height:36px;border:0;background:transparent}
+ .instrument-step-layout.is-collapsed .instrument-step-toggle svg {transform:scaleX(-1)}
+ .instrument-step-layout.is-narrow {grid-template-columns:minmax(0,1fr);gap:12px}
+ .instrument-step-layout.is-narrow .instrument-step-rail {position:relative;top:auto;max-height:230px}
+ .instrument-step-layout.is-narrow.is-collapsed .instrument-step-rail {max-height:none}
+ .instrument-step-layout.is-narrow.is-collapsed .instrument-step-toggle {justify-content:flex-start;padding:0 9px}
+ .instrument-step-layout.is-narrow.is-collapsed .instrument-step-toggle span {display:inline;font-size:13px;font-weight:650}
+ .instrument-step-layout.is-narrow .instrument-step-rail-body :is(.guide-stepper,.pfux-stage-track) {grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))!important}
+ .instrument-step-layout.is-narrow .instrument-step-content .guide-card-head {padding:14px 13px}
+ @media(prefers-reduced-motion:reduce){.instrument-step-toggle{transition:none}}
+}
+@media print {
+ .instrument-step-layout {display:block!important}
+ .instrument-step-layout .instrument-step-rail {display:none!important}
+ .instrument-step-layout .instrument-step-content {display:block!important}
+}
