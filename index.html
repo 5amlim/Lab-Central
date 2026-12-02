@@ -721,7 +721,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="biofire-step-refinement.js?v=20261104"></script>
 <script src="biofire-polished-steps.js?v=20261104"></script>
 <script src="biofire-reference-polish.js?v=20261125-biofire-qc-screen-priority"></script>
-<script src="sendout-market-guide.js?v=20261130-common-market"></script>
+<script src="sendout-market-guide.js?v=20261201-specialty-kits"></script>
 <script src="assay-catalog.js?v=20261125-gip-sage"></script>
 <script src="instrument-troubleshooting.js?v=20261118-market-hiv"></script>
 <script src="triage-meterpro-visual.js?v=20261119-screen-review"></script>
@@ -2827,7 +2827,7 @@ function regionalPickupPanel(region){
  const readyHtml=m.ready?.length?'<div class="nc-galleri-ready"><strong>Have ready</strong><ul>'+m.ready.map(t=>'<li>'+safeHtml(t)+'</li>').join('')+'</ul></div>':'';
  const scriptHtml=m.script?'<div class="nc-galleri-script"><strong>What to say</strong><p>'+safeHtml(m.script)+'</p></div>':'';
  const afterHtml=m.after?'<div class="nc-galleri-after"><strong>After scheduling</strong><p>'+safeHtml(m.after)+'</p></div>':'';
- const timingHtml=m.timing?'<div class="nc-galleri-timing"><strong>Shipping deadline</strong><p>'+safeHtml(m.timing)+'</p></div>':'';
+ const timingHtml=m.timing?'<div class="nc-galleri-timing"><strong>Collection &amp; shipping recommendation</strong><p>'+safeHtml(m.timing)+'</p></div>':'';
  const schedule=region==='socal'?window.LAB_SENDOUT_MARKETS.socalPickupSchedule(l.id):[];
  const scheduleHtml=schedule.length?'<div class="nc-pickup-schedules"><strong>Pickup by clinic</strong><dl>'+schedule.map(r=>'<div><dt>'+safeHtml(r[1])+'</dt><dd>'+safeHtml(r[2])+'</dd></div>').join('')+'</dl></div>':'';
  const screenshots={galleri:{1:['fedex-todays-pickups.webp','FedEx Today’s pickups and Schedule a pickup'],2:['fedex-pickup-address.png','FedEx pickup address form (prefilled details removed)'],7:['fedex-schedule-pickup.webp','FedEx Schedule pickup button']},wyndly:{1:['usps-quick-tools.webp','USPS Quick Tools: Schedule a Pickup'],6:['usps-package-weight.webp','USPS estimated total weight field']}};
@@ -2839,7 +2839,7 @@ function regionalPickupPanel(region){
  (m.phone?'<div class="nc-pickup-key"><small>PHONE</small><a href="tel:'+m.phone+'">'+m.phone+'</a> <button type="button" data-nc-pickup-copy="'+m.phone+'">Copy</button><span role="status" class="nc-pickup-status"></span></div>':'')+
  (m.address?'<div class="nc-pickup-key"><small>GO TO</small><b>'+safeHtml(m.address)+'</b></div>':'')+
  (m.url?'<a class="nc-pickup-portal" href="'+safeHtml(m.url)+'" target="_blank" rel="noopener noreferrer">Open '+safeHtml(l.name)+' portal ↗</a>':'')+
- readyHtml+scriptHtml+'<ol class="nc-pickup-steps">'+m.steps.map((t,i)=>'<li><span aria-hidden="true">'+(i+1)+'</span><div>'+safeHtml(t)+(m.cues?.[i]?cue(i):'')+'</div></li>').join('')+'</ol>'+afterHtml+timingHtml+scheduleHtml+'</section></div>'+
+ timingHtml+(['galleri','wyndly'].includes(l.id)?'<p><button type="button" class="collection-handoff-inline-guide" data-go="sendout" data-target-tab="specialty-testing">Open Galleri &amp; Wyndly testing guide ↗</button></p>':'')+readyHtml+scriptHtml+'<ol class="nc-pickup-steps">'+m.steps.map((t,i)=>'<li><span aria-hidden="true">'+(i+1)+'</span><div>'+safeHtml(t)+(m.cues?.[i]?cue(i):'')+'</div></li>').join('')+'</ol>'+afterHtml+scheduleHtml+'</section></div>'+
  '<div class="nc-pickup-print-all">'+(window.LAB_SOP_PRINT?.pickupBody(region)||'')+'</div>';
 }
 function norcalPlaceBags(points){
@@ -3435,6 +3435,7 @@ function sendoutLogisticsOverview(){
   '<div class="sendout-logistics-heading"><span>REFERENCE LIBRARY</span><h2>Find a collection or transport reference</h2><p>Use the tabs above or select the reference you need.</p></div>'+
   '<div class="sendout-logistics-reference-grid">'+
    card('clinics','map-pin','Receiving labs by market','Market-specific couriers, pickup windows and packaging')+
+   card('specialty-testing','package','Galleri &amp; Wyndly testing','Collection, packing, FedEx and USPS pickup')+
    card('collection','clipboard-check','Collection &amp; transport','Quest collection requirements and temperature guidance')+
    card('lockbox','package','Quest lockbox pickups (if applicable)','Frozen and refrigerated pouches, labels and handoff')+
   '</div>'+
@@ -3481,6 +3482,7 @@ function sectionRender(sec,tab){
  const tabs=sec.id==='sendout'?[
   {id:'overview',title:'Overview'},
   {id:'clinics',title:'By market'},
+  {id:'specialty-testing',title:'Galleri & Wyndly'},
   {id:'collection',title:'Collection notes'},
   {id:'lockbox',title:'Quest lockbox'},
   {id:'resources',title:'Resources'}
@@ -3581,6 +3583,7 @@ function sectionRender(sec,tab){
  else if(tab==='result-interpretation'&&sec.id==='febridx')h+=febridxResultInterpretation();
  else if(sec.id==='sendout'&&tab==='overview')h+=sendoutLogisticsOverview();
  else if(sec.id==='sendout'&&tab==='clinics')h+='<div class="sendout-logistics-clinic-intro"><h2>Receiving labs by market</h2><p>Review regional receiving labs, pickup guidance and transport rules. Confirm the exact clinic schedule with your team.</p></div>'+window.LAB_SENDOUT_MARKETS.render('guide');
+ else if(sec.id==='sendout'&&tab==='specialty-testing')h+=window.LAB_SENDOUT_MARKETS.specialtyTesting();
  else if(sec.id==='sendout'&&tab==='collection')h+=tubeReferencePanel('general');
  else if(sec.id==='sendout'&&tab==='lockbox')h+=tubeReferencePanel('for-lockbox-pickups');
  else if(sec.id==='calver'&&['preparation','testing','filing'].includes(tab))h+=window.LAB_QUALITY_GUIDE.calverReference(groups.find(g=>g.id===tab));
