@@ -183,17 +183,20 @@ function kitMarkup(kit,orders){
 }
 function render(tab,{orders,icon,favorite}){
  const kit=Object.hasOwn(kits,tab)?kits[tab]:null;
- const nav='<nav class="poc-kit-selector" aria-label="Choose a point-of-care test">'+Object.entries(kits).map(([id,k])=>
-  '<button type="button" data-gotab="'+id+'"'+(kit===k?' aria-current="page"':'')+'><span class="poc-kit-symbol" aria-hidden="true">'+icon(k.icon)+'</span><span><strong>'+esc(k.title)+'</strong><small>'+esc(k.specimen)+'</small></span></button>'
- ).join('')+'</nav>';
+ const chevron='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+ const utility=(id,label,caption,glyph)=>'<a class="poc-utility" href="#poc/'+id+'"'+(tab===id?' aria-current="page"':'')+'><span class="poc-utility-icon" aria-hidden="true">'+icon(glyph)+'</span><span><strong>'+esc(label)+'</strong><small>'+esc(caption)+'</small></span>'+chevron+'</a>';
+ const nav='<section class="poc-selector-section" aria-labelledby="poc-selector-heading"><div class="poc-section-heading"><h2 id="poc-selector-heading">Select a test</h2><span>'+Object.keys(kits).length+' available guides</span></div><nav class="poc-kit-selector" aria-label="Choose a point-of-care test">'+Object.entries(kits).map(([id,k])=>
+  '<button type="button" data-gotab="'+id+'"'+(kit===k?' aria-current="page"':'')+'><span class="poc-kit-symbol" aria-hidden="true">'+icon(k.icon)+'</span><span class="poc-kit-choice-copy"><strong>'+esc(k.title)+'</strong><small>'+esc(k.specimen)+'</small></span><span class="poc-kit-chevron">'+chevron+'</span></button>'
+ ).join('')+'</nav></section>';
+ const related='<section class="poc-related" aria-labelledby="poc-related-title"><div class="poc-section-heading"><h2 id="poc-related-title">Related instrument guides</h2></div><div class="poc-related-grid"><a href="#sofia"><span><strong>Sofia 2</strong><small>Instrument-based testing</small></span>'+chevron+'</a><a href="#coagsense"><span><strong>Coag-Sense</strong><small>PT/INR testing</small></span>'+chevron+'</a></div></section>';
  const content=kit?kitMarkup(kit,orders.filter(order=>order.kit===tab)):
   tab==='relaymed'?relaymed(null,true):
   tab==='order-sets'?'<section class="poc-guide-card"><h2>Athena orders</h2>'+ordersMarkup(orders)+'</section>':
-  '<section class="poc-guide-card poc-kit-prompt"><h2>Choose a test</h2><p>Open a kit for its collection instructions, timing, QC, Athena orders, and illustrated procedure card.</p><div class="poc-action-row"><a class="poc-action" href="#sofia">Sofia 2 guide</a><a class="poc-action" href="#coagsense">Coag-Sense guide</a></div></section>';
+  '<section class="poc-kit-prompt"><span class="poc-prompt-icon" aria-hidden="true">'+icon('test-tube-2')+'</span><div><h2>Choose a test to get started</h2><p>Select a test above for collection instructions, read times, quality control, Athena orders and its illustrated procedure card.</p></div></section>'+related;
  return '<div class="poc-kit-page"><button type="button" class="back-link" data-go="home">‹ &nbsp;Back to all references</button>'+
-  '<header class="poc-page-header"><div><h1 class="page-h1">Other POC tests</h1><div class="poc-action-row">'+sectionLink('order-sets','Athena orders')+sectionLink('relaymed','Relaymed manual entry')+'</div></div>'+
+  '<header class="poc-page-header"><div><h1 class="page-h1">Other POC tests</h1><p class="poc-page-intro">Rapid test procedures, quality control and result entry.</p></div>'+
   '<button type="button" class="icon-button" data-favorite="poc" aria-label="Favorite Other POC tests" aria-pressed="'+favorite+'">'+(favorite?'★':'☆')+'</button></header>'+
-  nav+content+'</div>';
+  nav+content+'<section class="poc-utility-section" aria-labelledby="poc-utility-heading"><div class="poc-section-heading"><h2 id="poc-utility-heading">Ordering &amp; result entry</h2></div><div class="poc-utility-grid">'+utility('order-sets','Athena orders','Find the correct order name','clipboard-list')+utility('relaymed','Relaymed manual entry','Enter and verify test results','check-circle')+'</div></section></div>';
 }
 window.LAB_POC_KITS={render};
 })();
