@@ -298,7 +298,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 <script src="market-context.js?v=20261130-market-confirm"></script>
 <link rel="stylesheet" href="athena-ehr-guides.css?v=20261112-dymo-print" media="all">
 <link rel="stylesheet" href="guide-howto-navigation.css?v=20261112-athena-inline-tabs-v2" media="all">
-  <link rel="stylesheet" href="interaction-motion.css?v=20261130-shared-actions" media="screen">
+  <link rel="stylesheet" href="interaction-motion.css?v=20261201-disclosures" media="screen">
   <link rel="stylesheet" href="sysmex-insight-visual.css?v=20261125-1">
   <style>.sx-realistic-screen .qc-poch-qc-main svg{display:block;width:100%;height:auto;max-width:440px;margin:auto}.lc-poc-art svg[viewBox="0 0 424 324"]{max-width:470px;margin:auto;display:block;width:100%;height:auto}</style>
 <style>
@@ -502,9 +502,9 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 @media(prefers-reduced-motion:reduce){.sidebar,.workspace{transition:none!important}}
 @media print{html.lc-sidebar-collapsed .workspace{margin:0!important}}
 </style>
-<link rel="stylesheet" href="lab-requests-workflow.css?v=collapsible-steps-20261201">
+<link rel="stylesheet" href="lab-requests-workflow.css?v=reference-motion-20261201">
 <link rel="stylesheet" href="poc-kit-guide.css">
-<link rel="stylesheet" href="instrument-step-sidebar.css?v=20261201">
+<link rel="stylesheet" href="instrument-step-sidebar.css?v=20261201-smooth">
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -699,7 +699,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="socal-daily-checklist.js?v=20261130-pathmd-lockbox"></script>
 <script src="training-competency.js?v=20261118-market-hiv"></script>
 <script src="instrument-qc-overview.js?v=20261104"></script>
-<script src="pathfast-calibration.js?v=20261125-step-label-audit"></script>
+<script src="pathfast-calibration.js?v=20261201-smooth"></script>
 <script src="pathfast-maintenance.js?v=20261106"></script>
 <script src="pathfast-linearity.js?v=20261113-auditor-illustrations"></script>
 <script src="pathfast-screen-guide.js?v=20261125-stop-control"></script>
@@ -2670,22 +2670,22 @@ function workflowRoleAttr(roles){
  return ' data-workflow-roles="'+roles+'"';
 }
 function orderWorkflowTabs(tab){
- const options=[['external','External Requisition (Scheduled)','Outside orders for a scheduled visit','calendar'],['walk-in','External Requisition (Walk-in)','Outside orders brought to the clinic','file-text'],['in-house','Ordered at Sollis','Orders placed by a Sollis provider','clipboard-check']];
+ const options=[['external','External requisition (scheduled)','Member books a visit','calendar'],['walk-in','External requisition (walk-in)','Member is in clinic now','file-text'],['in-house','Ordered at Sollis','Sollis provider placed the order','clipboard-check']];
  return '<div class="tab-strip order-workflow-tabs" role="tablist" aria-label="Sendout order workflow">'+
   options.map(([id,label,description,icon])=>'<button type="button" role="tab" aria-selected="'+(tab===id)+'" class="tab '+(tab===id?'active':'')+'" data-workflowtab="'+id+'"><span class="workflow-selector-icon">'+svg(icon)+'</span><span class="workflow-selector-copy"><strong>'+safeHtml(label)+'</strong><small>'+safeHtml(description)+'</small></span></button>').join('')+
   '</div>';
 }
 function orderRegionSelector(){
  const market=window.LAB_MARKET.get();
- const options=[{id:'all',name:'All markets'},...orderMarkets];
+ const options=[{id:'all',name:'All markets'},...['ny','fl','socal','norcal'].map(id=>orderMarkets.find(m=>m.id===id)).filter(Boolean)];
  return '<fieldset class="workflow-filter-group"><legend>Your market</legend><div class="workflow-filter-options">'+
   options.map(m=>'<button type="button" data-orders-market="'+m.id+'" aria-pressed="'+((market||'all')===m.id)+'">'+svg(m.id==='all'?'globe':'map-pin')+'<span>'+safeHtml(m.name)+'</span></button>').join('')+
   '</div></fieldset>';
 }
 function orderWorkflowControls(tab){
  return '<section class="orders-setup-panel workflow-filters" aria-label="Workflow filters">'+orderRegionSelector()+
-  '<div class="workflow-filter-group"><h2>Request type</h2>'+orderWorkflowTabs(tab)+'</div>'+
-  '<fieldset class="workflow-filter-group"><legend>Your role</legend><div class="workflow-filter-options">'+
+  '<div class="workflow-filter-group"><h2>Type of request</h2>'+orderWorkflowTabs(tab)+'</div>'+
+  '<fieldset class="workflow-filter-group"><legend>Your role <span class="workflow-filter-optional">(optional)</span></legend><div class="workflow-filter-options">'+
   workflowRoles.map(([id,label])=>'<button type="button" data-orders-role="'+id+'" aria-pressed="'+(state.ordersRole===id)+'">'+svg(({all:'users',fdc:'user',lab:'test-tubes',provider:'clipboard-check'})[id]||'user')+'<span>'+safeHtml(label)+'</span></button>').join('')+
   '</div></fieldset></section>';
 }
@@ -2707,7 +2707,7 @@ function frontDeskRequisitionIntake(){
  <details class="fd-intake-details">
  <summary class="requisition-intake-header fd-intake-summary">
   <span class="req-intake-number fd-intake-optional-symbol" aria-label="Optional intake">${svg("file-text")}</span>
-  <div class="fd-intake-summary-copy"><div class="fd-intake-title-row"><h3 id="fd-requisition-intake-title">Obtain the requisition</h3><span class="fd-intake-conditional-tag">WHEN APPLICABLE</span></div><p>Optional intake for members who call before their outside requisition arrives.</p></div>
+  <div class="fd-intake-summary-copy"><div class="fd-intake-title-row"><h3 id="fd-requisition-intake-title">Optional: the member calls before the requisition arrives</h3><span class="fd-intake-conditional-tag">WHEN APPLICABLE</span></div><p>Optional intake for members who call before their outside requisition arrives.</p></div>
   <span class="fd-intake-summary-actions">
    ${workflowOwnerTag('FDC')}
    <span class="fd-intake-summary-control"><span class="fd-intake-expand-label">Show details</span><span class="fd-intake-collapse-label">Hide details</span><span class="fd-intake-toggle-chevron" aria-hidden="true"></span></span>
@@ -2824,7 +2824,7 @@ function updateWorkflowRail(preferred){
  let latest=-Infinity;
  if(!preferred){
   for(const row of rows){
-   const top=el(row.dataset.scheduledJump)?.getBoundingClientRect().top;
+   const node=el(row.dataset.scheduledJump);const top=(node?.closest('.requisition-intake,.branch-panel,.workflow-step,.collection-handoff-card')||node)?.getBoundingClientRect().top;
    if(top===undefined||top>marker)continue;
    if(top>latest+4||Math.abs(top-latest)<=4&&row.hasAttribute('aria-current')){
     active=row;
@@ -2858,8 +2858,9 @@ function externalFlow(){
  const fax=state.reqSource!=='message';
  const missing=state.reqBranch==='missing';const complete=state.reqBranch==='complete';const unresolved=state.reqResolution==='unresolved';
  let h=`<div class="workflow-head orders-selected-head"><div><h2>External sendout requests (scheduled)</h2><div class="workflow-doc-labels" aria-label="Required Athena document labels"><span class="workflow-doc-label">Lab requisition <strong>LAB REQUISITION</strong></span><span class="workflow-doc-label">Lab Calculator <strong>LAB FLOWSHEET</strong></span></div></div></div>`;
- h+='<div class="external-workflow-timeline"><h2 class="workflow-phase-label">'+svg('calendar')+'Before the visit</h2>';
+ h+='<div class="external-workflow-timeline">';
  h+=frontDeskRequisitionIntake();
+ h+='<h2 class="workflow-phase-label">'+svg('calendar')+'Before the visit</h2>';
  h+=`<section class="requisition-intake req-intake-primary" data-workflow-roles="fdc" aria-labelledby="req-intake-title">
  <header class="requisition-intake-header"><span class="req-intake-number">01</span><span class="req-intake-heading-icon" aria-hidden="true">${svg('file-text')}</span><div><h3 id="req-intake-title" tabindex="-1">Receive and upload the requisition</h3></div>${workflowOwnerTag('FDC')}</header>
  <div class="workflow-choice-caption">How did it arrive?</div>
@@ -4045,7 +4046,8 @@ function updateGuidedProcedureInPlace(button){
   if(target){
    if(!target.hasAttribute('tabindex'))target.tabIndex=-1;
    target.focus({preventScroll:true});
-   target.scrollIntoView({block:'start',behavior:'instant'});
+   const card=target.closest('.requisition-intake,.branch-panel,.workflow-step,.collection-handoff-card')||target;
+   card.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
    updateWorkflowRail(scheduledJump);
   }
   return;
@@ -4667,8 +4669,8 @@ render();
 })();
 
 </script>
-<script src="instrument-step-sidebar.js?v=20261201"></script>
+<script src="instrument-step-sidebar.js?v=20261201-smooth"></script>
 <script src="guide-scroll-cues.js?v=20261201-sidebar"></script>
-<script src="interaction-motion.js?v=20261126-search-motion"></script>
+<script src="interaction-motion.js?v=20261201-disclosures"></script>
 </body>
 </html>
