@@ -504,7 +504,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 </style>
 <link rel="stylesheet" href="lab-requests-workflow.css?v=reference-motion-20261201">
 <link rel="stylesheet" href="poc-kit-guide.css">
-<link rel="stylesheet" href="sendout-reference-theme.css?v=20261201-stretch">
+<link rel="stylesheet" href="sendout-reference-theme.css?v=20261201-overview-restore">
 <link rel="stylesheet" href="instrument-step-sidebar.css?v=20261201-smooth">
 </head>
 <body>
@@ -2676,11 +2676,12 @@ function orderWorkflowTabs(tab){
   options.map(([id,label,description,icon])=>'<button type="button" role="tab" aria-selected="'+(tab===id)+'" class="tab '+(tab===id?'active':'')+'" data-workflowtab="'+id+'"><span class="workflow-selector-icon">'+svg(icon)+'</span><span class="workflow-selector-copy"><strong>'+safeHtml(label)+'</strong><small>'+safeHtml(description)+'</small></span></button>').join('')+
   '</div>';
 }
-function orderRegionSelector(){
+function orderRegionSelector(overview=false){
  const market=window.LAB_MARKET.get();
- const options=['ny','fl','socal','norcal'].map(id=>orderMarkets.find(m=>m.id===id)).filter(Boolean);
+ const markets=['ny','fl','socal','norcal'].map(id=>orderMarkets.find(m=>m.id===id)).filter(Boolean);
+ const options=overview?[{id:'all',name:'All markets'},...markets]:markets;
  return '<fieldset class="workflow-filter-group"><legend>Your market</legend><div class="workflow-filter-options">'+
-  options.map(m=>'<button type="button" data-orders-market="'+m.id+'" aria-pressed="'+((market||'all')===m.id)+'">'+safeHtml(m.name)+'</button>').join('')+
+  options.map(m=>'<button type="button" data-orders-market="'+m.id+'" aria-pressed="'+((market||'all')===m.id)+'">'+(overview?svg(m.id==='all'?'globe':'map-pin')+'<span>'+safeHtml(m.name)+'</span>':safeHtml(m.name))+'</button>').join('')+
   '</div></fieldset>';
 }
 function orderWorkflowControls(tab){
@@ -3857,7 +3858,7 @@ function sharedMarketView(route){
   const regional=ids.filter(id=>!universal.includes(id));
   const pickupIds=['quest','labcorp','galleri','wyndly'];
   const groups=(title,items)=>'<section class="lc-common-overview lc-orders-lab-section"><h2>'+safeHtml(title)+'</h2><div class="lc-common-grid">'+items.join('')+'</div></section>';
-  return workflowTitle()+'<section class="orders-setup-panel workflow-filters">'+orderRegionSelector()+'</section>'+
+  return workflowTitle()+'<section class="orders-setup-panel workflow-filters">'+orderRegionSelector(true)+'</section>'+
    groups('Common labs and services',universal.map(id=>{
     const pickup=pickupDirectory[pickupIds.indexOf(id)];
     return pickup?carrierCard(pickup,id):resourceCard(id);
@@ -3889,6 +3890,7 @@ function render(){
  const route=sectionFromHash();const sec=all.find(s=>s.id===route.id);
  state.section=sec||null;
  el('mainContent').classList.toggle('sendout-wide',route.id==='orders');
+ el('mainContent').classList.toggle('orders-overview',route.id==='orders'&&!state.search&&isSharedMarketRoute(route));
  showNav();
  if(state.search)renderHome('search');
  else if(isSharedMarketRoute(route)){el('currentCrumb').textContent=route.id==='orders'?'Lab Sendout Workflow':'Shared reference';el('mainContent').innerHTML=sharedMarketView(route);}
