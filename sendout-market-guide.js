@@ -232,10 +232,10 @@ function pickupSchedulingLabs(region){
   weekend:{label:"Weekend / additional",method:"Approved Apollo procedure",phone:"800-873-3444",steps:["Call Apollo at 800-873-3444, option 2, for additional or after-hours pickup.","Follow the clinic-specific timing below and confirm specimen temperature."]}}},
  {id:"pathmd",name:"PathMD",sub:"Local courier · if applicable",method:"Site-specific courier",modes:{main:{method:"Verify active service and local courier",steps:[
   "Only use at clinics with active PathMD service. Confirm approved collection and packaging.",
-  "Confirm local courier, pickup time and handoff location; request pickup if not already arranged. Do not use another laboratory's shipping process."]}}},
- {id:"kits",name:"Special test kits",sub:"If applicable",method:"Kit-specific carrier",modes:{main:{method:"Approved carrier procedure",steps:["Follow the specific kit's approved carrier and pickup procedure.","Request pickup if required and verify clinic address, package count, ready time, and tracking or confirmation number before handoff."]}}}
+  "Confirm local courier, pickup time and handoff location; request pickup if not already arranged. Do not use another laboratory's shipping process."]}}}
  );
  labs.push(...kitPickupLabs(region));
+ if(socal)labs.push({id:"kits",name:"Special test kits",sub:"If applicable",method:"Kit-specific carrier",modes:{main:{method:"Approved carrier procedure",steps:["Follow the specific kit's approved carrier and pickup procedure.","Request pickup if required and verify clinic address, package count, ready time, and tracking or confirmation number before handoff."]}}});
  return labs;
 }
 function pickupModeText(m){
