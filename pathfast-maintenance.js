@@ -1,7 +1,7 @@
 /* PATHFAST weekly and monthly maintenance reference. Uses the original controlled Attachment K. */
 (function(){
 'use strict';
-const log='assets/lab-templates/PATHFAST-Operational-and-Maintenance-Schedule.pdf';
+const log='assets/lab-templates/PATHFAST-Operational-and-Maintenance-Schedule.pdf?v=20261202-wordmark';
 function logButton(label){
  return '<a class="pfm-log-button" href="'+log+'" target="_blank" rel="noopener noreferrer"><span class="pfm-log-icon" aria-hidden="true">&#128196;</span><span>'+label+'</span><span aria-hidden="true">&#8599;</span></a>';
 }

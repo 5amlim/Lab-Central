@@ -532,7 +532,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 @media print{html.lc-sidebar-collapsed .workspace{margin:0!important}}
 </style>
 <link rel="stylesheet" href="lab-requests-workflow.css?v=reference-motion-20261201">
-<link rel="stylesheet" href="poc-kit-guide.css?v=20261202-round-badges-branding">
+<link rel="stylesheet" href="poc-kit-guide.css?v=20261202-athena-quickvue">
 <link rel="stylesheet" href="sendout-reference-theme.css?v=20261202-location-logistics">
 <link rel="stylesheet" href="instrument-step-sidebar.css?v=20261202-pickup-rail-lacienega">
 </head>
@@ -723,11 +723,11 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
   <script src="lab-calculators-guide.js?v=20261202-pickup-rail-lacienega"></script>
 <script src="pathmd-reference.js?v=20261130-sop-sync"></script>
 <script src="operations-guides.js?v=20261202-envi-norcal"></script>
-<script src="socal-daily-checklist.js?v=20261202-location-logistics"></script>
+<script src="socal-daily-checklist.js?v=20261202-wordmark"></script>
 <script src="training-competency.js?v=20261202-pickup-rail-lacienega"></script>
 <script src="instrument-qc-overview.js?v=20261104"></script>
-<script src="pathfast-calibration.js?v=20261202-mode-slider"></script>
-<script src="pathfast-maintenance.js?v=20261202-step-numbers"></script>
+<script src="pathfast-calibration.js?v=20261202-wordmark"></script>
+<script src="pathfast-maintenance.js?v=20261202-wordmark"></script>
 <script src="pathfast-linearity.js?v=20261202-step-numbers"></script>
 <script src="pathfast-screen-guide.js?v=20261125-stop-control"></script>
 <script src="pathfast-interactive.js?v=20261104"></script>
@@ -768,7 +768,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="sidebar-icons.js?v=20261104"></script>
 <script src="lab-smart-search.js?v=20261130-pathmd-lockbox"></script>
 <script src="lab-search.js?v=20261201-poc-kits"></script>
-<script src="poc-kit-guide.js?v=20261202-round-badges-branding"></script>
+<script src="poc-kit-guide.js?v=20261202-athena-quickvue"></script>
 <script>
 (()=>{
 'use strict';
@@ -2216,21 +2216,21 @@ function qcStepTemplateFooter(sec,groupId){
  if(id==='sysmex'&&g.includes('insight'))return '';
  let name='',note='',url='';
  if(id==='sysmex'&&(/qc|blank-check/.test(g))){
-  name='Pochi Daily Blank Check and Control Log';note='Document the blank check and three QC levels on the approved combined log.';url='assets/lab-templates/Pochi_Daily_Blank_Check_and_Control_Log.pdf?v=20261107-headerfix';
+  name='Pochi Daily Blank Check and Control Log';note='Document the blank check and three QC levels on the approved combined log.';url='assets/lab-templates/Pochi_Daily_Blank_Check_and_Control_Log.pdf?v=20261202-wordmark';
  }else if(id==='piccolo'&&g==='monthly-qc'){
-  name='Piccolo Monthly QC Log';note='Complete monthly or with a new lot/shipment. Attach both QC printouts.';url='assets/lab-templates/Piccolo_Monthly_QC_Log.pdf?v=20261107-fa5441bb';
+  name='Piccolo Monthly QC Log';note='Complete monthly or with a new lot/shipment. Attach both QC printouts.';url='assets/lab-templates/Piccolo_Monthly_QC_Log.pdf?v=20261202-wordmark';
  }else if(id==='triage'&&g==='daily-qc'){
-  name='Triage MeterPro Daily QC Log';note='Record the daily QC Device check and retain its printout.';url='assets/lab-templates/Triage-MeterPro-Daily-QC-Log.pdf?v=20261107-daily-qc';
+  name='Triage MeterPro Daily QC Log';note='Record the daily QC Device check and retain its printout.';url='assets/lab-templates/Triage-MeterPro-Daily-QC-Log.pdf?v=20261202-wordmark';
  }else if(id==='triage'&&/liquid-qc|new-box-qc/.test(g)){
-  name='Triage MeterPro Monthly QC Log';note='Record liquid QC every month or with a new lot/shipment.';url='assets/lab-templates/Triage-MeterPro-Control-Log.pdf?v=20261107-5e9af24f';
+  name='Triage MeterPro Monthly QC Log';note='Record liquid QC every month or with a new lot/shipment.';url='assets/lab-templates/Triage-MeterPro-Control-Log.pdf?v=20261202-wordmark';
  }else if(id==='clinitek'&&g.includes('qc')){
-  name='UA + hCG Control Log';note='Use the approved combined UA and hCG control log.';url='assets/lab-templates/CLINITEK-UA-hCG-Control-Log.pdf?v=20261111-duplex-punch-clearance';
+  name='UA + hCG Control Log';note='Use the approved combined UA and hCG control log.';url='assets/lab-templates/CLINITEK-UA-hCG-Control-Log.pdf?v=20261202-wordmark';
  }else if(id==='sofia'&&g.includes('calibration')){
-  name='Sofia 2 Calibration Check Log';note='Document the completed calibration check.';url='assets/lab-templates/generated/Sofia-2-Calibration-Check-Log.pdf?v=20261107-headerfix';
+  name='Sofia 2 Calibration Check Log';note='Document the completed calibration check.';url='assets/lab-templates/generated/Sofia-2-Calibration-Check-Log.pdf?v=20261202-wordmark';
  }else if(id==='sofia'&&g.includes('qc')){
-  name='Sofia 2 QC Log';note='Document external positive and negative controls.';url='assets/lab-templates/generated/Sofia-2-QC-Log.pdf?v=20261107-headerfix';
+  name='Sofia 2 QC Log';note='Document external positive and negative controls.';url='assets/lab-templates/generated/Sofia-2-QC-Log.pdf?v=20261202-wordmark';
  }else if(id==='coagsense'&&g.includes('qc')){
-  name='Waived Test Quality Control Log';note='Document high and low controls.';url='assets/lab-templates/generated/Waived-Test-Quality-Control-Log.pdf?v=20261107-headerfix';
+  name='Waived Test Quality Control Log';note='Document high and low controls.';url='assets/lab-templates/generated/Waived-Test-Quality-Control-Log.pdf?v=20261202-wordmark';
  }
  if(!url)return '';
  const pdf=/\.pdf(?:\?|$)/i.test(url);
@@ -4770,5 +4770,7 @@ render();
 <script src="instrument-step-sidebar.js?v=20261202-pickup-rail-lacienega"></script>
 <script src="guide-scroll-cues.js?v=20261202-location-logistics"></script>
 <script src="interaction-motion.js?v=20261202-mode-slider"></script>
+<link rel="stylesheet" href="procedure-mode-switch.css?v=20261202-switch-final" media="screen">
+<script src="procedure-mode-switch.js?v=20261202-switch-final"></script>
 </body>
 </html>

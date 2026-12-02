@@ -1,0 +1,17 @@
+/* One accessible on/off switch, not a segmented pair of buttons. */
+@media screen {
+ #mainContent :is(.guide-mode-switch,.pfux-view-toggle,.ptg-controls,.pfux-cal-mode-switch).lc-mode-switch-ready{display:flex!important;align-items:center!important;justify-content:center!important;gap:0!important;padding:0!important;background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;width:auto!important;max-width:100%!important;overflow:visible!important}
+ #mainContent .lc-mode-switch-ready::before,#mainContent .lc-mode-switch-ready::after{content:none!important}
+ #mainContent .lc-mode-switch-ready>button:not(.lc-mode-toggle){display:none!important}
+ #mainContent .lc-mode-switch-ready>button.lc-mode-toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:11px!important;width:auto!important;min-height:44px!important;padding:8px 12px!important;background:#f3f8f9!important;border:1px solid #d6e5e8!important;border-radius:12px!important;box-shadow:none!important;color:#35576b!important;white-space:nowrap!important;cursor:pointer!important;transform:none!important;scale:1!important;line-height:1.25!important;font-size:14px!important}
+ #mainContent .lc-mode-toggle .lc-mode-caption{font-weight:600;color:#708691;transition:color .2s ease}
+ #mainContent .lc-mode-toggle[aria-checked="false"] .lc-mode-guided,#mainContent .lc-mode-toggle[aria-checked="true"] .lc-mode-all{color:#205c69;font-weight:800}
+ #mainContent .lc-mode-toggle .lc-mode-track{position:relative;display:block;flex:none;width:48px;height:26px;background:#a5b7bf;border:1px solid #91a7ae;border-radius:999px;box-sizing:border-box;transition:background-color .22s ease}
+ #mainContent .lc-mode-toggle[aria-checked="true"] .lc-mode-track{background:#207b80;border-color:#207b80}
+ #mainContent .lc-mode-toggle .lc-mode-knob{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:white;box-shadow:0 1px 4px #234b5a38;transform:translateX(0);transition:transform .22s cubic-bezier(.2,.75,.3,1)}
+ #mainContent .lc-mode-toggle[aria-checked="true"] .lc-mode-knob{transform:translateX(22px)}
+ #mainContent .lc-mode-toggle:focus-visible{outline:2px solid #278d89!important;outline-offset:3px!important}
+ @media(max-width:480px){#mainContent .lc-mode-switch-ready>button.lc-mode-toggle{gap:7px!important;padding:8px!important;font-size:12px!important}}
+ @media(prefers-reduced-motion:reduce){#mainContent .lc-mode-toggle *{transition:none!important}}
+}
+@media print{.lc-mode-toggle{display:none!important}}

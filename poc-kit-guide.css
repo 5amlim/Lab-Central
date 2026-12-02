@@ -267,3 +267,11 @@
   .poc-related-brand{width:72px}
  }
 }
+
+/* Official athenahealth wordmark needs a wider tile than an app icon. */
+@media screen{
+ .poc-kit-page .poc-utility:has(.poc-brand-athena){grid-template-columns:100px minmax(0,1fr) 18px}
+ .poc-kit-page .poc-utility-icon:has(.poc-brand-athena){width:100px;padding:6px}
+ .poc-kit-page .poc-branded-title>.poc-brand-athena{width:116px;height:34px}
+ @media(max-width:400px){.poc-kit-page .poc-utility:has(.poc-brand-athena){grid-template-columns:84px minmax(0,1fr) 18px}.poc-kit-page .poc-utility-icon:has(.poc-brand-athena){width:84px}}
+}
