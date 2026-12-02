@@ -106,8 +106,32 @@
 .sendout-wide .workflow-main .collection-handoff-list {display: grid; gap: 6px}
 .sendout-wide .workflow-main .requisition-source-options {margin-top: 14px}
 .sendout-wide .workflow-main .fd-intake-script p {overflow-wrap: anywhere}
-.sendout-wide .workflow-main .nc-pickup-labs {display: block}
-.sendout-wide .workflow-main .nc-pickup-layout {display: block; margin-top: 14px}
+@media screen {
+  .sendout-wide .workflow-main .nc-pickup-body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .sendout-wide .workflow-main .nc-pickup-labs {
+    display: block;
+    flex: 0 0 min(100%, 15rem);
+  }
+  .nc-pickup-labs .workflow-filter-options {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .sendout-wide .workflow-main .nc-pickup-layout {
+    display: block;
+    flex: 1 1 min(100%, 24rem);
+    min-width: 0;
+    margin: 0;
+  }
+  @container (max-width: 40rem) {
+    .sendout-wide .workflow-main .nc-pickup-labs {flex-basis: 100%}
+  }
+}
 .sendout-wide .workflow-main .nc-pickup-panel {background: #f7fafb}
 .sendout-wide .workflow-main .nc-pickup-card .workflow-icon-tile {width: 27px; height: 27px; border-radius: 6px; background: #fff}
 .sendout-wide .workflow-main .nc-pickup-card .workflow-icon-tile svg {width: 15px; height: 15px}
