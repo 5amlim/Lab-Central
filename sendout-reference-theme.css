@@ -454,3 +454,13 @@
   #mainContent.sendout-wide:not(.orders-overview) .workflow-main .handoff-step-body > .nc-pickup-body + .handoff-pickup-reminder {margin-top:14px}
  }
 }
+
+/* Full-width clinical triage disclosure, including the entire clickable header. */
+@media screen {
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-calculator-steps > .reference-disclosure {
+  display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;justify-self:stretch;align-self:stretch;
+ }
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-calculator-steps > .reference-disclosure > summary {
+  display:flex;width:100%;max-width:100%;box-sizing:border-box;text-align:left;
+ }
+}
