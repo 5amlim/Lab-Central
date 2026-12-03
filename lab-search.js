@@ -592,14 +592,14 @@ function suggestions(query,ctx){
   if(seen.has(key))return;
   seen.add(key);results.push({...item,priority});
  };
- const ranked=()=>results.sort((a,b)=>b.priority-a.priority).slice(0,SUGGESTION_LIMIT).map(({priority,...item})=>item);
  const recordPriority=(item,index)=>{
   if(item===featured&&!item.archived)return 1400;
   const code=String(item.code||'');
   const exactCode=item.kind==='sendout-test'&&code&&q.split(' ').includes(code);
   const nameScore=suggestionNameScore(query,[item.testName,item.title]);
   const base=exactCode?1600:nameScore||Math.max(15,180-index);
-  const intentBonus=resourceIntent?(item.kind==='sendout-test'?-180:100):(item.kind==='sendout-test'?65:0);
+  const documentIntent=/\b(?:template|templates|log|logs|form|forms|document|documents|pdf|checklist|checklists)\b/.test(q);
+  const intentBonus=resourceIntent?(item.kind==='sendout-test'?-180:documentIntent&&item.category==='Documents'?450:100):(item.kind==='sendout-test'?65:0);
   return base+intentBonus-(item.archived?850:0)-(item.approximate?1200:0);
  };
  const resource=(item)=>({
@@ -643,7 +643,8 @@ function suggestions(query,ctx){
     ?(/pregnancy|chorionic|hcg/i.test(match.panel.title)?'hcg-cassette':'ua-strip'):'';
    const nameScore=suggestionNameScore(query,[match.panel.title,match.panel.short]);
    const targetScore=Math.max(0,...(match.hits||[]).map(hit=>suggestionNameScore(query,[hit.name])));
-   const priority=Math.max(nameScore,targetScore?targetScore-95:0,Math.min(300,Math.max(0,match.score||0)))+
+   const namedEquipment=featured?.href==='#'+match.section.id||[match.section.id,match.section.title,...(EQUIPMENT_ALIASES[match.section.id]||[])].some(label=>norm(label)===q);
+   const priority=Math.max(namedEquipment?1000:0,nameScore,targetScore?targetScore-95:0,Math.min(300,Math.max(0,match.score||0)))+
     (resourceIntent?-250:105)-(match.approximate?1200:0)-(match.section.archived?850:0);
    add({title:match.panel.title,category:'In-house testing',detail:match.section.title+' · Test panel',
     action:'open',href:'#'+match.section.id+(tab?'/'+tab:''),approximate:Boolean(match.approximate)},priority);
@@ -666,9 +667,12 @@ function suggestions(query,ctx){
   const vendorBonus=q.split(' ').includes(lab)?100:0;
   add({action:'lab-group',lab,title:lab==='quest'?'Quest':'LabCorp',category:'Sendout testing',
    detail:items.length+' matching '+(items.length===1?'test':'tests'),
-   children:ordered.map(row=>resource(row.item))},best.priority+vendorBonus);
+   children:items.map(resource)},best.priority+vendorBonus);
  }
- return ranked();
+ // Keep every matching external catalog accessible in the compact popup.
+ const groups=results.filter(item=>item.action==='lab-group');
+ const top=results.filter(item=>item.action!=='lab-group').sort((a,b)=>b.priority-a.priority).slice(0,SUGGESTION_LIMIT-groups.length);
+ return top.concat(groups).sort((a,b)=>b.priority-a.priority).map(({priority,...item})=>item);
 }
 window.LAB_SITE_SEARCH={render,find,suggestions,categories:CATEGORIES,resourceCount:templates.length+checklists.length+referenceDocs.length,ensureExternalCatalog};
 })();
