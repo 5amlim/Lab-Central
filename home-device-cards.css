@@ -237,3 +237,13 @@
 .lc-home-related .lc-home-egfr .feature-small-icon{background:#e1f0ec;color:#327d77}
 .lc-home-related .lc-home-egfr:hover{background:#e9f5f1}
 @media(max-width:720px){.lc-home-whats-new .lc-home-related{grid-template-rows:auto repeat(2,minmax(68px,auto))}}
+
+/* Action-first homepage shortcuts; the sidebar and guide titles stay unchanged. */
+.lc-home-shortcuts .lc-home-shortcut-group{box-shadow:0 3px 12px rgba(31,61,82,.045)}
+.lc-home-shortcuts .lc-home-shortcut-group>header{padding:12px 14px}
+.lc-home-shortcuts .lc-home-shortcut-group>header p{color:#536e80}
+.lc-home-shortcuts .lc-home-shortcut-list{padding:4px 12px}
+.lc-home-shortcuts .lc-home-shortcut-list .home-tool-card.lc-home-shortcut{min-height:65px;box-sizing:border-box}
+.lc-home-shortcuts .lc-home-shortcut-list .home-tool-card strong{color:#244c66;font-size:13px}
+.lc-home-shortcuts .lc-home-shortcut-list .home-tool-card small{display:block;margin-top:3px;color:#536e80}
+.lc-home-shortcuts .lc-home-shortcut-list .home-tool-arrow{color:#437386}

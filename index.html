@@ -195,6 +195,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 <link rel="stylesheet" href="training-competency.css?v=20261104" media="all">
 <link rel="stylesheet" href="instrument-qc-overview.css?v=20261104" media="all">
   <link rel="stylesheet" href="quality-reference.css?v=20261104" media="all">
+  <link rel="stylesheet" href="api-shared-overview.css?v=20261203" media="all">
   <link rel="stylesheet" href="pt-testing-guide.css?v=20261108-api-labels" media="all">
 <link rel="stylesheet" href="api-submission.css?v=20261104" media="all">
 <link rel="stylesheet" href="lab-calculators-guide.css?v=20261202-relaymed-topic-rails" media="all">
@@ -273,7 +274,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 <link rel="stylesheet" href="egfr-calculator.css?v=20261104" media="all">
 <link rel="stylesheet" href="instrument-troubleshooting.css?v=20261109-technical-contacts" media="all">
 <link rel="stylesheet" href="pathfast-visual-refresh.css?v=20261105-inplace-navigation" media="all">
-<link rel="stylesheet" href="home-device-cards.css?v=20261203-home-layout" media="all">
+<link rel="stylesheet" href="home-device-cards.css?v=20261203-action-shortcuts" media="all">
 <link rel="stylesheet" href="triage-meterpro-visual.css?v=20261104" media="all">
 <link rel="stylesheet" href="athena-ordering-guide.css?v=20261202-order-catalog-search" media="all">
 <script src="athena-ordering-guide.js?v=20261130-sop-sync"></script>
@@ -1465,21 +1466,20 @@ function renderHome(mode='home'){
  h=`<div class="eyebrow">LAB / QUICK REFERENCE</div><h1 class="page-h1">Lab reference</h1><p class="lede">Instrument procedures, collection and send-out workflows, training, and order references.</p>`;
  h+=noticeText();
  const shortcutGroups=[
-  {title:'Collection & sendouts',description:'Plan, process and dispatch specimens',tone:'teal',items:[
-   ['calculators','Lab calculators/guides','Collection calculators & molecular sendouts','teal','calculator'],
-   ['orders','Lab Sendout Workflow','External requisitions & Sollis orders','blue','clipboard-check'],
-   ['sendout','Lab Sendout Logistics','Containers, pickups & transport','blue','truck'],
-   ['sendout-log','Lab Sendout Log','Collection, processing, form and bin','amber','file-text']]},
-  {title:'Athena references',description:'Orders, labels and documents',tone:'purple',items:[
-   ['order-sets','Athena Order Sets','In-house and sendout orders','athena','file-text'],
-   ['athena-ehr','Athena EHR Guides','Patient labels & document upload','athena','file-text','labels']]},
-  {title:'Home collection & drop-off',description:'Kits, patient returns and handoff',tone:'blue',items:[
-   ['outside','Home specimen collection','Urine & stool kits and return visits','teal','droplets'],
-   ['specimen-dropoff','Specimen drop-off','New Athena appointment and order','blue','clipboard-check']]},
-  {title:'Daily lab tasks',description:'Start-of-shift checks and documentation',tone:'teal',items:[
-   ['socal-daily','Lab Daily Checklist','Daily tasks and binder documentation by market','teal','clipboard-check']]}
+  {title:'Collection & sendouts',description:'Order, collect and send specimens',tone:'teal',items:[
+   ['calculators','Plan a collection','Find specimen requirements and calculate tubes','teal','calculator'],
+   ['orders','Place a sendout order','External requisitions and Sollis orders','blue','clipboard-check'],
+   ['sendout','Pack & schedule pickup','Check containers, couriers and handoff','blue','truck'],
+   ['sendout-log','Log a sendout','Open the form and review the handoff steps','amber','file-text']]},
+  {title:'Athena references',description:'Find the order or EHR instructions',tone:'purple',items:[
+   ['order-sets','Find an Athena order set','In-house and sendout orders','athena','file-text'],
+   ['athena-ehr','Print labels or upload documents','Athena EHR guides','athena','file-text','labels']]},
+  {title:'Daily clinic tasks',description:'Start the shift and handle specimen returns',tone:'blue',items:[
+   ['socal-daily','Complete daily lab checks','Open your market’s Lab Daily Checklist','teal','clipboard-check'],
+   ['outside','Prepare a take-home kit','Urine and stool collection instructions','teal','droplets'],
+   ['specimen-dropoff','Accept a specimen drop-off','Athena appointment, order and handoff','blue','clipboard-check']]}
  ];
- h+='<section class="lc-home-shortcuts" aria-labelledby="lc-home-shortcuts-title"><div class="lc-home-section-head"><div><h2 id="lc-home-shortcuts-title">Quick access</h2><p>Frequently used workflows, organized by task</p></div></div><div class="lc-home-shortcut-groups">';
+ h+='<section class="lc-home-shortcuts" aria-labelledby="lc-home-shortcuts-title"><div class="lc-home-section-head"><div><h2 id="lc-home-shortcuts-title">Quick access</h2><p>Choose what you need to do</p></div></div><div class="lc-home-shortcut-groups">';
  for(const group of shortcutGroups){
   h+='<section class="lc-home-shortcut-group" data-tone="'+group.tone+'"><header><h3>'+safeHtml(group.title)+'</h3><p>'+safeHtml(group.description)+'</p></header><div class="lc-home-shortcut-list">';
   for(const [id,title,detail,tone,icon,targetTab] of group.items){
@@ -3994,7 +3994,25 @@ function isSharedMarketRoute(route){
  if(route.id==='poc')return false;
  return !window.LAB_MARKET?.get()&&(sharedMarketRoutes.has(route.id)||(route.id==='sendout'&&route.tab==='resources')||(route.id==='api'&&['submit-results','units-reporting','pt-exceptions'].includes(route.tab))||(route.id==='hemocue'&&route.tab==='available-locations')||route.tab==='order-sets'||route.tab==='pt-testing'||(route.id==='lab-container-gallery'&&route.tab==='cedars-urine'));
 }
+function sharedApiOverview(){
+ const steps=[
+  ['Prepare','Match the assigned event','Confirm the shipment, sample IDs, enrolled assays and current API worksheet.','clipboard-check'],
+  ['Run','Use the routine patient method','Follow the event and approved instrument instructions. Use the assigned PT sample ID.','test-tube-2'],
+  ['Submit','Verify the submission','Review results and units, complete the required attestation, and verify transmission in API Event History.','file-text'],
+  ['Close','File evidence and review the evaluation','Keep the worksheet, original testing evidence, submission, attestation and evaluation together. Follow the local process for exceptions.','shield-check']
+ ];
+ return '<div class="api-shared">'+
+  '<header class="api-shared-hero"><div class="api-shared-kicker"><span>QUALITY &amp; COMPLIANCE</span><span>ALL MARKETS</span></div>'+
+  '<h1>Proficiency testing (API)</h1><p>A quick reference for an American Proficiency Institute event, from matching the shipment to verifying submission and filing the evaluation.</p></header>'+
+  '<div class="api-shared-layout">'+
+  '<section class="api-shared-workflow" aria-labelledby="api-shared-workflow-title"><h2 id="api-shared-workflow-title">Event checklist</h2>'+
+  '<ol>'+steps.map(([phase,title,detail,icon],i)=>'<li><span class="api-shared-index" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span><div><span class="api-shared-phase">'+safeHtml(phase)+'</span><h3>'+safeHtml(title)+'</h3><p>'+safeHtml(detail)+'</p></div><span class="api-shared-step-icon" aria-hidden="true">'+svg(icon)+'</span></li>').join('')+'</ol></section>'+
+  '<section class="api-shared-market" aria-labelledby="api-shared-market-title"><div class="api-shared-market-icon" aria-hidden="true">'+svg('map-pin')+'</div><h2 id="api-shared-market-title">Open your market guide</h2>'+
+  '<p>See the instrument references, reporting instructions and follow-up for your market.</p><div class="api-shared-market-links">'+window.LAB_MARKET.markets.map(m=>'<button type="button" data-common-market="'+safeHtml(m.id)+'" data-market-direct><span>'+safeHtml(m.name)+'</span><span aria-hidden="true">›</span></button>').join('')+'</div></section>'+
+  '</div><aside class="api-shared-note"><span aria-hidden="true">'+svg('clipboard-check')+'</span><div><strong>Use the current event instructions and approved SOP.</strong><p>Filing or photographing results doesn’t submit them to API. Check Event History to confirm transmission.</p></div></aside></div>';
+}
 function sharedMarketView(route){
+ if(route.id==='api')return sharedApiOverview();
  const title=({calculators:'Lab calculators/guides',orders:'Lab Sendout Workflow','order-sets':'Athena order directory','socal-daily':'Lab Daily Checklist','lab-monthly-checklist':'Lab Monthly Checklist','training-competency':'Training & Competency','envi-ordering':'Envi Ordering','sendout-log':'Lab Sendout Log',outside:'Home specimen collection',supplies:'Supply ordering',api:'Proficiency testing (API)',calver:'Calibration verification',sendout:'Receiving labs and send-outs','lab-container-gallery':'Lab Container Gallery'})[route.id]||all.find(x=>x.id===route.id)?.title||'Laboratory reference';
  const common={
  calculators:['Use the exact receiving-lab test code and verify specimen requirements.','Review collection tubes, processing, temperature and bag separation.','Save the final Lab Calculator printout as a LAB FLOWSHEET.'],
@@ -4007,7 +4025,6 @@ function sharedMarketView(route){
  'sendout-log':['Process and separate bags by receiving lab, temperature and priority.','Photograph labeled specimens, bags and matching requisitions.','Complete the approved Sendout Log and record pickup or tracking information.','Keep specimens at required temperatures until pickup is confirmed.'],
  outside:['Use the collection kit and transport medium approved for the ordered test.','Provide the matching patient instructions, confirm stability and label specimens.','Document returned specimens through the approved drop-off workflow.'],
  supplies:['Verify item, quantity and receiving laboratory before ordering.','Retain the order confirmation and follow local inventory tracking.'],
- api:['Use the assigned proficiency testing event and current instructions.','Run assigned samples on the applicable patient method and document results.','Review submission and follow-up requirements.'],
  calver:['Verify the reportable range using approved verification materials and protocol.','Document results and resolve discrepancies before reporting affected patient results.'],
  sendout:['Verify receiving laboratory and specimen requirements.','Separate specimens by temperature and priority.','Stage bags at the required temperature, then confirm pickup.','Galleri and Wyndly: FDC schedules pickups in all markets.']
  };

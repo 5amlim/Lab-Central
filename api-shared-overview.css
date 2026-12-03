@@ -1,0 +1,30 @@
+/* All Markets API overview, independent of the existing market-specific guide. */
+.api-shared{max-width:1160px;margin:0 auto;color:#213c52}
+.api-shared-hero{padding:clamp(22px,4vw,42px);border:1px solid #d6e8ed;border-radius:20px;background:linear-gradient(115deg,#e8f5f3 0%,#f6fafc 75%);margin-bottom:22px}
+.api-shared-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:#1b6365;font-size:10px;font-weight:850;letter-spacing:.11em}
+.api-shared-kicker span+span{background:#fff;border:1px solid #ccdfdf;border-radius:20px;padding:4px 8px;letter-spacing:.08em}
+.api-shared-hero h1{font-size:clamp(28px,4vw,46px);line-height:1.12;letter-spacing:-.045em;margin:12px 0 10px;color:#18334b}
+.api-shared-hero p,.api-shared-market p,.api-shared-note p,.api-shared-workflow li p{color:#496477;line-height:1.55;margin:0}
+.api-shared-hero p{font-size:clamp(14px,1.4vw,16px);max-width:62ch}
+.api-shared-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);align-items:start;gap:18px}
+.api-shared-workflow,.api-shared-market{background:#fff;border:1px solid #dfe9ed;border-radius:16px;padding:clamp(16px,2.2vw,25px);min-width:0}
+.api-shared h2{font-size:20px;line-height:1.22;letter-spacing:-.022em;margin:0 0 10px;color:#1f4158}
+.api-shared-workflow ol{list-style:none;margin:0;padding:0}
+.api-shared-workflow li{display:grid;grid-template-columns:36px minmax(0,1fr) 21px;gap:12px;align-items:start;padding:13px 0;border-bottom:1px solid #e6eef1}
+.api-shared-workflow li:last-child{border-bottom:0;padding-bottom:0}
+.api-shared-index,.api-shared-market-icon{display:grid;place-items:center;color:#216b6c;background:#e6f3f1;border:1px solid #d7eae7;border-radius:10px;width:36px;height:36px;font-size:12px;font-weight:850}
+.api-shared-phase{font-size:10px;font-weight:850;text-transform:uppercase;letter-spacing:.1em;color:#1b686a}
+.api-shared-workflow h3{font-size:15px;line-height:1.35;margin:3px 0 4px;color:#23465e}
+.api-shared-workflow li p,.api-shared-market p,.api-shared-note p{font-size:13px}
+.api-shared-step-icon,.api-shared-note>span{color:#467c89}
+.api-shared svg{width:20px;height:20px;display:block}
+.api-shared-market-icon{margin-bottom:12px}
+.api-shared-market-links{display:grid;gap:7px;margin-top:14px}
+.api-shared-market-links button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;text-align:left;padding:8px 13px;border:1px solid #d9e8ea;border-radius:9px;color:#225d68;background:#f3f9f8;font-size:13px;font-weight:770}
+.api-shared-market-links button:hover{background:#e5f3ef;border-color:#a7cbc8}
+.api-shared-market-links button span+span{font-size:21px;line-height:1}
+.api-shared-note{display:flex;align-items:flex-start;gap:10px;margin-top:16px;padding:13px 16px;background:#eef5fa;border:1px solid #dbe8f0;border-radius:12px}
+.api-shared-note strong{font-size:13px;line-height:1.5}
+@media(max-width:700px){.api-shared-layout{grid-template-columns:minmax(0,1fr);gap:14px}.api-shared-market{grid-row:1}.api-shared-market-links{grid-template-columns:repeat(2,minmax(0,1fr))}.api-shared-hero{margin-bottom:14px}}
+@media(max-width:360px){.api-shared-market-links{grid-template-columns:minmax(0,1fr)}.api-shared-step-icon{display:none}.api-shared-workflow li{grid-template-columns:36px minmax(0,1fr)}}
+@media print{.api-shared-market{display:none}.api-shared-layout{display:block}.api-shared-workflow li{break-inside:avoid}}
