@@ -534,7 +534,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 </style>
 <link rel="stylesheet" href="lab-requests-workflow.css?v=reference-motion-20261201">
 <link rel="stylesheet" href="poc-kit-guide.css?v=20261202-local-pamphlets">
-<link rel="stylesheet" href="sendout-reference-theme.css?v=20261202-number-only-steps">
+<link rel="stylesheet" href="sendout-reference-theme.css?v=20261203-logistics-layout">
 <link rel="stylesheet" href="instrument-step-sidebar.css?v=20261202-pickup-rail-lacienega">
 </head>
 <body>
@@ -1464,11 +1464,10 @@ function renderHome(mode='home'){
  let h='';
  if(!search&&!isFav){
  h=`<div class="eyebrow">LAB / QUICK REFERENCE</div><h1 class="page-h1">Lab reference</h1><p class="lede">Instrument procedures, collection and send-out workflows, training, and order references.</p>`;
- h+=noticeText();
  const shortcutGroups=[
   {title:'Collection & sendouts',description:'Order, collect and send specimens',tone:'teal',items:[
    ['calculators','Plan a collection','Find specimen requirements and calculate tubes','teal','calculator'],
-   ['orders','Place a sendout order','External requisitions and Sollis orders','blue','clipboard-check'],
+   ['orders','Lab Sendout Workflow','External requisitions and Sollis orders','blue','clipboard-check'],
    ['sendout','Pack & schedule pickup','Check containers, couriers and handoff','blue','truck'],
    ['sendout-log','Log a sendout','Open the form and review the handoff steps','amber','file-text']]},
   {title:'Athena references',description:'Find the order or EHR instructions',tone:'purple',items:[

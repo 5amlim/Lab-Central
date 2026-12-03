@@ -474,12 +474,12 @@
 
 /* Logistics: reuse the last-step receiving-lab selector and pickup cards. */
 @media screen{
- .sendout-reference-layout .logistics-pickup-reference{margin:20px 0;min-width:0}
- .logistics-pickup-heading{margin:0 0 16px}
+ .sendout-reference-layout .logistics-pickup-reference{margin:0;min-width:0;padding:0 24px 24px;container:logistics-pickup / inline-size}
+ .logistics-pickup-heading{margin:0 0 16px;padding-top:18px;border-top:1px solid #e3edf0}
  .logistics-pickup-heading>span{font-size:11px;font-weight:800;letter-spacing:.1em;color:#357c7a}
  .logistics-pickup-heading h3{margin:5px 0;font-size:22px;color:#25465b}
- .logistics-pickup-heading p{margin:0;color:#5b7582;line-height:1.6}
- .logistics-pickup-body{display:grid!important;grid-template-columns:minmax(205px,25%) minmax(0,1fr);gap:20px;align-items:start;min-width:0}
+ .logistics-pickup-heading p{margin:0;max-width:86ch;color:#5b7582;line-height:1.6}
+ .logistics-pickup-body{display:grid!important;grid-template-columns:clamp(205px,25%,300px) minmax(0,1fr);gap:20px;align-items:start;min-width:0}
  .logistics-pickup-body .nc-pickup-labs{position:sticky;top:84px;min-width:0;border:0;margin:0;padding:0}
  .logistics-pickup-body .nc-pickup-labs legend{font-size:13px;font-weight:750;color:#30576b;margin-bottom:8px}
  .logistics-pickup-body .workflow-filter-options{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:9px}
@@ -487,8 +487,10 @@
  .logistics-pickup-body .workflow-filter-options>button[aria-pressed="true"]{background:#e8f5f1;border-color:#278e82;box-shadow:inset 0 0 0 1px #278e82}
  .logistics-pickup-body .pickup-lab-label{display:grid;gap:4px;min-width:0}
  .logistics-pickup-body .pickup-lab-label small{font-size:12px;color:#63808d;font-weight:450}
- .logistics-pickup-body .nc-pickup-layout{width:100%;min-width:0;margin:0}
- .logistics-pickup-body .nc-pickup-panel{background:#fff;border:1px solid #dbe6e9;border-radius:15px;padding:22px;min-width:0}
+ /* The outer grid already places the lab selector beside the details. */
+ .logistics-pickup-body>.nc-pickup-layout{grid-template-columns:minmax(0,1fr);width:100%;min-width:0;margin:0}
+ .logistics-pickup-body .nc-pickup-panel{background:#fff;border:1px solid #dbe6e9;border-radius:15px;padding:clamp(14px,2vw,22px);min-width:0;overflow-wrap:anywhere}
+ .logistics-pickup-body .nc-pickup-steps{max-width:82ch}
  .logistics-selected-clinic{border-left:3px solid #278e82;background:#eef8f6;padding:13px 15px;border-radius:10px;margin:14px 0}
  .logistics-selected-clinic p{margin:6px 0 0}
  .logistics-pickup-body .nc-pickup-schedules .is-current-clinic{background:#eaf6f2;border-radius:8px;padding:10px}
@@ -496,7 +498,12 @@
  .logistics-lab-reference summary,.logistics-lockbox summary{font-weight:750;color:#2b6171;cursor:pointer}
  .logistics-quest-links{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
  .logistics-lockbox .tube-ref{max-width:100%;margin:14px 0 0}
- @media(max-width:900px){.logistics-pickup-body{grid-template-columns:minmax(0,1fr)}.logistics-pickup-body .nc-pickup-labs{position:static}.logistics-pickup-body .workflow-filter-options{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))!important}}
+ @media(max-width:660px){.sendout-reference-layout .logistics-pickup-reference{padding-inline:15px}}
+ @container logistics-pickup (max-width:690px){
+  .logistics-pickup-body{grid-template-columns:minmax(0,1fr);gap:14px}
+  .logistics-pickup-body .nc-pickup-labs{position:static}
+  .logistics-pickup-body .workflow-filter-options{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))!important}
+ }
 }
 
 /* Keep the numbered step markers; omit decorative heading icons on screen. */
