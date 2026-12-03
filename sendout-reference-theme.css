@@ -491,9 +491,11 @@
  .logistics-pickup-body>.nc-pickup-layout{grid-template-columns:minmax(0,1fr);width:100%;min-width:0;margin:0}
  .logistics-pickup-body .nc-pickup-panel{background:#fff;border:1px solid #dbe6e9;border-radius:15px;padding:clamp(14px,2vw,22px);min-width:0;overflow-wrap:anywhere}
  .logistics-pickup-body .nc-pickup-steps{max-width:82ch}
- .logistics-selected-clinic{border-left:3px solid #278e82;background:#eef8f6;padding:13px 15px;border-radius:10px;margin:14px 0}
- .logistics-selected-clinic p{margin:6px 0 0}
- .logistics-pickup-body .nc-pickup-schedules .is-current-clinic{background:#eaf6f2;border-radius:8px;padding:10px}
+ .logistics-local-reminder{border:1px solid #dbe8ec;border-left:3px solid #278e82;background:#eef8f6;padding:12px 14px;border-radius:10px;margin:14px 0}
+ .logistics-local-reminder p{margin:4px 0 0}
+ .logistics-pickup-body .nc-pickup-schedules dt{display:flex;align-items:center;gap:7px;line-height:1.35}
+ .logistics-pickup-body .nc-pickup-schedules dt svg{display:block;width:16px;height:16px;flex:0 0 16px}
+ .logistics-pickup-body .nc-pickup-schedules dl dd{margin:4px 0 0 23px}
  .logistics-lab-reference,.logistics-lockbox{border:1px solid #dbe6e9;border-radius:10px;margin-top:16px;padding:13px 15px;background:#f8fbfc}
  .logistics-lab-reference summary,.logistics-lockbox summary{font-weight:750;color:#2b6171;cursor:pointer}
  .logistics-quest-links{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}

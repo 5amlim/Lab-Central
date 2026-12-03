@@ -16,7 +16,6 @@ const labs={
 };
 let market=window.LAB_MARKET?.get()||"socal",site="bh",open="",focusedLab=null;
 const validSite=()=>markets[market].sites.some(x=>x[0]===site);
-const selectedSite=()=>markets[market].sites.find(x=>x[0]===site)?.[1]||"Select location";
 const form=()=>window.LAB_SENDOUT_FORMS?.[market];
 const chevron='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function dropdown(field,label,value,choices){
@@ -24,16 +23,15 @@ function dropdown(field,label,value,choices){
  '<button type="button" class="lc-select-trigger" data-lc-select="'+field+'" aria-haspopup="true" aria-expanded="'+(open===field)+'">'+
  '<strong>'+E(value)+'</strong>'+chevron+'</button>'+
  (open===field?'<div class="lc-options" role="group" aria-label="'+E(label)+'">'+choices.map(([id,text])=>{
-  const chosen=field==="market"?id===market:id===site;
+  const chosen=id===market;
   return '<button type="button" role="option" aria-selected="'+chosen+'" class="lc-option '+(chosen?"chosen":"")+'" data-lc-choice="'+field+'" data-lc-value="'+E(id)+'">'+E(text)+(chosen?'<span aria-hidden="true">✓</span>':'')+'</button>';
  }).join("")+'</div>':"")+'</div>';
 }
 function selection(mode="guide"){
- const logOnly=mode==="log",locked=Boolean(window.LAB_MARKET?.get());
- if(logOnly&&locked)return '';
- return '<div class="lc-market-choice"><div class="lc-picker-lead"><strong>'+(locked?'Choose clinic':logOnly?'Choose market':'Choose market and clinic')+'</strong><p>'+(logOnly?'Choose a market for routine send-outs, STAT or special pickups, and shipped test kits. Select the clinic within the Microsoft Form.':locked?'The market follows the sidebar. Select your clinic below for site-specific courier and packaging details.':'The receiving lab, packaging rules, courier and documentation depend on your site.')+'</p></div>'+
- '<div class="lc-picker-fields">'+(window.LAB_MARKET?.get()?'':dropdown("market","Market",markets[market].name,Object.entries(markets).map(([k,v])=>[k,v.name])))+
- (logOnly?'':dropdown("site","Clinic location",selectedSite(),markets[market].sites))+'</div></div>';
+ if(window.LAB_MARKET?.get())return "";
+ const description=mode==="log"?"Choose a market to open its Sendout Log. Select the clinic within the Microsoft Form.":"Choose a market to view receiving labs and clinic pickup instructions.";
+ return '<div class="lc-market-choice"><div class="lc-picker-lead"><strong>Choose market</strong><p>'+E(description)+'</p></div>'+
+ '<div class="lc-picker-fields">'+dropdown("market","Market",markets[market].name,Object.entries(markets).map(([k,v])=>[k,v.name]))+'</div></div>';
 }
 function receivingLabReference(l,region=market,clinic=site){
  const m=labs[l];if(!m)return null;
@@ -262,10 +260,10 @@ function pickupConfirmation(){
  '<li>React with a ✅ to each corresponding entry in the <strong>NoCal Sendout Log</strong> group chat for the specimens that were picked up.</li></ol></div>';
 }
 function guide(){
- const f=form(),l=markets[market].labs;
- const pickup=window.LAB_LOGISTICS_PICKUP?.(market,site,markets[market].sites);
+ const l=markets[market].labs;
+ const pickup=window.LAB_LOGISTICS_PICKUP?.(market);
  return '<div class="lc-sendout" id="lcSendoutGuide">'+selection()+
- '<div class="lc-guide-intro"><span class="lc-guide-eyebrow">SELECTED SITE · '+E(markets[market].name)+'</span><h2>'+E(selectedSite())+' sendouts</h2>'+
+ '<div class="lc-guide-intro"><span class="lc-guide-eyebrow">REGIONAL REFERENCE</span><h2>'+E(markets[market].name)+' sendouts</h2>'+
  '<p>Begin with the Lab Calculator, verify the receiving laboratory and test-specific instructions, then use the relevant lab section below. These sections are independent, not one combined sendout procedure.</p></div>'+
  '<div class="lc-sendout-actions"><button type="button" data-go="calculators">Open Lab Calculators ↗</button><button type="button" data-go="sendout-log">Open Lab Sendout Log ↗</button></div>'+
  (pickup||'<div class="lc-lab-accordions"><div class="lc-guide-eyebrow">RECEIVING LABS · SELECT ONE</div>'+l.map(labInfo).join("")+'</div>')+
@@ -293,7 +291,6 @@ document.addEventListener("click",e=>{
  if(choice){
   const field=choice.dataset.lcChoice,val=choice.dataset.lcValue;
   if(field==="market"&&markets[val]){market=val;site=markets[market].sites[0][0];focusedLab=null;}
-  if(field==="site"&&markets[market].sites.some(x=>x[0]===val)){site=val;focusedLab=null;}
   open="";refresh();return;
  }
  if(open&&!e.target.closest(".lc-select-box")){open="";refresh();}
