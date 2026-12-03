@@ -888,6 +888,10 @@ function sectionFromHash(){
 const sidebarScrollKey='labCentralSidebarScroll';
 let sidebarRenderedRoute=null;
 function sidebarSelection(route){
+ if(route.id==='sendout'){
+  const kit=/^(?:specialty-testing\/)?(galleri|wyndly)$/.exec(route.tab);
+  if(kit)return kit[1];
+ }
  return route.id==='envi-ordering'||(route.id==='supplies'&&route.tab==='envi')?'envi-ordering':route.id;
 }
 function savedSidebarScroll(){
@@ -910,6 +914,10 @@ function showNav(){
  const routeChanged=sidebarRenderedRoute!==selected;
  const saved=initial?savedSidebarScroll():null;
  const search=state.search.toLowerCase().trim();
+ const kitEntries=[
+  {id:'galleri',title:'Galleri Testing',keywords:'galleri cancer screening blood collection kit fedex testing'},
+  {id:'wyndly',title:'Wyndly Testing',keywords:'wyndly allergy fingerstick collection kit usps testing'}
+ ].filter(kit=>window.LAB_MARKET?.allowsSection?.('sendout')!==false&&(!search||normalizeLabQuery(search).split(/\s+/).every(term=>kit.keywords.split(' ').some(word=>word.startsWith(term)))));
  let out=`<div class="nav-section"><button class="nav-link ${r.id==='home'?'active':''}" data-go="home"><span class="nav-icon">${navIconSvg('home','book')}</span>Overview</button>`;
  const visibleFavs=favs.filter(id=>window.LAB_MARKET?.allowsSection?.(id)!==false);
  if(visibleFavs.length)out+=`<button class="nav-link ${selected==='favorites'?'active':''}" data-go="favorites"><span class="nav-icon">${navIconSvg('favorites','heart')}</span>Favorites <span class="nav-end">${visibleFavs.length}</span></button>`;
@@ -926,14 +934,15 @@ function showNav(){
    const trainingIndex=list.findIndex(s=>s.id==='training-competency');
    if(trainingIndex>=0)list.unshift(...list.splice(trainingIndex,1));
   }
-  if(!list.length)continue;
+  if(!list.length&&!(cat==='Send-outs'&&kitEntries.length))continue;
   const isArchive=cat==='Archived';
   const expanded=!isArchive||Boolean(search)||list.some(item=>item.id===r.id);
-  out+=isArchive?`<details class="nav-section archive-nav" ${expanded?'open':''}><summary class="nav-label archive-summary"><span>${safeHtml(cat)}</span><span class="archive-summary-end"><em>${list.length}</em><span class="lab-shared-chevron" aria-hidden="true"></span></span></summary><div class="archive-nav-content">`:`<div class="nav-section"><div class="nav-label"><span>${safeHtml(cat)}</span><em>${list.length+(cat==='Quality & compliance'?2:0)}</em></div>`;
+  out+=isArchive?`<details class="nav-section archive-nav" ${expanded?'open':''}><summary class="nav-label archive-summary"><span>${safeHtml(cat)}</span><span class="archive-summary-end"><em>${list.length}</em><span class="lab-shared-chevron" aria-hidden="true"></span></span></summary><div class="archive-nav-content">`:`<div class="nav-section"><div class="nav-label"><span>${safeHtml(cat)}</span><em>${list.length+(cat==='Quality & compliance'?2:cat==='Send-outs'?kitEntries.length:0)}</em></div>`;
   if(cat==='Quality & compliance')out+=`<button type="button" class="nav-link ${r.id==='socal-daily'?'active':''}" data-go="socal-daily"><span class="nav-icon">${navIconSvg('socal-daily','clipboard-check')}</span>Lab Daily Checklist</button><button type="button" class="nav-link ${r.id==='lab-monthly-checklist'?'active':''}" data-go="lab-monthly-checklist"><span class="nav-icon">${navIconSvg('lab-monthly-checklist','calendar-check')}</span>Lab Monthly Checklist</button>`;
   for(const s of list){out+=`<button type="button" class="nav-link ${selected===s.id?'active':''}" data-go="${safeHtml(s.id)}"><span class="nav-icon">${sectionSvg(s)}</span><span>${safeHtml(s.title)}</span>${s.archived?'<span class="nav-end">OLD</span>':''}</button>`;}
   if(cat==='Operations'&&list.some(s=>s.id==='supplies'))out+=`<button type="button" class="nav-link ${selected==='envi-ordering'?'active':''}" data-go="supplies" data-target-tab="envi"><span class="nav-icon">${navIconSvg('envi-ordering','package')}</span>Envi Ordering</button>`;
   if(cat==='Home collection')out+=`<button type="button" class="nav-link ${r.id==='specimen-dropoff'?'active':''}" data-go="specimen-dropoff"><span class="nav-icon">${navIconSvg('specimen-dropoff','clipboard-check')}</span>Specimen drop-off</button>`;
+  if(cat==='Send-outs')for(const kit of kitEntries)out+=`<button type="button" class="nav-link ${selected===kit.id?'active':''}" data-go="sendout" data-target-tab="${kit.id}"><span class="nav-icon">${navIconSvg(kit.id,kit.id==='galleri'?'test-tube-2':'package')}</span><span>${safeHtml(kit.title)}</span></button>`;
   if(cat==='Send-outs')out+=`<button type="button" class="nav-link ${r.id==='lab-container-gallery'?'active':''}" data-go="lab-container-gallery"><span class="nav-icon">${navIconSvg('lab-container-gallery','test-tube-2')}</span>Lab Container Gallery</button>`;
   if(cat==='Send-outs')out+=`<button type="button" class="nav-link ${r.id==='sendout-log'?'active':''}" data-go="sendout-log"><span class="nav-icon">${navIconSvg('sendout-log','file-text')}</span>Lab Sendout Log</button>`;
   out+=isArchive?'</div></details>':'</div>';
