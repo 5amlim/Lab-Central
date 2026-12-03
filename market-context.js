@@ -19,10 +19,6 @@
  function sync(){
   const labelNode=dom('labCentralMarketLabel');
   if(labelNode)labelNode.textContent=label();
-  const reset=dom('labCentralMarketReset');
-  if(reset)reset.hidden=!selected;
-  const hint=dom('lcMarketHint');
-  if(hint)hint.textContent=selected?'Regional filter active across the portal':'Shared reference only · choose a market for local details';
   const list=dom('labCentralMarketOptions');
   if(list)list.querySelectorAll('[data-lc-market-option]').forEach(option=>{
    const chosen=(option.dataset.lcMarketOption==='all'?null:option.dataset.lcMarketOption)===selected;
@@ -90,11 +86,16 @@
   const list=dom('labCentralMarketOptions');
   if(!trigger||!list)return;
   sync();
-  dom('labCentralMarketReset')?.addEventListener('click',()=>set(null));
   trigger.addEventListener('click',()=>expand(trigger.getAttribute('aria-expanded')!=='true'));
   list.addEventListener('click',event=>{
    const item=event.target.closest('[data-lc-market-option]');
-   if(item)set(item.dataset.lcMarketOption==='all'?null:item.dataset.lcMarketOption);
+   if(item){
+    set(item.dataset.lcMarketOption==='all'?null:item.dataset.lcMarketOption);
+    trigger.focus({preventScroll:true});
+   }
+  });
+  list.addEventListener('focusout',event=>{
+   if(event.relatedTarget&&!trigger.closest('.lc-global-market')?.contains(event.relatedTarget))expand(false);
   });
   document.addEventListener('click',event=>{
    if(!event.target.closest('.lc-global-market'))expand(false);

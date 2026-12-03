@@ -23,11 +23,6 @@
 @media(prefers-reduced-motion:reduce){.lc-global-market,.lc-global-market-trigger,.lc-global-market-caret{transition:none}}
 @media print{.lc-global-market{display:none!important}}
 
-/* Secondary reset control remains subtle until a global market is selected. */
-.lc-market-reset{margin-left:auto;flex:none;padding:4px 7px;border:1px solid #d9e6ed;border-radius:7px;background:#fff;color:#496f88;font-size:10px;font-weight:750;letter-spacing:0;text-transform:none;line-height:1.25}
-.lc-market-reset:hover{background:#eaf4f8;border-color:#b4d5e4;color:#235f7a}
-.lc-market-reset:focus-visible{outline:2px solid #4c9eac;outline-offset:2px}
-.lc-market-reset[hidden]{display:none}
 .lc-global-market-option[data-lc-market-option="all"]{border-bottom:1px solid #edf1f5;border-radius:6px 6px 0 0;padding-bottom:10px;margin-bottom:2px}
 
 /* In-page requisition market picker, shown only in All markets mode. */
@@ -48,24 +43,21 @@
 /* The older workflow CSS draws an additional caret on this container. Keep only the portal dropdown chevron. */
 .order-region-select::after{content:none;display:none}
 
-/* Compact persistent market controls in the sidebar footer.
-   The menu opens upward over the scrollable navigation, never underneath it. */
-.sidebar-bottom{position:relative;z-index:4;flex:none;background:#f9fbfd;padding:11px 14px 12px;border-top:1px solid #e3ebf1;box-shadow:0 -4px 14px rgba(33,66,92,.035)}
-.sidebar-bottom .lc-global-market{position:relative;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
-.sidebar-bottom .lc-global-market.is-open{border:0;box-shadow:none}
-.sidebar-bottom .lc-global-market-label{margin:0 0 6px;gap:6px;font-size:9px;letter-spacing:.1em;color:#71889c}
-.sidebar-bottom .lc-global-market-label svg{width:13px;height:13px}
-.sidebar-bottom .lc-market-reset{font-size:9px;padding:3px 7px;border-color:#e1e9ee;background:#fff}
-.sidebar-bottom .lc-global-market-control{position:relative}
-.sidebar-bottom .lc-global-market-trigger{min-height:37px;border-radius:9px;padding:7px 10px;gap:8px;box-shadow:none;font-size:11.5px;background:#fff}
-.sidebar-bottom .lc-global-market-icon svg{width:15px;height:15px}
-.sidebar-bottom .lc-global-market-hint{display:none}
-.sidebar-bottom .lc-global-market-options{position:absolute;bottom:calc(100% + 7px);top:auto;left:0;right:0;z-index:55;margin:0;padding:5px;max-height:min(275px,50vh);overflow-y:auto;border-radius:11px;box-shadow:0 10px 28px rgba(28,61,88,.17)}
-.sidebar-bottom .lc-global-market-option{min-height:35px}
-.sidebar-bottom .reference-note{margin-top:10px;padding-top:9px;border-top:1px solid #e4ebf1;gap:8px;font-size:10px;line-height:1.4;color:#61768a}
-.sidebar-bottom .reference-note small{font-size:9px;color:#95a4b2}
-.sidebar-bottom .reference-note .indicator-dot{margin-top:4px}
-@media(max-width:860px){.sidebar-bottom .lc-global-market{margin:0}}
+/* Keep one market control visible even with navigation collapsed. */
+.topbar .topbar-left{min-width:0;flex:1}
+.topbar .topbar-left .menu-button,.topbar .topbar-actions{flex:none}
+.topbar .topbar-actions{gap:12px}
+.topbar .lc-global-market,.topbar .lc-global-market.is-open{position:relative;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
+.topbar .lc-global-market-trigger{width:auto;min-height:44px;background:#f3f8fc;box-shadow:none}
+.topbar .lc-global-market-label{margin:0;white-space:nowrap}
+.topbar .lc-global-market-options{position:absolute;top:calc(100% + 7px);right:0;width:min(226px,calc(100vw - 28px));max-height:min(300px,65vh);overflow:auto;z-index:2;margin:0;padding:5px;box-shadow:0 10px 28px rgba(28,61,88,.17)}
+.topbar .lc-global-market-option{min-height:42px}
+@media(max-width:620px){
+ .topbar .topbar-left,.topbar .topbar-actions{gap:8px}
+ .topbar .lc-global-market-trigger{padding:7px 9px;gap:6px}
+ .topbar .lc-global-market-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@media(max-width:420px){.topbar .breadcrumbs #homeCrumb,.topbar .breadcrumbs .crumb-sep{display:none}}
 
 /* Shared market and clinic section spacing across reference pages. */
 @media screen {
