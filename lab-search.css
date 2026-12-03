@@ -278,3 +278,29 @@
  .search-lab-group[aria-expanded="true"] .search-lab-chevron{transform:rotate(-90deg)}
 }
 @media print{.search-lab-submenu{display:none!important}}
+
+/* Search popup: clear row boundaries, category symbols and readable details. */
+.search-suggestion-options{gap:5px;padding:0 7px}
+.search-suggestion,.search-lab-submenu .search-suggestion{
+ display:grid;grid-template-columns:34px minmax(0,1fr) 15px;align-items:center;gap:9px;
+ min-height:68px;padding:9px 8px;border:1px solid #e2e9ed;border-left:3px solid var(--suggestion-accent);
+ background:#fff;border-radius:9px;box-shadow:0 1px 2px #19394c06;margin:0;
+ transition:background .15s,border-color .15s,box-shadow .15s;
+}
+.search-suggestion[data-kind="kit"]{--suggestion-accent:#92709f;--suggestion-soft:#f6f0f8;--suggestion-text:#745181}
+.search-suggestion-icon{width:34px;height:34px;box-sizing:border-box;display:grid;place-items:center;border-radius:8px;background:var(--suggestion-soft);color:var(--suggestion-text);border:1px solid color-mix(in srgb,var(--suggestion-accent) 17%,transparent);flex:none}
+.search-suggestion-icon svg{width:19px;height:19px;display:block}
+.search-suggestion-icon.has-logo{background:#fff;padding:3px}
+.search-suggestion-icon img{width:100%;height:100%;object-fit:contain}
+.search-suggestion-icon [hidden]{display:none!important}
+.search-suggestion-body{gap:4px}
+.search-suggestion-body strong,.search-lab-group .search-suggestion-body strong{font-size:13px;line-height:1.28;font-weight:760;color:#24465b}
+.search-suggestion-kind{font-size:9.5px;font-weight:750;line-height:1.25;padding:3px 6px;border-radius:5px;white-space:normal}
+.search-suggestion-body small,.search-suggestion-meta small{font-size:10.5px;line-height:1.4;color:#5d7383}
+.search-suggestion-description{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.search-suggestion-arrow,.search-lab-chevron{justify-self:end;padding:0}
+.search-suggestion:hover,.search-suggestion[aria-selected="true"],.search-lab-group[aria-expanded="true"]{background:var(--suggestion-soft);border-color:var(--suggestion-accent);box-shadow:0 1px 4px #19394c12}
+.search-lab-submenu .search-suggestion{margin:4px 0}
+.search-lab-submenu.is-inline .search-suggestion{min-height:60px;grid-template-columns:30px minmax(0,1fr) 14px;gap:6px}
+.search-lab-submenu.is-inline .search-suggestion-icon{width:30px;height:30px}
+@media(prefers-reduced-motion:reduce){.search-suggestion{transition:none}}

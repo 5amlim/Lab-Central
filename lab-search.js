@@ -574,10 +574,12 @@ function suggestions(query,ctx){
  };
  const resource=(item)=>({
   title:item.title,category:item.category,
-  detail:item.kind==='sendout-test'?((item.lab||'Lab').toUpperCase()+(item.code?' · '+item.code:'')):
-   item.category==='In-house testing'?'Equipment guide':
-   item.category==='Tools'?'Tool or calculator':
-   item.category==='Quality & compliance'?'Quality reference':'Open reference',
+  detail:item.kind==='sendout-test'?((item.lab||'Lab').toUpperCase()+(item.code?' · '+item.code:'')+(item.specimen?' · '+item.specimen:'')):
+   item.description||'Open reference',
+  suggestionKind:item.kind==='sendout-test'?'sendout':
+   /^#sendout\/(?:galleri|wyndly)$/.test(item.href)?'kit':
+   /^#poc\/(?:flu|rsv|strep|sars|adeno)$/.test(item.href)?'inhouse':
+   item.category==='In-house testing'?'equipment':undefined,
   action:'open',
   href:item.href,lab:item.lab,code:item.code,marketLabel:item.marketLabel,approximate:Boolean(item.approximate)
  });

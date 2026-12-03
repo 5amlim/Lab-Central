@@ -308,7 +308,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 }
 </style>
 <link rel="stylesheet" href="market-context.css?v=20261107-market-spacing" media="all">
-<link rel="stylesheet" href="lab-search.css?v=20261117-lab-suggestion-groups" media="all">
+<link rel="stylesheet" href="lab-search.css?v=20261202-search-clarity" media="all">
 <script src="market-context.js?v=20261130-market-confirm"></script>
 <link rel="stylesheet" href="athena-ehr-guides.css?v=20261112-dymo-print" media="all">
 <link rel="stylesheet" href="guide-howto-navigation.css?v=20261112-athena-inline-tabs-v2" media="all">
@@ -767,7 +767,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="analyzer-icons.js?v=20261104"></script>
 <script src="sidebar-icons.js?v=20261104"></script>
 <script src="lab-smart-search.js?v=20261130-pathmd-lockbox"></script>
-<script src="lab-search.js?v=20261201-poc-kits"></script>
+<script src="lab-search.js?v=20261202-search-clarity"></script>
 <script src="poc-kit-guide.js?v=20261202-local-pamphlets"></script>
 <script>
 (()=>{
@@ -4448,10 +4448,16 @@ function highlightSearchSuggestion(index){
  el('search').setAttribute('aria-activedescendant',options[searchSuggestionIndex].id);
  options[searchSuggestionIndex].scrollIntoView({block:'nearest',inline:'nearest'});
 }
+function searchSuggestionIcon(kind,brand){
+ const icons={equipment:'scan',inhouse:'flask-conical',sendout:'test-tube',kit:'package',tool:'settings',document:'file-text',quality:'shield-check',workflow:'clipboard-check',vendor:'test-tubes'};
+ const logo=brand&&['quest','labcorp','cedars','pathmd','galleri','wyndly'].includes(brand);
+ const icon=svg(icons[kind]||'book');
+ return '<span class="search-suggestion-icon'+(logo?' has-logo':'')+'" aria-hidden="true">'+(logo?'<img src="assets/lab-logos/'+safeHtml(brand)+'.png" alt="" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="search-suggestion-icon-fallback" hidden>'+icon+'</span>':icon)+'</span>';
+}
 function renderSearchSuggestion(entry,i,child=false){
  if(entry.action==='lab-group'){
   return '<button type="button" class="search-suggestion search-lab-group" data-kind="sendout" data-lab="'+safeHtml(entry.lab)+'" role="option" aria-selected="false" aria-haspopup="listbox" aria-expanded="false" aria-controls="search-lab-submenu" id="search-suggestion-'+i+'" data-search-suggestion="'+i+'">'+
-   '<span class="search-suggestion-body"><strong>'+safeHtml(entry.title)+'</strong><span class="search-suggestion-meta"><small>'+safeHtml(entry.detail)+'</small></span></span>'+
+   searchSuggestionIcon('vendor',entry.lab)+'<span class="search-suggestion-body"><strong>'+safeHtml(entry.title)+'</strong><span class="search-suggestion-meta"><span class="search-suggestion-kind">Test directory</span><small>'+safeHtml(entry.detail)+'</small></span></span>'+
    '<span class="search-lab-chevron" aria-hidden="true">›</span></button>';
  }
  const linked=entry.action==='open'&&Boolean(entry.href)&&!entry.href.startsWith('#');
@@ -4459,21 +4465,21 @@ function renderSearchSuggestion(entry,i,child=false){
  const tag=linked?'a':'button';
  const attrs=linked?' href="'+safeHtml(entry.href)+'" target="_blank" rel="noopener noreferrer"':' type="button"';
  const description=(entry.detail||entry.category||'Reference')+(entry.marketLabel?' · '+entry.marketLabel:'');
- const kind=entry.category==='In-house testing'
-  ?(entry.detail==='Equipment guide'?'equipment':'inhouse'):
+ const kind=entry.suggestionKind||(entry.category==='In-house testing'?'inhouse':
   entry.category==='Sendout testing'?'sendout':
   entry.category==='Tools'?'tool':
   entry.category==='Documents'?'document':
-  entry.category==='Quality & compliance'?'quality':'workflow';
- const kindLabel={equipment:'Equipment',inhouse:'In-house test',sendout:'Sendout test',
-  tool:'Tool',document:'Document',quality:'Quality',workflow:'Workflow'}[kind];
+  entry.category==='Quality & compliance'?'quality':'workflow');
+ const kindLabel={equipment:'Equipment guide',inhouse:'In-house test',sendout:'Sendout test',kit:'Specialty test kit',
+  tool:'Tool / calculator',document:'Document',quality:'Quality & compliance',workflow:'Workflow'}[kind];
+ const brand=kind==='kit'?entry.href.split('/').pop():entry.lab;
  const title=child?entry.title.replace(/^[^·]+·\s*/,''):entry.title;
  const optionId=child?'search-lab-child-':'search-suggestion-';
  const optionAttr=child?'data-search-child':'data-search-suggestion';
  return '<'+tag+attrs+' class="search-suggestion" data-kind="'+kind+'" role="option" aria-selected="false" id="'+optionId+i+'" '+optionAttr+'="'+i+'">'+
-  '<span class="search-suggestion-body"><strong>'+safeHtml(title)+'</strong>'+
+  searchSuggestionIcon(kind,brand)+'<span class="search-suggestion-body"><strong>'+safeHtml(title)+'</strong>'+
   '<span class="search-suggestion-meta"><span class="search-suggestion-kind">'+kindLabel+'</span>'+
-  '<small>'+safeHtml(description)+(entry.approximate?' · Possible spelling match':'')+'</small></span></span>'+
+  '</span><small class="search-suggestion-description">'+safeHtml(description)+(entry.approximate?' · Possible spelling match':'')+'</small></span>'+
   '<span class="search-suggestion-arrow" aria-hidden="true">'+(external?'↗':'→')+'</span></'+tag+'>';
 }
 function refreshSearchSuggestions(){
