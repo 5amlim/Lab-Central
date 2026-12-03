@@ -550,6 +550,27 @@ function render(arg){
 }
 // Lightweight typeahead entries reuse the same ranked index and direct shortcuts.
 // Every suggestion opens its own guide, form, calculator or test-menu destination.
+// Rank heterogeneous suggestions on the same scale before applying the popup limit.
+// An exact code or named destination must not be displaced by a vendor with many broad hits.
+function suggestionNameScore(query,labels){
+ const q=norm(query),smart=window.LAB_SMART_SEARCH;
+ const words=smart?.queryWords(query)||q.split(' ').filter(Boolean);
+ return Math.max(0,...labels.filter(Boolean).map(label=>{
+  const name=norm(label);
+  if(name===q)return 900;
+  if(smart){
+   const canonical=smart.queryWords(label);
+   if(canonical.length===words.length&&words.every(t=>canonical.includes(t)))return 870;
+   if(smart.score(smart.create(label),words,{fuzzy:false})>=0){
+    if((' '+name+' ').includes(' '+q+' '))return 710;
+    return 550;
+   }
+  }
+  if(name.startsWith(q))return 650;
+  if((' '+name+' ').includes(' '+q+' '))return 710;
+  return 0;
+ }));
+}
 function suggestions(query,ctx){
  const SUGGESTION_LIMIT=6;
  const q=norm(query);
@@ -559,18 +580,27 @@ function suggestions(query,ctx){
  const featured=directDestination(query,records,ctx);
  const panels=(ctx.panelResults||[]).filter(x=>allowsHiv(ctx.market)||x.section?.id!=='hiv'),sendouts=(ctx.sendoutResults||[]).filter(x=>(ctx.market||x.lab!=='pathmd')&&x.lab!=='htrx'&&(!['ny','fl'].includes(ctx.market)||x.lab!=='pathmd'));
  const resourceIntent=/\b(?:template|templates|log|logs|form|forms|document|documents|pdf|checklist|checklists|training|competency|calibration|maintenance|qc|quality|workflow|workflows|calculator|pathway|order|orders|ordering|shipping|courier)\b/.test(q);
- const testFirst=Boolean((panels.length||sendouts.length||records.some(item=>item.kind==='sendout-test'))&&!resourceIntent);
  const results=[],seen=new Set();
  const grouped=new Map(['quest','labcorp'].map(lab=>[lab,[]]));
  for(const item of records){
   if(item.kind==='sendout-test'&&grouped.has(item.lab))grouped.get(item.lab).push(item);
  }
  const isGrouped= item=>item?.kind==='sendout-test'&&grouped.has(item.lab);
- const add=(item)=>{
-  if(!item||!item.title||results.length>=SUGGESTION_LIMIT)return;
+ const add=(item,priority=0)=>{
+  if(!item||!item.title)return;
   const key=[item.action||'open',item.href||item.query||'',item.title].join('|');
   if(seen.has(key))return;
-  seen.add(key);results.push(item);
+  seen.add(key);results.push({...item,priority});
+ };
+ const ranked=()=>results.sort((a,b)=>b.priority-a.priority).slice(0,SUGGESTION_LIMIT).map(({priority,...item})=>item);
+ const recordPriority=(item,index)=>{
+  if(item===featured&&!item.archived)return 1400;
+  const code=String(item.code||'');
+  const exactCode=item.kind==='sendout-test'&&code&&q.split(' ').includes(code);
+  const nameScore=suggestionNameScore(query,[item.testName,item.title]);
+  const base=exactCode?1600:nameScore||Math.max(15,180-index);
+  const intentBonus=resourceIntent?(item.kind==='sendout-test'?-180:100):(item.kind==='sendout-test'?65:0);
+  return base+intentBonus-(item.archived?850:0)-(item.approximate?1200:0);
  };
  const resource=(item)=>({
   title:item.title,category:item.category,
@@ -583,7 +613,7 @@ function suggestions(query,ctx){
   action:'open',
   href:item.href,lab:item.lab,code:item.code,marketLabel:item.marketLabel,approximate:Boolean(item.approximate)
  });
- if(featured&&!isGrouped(featured))add(resource(featured));
+ if(featured&&!isGrouped(featured))add(resource(featured),recordPriority(featured,0));
  // A bare receiving-lab name means navigation, not a flood of test names.
  // Preserve the direct destination, then offer only concise related workflows.
  const labAlias={quest:'quest', 'quest diagnostics':'quest',labcorp:'labcorp','lab corp':'labcorp',
@@ -604,41 +634,41 @@ function suggestions(query,ctx){
      if(item.kind==='sendout-test'||item.approximate)continue;
      if(['Tools','Workflows','Documents','Quality & compliance'].includes(item.category))add(resource(item));
    }
-   return results.slice(0,SUGGESTION_LIMIT);
+   return results.slice(0,SUGGESTION_LIMIT).map(({priority,...item})=>item);
  }
- if(testFirst){
+ {
   for(const match of panels){
    if(!match?.section||!match?.panel)continue;
    const tab=match.section.id==='clinitek'
     ?(/pregnancy|chorionic|hcg/i.test(match.panel.title)?'hcg-cassette':'ua-strip'):'';
+   const nameScore=suggestionNameScore(query,[match.panel.title,match.panel.short]);
+   const targetScore=Math.max(0,...(match.hits||[]).map(hit=>suggestionNameScore(query,[hit.name])));
+   const priority=Math.max(nameScore,targetScore?targetScore-95:0,Math.min(300,Math.max(0,match.score||0)))+
+    (resourceIntent?-250:105)-(match.approximate?1200:0)-(match.section.archived?850:0);
    add({title:match.panel.title,category:'In-house testing',detail:match.section.title+' · Test panel',
-    action:'open',href:'#'+match.section.id+(tab?'/'+tab:''),approximate:Boolean(match.approximate)});
+    action:'open',href:'#'+match.section.id+(tab?'/'+tab:''),approximate:Boolean(match.approximate)},priority);
   }
   for(const match of sendouts){
    if(!match?.name)continue;
    add({title:match.name,category:'Sendout testing',detail:(match.labName||'Sendout')+' · Molecular panel',
     action:'sendout-panel',lab:match.lab,panelId:match.id||'',query:match.name,
-    approximate:Boolean(match.approximate)});
+    approximate:Boolean(match.approximate)},(suggestionNameScore(query,[match.name])||210)+(resourceIntent?-250:75)-(match.approximate?1200:0));
   }
-  for(const item of records.filter(item=>item.kind==='sendout-test'&&!isGrouped(item)))add(resource(item));
  }
- for(const item of records){
-  if(item===featured||isGrouped(item)||testFirst&&item.kind==='sendout-test')continue;
-  add(resource(item));
+ records.forEach((item,index)=>{
+  if(item===featured||isGrouped(item))return;
+  add(resource(item),recordPriority(item,index));
+ });
+ for(const [lab,items] of grouped){
+  if(!items.length)continue;
+  const ordered=items.map((item,index)=>({item,priority:recordPriority(item,index)})).sort((a,b)=>b.priority-a.priority);
+  const best=ordered[0];
+  const vendorBonus=q.split(' ').includes(lab)?100:0;
+  add({action:'lab-group',lab,title:lab==='quest'?'Quest':'LabCorp',category:'Sendout testing',
+   detail:items.length+' matching '+(items.length===1?'test':'tests'),
+   children:ordered.map(row=>resource(row.item))},best.priority+vendorBonus);
  }
- const groups=[...grouped].filter(([,items])=>items.length).map(([lab,items])=>({
-  action:'lab-group',lab,title:lab==='quest'?'Quest':'LabCorp',category:'Sendout testing',
-  detail:items.length+' matching '+(items.length===1?'test':'tests'),
-  children:items.map(resource)
- }));
- // Reserve a slot for each matching vendor, rather than letting a long Quest
- // list crowd out LabCorp or other quick destinations.
- const regular=results.slice(0,SUGGESTION_LIMIT-groups.length);
- if(!groups.length)return regular;
- const first=regular.findIndex(item=>item.category!=='In-house testing'&&item.action!=='sendout-panel');
- const at=testFirst?(first<0?regular.length:first):regular.length;
- regular.splice(at,0,...groups);
- return regular;
+ return ranked();
 }
 window.LAB_SITE_SEARCH={render,find,suggestions,categories:CATEGORIES,resourceCount:templates.length+checklists.length+referenceDocs.length,ensureExternalCatalog};
 })();
