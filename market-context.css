@@ -54,6 +54,8 @@
 .topbar .lc-global-market-option{min-height:42px}
 @media(max-width:620px){
  .topbar .topbar-left,.topbar .topbar-actions{gap:8px}
+ .topbar .lc-global-market,.topbar .lc-global-market.is-open{position:static}
+ .topbar .lc-global-market-options{top:calc(100% + 6px);right:14px}
  .topbar .lc-global-market-trigger{padding:7px 9px;gap:6px}
  .topbar .lc-global-market-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
