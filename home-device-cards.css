@@ -228,7 +228,7 @@
 @media print{.lc-home-guide-group{break-inside:auto}.lc-home-guide-heading{break-after:avoid}}
 
 /* Fit two related clinical resources alongside the existing PATHFAST hero. */
-.lc-home-whats-new .lc-home-related{display:grid;grid-template-rows:auto repeat(2,minmax(0,1fr));align-content:stretch;justify-content:stretch;gap:9px;padding:13px}
+.lc-home-whats-new .lc-home-related{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto repeat(2,minmax(0,1fr));align-content:stretch;justify-content:stretch;gap:9px;padding:13px}
 .lc-home-whats-new .lc-home-related .mini-feature{min-height:0;width:100%;padding:13px 14px;gap:12px;border-radius:12px}
 .lc-home-whats-new .lc-home-related .mini-feature .feature-small-icon{width:36px;height:36px;border-radius:9px}
 .lc-home-whats-new .lc-home-related .mini-feature strong{font-size:14px;line-height:1.35}
