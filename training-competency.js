@@ -83,14 +83,6 @@ function renderSchedule(){
   '<footer class="tc-reference"><strong>Regulatory references</strong><p>General guidance for nonwaived laboratory testing. Follow the approved laboratory director/technical consultant or supervisor policy, your accreditation requirements and state law.</p><div class="tc-source-links">'+sourceLinks.map(x=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(x.url)+'">'+esc(x.name)+' ↗</a>').join('')+'</div></footer></div>';
 }
 
-/* Portal navigation mirrors the market and clinic structure used by Lab checklists.
-   Training forms are method-specific and do not replace formal competency records. */
-const trainingMarkets=[
- {id:'socal',short:'SoCal',name:'Southern California',clinics:[['bh','Beverly Hills'],['bh-satellite','Beverly Hills La Cienega'],['sm','Santa Monica'],['mb','Manhattan Beach']]},
- {id:'norcal',short:'NorCal',name:'Northern California',clinics:[['sf','San Francisco'],['pa','Palo Alto']]},
- {id:'ny',short:'New York',name:'New York',clinics:[['ues','Upper East Side'],['tribeca','Tribeca'],['hamptons','Hamptons'],['fifth','5th Avenue'],['gramercy','Gramercy'],['hy','Hudson Yards']]},
- {id:'fl',short:'Florida',name:'Florida',clinics:[['boca','Boca Raton'],['palm','Palm Beach'],['cg','Coral Gables']]}
-];
 const trainingDocuments=[
  {name:'SPOTFIRE Respiratory / Sore Throat',file:'BioFire_SPOTFIRE_RST_Training.pdf',group:'Analyzer training',tone:'teal',note:'Manufacturer checklist and knowledge review',available:true},
  {name:'BioFire FilmArray TORCH',file:'BioFire_TORCH_Training.pdf',group:'Analyzer training',tone:'teal',note:'Instrument operation, software and maintenance checklist',available:true},
@@ -109,17 +101,13 @@ const trainingDocuments=[
  {name:'QuickVue Strep A',file:'Quidel_QuickVue_Strep_A_Training.pdf',group:'Rapid POC training',tone:'blue',note:'Strep A rapid test training checklist',available:true},
  {name:'General Laboratory Procedure Package',file:'Sollis_Health_Procedure_Package.pdf',group:'General lab training',tone:'amber',note:'Bloodborne pathogens and core procedure acknowledgments',available:true}
 ];
-let selectedTrainingMarket=window.LAB_MARKET?.get()||'socal';
 let selectedTrainingView='schedule';
-const trainingClinicByMarket=Object.fromEntries(trainingMarkets.map(m=>[m.id,m.clinics[0][0]]));
 let plannerStart='';
 const trainingTabs=[
  {id:'schedule',title:'Training Schedule',subtitle:'Initial, 6 months, 12 months, annual',icon:'calendar',tone:'teal'},
  {id:'templates',title:'Training Templates',subtitle:'Method-specific checklists',icon:'file',tone:'blue'},
  {id:'records',title:'Competency Records',subtitle:'Assessment methods and tracking',icon:'shield',tone:'amber'}
 ];
-function trainingMarket(){return trainingMarkets.find(m=>m.id===selectedTrainingMarket)||trainingMarkets[0]}
-function trainingClinic(market){return market.clinics.find(c=>c[0]===trainingClinicByMarket[market.id])||market.clinics[0]}
 function sourceLink(file){return 'assets/training-checklists/'+encodeURIComponent(file)}
 function trainingTemplateCards(items){
  return items.map(t=>{
@@ -132,11 +120,12 @@ function trainingTemplateCards(items){
    '</article>';
  }).join('');
 }
-function renderTrainingTemplates(market,clinic){
- const documents=trainingDocuments.filter(t=>!['ny','fl'].includes(market.id)||t.file!=='Abbott_HIV_Combo_Training.pdf');
+function renderTrainingTemplates(){
+ const market=window.LAB_MARKET?.get();
+ const documents=trainingDocuments.filter(t=>['socal','norcal'].includes(market)||t.file!=='Abbott_HIV_Combo_Training.pdf');
  const groups=['Analyzer training','Rapid POC training','General lab training'];
  return '<section class="tc-route-panel tc-templates-panel" role="tabpanel" id="tc-panel-templates" aria-labelledby="tc-tab-templates">'+
- '<div class="tc-section-top tc-route-head"><span class="tc-section-icon tc-section-icon-blue">'+ico('file')+'</span><div><h2>Training Templates</h2><p>Source training checklists for '+esc(clinic[1])+' · '+esc(market.name)+'. Open only the forms for equipment and tests available at this clinic.</p></div><span class="tc-page-count">'+documents.length+' documents</span></div>'+
+ '<div class="tc-section-top tc-route-head"><span class="tc-section-icon tc-section-icon-blue">'+ico('file')+'</span><div><h2>Training Templates</h2><p>Use the checklists for the equipment and tests available at your clinic.</p></div><span class="tc-page-count">'+documents.length+' documents</span></div>'+
  '<div class="tc-information-accent tc-information-accent-blue"><strong>Training record, not competency sign-off.</strong> Document trainer and trainee review before independent patient testing. These checklists are provided versions and may reference different QC cadences. Use the active market SOP and current manufacturer IFU for actual testing and QC. <strong>Clinitek:</strong> Follow the approved monthly and event-triggered external QC schedule.</div>'+
  groups.map((g,i)=>{
   const items=documents.filter(t=>t.group===g);
@@ -155,19 +144,11 @@ function renderCompetencyRecords(){
  '<div class="tc-section tc-competency-methods"><h2>Six methods of nonwaived competency assessment</h2><div class="tc-six-grid">'+methods.map(x=>'<article><span>'+esc(x[0])+'</span><div><h3>'+esc(x[1])+'</h3><p>'+esc(x[2])+'</p></div></article>').join('')+'</div></div></section>';
 }
 function render(){
- const market=trainingMarket(),clinic=trainingClinic(market);
  return '<div class="lc-competency tc-portal">'+
- '<div class="tc-page-heading"><span class="tc-page-overline">TRAINING &amp; COMPETENCY / '+esc(market.short).toUpperCase()+'</span><h1>'+esc(clinic[1])+'</h1><p>'+esc(market.name)+' · Follow the approved training, competency and documentation policies for the tests installed at this clinic.</p></div>'+
- (!window.LAB_MARKET?.get()?('<div class="tc-market-picker"><span class="tc-picker-label">MARKET</span><div class="tc-market-buttons">'+trainingMarkets.map(m=>'<button type="button" data-tc-market="'+esc(m.id)+'" class="tc-market-choice'+(m.id===market.id?' is-selected':'')+'" aria-pressed="'+(m.id===market.id)+'">'+esc(m.short)+'</button>').join('')+'</div></div>'):'')+
- '<div class="tc-location-bar"><span class="tc-location-label" id="tc-clinic-label">Clinic location</span>'+
- '<div class="tc-location-picker"><button type="button" class="tc-location-trigger" data-tc-location-toggle aria-haspopup="listbox" aria-expanded="false" aria-controls="tc-location-options" aria-labelledby="tc-clinic-label tc-location-value">'+
- '<span id="tc-location-value">'+esc(clinic[1])+'</span><span class="tc-location-chevron" aria-hidden="true"></span></button>'+
- '<div class="tc-location-options" id="tc-location-options" role="listbox" aria-labelledby="tc-clinic-label" hidden>'+
- market.clinics.map(c=>'<button type="button" role="option" data-tc-clinic-option="'+esc(c[0])+'" class="tc-location-option'+(c[0]===clinic[0]?' is-selected':'')+'" aria-selected="'+(c[0]===clinic[0])+'" tabindex="-1">'+esc(c[1])+(c[0]===clinic[0]?'<span class="tc-location-check" aria-hidden="true">✓</span>':'')+'</button>').join('')+
- '</div></div><span class="tc-location-hint">Choose a clinic to view its training reference</span></div>'+
+ '<div class="tc-page-heading"><span class="tc-page-overline">QUALITY &amp; COMPLIANCE</span><h1>Training &amp; Competency</h1><p>Plan training and assessments, find instrument checklists, and open competency records.</p></div>'+
  '<nav class="tc-view-switch" role="tablist" aria-label="Training and competency sections">'+trainingTabs.map(t=>'<button type="button" id="tc-tab-'+t.id+'" role="tab" aria-selected="'+(selectedTrainingView===t.id)+'" aria-controls="tc-panel-'+t.id+'" tabindex="'+(selectedTrainingView===t.id?'0':'-1')+'" class="tc-view-button'+(selectedTrainingView===t.id?' is-selected':'')+'" data-tc-view="'+t.id+'" data-tone="'+t.tone+'"><span class="tc-view-icon">'+ico(t.icon)+'</span><span class="tc-view-copy"><strong>'+esc(t.title)+'</strong><small>'+esc(t.subtitle)+'</small></span></button>').join('')+'</nav>'+
  '<div id="tc-panel-schedule" role="tabpanel" aria-labelledby="tc-tab-schedule" class="tc-route-panel tc-schedule-panel"'+(selectedTrainingView==='schedule'?'':' hidden')+'>'+renderSchedule()+'</div>'+
- '<div'+(selectedTrainingView==='templates'?'':' hidden')+'>'+renderTrainingTemplates(market,clinic)+'</div>'+
+ '<div'+(selectedTrainingView==='templates'?'':' hidden')+'>'+renderTrainingTemplates()+'</div>'+
  '<div'+(selectedTrainingView==='records'?'':' hidden')+'>'+renderCompetencyRecords()+'</div>'+
  '<footer class="tc-market-footer">Training and competency are tracked in the approved staff record, not saved on this page. For clinic-specific instrument coverage, follow the market SOP and contact laboratory leadership about missing training forms.</footer>'+
  '</div>';
@@ -184,41 +165,7 @@ function rerenderTraining(){
 }
 
 document.addEventListener('input',e=>{if(e.target&&e.target.matches('[data-tc-start]')){plannerStart=e.target.value;updatePlanner();}});
-function setTrainingClinicMenu(open,focusSelected=false,returnFocus=false){
- const picker=document.querySelector('.tc-portal .tc-location-picker');
- if(!picker)return;
- const trigger=picker.querySelector('[data-tc-location-toggle]');
- const list=picker.querySelector('[role="listbox"]');
- if(!trigger||!list)return;
- list.hidden=!open;
- trigger.setAttribute('aria-expanded',String(open));
- picker.classList.toggle('is-open',open);
- if(open&&focusSelected)(list.querySelector('[aria-selected="true"]')||list.querySelector('[role="option"]'))?.focus();
- if(!open&&returnFocus)trigger.focus();
-}
 document.addEventListener('click',e=>{
- const market=e.target?.closest('.tc-portal [data-tc-market]');
- if(market){
-  const next=market.getAttribute('data-tc-market');
-  if(trainingMarkets.some(m=>m.id===next)&&selectedTrainingMarket!==next){
-   selectedTrainingMarket=next;
-   rerenderTraining();
-  }
-  return;
- }
- const toggle=e.target?.closest('.tc-portal [data-tc-location-toggle]');
- if(toggle){setTrainingClinicMenu(toggle.getAttribute('aria-expanded')!=='true');return;}
- const option=e.target?.closest('.tc-portal [data-tc-clinic-option]');
- if(option){
-  const next=option.getAttribute('data-tc-clinic-option');
-  const market=trainingMarket();
-  if(market.clinics.some(c=>c[0]===next)){
-   trainingClinicByMarket[market.id]=next;
-   rerenderTraining();
-   document.querySelector('.tc-portal [data-tc-location-toggle]')?.focus();
-  }
-  return;
- }
  const view=e.target?.closest('.tc-portal [data-tc-view]');
  if(view){selectedTrainingView=view.dataset.tcView;rerenderTraining();return;}
  if(e.target?.closest('.tc-portal [data-tc-clear]')){
@@ -226,7 +173,6 @@ document.addEventListener('click',e=>{
   if(date){plannerStart='';date.value='';updatePlanner();date.focus();}
   return;
  }
- if(!e.target?.closest('.tc-portal .tc-location-picker'))setTrainingClinicMenu(false);
 });
 document.addEventListener('keydown',e=>{
  const view=e.target?.closest('.tc-portal [data-tc-view]');
@@ -239,32 +185,6 @@ document.addEventListener('keydown',e=>{
   document.querySelector('.tc-portal [data-tc-view="'+next+'"]')?.focus();
   return;
  }
- const trigger=e.target?.closest('.tc-portal [data-tc-location-toggle]');
- if(trigger&&['ArrowDown','ArrowUp','Enter',' '].includes(e.key)){
-  e.preventDefault();
-  setTrainingClinicMenu(true,true);
-  if(e.key==='ArrowUp'){
-   const options=Array.from(document.querySelectorAll('.tc-portal [data-tc-clinic-option]'));
-   options[options.length-1]?.focus();
-  }
-  return;
- }
- if(trigger&&e.key==='Escape'){e.preventDefault();setTrainingClinicMenu(false,false,true);return;}
- const option=e.target?.closest('.tc-portal [data-tc-clinic-option]');
- if(!option)return;
- if(e.key==='Escape'){e.preventDefault();setTrainingClinicMenu(false,false,true);return;}
- if(e.key==='Tab'){setTrainingClinicMenu(false);return;}
- const options=Array.from(document.querySelectorAll('.tc-portal [data-tc-clinic-option]'));
- const index=options.indexOf(option);
- let next=null;
- if(e.key==='ArrowDown')next=options[(index+1)%options.length];
- else if(e.key==='ArrowUp')next=options[(index-1+options.length)%options.length];
- else if(e.key==='Home')next=options[0];
- else if(e.key==='End')next=options[options.length-1];
- if(next){e.preventDefault();next.focus();}
-});
-document.addEventListener('labcentral:marketchange',event=>{
- if(trainingMarkets.some(m=>m.id===event.detail?.market))selectedTrainingMarket=event.detail.market;
 });
 window.LAB_TRAINING_COMPETENCY={render,addMonths:dueDate};
 })();

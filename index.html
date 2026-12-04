@@ -195,8 +195,8 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 <link rel="stylesheet" href="training-competency.css?v=20261104" media="all">
 <link rel="stylesheet" href="instrument-qc-overview.css?v=20261104" media="all">
   <link rel="stylesheet" href="quality-reference.css?v=20261104" media="all">
-  <link rel="stylesheet" href="api-shared-overview.css?v=20261203" media="all">
   <link rel="stylesheet" href="pt-testing-guide.css?v=20261108-api-labels" media="all">
+  <link rel="stylesheet" href="api-shared-overview.css?v=20261203" media="all">
 <link rel="stylesheet" href="api-submission.css?v=20261104" media="all">
 <link rel="stylesheet" href="lab-calculators-guide.css?v=20261202-relaymed-topic-rails" media="all">
   <link rel="stylesheet" href="cedars-test-directory.css?v=20261109-cedars-v1" media="all">
@@ -716,14 +716,14 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="sendout-visual.js?v=20261104"></script>
 <script src="quality-reference.js?v=20261130-common-market"></script>
 <script src="pt-testing-guide.js?v=20261202-mode-slider"></script>
-<script src="api-submission.js?v=20261202-pickup-rail-lacienega"></script>
+<script src="api-submission.js?v=20261204-shared-reference"></script>
 <script src="cedars-test-data.js?v=20261109-cedars-v1"></script>
   <script src="cedars-test-directory.js?v=20261109-cedars-v1"></script>
   <script src="lab-calculators-guide.js?v=20261203-pathmd-fl"></script>
 <script src="pathmd-reference.js?v=20261203-pathmd-fl"></script>
 <script src="operations-guides.js?v=20261204-containers"></script>
 <script src="socal-daily-checklist.js?v=20261202-clinitek-cadence"></script>
-<script src="training-competency.js?v=20261202-clinitek-cadence"></script>
+<script src="training-competency.js?v=20261204-shared-reference"></script>
 <script src="instrument-qc-overview.js?v=20261202-clinitek-cadence"></script>
 <script src="pathfast-calibration.js?v=20261202-natural-fonts"></script>
 <script src="pathfast-maintenance.js?v=20261202-wordmark"></script>
@@ -3888,8 +3888,6 @@ function sectionRender(sec,tab){
  let h=`<div class="detail-header ${sec.id==='pathfast'?'pfux-header':sec.id==='sendout'?'sendout-detail-header':''}"><div><button type="button" class="back-link" data-go="home">‹ &nbsp;Back to all references</button><div class="eyebrow" style="margin-top:20px">${safeHtml(sec.category)} / ${guideHeaderType(sec)}</div><h1 class="detail-title">${safeHtml(sec.title)}</h1><p class="detail-subtitle">${safeHtml(sec.subtitle)}</p>${guideCliaBadge}${window.LAB_MARKET.marketTag(sec.id)?'<span class="lc-market-tag">'+safeHtml(window.LAB_MARKET.marketTag(sec.id))+'</span>':''}${sec.id==='mono'?'<p class="hiv-clia-context">Sollis patient testing: CLIA waived using whole blood (25 µL, red-line pipette). Serum and plasma methods are CLIA moderate and are not used in this workflow.</p>':''}</div><div class="detail-actions"><button type="button" class="round-action ${favs.includes(sec.id)?'selected':''}" data-favorite="${safeHtml(sec.id)}" aria-label="${favs.includes(sec.id)?'Remove favorite':'Add favorite'}" title="Bookmark this guide">${favs.includes(sec.id)?'★':'☆'}</button></div></div>`;
  if(sec.id==='sendout')h+='<div class="sendout-reference-layout">';
  else if(sec.id!=='pathfast')h+=metaForGuide(sec);
- if(sec.id==='api')h+=window.LAB_API_SUBMISSION.marketSelector();
- if(sec.id==='calver')h+=window.LAB_API_SUBMISSION.calverMarketSelector();
  if(sec.archived)h+=`<div class="archive-strip"><strong>Discontinued / archived.</strong> This content is retained for historical reference and should not be used as an active testing workflow.</div>`;
  else if(sec.id==='tubes')h+=`<div class="notice"><span class="notice-icon">!</span><div><strong>Verify before using.</strong> Pickup schedules, specimen requirements, shipping temperatures and account instructions can change. Use the current receiving-lab directory and site-specific process.</div></div>`;
 
@@ -3932,7 +3930,7 @@ function sectionRender(sec,tab){
  }else h+=`<div class="tab-strip${sec.id==='calver'?' calver-reference-tabs':sec.id==='supplies'?' supply-vendor-tabs':sec.id==='sendout'?' sendout-reference-tabs':(['Analyzers','Point of care'].includes(sec.category)?' instrument-matched-tabs':'')}" role="tablist" aria-label="${safeHtml(sec.title)} sections">${tabs.filter(x=>sec.id!=='clinitek'||!['ua-qc','hcg-qc'].includes(x.id)).map(x=>`<button type="button" role="tab" aria-selected="${tab===x.id}" class="tab ${tab===x.id?'active':''} ${x.id==='pt-testing'?'lc-pt-tab':''}" data-gotab="${safeHtml(x.id)}" title="${safeHtml(x.fullTitle||x.title)}${sec.id==='supplies'&&x.id==='cedars'?' · SoCal only':''}" aria-label="${safeHtml(x.fullTitle||x.title)}${sec.id==='supplies'&&x.id==='cedars'?' · SoCal only':''}">${sec.id==='supplies'&&(labsWithLogos.has(x.id)||['mckesson','envi'].includes(x.id))?supplyVendorLogo(x.id):''}${x.id==='pt-testing'?'<span class="lc-pt-tab-copy"><strong>Proficiency testing</strong><small>American Proficiency Institute (API)</small></span>':safeHtml(instrumentCategories.includes(sec.category)?instrumentTabTitle(x.fullTitle||x.title):guideTabTitle(x.title))}</button>`).join('')}</div>`;
  h+='<div class="tab-content" id="activeTabContent">';
  if(tab==='pt-testing'&&window.LAB_PT_TESTING?.supports(sec))h+=window.LAB_PT_TESTING.render(sec,groups);
- else if(tab==='overview'&&sec.id==='api')h+=window.LAB_QUALITY_GUIDE.apiOverview();
+ else if(tab==='overview'&&sec.id==='api')h+=(window.LAB_MARKET?.get()?'':apiEventChecklist())+window.LAB_QUALITY_GUIDE.apiOverview();
  else if(tab==='overview'&&sec.id==='calver')h+=window.LAB_QUALITY_GUIDE.calverOverview();
  else if(tab==='interpretation'&&sec.id==='drug-screen')h+=drugScreenInterpretation();
  else if(tab==='result-interpretation'&&sec.id==='febridx')h+=febridxResultInterpretation();
@@ -4017,43 +4015,35 @@ function renderContainerGallery(tab='overview'){
  el('currentCrumb').textContent='Lab Container Gallery';
  el('mainContent').innerHTML='<div class="lab-container-gallery-page"><button type="button" class="back-link" data-go="sendout">‹ &nbsp;Back to Lab Pickup Logistics</button>'+tubeGallery()+'</div>';
 }
-const sharedMarketRoutes=new Set(['calculators','orders','order-sets','socal-daily','lab-monthly-checklist','training-competency','envi-ordering','sendout-log','outside','supplies','api','calver']);
+const sharedMarketRoutes=new Set(['calculators','orders','order-sets','socal-daily','lab-monthly-checklist','envi-ordering','sendout-log','outside','supplies']);
 function isSharedMarketRoute(route){
  if(route.id==='poc')return false;
- return !window.LAB_MARKET?.get()&&(sharedMarketRoutes.has(route.id)||(route.id==='sendout'&&route.tab==='resources')||(route.id==='api'&&['submit-results','units-reporting','pt-exceptions'].includes(route.tab))||(route.id==='hemocue'&&route.tab==='available-locations')||route.tab==='order-sets'||route.tab==='pt-testing'||(route.id==='lab-container-gallery'&&route.tab==='cedars-urine'));
+ return !window.LAB_MARKET?.get()&&(sharedMarketRoutes.has(route.id)||(route.id==='sendout'&&route.tab==='resources')||(route.id==='hemocue'&&route.tab==='available-locations')||route.tab==='order-sets'||route.tab==='pt-testing'||(route.id==='lab-container-gallery'&&route.tab==='cedars-urine'));
 }
-function sharedApiOverview(){
+function apiEventChecklist(){
  const steps=[
   ['Prepare','Match the assigned event','Confirm the shipment, sample IDs, enrolled assays and current API worksheet.','clipboard-check'],
   ['Run','Use the routine patient method','Follow the event and approved instrument instructions. Use the assigned PT sample ID.','test-tube-2'],
   ['Submit','Verify the submission','Review results and units, complete the required attestation, and verify transmission in API Event History.','file-text'],
   ['Close','File evidence and review the evaluation','Keep the worksheet, original testing evidence, submission, attestation and evaluation together. Follow the local process for exceptions.','shield-check']
  ];
- return '<div class="api-shared">'+
-  '<header class="api-shared-hero"><div class="api-shared-kicker"><span>QUALITY &amp; COMPLIANCE</span><span>ALL MARKETS</span></div>'+
-  '<h1>Proficiency testing (API)</h1><p>A quick reference for an American Proficiency Institute event, from matching the shipment to verifying submission and filing the evaluation.</p></header>'+
-  '<div class="api-shared-layout">'+
+ return '<div class="api-shared">' +
   '<section class="api-shared-workflow" aria-labelledby="api-shared-workflow-title"><h2 id="api-shared-workflow-title">Event checklist</h2>'+
   '<ol>'+steps.map(([phase,title,detail,icon],i)=>'<li><span class="api-shared-index" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span><div><span class="api-shared-phase">'+safeHtml(phase)+'</span><h3>'+safeHtml(title)+'</h3><p>'+safeHtml(detail)+'</p></div><span class="api-shared-step-icon" aria-hidden="true">'+svg(icon)+'</span></li>').join('')+'</ol></section>'+
-  '<section class="api-shared-market" aria-labelledby="api-shared-market-title"><div class="api-shared-market-icon" aria-hidden="true">'+svg('map-pin')+'</div><h2 id="api-shared-market-title">Open your market guide</h2>'+
-  '<p>See the instrument references, reporting instructions and follow-up for your market.</p><div class="api-shared-market-links">'+window.LAB_MARKET.markets.map(m=>'<button type="button" data-common-market="'+safeHtml(m.id)+'" data-market-direct><span>'+safeHtml(m.name)+'</span><span aria-hidden="true">›</span></button>').join('')+'</div></section>'+
-  '</div><aside class="api-shared-note"><span aria-hidden="true">'+svg('clipboard-check')+'</span><div><strong>Use the current event instructions and approved SOP.</strong><p>Filing or photographing results doesn’t submit them to API. Check Event History to confirm transmission.</p></div></aside></div>';
+  '<aside class="api-shared-note"><span aria-hidden="true">'+svg('clipboard-check')+'</span><div><strong>Use the current event instructions and approved SOP.</strong><p>Filing or photographing results doesn’t submit them to API. Check Event History to confirm transmission.</p></div></aside></div>';
 }
 function sharedMarketView(route){
- if(route.id==='api')return sharedApiOverview();
- const title=({calculators:'Lab calculators/guides',orders:'Lab Sendout Workflow','order-sets':'Athena order directory','socal-daily':'Lab Daily Checklist','lab-monthly-checklist':'Lab Monthly Checklist','training-competency':'Training & Competency','envi-ordering':'Envi Ordering','sendout-log':'Lab Sendout Log',outside:'Home specimen collection',supplies:'Supply ordering',api:'Proficiency testing (API)',calver:'Calibration verification',sendout:'Receiving labs and send-outs','lab-container-gallery':'Lab Container Gallery'})[route.id]||all.find(x=>x.id===route.id)?.title||'Laboratory reference';
+ const title=({calculators:'Lab calculators/guides',orders:'Lab Sendout Workflow','order-sets':'Athena order directory','socal-daily':'Lab Daily Checklist','lab-monthly-checklist':'Lab Monthly Checklist','envi-ordering':'Envi Ordering','sendout-log':'Lab Sendout Log',outside:'Home specimen collection',supplies:'Supply ordering',sendout:'Receiving labs and send-outs','lab-container-gallery':'Lab Container Gallery'})[route.id]||all.find(x=>x.id===route.id)?.title||'Laboratory reference';
  const common={
  calculators:['Use the exact receiving-lab test code and verify specimen requirements.','Review collection tubes, processing, temperature and bag separation.','Save the final Lab Calculator printout as a LAB FLOWSHEET.'],
  orders:['Review the order, patient identifiers and receiving laboratory.','Prepare and upload the requisition and Lab Calculator as applicable.','Collect, process, pack, log and stage specimens, then confirm pickup.'],
  'order-sets':['Verify the exact Athena order name and approved local test menu.','Use the correct instrument or receiving laboratory for the order.'],
  'socal-daily':['Check storage temperatures and document out-of-range readings.','Perform and document required QC and maintenance on installed equipment before patient testing.','Review pending specimens and resolve issues before handoff.'],
  'lab-monthly-checklist':['Complete due QC, maintenance and binder records for installed equipment.','Review documentation and resolve discrepancies.'],
- 'training-competency':['Complete initial training and required competency assessments.','Use the approved instrument-specific checklist and retain signed records.'],
  'envi-ordering':['Confirm exact items, quantities and units.','Review the purchase order and document submission according to the local workflow.'],
  'sendout-log':['Process and separate bags by receiving lab, temperature and priority.','Photograph labeled specimens, bags and matching requisitions.','Complete the approved Sendout Log and record pickup or tracking information.','Keep specimens at required temperatures until pickup is confirmed.'],
  outside:['Use the collection kit and transport medium approved for the ordered test.','Provide the matching patient instructions, confirm stability and label specimens.','Document returned specimens through the approved drop-off workflow.'],
  supplies:['Verify item, quantity and receiving laboratory before ordering.','Retain the order confirmation and follow local inventory tracking.'],
- calver:['Verify the reportable range using approved verification materials and protocol.','Document results and resolve discrepancies before reporting affected patient results.'],
  sendout:['Verify receiving laboratory and specimen requirements.','Separate specimens by temperature and priority.','Stage bags at the required temperature, then confirm pickup.','Galleri and Wyndly: FDC schedules pickups in all markets.']
  };
  const resources={
