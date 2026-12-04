@@ -19,22 +19,139 @@ function menu(title,choices,active){
  label(300,119+i*48,v,14,v===active?"#157b70":"#577a8b")).join('');
  return svg(card,title+" schematic menu with "+active+" highlighted");
 }
-function coagsense(title,group){
- const t=title.toLowerCase(),qc=/qc/.test(String(group).toLowerCase()),id="coagsense";
- if(/turn on|power button/.test(t))return figure("Power on Coag-Sense",device(id),"Press and hold the instrument power button.");
- if(/press test/.test(t))return figure("Select Test",A.coagSenseDeviceSvg?.("test")||device(id),"Tap the large blue Test tile on the actual Coag-Sense home screen. Control, Results and Settings are below it.");
- if(/strip lot/.test(t))return figure("Confirm test-strip lot",menu("STRIP LOT",["Lot confirmed","Enter new lot"],"Lot confirmed"),"Match the lot in the instrument with the strip box.");
- if(/test strip|grab a test/.test(t))return figure("Prepare one test strip",material(id,false),"Open one in-date strip and seat it using the manufacturer's orientation.");
- if(/collect the sample/.test(t))return figure("Fingerstick and capillary transfer",A.mediaSvg?.("finger")||material(id,false),"Use the approved lancet and capillary transfer tube. Do not substitute a lavender or green blood tube.");
- if(/place.*tip|plunger|dispense/.test(t)){
-  const kit=material(id,true,qc);
-  return figure(qc?"Apply control to the strip":"Transfer fingerstick sample to the strip",kit,
-   qc?"Use approved QC material in the strip sample well.":"Position the transfer tip at the illuminated sample well, then dispense as instructed. Verify the meter prompt.");
+// Figure crops and patient workflow: Coag-Sense PT2 Professional User Manual,
+// PN 200220 Rev AF, printed pages 41–46.
+const coagPhoto = (name, alt) => '<img src="assets/coagsense/'+name+'.webp" alt="'+E(alt)+'" width="295" height="230">';
+const coagPhotoTile = (name, alt, caption) =>
+ '<div class="coag-photo-tile">'+coagPhoto(name,alt)+'<span>'+E(caption)+'</span></div>';
+const coagPhotos = (...tiles) => '<div class="coag-step-photos">'+tiles.join('')+'</div>';
+const coagImage = (name, alt) => coagPhotos(coagPhotoTile(name,alt,''));
+function coagFillDiagram(){
+ return svg(`
+  <path d="M14 188C87 185 117 168 160 153C180 147 204 149 207 166C211 185 186 194 160 202C110 216 57 239 14 240Z" fill="#dbab8d" stroke="#9d705b" stroke-width="3"/>
+  <path d="M177 153Q192 147 201 154L203 166Q190 174 174 170Z" fill="#f1c5ab" stroke="#b7826c" stroke-width="2"/>
+  <path d="M206 161Q218 152 229 161Q236 168 226 173Q214 178 207 170Z" fill="#ab3048"/>
+  <path d="M227 161H480V171H227Z" fill="#fff" stroke="#6c8892" stroke-width="2"/>
+  <path d="M230 166H381" stroke="#ab3048" stroke-width="5"/>
+  <path d="M381 159V173" stroke="#218052" stroke-width="8"/>
+  <path d="M480 166H547M547 156V176" stroke="#657785" stroke-width="4" stroke-linecap="round"/>
+  <path d="M382 154L397 110H457M228 174L247 216H305" fill="none" stroke="#357489" stroke-width="2.5"/>
+ `+label(440,92,'Fill stop',25)+label(357,224,'Tip touches drop',22),
+ 'The sample transfer tube is level, with its tip touching the blood drop and the blood column filled to the marked stop');
+}
+const coagSteps = [
+ {
+  title:'Confirm the order and select Test',
+  notes:[
+   'Verify the Athena PT/INR order, two patient identifiers and required QC. Set the meter on a stable, level surface and put on gloves.',
+   'Hold the power button on the right. Sign in if prompted, then select Test.'
+  ],
+  art:()=>A.coagSenseDeviceSvg("test"),
+  caption:'Select the blue Test tile on the PT2 home screen.'
+ },
+ {
+  title:'Verify the strip lot and patient ID',
+  notes:[
+   'Check the pouch expiry and match its lot to the screen. If it differs, select Change and scan the kit NFC tag or enter the lot and barcode from the box.',
+   'Continue and enter or scan the correct patient ID if the meter prompts for it.'
+  ],
+  art:()=>coagImage('strip-lot','PT2 Patient Strip Lot Confirmation screen with Change and Continue'),
+  caption:'The lot number shown is an example. Match the lot printed on the pouch.'
+ },
+ {
+  title:'Insert the strip and let it warm',
+  notes:[
+   'Open the pouch at the notch. Hold the strip by the round end and slide it fully into the meter until it is seated.',
+   'The meter warms the strip for about 25 seconds. Prepare the finger while it warms.'
+  ],
+  art:()=>coagPhotos(
+   coagPhotoTile('insert-strip','PT2 prompt showing the strip inserting narrow end first','Insert the strip'),
+   coagPhotoTile('warm-up','Meter screen showing the strip warm-up countdown','Wait through warm-up')
+  ),
+  caption:'The round end stays toward you.'
+ },
+ {
+  title:'Warm, clean and dry the finger',
+  notes:[
+   'Use a warm middle or index finger. Pick a fleshy spot slightly off center at the fingertip and avoid calluses and scars.',
+   'Wash with warm water and soap, then dry completely. If using an alcohol wipe, wipe the site dry with sterile gauze.'
+  ],
+  art:()=>coagImage('dry-finger','Gloved operator preparing a patient’s fingertip with gauze'),
+  caption:'The finger must be completely dry before lancing.'
+ },
+ {
+  title:'Lance when Apply sample appears',
+  notes:[
+   'Wait for Apply sample on the display. Use an approved single-use, auto-disabling 21G lancet and press firmly against the chosen site.',
+   'Let a drop form. Lowering the hand can help. Use gentle side pressure only if needed and avoid milking the finger. Discard the lancet in sharps.'
+  ],
+  art:()=>coagPhotos(
+   coagPhotoTile('apply-sample','Coag-Sense PT2 Apply sample screen','Wait for this prompt'),
+   coagPhotoTile('lance-finger','Gloved hands hold the lancet firmly just off center on the fleshy fingertip','Lance just off center')
+  ),
+  caption:'Once prompted, the meter allows up to 2½ minutes to lance and apply the sample. Transfer the blood immediately once collected.'
+ },
+ {
+  title:'Fill the transfer tube horizontally',
+  notes:[
+   'Touch the tip of the horizontal Coag-Sense transfer tube to the blood drop. Let it fill by capillary action to the tube’s fill stop (green band on the tube shown in the professional guide).',
+   'If you see a bubble or air gap, restart with a new strip, a fresh transfer tube and a fresh stick on a different finger.'
+  ],
+  art:()=>coagPhotos(
+   '<div class="coag-photo-tile">'+coagFillDiagram()+'<span>Keep the tube level</span></div>',
+   coagPhotoTile('fill-transfer-tube','A gloved operator holds the Coag-Sense sample transfer tube against a blood drop on the fingertip','Touch the tip to the drop')
+  ),
+  caption:'Let the sample fill the tube on its own. The plunger is used at the strip.'
+ },
+ {
+  title:'Dispense into the illuminated well',
+  notes:[
+   'Immediately touch the transfer tip to the sample well in front of the strip wheel, where the green light flashes. Hold the tip at about 45°.',
+   'Press the plunger all the way down to dispense the sample. Discard the transfer tube in biohazard waste.'
+  ],
+  art:()=>coagImage('dispense-sample','The operator holds the transfer tube at about 45 degrees, with the tip in the illuminated sample well in front of the wheel'),
+  caption:'Aim for the flashing green light at the sample well.'
+ },
+ {
+  title:'Confirm testing and review the result',
+  notes:[
+   'Look for Testing Please Wait. Keep the meter still. If it does not detect the sample, remove the strip and repeat with a new strip and fresh fingerstick.',
+   'Review the displayed INR and PT in seconds. Follow site procedure for error messages or unexpected results. Discard the used strip in biohazard waste.'
+  ],
+  art:()=>coagPhotos(
+   coagPhotoTile('testing','PT2 screen displays Testing Please Wait','Sample detected'),
+   coagPhotoTile('result','Example PT2 screen showing separate INR and PT seconds results','Read INR and PT seconds')
+  ),
+  caption:'The values shown are examples. Use the results on your meter.'
+ },
+ {
+  title:'Document the result in Relaymed',
+  notes:[
+   'Match the result to the correct patient and Athena order. Document the verified PT and INR in Relaymed according to the site workflow and confirm that the results posted in Athena.',
+   'Follow the clinic’s policy for notification of critical or unexpected results.'
+  ],
+  art:()=>menu("PT / INR",["Verify patient and order","Verify PT and INR","Confirm posting in Athena"],"Verify PT and INR"),
+  caption:'Check that each value is in the correct field.'
  }
- if(/testing please wait|sample is detected|test.*complete/.test(t))return figure("Testing in progress",A.coagSenseDeviceSvg?.("running")||device(id),"Illustrated testing screen. Follow the actual meter prompts and wait for the analyzer result and confirmation signal.");
- if(/perform the qc|perform qc/.test(t))return figure("Run authorized QC",material(id,false,true),"Use control material, not fingerstick blood, in the approved QC procedure.");
- if(/record the qc|log results|qc binder/.test(t))return figure("Document result",menu("COAG-SENSE",["Result ready","Verify and record"],"Verify and record"),"Verify patient or QC identification and record in the designated system or QC binder.");
- if(/on the box/.test(t))return figure("Label the reagent box",menu("QC RECORD",["Received date","QC date","Operator initials"],"QC date"),"Record receive date and QC completion per local policy.");
+];
+const coagSection=window.LAB_GUIDE_DATA?.sections?.find(section=>section.id==="coagsense");
+if(coagSection){
+ const first=coagSection.blocks.findIndex(block=>block.level===0&&block.text==="Running Samples (Fingerstick)");
+ const next=coagSection.blocks.findIndex((block,index)=>index>first&&block.level===0);
+ if(first!==-1&&next!==-1){
+  coagSection.blocks.splice(first+1,next-first-1,...coagSteps.flatMap(step=>[
+   {type:"list",level:1,text:step.title},
+   ...step.notes.map(text=>({type:"list",level:2,text}))
+  ]));
+ }
+}
+function coagsense(title,group){
+ const patientStep=coagSteps.find(step=>step.title===title);
+ if(patientStep)return figure(patientStep.title,patientStep.art(),patientStep.caption);
+ if(!String(group).includes("qc"))return "";
+ if(/perform the qc/i.test(title))return figure("Coag-Sense controls",A.coagSenseDeviceSvg("home"),"Select Control and use the control strips and activation solution specified by the manufacturer.");
+ if(/record the qc/i.test(title))return figure("Document QC",menu("COAG-SENSE QC",["High and low control results","Verify acceptance","Record in QC binder"],"Record in QC binder"),"Record the control results in the clinic’s QC binder.");
+ if(/on the box/i.test(title))return figure("Label the reagent box",menu("QC RECORD",["Received date","QC date","QC completed"],"QC date"),"Record the required dates and completion on the box.");
  return "";
 }
 function sofia(title,group){

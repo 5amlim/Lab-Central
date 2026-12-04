@@ -268,7 +268,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 <link rel="stylesheet" href="step-illustrations.css?v=20261104" media="all">
 <link rel="stylesheet" href="instrument-accuracy.css?v=20261104">
   <link rel="stylesheet" href="lab-guide-polish.css?v=20261104-no-outer">
-  <link rel="stylesheet" href="guide-refinements.css?v=20261203-hemocue-sidebar">
+  <link rel="stylesheet" href="guide-refinements.css?v=20261203-coagsense-pt2">
 <link rel="stylesheet" href="assay-catalog.css?v=20261125-gip-sage" media="all">
 <link rel="stylesheet" href="result-interpretation-guides.css?v=20261104" media="all">
 <link rel="stylesheet" href="egfr-calculator.css?v=20261104" media="all">
@@ -733,7 +733,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="pathfast-clinical.js?v=20261202-mode-slider"></script>
 <script src="sysmex-lcd.js?v=20261125-menu-gallery"></script>
 <script src="clinitek-lcd.js?v=20261125-siemens-screen-reference"></script>
-<script src="equipment-art.js?v=20261203-hb201"></script>
+<script src="equipment-art.js?v=20261203-coagsense-pt2"></script>
 <script src="step-illustrations.js?v=20261107-black-case"></script>
 <script src="sysmex-maintenance-art.js?v=20261104"></script>
 <script src="pathfast-accurate-details.js?v=20261104"></script>
@@ -747,7 +747,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="sysmex-focused.js?v=20261125-no-operator"></script>
 <script src="sysmex-insight-visual.js?v=20261125-1"></script>
 <script src="clinitek-focused.js?v=20261125-siemens-screen-reference"></script>
-<script src="instrument-focused.js?v=20261104"></script>
+<script src="instrument-focused.js?v=20261203-coagsense-pt2"></script>
 <script src="hemocue-guide.js?v=20261203-hemocue-relaymed"></script>
 <script src="mono-visual.js?v=20261113-5012-accurate-v2"></script>
 <script src="sofia-visual-guide.js?v=20261119-screen-review"></script>
@@ -1953,8 +1953,6 @@ function guideStepParts(entry,sec){
   if(short!==text&&/^(Grab the QC controls|Go to Menu|Samples must be run within)/i.test(text))
    return {badge:'',title:short,instruction:text};
  }
- if(sec?.id==='coagsense'&&/^Immediately after collecting the blood, place the tip/i.test(text))
-  return {badge:'',title:'Position the transfer tube at the green light',instruction:text};
  return {badge:'',title:text};
 }
 // Patient-testing shortcuts should label the action, not repeat the full SOP instruction.
@@ -2121,15 +2119,15 @@ const instrumentStepNavLabels={
   "Local laboratory training": "Local training"
  },
  "coagsense": {
-  "Turn on the machine by pressing and holding the power button": "Power on analyzer",
-  "Press Test on the display screen": "Select Test",
-  "Confirm strip lot information": "Verify strip lot",
-  "Grab a test strip from the test box": "Retrieve test strip",
-  "Collect the sample": "Collect fingerstick",
-  "Immediately after collecting the blood, place the tip of the sample transfer tube into the sample well where you see the green light": "Position transfer tube",
-  "Gently push down the plunger to dispense the blood sample": "Dispense blood",
-  "When the sample is detected, the machine will display “Testing Please Wait”": "Confirm analysis",
-  "Log results in RelayMed": "Log results",
+  "Confirm the order and select Test": "Confirm order and select Test",
+  "Verify the strip lot and patient ID": "Verify lot and patient ID",
+  "Insert the strip and let it warm": "Insert and warm strip",
+  "Warm, clean and dry the finger": "Prepare the finger",
+  "Lance when Apply sample appears": "Lance the fingertip",
+  "Fill the transfer tube horizontally": "Fill transfer tube",
+  "Dispense into the illuminated well": "Dispense into sample well",
+  "Confirm testing and review the result": "Review PT and INR",
+  "Document the result in Relaymed": "Document in Relaymed",
   "Perform the QC the same way we perform a patient test": "Run QC controls",
   "Record the QC in the QC binder": "Record QC",
   "On the box, write:": "Label reagent box"
@@ -2501,7 +2499,7 @@ const sources={
  {name:'LabcorpLink',desc:'Reference and portal access',url:'https://www.labcorplink.com/ui/'},
  {name:'Quest Quanum order guide',desc:'Quest ordering reference',url:'https://physician.quanum.questdiagnostics.com/content/quickviews/QuickView_Placing_Orders.pdf'}],
  tubes:[{name:'Quest Test Directory',desc:'Current test-specific requirements',url:'https://testdirectory.questdiagnostics.com/test/home'}],
- coagsense:[{name:'Coag-Sense user manual',desc:'Manufacturer instructions for use',url:'https://coag-sense.com/wp-content/uploads/2021/02/PN-200219-PT2-Patient-Self-Test-User-Manual-Rev-AC.pdf'}],
+ coagsense:[{name:'Coag-Sense user manual',desc:'PT2 Professional User Manual · Rev AF',url:'https://coag-sense.com/wp-content/uploads/2023/12/PN200220_RevAF_CoagSense-PT2-User-Manual-PRO-4x5-fscreen.pdf'}],
  triage:[{name:'Triage MeterPro operator manual',desc:'Manufacturer reference hosted by NHS',url:'https://www.ruh.nhs.uk/pathology/documents/poct/SOP_Quidel_User%20Manual.pdf'}],
  clinitek:[{name:'Clinitek operator guide',desc:'Siemens Healthineers reference',url:'https://doclib.siemens-healthineers.com/rest/v1/view?document-id=858949'}],
  calver:[{name:'CMS / CLIA guidance',desc:'Calibration and verification reference',url:'https://www.cms.gov/Regulations-and-Guidance/Legislation/CLIA/Downloads/6065bk.pdf'}],

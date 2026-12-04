@@ -808,7 +808,7 @@ const collectionTestWindows={
  spotfire:"Respiratory swab (UTM/VTM): ≤4 h at 15–25°C, ≤3 days refrigerated (2–8°C), or ≤30 days frozen (−15°C or colder). Throat eSwab (1 mL liquid Amies): ≤4 h at 15–25°C, ≤3 days refrigerated (2–8°C), or ≤30 days frozen (−15°C or colder). Use panel-specific transport medium.",
  febridx:"Fresh fingerstick only. Transfer immediately; no sample storage interval. Read at 10 min, not after 1 h.",
  "drug-screen":"Test urine promptly. For delayed storage, follow the specific cup IFU and SOP.",
- coagsense:"Fresh fingerstick blood: apply to strip immediately, within 15 sec of lancing.",
+ coagsense:"Fresh fingerstick blood: transfer to the strip immediately after collecting.",
  poc:"Test promptly. Storage and stability limits vary by kit; follow the specific assay IFU.",
  sofia:"Flu + SARS dry nasal/NP swabs: ≤48 h at room temp or 2–8°C. RSV: ≤24 h in validated transport medium. Strep A+ dry throat swabs: ≤24 h room temp, ≤48 h refrigerated. Check kit IFU.",
  hemocue:"Hb 201 microcuvette: test as soon as possible, within 10 min of filling."
@@ -822,7 +822,7 @@ const collectionStabilitySources={
  torch:[["GI panel IFU","https://dgs.virginia.gov/content/dam/site-assets/dcls/MRG%20Documents/RFIT-PRT-0143%20FilmArray%20GI%20Panel%20IVD%20Instruction%20Booklet%20EN.pdf"]],
  spotfire:[["FDA specimen study","https://www.accessdata.fda.gov/cdrh_docs/clia_waivers/CW240014.pdf"]],
  febridx:[["FebriDx instructions","https://www.lumosdiagnostics.com/products/febridx/usa/how-to-use"]],
- coagsense:[["Professional manual","https://coag-sense.com/wp-content/uploads/2021/02/PN-200220-PT2-Professional-User-Manual-Rev-AD.pdf"]],
+ coagsense:[["Professional manual","https://coag-sense.com/wp-content/uploads/2023/12/PN200220_RevAF_CoagSense-PT2-User-Manual-PRO-4x5-fscreen.pdf"]],
  sofia:[["Flu + SARS IFU","https://www.fda.gov/media/142704/download"],["Strep A+ package insert","https://maxanim.com/content/quidel/sofia-strepa-insert.PDF"],["RSV reference","https://maxanim.com/content/quidel/sofia-rsv-fia-faq.PDF"]],
  hemocue:[["HemoCue Hb 201+ manufacturer guide","https://hemocue.com/us/products/hematology/hemocue-hb-201plus-system/"]]
 };
@@ -1411,12 +1411,13 @@ function kitShape(id,filled,context){
   return illustratedSvg(h,"Multi-panel urine drug screen cup "+(filled?"with urine in container":"empty"));
  }
  if(id==="coagsense"){
-  h='<rect x="40" y="89" width="237" height="55" rx="9" fill="#f1f6f8" stroke="'+outline+'" stroke-width="3"/>'+
-   '<rect x="66" y="102" width="109" height="28" rx="5" fill="#dce8ec"/>'+
-   '<circle cx="214" cy="116" r="17" fill="'+specimen+'" stroke="#8eacb7" stroke-width="3"/>'+
-   '<path d="M225 102 L260 55 L298 55" stroke="#2d91a0" stroke-width="2.5" fill="none"/>'+
-   '<text x="249" y="46" font-size="11" fill="'+dark+'" font-weight="850">SAMPLE WELL</text>';
-  return illustratedSvg(h,"Coag-Sense PT INR test strip with capillary sample well "+(filled?"filled":"empty"));
+  h='<path d="M123 98H245L264 91L277 94L284 145H268L253 137L246 146H121C106 157 78 160 63 149C48 140 45 120 55 108C68 94 97 92 123 98Z" fill="#f4f8fb" stroke="'+outline+'" stroke-width="3"/>'+
+   '<circle cx="83" cy="125" r="21" fill="#dce8ed" stroke="#8eacb7" stroke-width="3"/>'+
+   '<path d="M106 125H239" stroke="#bbcdd5" stroke-width="7" stroke-linecap="round"/>'+
+   '<circle cx="245" cy="125" r="7" fill="'+specimen+'" stroke="#557889" stroke-width="2"/>'+
+   '<path d="M245 116L263 60H299" fill="none" stroke="#2d91a0" stroke-width="2.5"/>'+
+   '<text x="249" y="51" fill="'+dark+'" font-size="11" font-weight="850">SAMPLE WELL</text>';
+  return illustratedSvg(h,"Coag-Sense strip with a round handling end and the small sample well on its narrow end");
  }
  if(id==="hemocue"){
   h='<g transform="translate(52 70) scale(1.5)">'+(window.LAB_HEMOCUE_ART?.microcuvette(filled)||'')+'</g>';
@@ -1535,7 +1536,7 @@ const visualStepsText={
  spotfire:[["Select correct transport media","Choose UTM/VTM for respiratory or eSwab for throat per the selected assay."],["Prepare kit and pouch","Identify the blue hydration vial and red sample injection vial."],["Hydrate and transfer sample","Use the pouch loading station and assay-specific transfer steps."],["Run on SPOTFIRE","Insert the prepared pouch and confirm panel selection on the analyzer."]],
  febridx:[["Collect capillary blood","Use the integrated blood collection tube on the FebriDx test device."],["Identify device parts","Locate the lancet tab, blood transfer zone, buffer release button and result window."],["Transfer blood and release buffer","Follow the FebriDx IFU for transfer and buffer activation."],["Read result window","Use the approved development interval and interpretation instructions."]],
  "drug-screen":[["Collect urine","Use the approved urine drug screen collection cup."],["Check the unused screening cup","Confirm the correct panel count, packaging and expiration."],["Fill the cup","Collect and secure the urine specimen using the current kit instructions; do not expose test strips."],["Read and document","Follow the prescribed wait/read window and facility confirmation policy."]],
- coagsense:[["Collect capillary blood","Obtain a fingerstick sample with the approved capillary transfer device; no routine blood tube."],["Insert unused PT/INR strip","Identify the strip's sample application well."],["Transfer the sample","Apply blood only when the meter indicates it is ready, using the transfer tube."],["Read meter result","Follow the actual instrument's prompts and approved SOP."]],
+ coagsense:[["Insert and warm the strip","Hold it by the round end and slide it all the way into the meter."],["Collect capillary blood","Wait for Apply sample, then lance and fill the approved transfer tube."],["Dispense into the sample well","Transfer immediately to the flashing green well and press the plunger fully."],["Read PT and INR","Verify and record both results using the approved site workflow."]],
  poc:[["Check assay specimen","Other POC tests include multiple specimen types, not one universal tube."],["Choose the correct test kit","Confirm the actual product instructions before collecting or handling the specimen."],["Apply the specimen","Use the indicated specimen port and manufacturer-specified extraction/transfer method."],["Read and report","Follow the kit-specific timing, interpretation and documentation requirements."]],
  sofia:[["Collect the appropriate swab","Use the swab/transport method required by the selected Sofia 2 assay."],["Identify test cassette and extraction kit","Assay-specific cassette and processing tube are required."],["Transfer prepared sample","Dispense extracted sample into the designated cassette sample well."],["Load and read","Choose the applicable Walk Away or Read Now mode and insert the cassette."]],
  hemocue:[["Collect whole blood","A fingerstick drop or permitted venous sample is used; the Hb 201+ microcuvette is the test consumable."],["Identify empty microcuvette","Handle the microcuvette by its body; keep optical surfaces clean."],["Fill by capillary action","Fill the microcuvette from the specimen using the approved instructions and check for bubbles."],["Insert into analyzer","Place the correctly filled microcuvette in its holder and follow the reader instructions."]],

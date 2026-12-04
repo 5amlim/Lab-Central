@@ -87,6 +87,13 @@
  #mainContent .guide-card:has(.hemocue-step-figure)>.guide-card-art{padding:19px 20px 20px 0;align-content:start}
 }
 
+/* Keep paired PT2 screen prompts and fingerstick photos readable on small screens. */
+.coag-step-photos{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;width:100%;padding:4px}
+.coag-photo-tile{flex:0 1 310px;min-width:0;display:grid;align-content:start;gap:7px;text-align:center}
+.coag-photo-tile img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#fff;border:1px solid #dbe9ee;border-radius:8px}
+.coag-photo-tile span{font-size:13px;font-weight:750;color:#305967}
+.coag-photo-tile span:empty{display:none}
+
 /* Larger, more legible scroll affordances for long pages and horizontal stage bars. */
 .lc-page-scroll-cue{height:65px;padding-bottom:8px}
 .lc-page-scroll-cue>span,.lc-scroll-cue-bottom>span,.lc-scroll-cue-right>span{
