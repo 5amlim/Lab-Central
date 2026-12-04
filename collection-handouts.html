@@ -277,7 +277,7 @@ function draw(){
   'cedars-urine-ua-culture':['Sterile urine cup','Gray-top C&S tube (BD REF 364951)','Red/yellow swirl-top UA tube (BD REF 364992)'],
   'dropoff':['Sealed specimen container','Specimen bag','Drawstring bag']
  };
- const supplied=[...(kitItems[chosen.id]||[chosen.kit]),...(isDrop?[]:['Gloves',...(chosen.id.endsWith('-stool')?['Stool collection hat']:[]),'Specimen label(s)','Specimen bag','Drawstring bag'])];
+ const supplied=[...(kitItems[chosen.id]||[chosen.kit]),...(isDrop?[]:['Gloves',...(chosen.id.endsWith('-stool')?['Stool collection hat']:['Cleansing wipes']),'Specimen label(s)','Specimen bag','Drawstring bag'])];
  const isCedarsChooser=chosen.id==='cedars-urine';
  const isCedarsType=!!chosen.subguide;
  const combined=chosen.id==='cedars-urine-ua-culture';
