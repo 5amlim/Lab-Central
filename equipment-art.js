@@ -626,7 +626,7 @@ const collection={
  triage:[["lavender","EDTA blood","For troponin I, BNP and D-dimer cardiac testing"]],
  clinitek:[["urine","Fresh urine","Clean collection cup"]],
  torch:[["stool","Stool in Cary Blair","GI panel transport medium"]],
- spotfire:[["utm","Respiratory swab","3 mL of approved UTM/VTM. Full: NP only. R/ST Mini: NP or anterior nasal; respiratory-only Mini: NP only."],["eswab","Throat eSwab","1 mL of approved liquid Amies (eSwab). Sore throat menu only."]],
+ spotfire:[["utm","Respiratory swab","3 mL of approved UTM/VTM."],["eswab","Throat eSwab","1 mL of approved liquid Amies (eSwab). Sore throat menu only."]],
  febridx:[["finger","Fingerstick capillary blood","Use the integrated blood collection tube on the FebriDx device"]],
  "drug-screen":[["urine","Urine specimen","Screening collection cup"]],
  coagsense:[["finger","Fingerstick capillary blood","Transfer tube; no EDTA tube"]],
@@ -893,9 +893,9 @@ function specimenGuide(sec){
  '<div class="device-collection-frame"><div class="device-collection-main"><div class="device-collection-list">'+items.map(x=>'<article class="device-collection-item">'+collectionPhotoMarkup(sec,x[0],x[1])+'<div class="device-collection-copy"><strong>'+visualEsc(x[1])+'</strong><span>'+visualEsc(x[2])+'</span>'+
  (sec.id==='pathfast'?'<p class="device-collection-label-warning"><b>IMPORTANT:</b> Collection Date and Time</p>':'')+
  (sec.id==='spotfire'?'<div class="device-collection-panels" aria-label="Compatible SPOTFIRE panel options">'+
-  (x[0]==='utm'?'<span class="device-collection-panel">Full respiratory · NP only</span><span class="device-collection-panel">R/ST Mini respiratory · NP or anterior nasal</span>':
-   '<span class="device-collection-panel">Full sore throat · throat only <b>NY only</b></span><span class="device-collection-panel">Mini sore throat · throat only</span>')+
- '</div>'+(x[0]==='eswab'?'<p class="device-collection-caveat">Mini sore throat: all markets. Full sore throat: New York only.</p>':''):'')+'</div></article>').join('')+'</div>'+
+  (x[0]==='utm'?'<span class="device-collection-panel device-collection-panel-detail"><span>Full respiratory panel</span><small>Nasopharyngeal swab only</small></span><span class="device-collection-panel device-collection-panel-detail"><span>R/ST Mini respiratory panel</span><small>Nasopharyngeal or anterior nasal swab</small></span>':
+   '<span class="device-collection-panel device-collection-panel-detail"><span>Full sore throat panel <b>NY only</b></span><small>Throat swab only</small></span><span class="device-collection-panel device-collection-panel-detail"><span>Mini sore throat panel</span><small>Throat swab only</small></span>')+
+ '</div>'+(x[0]==='utm'?'<p class="device-collection-caveat">Respiratory-only Mini kits require a nasopharyngeal swab.</p>':''):'')+'</div></article>').join('')+'</div>'+
  (sec.id==='triage'||sec.id==='spotfire'||sec.id==='poc'||sec.id==='sofia'?'<p class="device-collection-caveat">Specimen and kit depend on the selected assay. Confirm the current assay IFU and approved site SOP.</p>':'')+
  '</div>'+collectionTestWindow(sec)+'</div></section>';
 }

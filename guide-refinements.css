@@ -1409,3 +1409,9 @@
   #mainContent .instrument-step-layout .instrument-step-content {gap:14px}
  }
 }
+
+/* Specimen detail stays subordinate to the SPOTFIRE panel name. */
+.device-collection-copy .device-collection-panels{align-items:stretch}
+.device-collection-copy .device-collection-panel-detail{flex-direction:column;align-items:flex-start;gap:3px}
+.device-collection-copy .device-collection-panel-detail>span{font:inherit;color:inherit;margin:0;line-height:1.4}
+.device-collection-copy .device-collection-panel-detail>small{display:block;color:#59747c;font-size:10px;font-weight:500;line-height:1.4;margin:0}
