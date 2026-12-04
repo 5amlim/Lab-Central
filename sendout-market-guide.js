@@ -104,13 +104,13 @@ function kitPickupLabs(region){const notify=region==='norcal'?' Notify lab perso
    'Enter the actual ready time and staffed closing time.',
    'Select Schedule pickup and save the confirmation.'],cues:{1:['Today’s pickups','VIEW MY PICKUPS','SCHEDULE A PICKUP'],2:['1. Pickup Address','Contact name: approved clinic contact','Pickup address: selected clinic'],7:['FedEx pickup','Schedule pickup']},
    after:'Record the tracking number and pickup confirmation in the Sendout Log.'+notify,
-   timing:'Recommended collection: Monday through Friday, only when same-day FedEx shipment is confirmed. Check the clinic-specific cutoff before drawing, particularly on Fridays and before holidays. Avoid routine weekend draws. If shipment is delayed after collection, keep the kit at room temperature and contact GRAIL (833-694-2553); do not refrigerate or freeze.'},
+   timing:'Recommended collection: Monday through Friday. Request FedEx pickup before 12:00 PM local time and confirm same-day shipment before drawing. Check the clinic-specific cutoff, particularly on Fridays and before holidays. Avoid routine weekend draws. If shipment is delayed after collection, keep the kit at room temperature and contact GRAIL (833-694-2553); do not refrigerate or freeze.'},
   phone:{label:'Phone',method:'Call FedEx',phone:'800-463-3339',
    ready:['Prepaid label and tracking number','Clinic address, contact name and phone','Package count, weight and service on label','Ready time, closing time and pickup location'],
    steps:['Call FedEx and say “Schedule a pickup.”','Provide the prepaid label tracking number and clinic details. Confirm any pickup charges before accepting.','Confirm the pickup window and request a confirmation number.'],
    script:'Hi, this is Sollis Health. I need a pickup for a prepaid FedEx shipment containing a lab specimen. I have the tracking number ready. Our clinic is at [address], the package is ready at [time], and we close at [time]. Pickup is at [location]. Can you confirm the pickup window and give me a confirmation number?',
    after:'Record the tracking number and pickup confirmation in the Sendout Log.'+notify,
-   timing:'Recommended collection: Monday through Friday, only when same-day FedEx shipment is confirmed. Check the clinic-specific cutoff before drawing, particularly on Fridays and before holidays. Avoid routine weekend draws. If shipment is delayed after collection, keep the kit at room temperature and contact GRAIL (833-694-2553); do not refrigerate or freeze.'
+   timing:'Recommended collection: Monday through Friday. Request FedEx pickup before 12:00 PM local time and confirm same-day shipment before drawing. Check the clinic-specific cutoff, particularly on Fridays and before holidays. Avoid routine weekend draws. If shipment is delayed after collection, keep the kit at room temperature and contact GRAIL (833-694-2553); do not refrigerate or freeze.'
   }}},
  {id:'wyndly',name:'Wyndly Allergy (USPS)',sub:'Allergy tests',method:'Online request',modes:{
   main:{method:'USPS online request',url:'https://www.usps.com/',steps:[
@@ -132,9 +132,9 @@ function specialtyTesting(selectedKit,logoTile){
    images:[
     ["galleri-kit.webp","Galleri specimen collection kit box","Galleri standard collection kit","Photo from GRAIL’s clinician guide","https://assets.galleri.com/statics/Downloads/Galleri-Discussion-Guide-for-HCPs_FINAL.pdf#page=4"],
     ["galleri-packing.webp","GRAIL diagrams showing the two blood tubes entering the biohazard bag, the bag and gel pack, and the pouch entering the return box","Packing the standard kit","Illustrations from GRAIL’s kit instructions","https://assets.galleri.com/statics/Downloads/Standard-Galleri-Kit-Sample-Collection-Instructions_V2_pages.pdf#page=5"]
-   ],recommendation:[["Monday–Friday","Confirm same-day FedEx shipment before drawing."],["Friday draws","Verify the clinic’s pickup cutoff and transit arrangements before collection."],["Avoid","Routine weekend draws and collections before shipping holidays."]],
+   ],recommendation:[["Monday–Friday","Schedule FedEx pickup before 12:00 PM local time to allow for same-day shipment. Confirm pickup before drawing."],["Friday draws","Verify the clinic’s pickup cutoff and transit arrangements before collection."],["Avoid","Routine weekend draws and collections before shipping holidays."]],
    steps:[
-    ["Before collection","Verify the provider order, patient identifiers, current kit instructions, requisition and tube expiration. Confirm same-day FedEx shipment before drawing."],
+    ["Before collection","Verify the provider order, patient identifiers, current kit instructions, requisition and tube expiration. Request FedEx pickup before noon and confirm same-day shipment before drawing."],
     ["Collect and label","Use the supplied two 10 mL Streck cell-free DNA tubes for the standard kit. Fill both completely and gently invert each 10 times. Complete the kit labels and paper or electronic requisition according to the current instructions."],
     ["Pack at ambient temperature","Use the supplied biohazard bag, absorbent material, ambient gel pack, foil pouch and return box. Do not centrifuge, refrigerate or freeze. Follow the kit instructions for packing and seal the box."],
     ["Document and hand off","Lab personnel complete the Sendout Log and notify FDC. FDC confirms pickup, records tracking and pickup confirmation."+notify+" Stage only at the approved location."],
