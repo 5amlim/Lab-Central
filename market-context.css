@@ -51,13 +51,13 @@
 .topbar .lc-global-market-trigger{width:auto;min-height:44px;background:#f3f8fc;box-shadow:none}
 /* Keep the global market prompt active until a specific market is chosen. */
 .topbar .lc-global-market-trigger.is-market-unset{
- border-color:#70b9b7;background:#f3faf9;
- box-shadow:0 0 0 3px rgba(57,157,150,.13),0 0 12px rgba(57,157,150,.18);
- animation:lc-market-prompt-glow 2.5s ease-in-out infinite;
+ border-color:#2d9f96;background:#e8f7f3;
+ box-shadow:0 0 0 3px rgba(30,151,140,.26),0 0 14px rgba(30,151,140,.36);
+ animation:lc-market-prompt-glow 2.2s ease-in-out infinite;
 }
 @keyframes lc-market-prompt-glow{
- 0%,100%{box-shadow:0 0 0 3px rgba(57,157,150,.13),0 0 12px rgba(57,157,150,.18)}
- 50%{box-shadow:0 0 0 5px rgba(57,157,150,.10),0 0 18px rgba(57,157,150,.32)}
+ 0%,100%{box-shadow:0 0 0 3px rgba(30,151,140,.26),0 0 14px rgba(30,151,140,.36);border-color:#2d9f96;background:#e8f7f3}
+ 50%{box-shadow:0 0 0 5px rgba(30,151,140,.24),0 0 22px 2px rgba(30,151,140,.60);border-color:#16877d;background:#d9f3ed}
 }
 @media(prefers-reduced-motion:reduce){.topbar .lc-global-market-trigger.is-market-unset{animation:none!important}}
 @media(forced-colors:active){.topbar .lc-global-market-trigger.is-market-unset{border-color:Highlight;animation:none;box-shadow:none}}
