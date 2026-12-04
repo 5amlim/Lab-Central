@@ -25,14 +25,10 @@ function handoutIcon(type){
  var paths={stool:'<path d="M5 8h14l-1 12H6L5 8ZM4 5h16v3H4zM9 13h6"/>',urine:'<path d="M12 3C9 7 6 10 6 14a6 6 0 0 0 12 0c0-4-3-7-6-11Z"/><path d="M9 15c0 2 1 3 3 3"/>',return:'<path d="M7 7h10l3 5v8H4v-8l3-5Z M4 12h16M9 16h6M12 3v7m-3-3 3 3 3-3"/>',biofire:'<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 8h8v5H8zM9 17h6"/>'};
  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[type]+'</svg>';
 }
-function handoutLabMark(lab){
- var logo=lab==='PathMD'?'pathmd':lab==='Cedars'?'cedars':null;
- return '<span class="ops-handout-lab-mark '+(logo?'has-logo':'')+'" aria-hidden="true">'+(logo?'<img src="assets/lab-logos/'+logo+'.png" alt="">':handoutIcon(lab.startsWith('BioFire')?'biofire':'return'))+'</span>';
-}
 function printHandoutPanel(){
  var groups=handoutGroups(),items=groups.flatMap(g=>g[1]);
  if(!items.some(x=>x[0]===selectedHandout))selectedHandout=items[0][0];
- var menu=groups.map(([lab,entries])=>'<div class="ops-handout-group"><span class="ops-handout-lab-heading">'+handoutLabMark(lab)+'<span>'+lab+'</span></span>'+entries.map(([id,label])=>{var type=id==='dropoff'?'return':id.endsWith('-stool')?'stool':'urine';return '<button type="button" data-handout-id="'+id+'" aria-pressed="'+(id===selectedHandout)+'"><span class="ops-handout-specimen-icon '+type+'">'+handoutIcon(type)+'</span><span class="ops-handout-item-label">'+label+'</span><span aria-hidden="true">›</span></button>';}).join('')+'</div>').join('');
+ var menu=groups.map(([lab,entries])=>'<div class="ops-handout-group"><span class="ops-handout-lab-heading">'+lab+'</span>'+entries.map(([id,label])=>{var type=id==='dropoff'?'return':id.endsWith('-stool')?'stool':'urine';return '<button type="button" data-handout-id="'+id+'" aria-pressed="'+(id===selectedHandout)+'"><span class="ops-handout-specimen-icon '+type+'">'+handoutIcon(type)+'</span><span class="ops-handout-item-label">'+label+'</span><span aria-hidden="true">›</span></button>';}).join('')+'</div>').join('');
  return '<section class="ops-print-panel ops-handout-panel" aria-label="Patient handout printouts"><strong>Print an illustrated patient handout</strong><p>Choose the correct lab and specimen to preview the one-page patient instructions.</p><div class="ops-handout-layout"><nav class="ops-handout-nav" aria-label="Patient handouts by lab">'+menu+'</nav><div class="ops-handout-preview"><div class="ops-handout-tools"><span>Patient handout preview</span><div><a class="ops-handout-open" href="'+handoutURL(selectedHandout,false).replaceAll('&','&amp;')+'" target="_blank" rel="noopener noreferrer">Open full size ↗</a><button type="button" class="ops-handout-print" data-handout-print>Print handout</button></div></div><iframe title="Selected patient collection handout" src="'+handoutURL(selectedHandout,true).replaceAll('&','&amp;')+'" tabindex="-1"></iframe></div></div></section>';
 }
 document.addEventListener('click',function(e){
