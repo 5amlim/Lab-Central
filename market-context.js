@@ -19,6 +19,7 @@
  function sync(){
   const labelNode=dom('labCentralMarketLabel');
   if(labelNode)labelNode.textContent=label();
+  dom('labCentralMarket')?.classList.toggle('is-market-unset',selected===null);
   const list=dom('labCentralMarketOptions');
   if(list)list.querySelectorAll('[data-lc-market-option]').forEach(option=>{
    const chosen=(option.dataset.lcMarketOption==='all'?null:option.dataset.lcMarketOption)===selected;

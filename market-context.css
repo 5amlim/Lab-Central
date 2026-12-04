@@ -49,6 +49,19 @@
 .topbar .topbar-actions{gap:12px}
 .topbar .lc-global-market,.topbar .lc-global-market.is-open{position:relative;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
 .topbar .lc-global-market-trigger{width:auto;min-height:44px;background:#f3f8fc;box-shadow:none}
+/* A gentle prompt until a specific market is chosen. Keep a static highlight after the pulse. */
+.topbar .lc-global-market-trigger.is-market-unset[aria-expanded="false"]{
+ border-color:#70b9b7;background:#f3faf9;
+ box-shadow:0 0 0 3px rgba(57,157,150,.13),0 0 12px rgba(57,157,150,.18);
+ animation:lc-market-prompt-glow 2.4s ease-in-out 2;
+}
+@keyframes lc-market-prompt-glow{
+ 0%,100%{box-shadow:0 0 0 3px rgba(57,157,150,.13),0 0 12px rgba(57,157,150,.18)}
+ 50%{box-shadow:0 0 0 5px rgba(57,157,150,.10),0 0 18px rgba(57,157,150,.32)}
+}
+@media(prefers-reduced-motion:reduce){.topbar .lc-global-market-trigger.is-market-unset{animation:none!important}}
+@media(forced-colors:active){.topbar .lc-global-market-trigger.is-market-unset[aria-expanded="false"]{border-color:Highlight;animation:none;box-shadow:none}}
+
 .topbar .lc-global-market-label{margin:0;white-space:nowrap}
 .topbar .lc-global-market-options{position:absolute;top:calc(100% + 7px);right:0;width:min(226px,calc(100vw - 28px));max-height:min(300px,65vh);overflow:auto;z-index:2;margin:0;padding:5px;box-shadow:0 10px 28px rgba(28,61,88,.17)}
 .topbar .lc-global-market-option{min-height:42px}
