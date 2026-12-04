@@ -51,7 +51,7 @@ const kits={
   title:'SARS-CoV-2 antigen',name:'QuickVue SARS Antigen',ref:'20387',icon:'test-tube-2',
   specimen:'Direct anterior nasal swab',read:'10–15 minutes',storage:'15–30 °C',target:'SARS-CoV-2 nucleocapsid antigen',
   insert:'https://www.fda.gov/media/144668/download',product:quidel+'sars-antigen-test',
-  notice:['Confirm current authorization','The linked FDA instructions are for professional REF 20387. Verify its current FDA status and site approval before use.','https://www.fda.gov/medical-devices/covid-19-emergency-use-authorizations-medical-devices/in-vitro-diagnostics-euas-antigen-diagnostic-tests-sars-cov-2'],
+  authorizationReference:'https://www.fda.gov/medical-devices/covid-19-emergency-use-authorizations-medical-devices/in-vitro-diagnostics-euas-antigen-diagnostic-tests-sars-cov-2',
   run:[
    ['Verify the kit and specimen','Use the approved anterior nasal swab for REF 20387. The Athena order’s broader specimen wording does not change the kit’s collection requirements.'],
    ['Extract','Dissolve the tube reagent using the supplied solution. Place and rotate the swab against the tube, extract for one minute, and express the swab while removing it.'],
@@ -236,7 +236,7 @@ function kitMarkup(id,kit,orders){
    ['Faint or ambiguous line','Read in the approved window with adequate light. Use the insert’s valid control and line criteria. Escalate an ambiguous reading rather than entering an assumed result.'],
    ['Result missing in Athena','Verify the patient ID, encounter order and test mapping in Relaymed. Check the result status before sending another entry.']
   ])+'</div></details>'+relaymedShortcut(id)+
-  '<p class="poc-reference-links">'+external(docs,'QuidelOrtho document library')+'</p></article>';
+  '<p class="poc-reference-links">'+external(docs,'QuidelOrtho document library')+(kit.authorizationReference?' '+external(kit.authorizationReference,'FDA EUA reference'):'')+'</p></article>';
 }
 const pocBrandUrls={quidel:'https://upload.wikimedia.org/wikipedia/commons/2/27/QuidelOrtho_logo.svg',mckesson:'https://upload.wikimedia.org/wikipedia/commons/d/d9/McKesson_logo.svg',relaymed:'https://relaymed.com/wp-content/uploads/2024/02/Relaymed_Master-Icon.png',athena:'assets/lab-logos/athenahealth.webp'};
 function pocBrand(id,fallback=''){
