@@ -267,7 +267,7 @@ function guide(){
  return '<div class="lc-sendout" id="lcSendoutGuide">'+selection()+
  '<div class="lc-guide-intro"><span class="lc-guide-eyebrow">REGIONAL REFERENCE</span><h2>'+E(markets[market].name)+' sendouts</h2>'+
  '<p>Begin with the Lab Calculator, verify the receiving laboratory and test-specific instructions, then use the relevant lab section below. These sections are independent, not one combined sendout procedure.</p></div>'+
- '<div class="lc-sendout-actions"><button type="button" data-go="calculators">Open Lab Calculators ↗</button><button type="button" data-go="sendout-log">Open Lab Sendout Log ↗</button></div>'+
+ '<div class="lc-sendout-actions"><button type="button" data-go="sendout-log">Open Lab Sendout Log ↗</button></div>'+
  (pickup||'<div class="lc-lab-accordions"><div class="lc-guide-eyebrow">RECEIVING LABS · SELECT ONE</div>'+l.map(labInfo).join("")+'</div>')+
  pickupConfirmation()+
  '<p class="lc-guide-warning">Not every receiving lab is activated at every clinic. Verify current site approval, collection requirements and pickup arrangements before processing.</p></div>';
