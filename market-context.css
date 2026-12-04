@@ -153,3 +153,26 @@
  @media(max-width:900px){#mainContent.orders-overview .lc-orders-lab-section:has([data-common-resource="cpmc"]) .lc-common-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
  @media(max-width:620px){#mainContent:is(.orders-overview,.calculators-overview) .lc-common-grid,#mainContent.orders-overview .lc-orders-lab-section:has([data-common-resource="cpmc"]) .lc-common-grid,.lc-hub-checkpoint-grid{grid-template-columns:minmax(0,1fr)}}
 }
+
+/* Sendout lab directory and nested sidebar. */
+.sendout-labs-summary{list-style:none;cursor:pointer}
+.sendout-labs-summary::-webkit-details-marker{display:none}
+.sendout-labs-summary .lab-shared-chevron{margin-left:4px;transform:rotate(-90deg);flex:none}
+.sendout-labs-nav[open] .lab-shared-chevron{transform:rotate(0)}
+.sendout-labs-children{margin:3px 0 7px 21px;padding:3px 0 3px 9px;border-left:1px solid #dce7eb;display:grid;gap:3px}
+.sendout-labs-children .nav-link{font-size:12px;gap:9px;padding:8px;min-height:40px;text-align:left}
+.sendout-nav-logo{display:grid;place-items:center;width:26px;height:26px;flex:none;border:1px solid #e2e9ec;border-radius:7px;background:#fff}
+.sendout-nav-logo img{display:block;width:20px;height:20px;object-fit:contain;object-position:center}
+.lc-lab-page-head{display:flex;align-items:center;gap:16px;margin:18px 0 22px}
+.lc-lab-page-head>.lab-logo-tile{width:64px;height:64px;background:#fff}
+.lc-lab-page-head .page-h1{margin:5px 0 4px}
+.lc-lab-page-head p,.lc-lab-page-card p{font-size:13px;line-height:1.6;color:#647d8d;margin:0}
+.lc-lab-page-kicker{font-size:10px;color:#287d79;letter-spacing:.08em;font-weight:750}
+.lc-lab-page-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.lc-lab-page-card{display:grid;gap:10px;background:#fff;border:1px solid #dce7eb;border-radius:13px;padding:18px;min-width:0}
+.lc-lab-page-card h2{font-size:17px;color:#263f57;margin:0}
+.lc-lab-page-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;background:#f8fbfc;color:#286b77;border:1px solid #dce7eb;border-radius:8px;text-decoration:none;font:inherit;font-size:13px;font-weight:650;text-align:left;cursor:pointer}
+.lc-lab-page-link:hover{background:#edf6f5;border-color:#98c7c4}
+.lc-lab-market-gate{padding:10px;border-radius:8px;background:#f4f8fa}
+.lc-lab-market-gate .lc-common-actions{margin-top:8px}
+@media(max-width:700px){.lc-lab-page-grid{grid-template-columns:minmax(0,1fr)}}

@@ -308,7 +308,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
   background:#f3ecff;color:#7c4dcc;
 }
 </style>
-<link rel="stylesheet" href="market-context.css?v=20261204-lab-hubs" media="all">
+<link rel="stylesheet" href="market-context.css?v=20261204-sendout-labs" media="all">
 <link rel="stylesheet" href="lab-search.css?v=20261203-popup-spacing" media="all">
 <script src="market-context.js?v=20261204-market-glow"></script>
 <link rel="stylesheet" href="athena-ehr-guides.css?v=20261112-dymo-print" media="all">
@@ -766,7 +766,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="analyzer-icons.js?v=20261104"></script>
 <script src="sidebar-icons.js?v=20261104"></script>
 <script src="lab-smart-search.js?v=20261130-pathmd-lockbox"></script>
-<script src="lab-search.js?v=20261204-cedars-ua-culture"></script>
+<script src="lab-search.js?v=20261204-sendout-labs"></script>
 <script src="poc-kit-guide.js?v=20261204-quickvue-workspace"></script>
 <script>
 (()=>{
@@ -888,12 +888,24 @@ function sectionFromHash(){
  if(id==='sendout'&&tab==='containers')return {id:'lab-container-gallery',tab:'overview'};
  return {id,tab};
 }
+const sendoutLabDirectory=[
+ {id:'quest',name:'Quest Diagnostics',purpose:'Routine reference testing and approved STAT testing.',keywords:'quest reference laboratory'},
+ {id:'labcorp',name:'Labcorp',purpose:'Routine and specialty reference testing; confirm local STAT availability.',keywords:'labcorp reference laboratory'},
+ {id:'cedars',name:'Cedars-Sinai',purpose:'Local hospital laboratory testing in Southern California.',keywords:'cedars sinai hospital laboratory'},
+ {id:'pathmd',name:'PathMD',purpose:'Molecular infectious disease testing at activated clinics.',keywords:'pathmd molecular pcr'},
+ {id:'cpmc',name:'CPMC',purpose:'Routine and STAT specimen drop-off in San Francisco.',keywords:'cpmc sutter hospital laboratory'},
+ {id:'galleri',name:'Galleri',purpose:'Multi-cancer early detection kit.',keywords:'galleri cancer screening fedex'},
+ {id:'wyndly',name:'Wyndly',purpose:'Environmental allergy testing kit.',keywords:'wyndly allergy fingerstick usps'}
+];
+function visibleSendoutLabs(){const market=window.LAB_MARKET?.get();return sendoutLabDirectory.filter(l=>!market||window.LAB_MARKET.availability[l.id]?.includes(market));}
+let sendoutLabsExpanded=false;
 const sidebarScrollKey='labCentralSidebarScroll';
 let sidebarRenderedRoute=null;
 function sidebarSelection(route){
  if(route.id==='sendout'){
+  const lab=/^labs\/([a-z]+)$/.exec(route.tab);if(lab)return 'sendout-lab-'+lab[1];
   const kit=/^(?:specialty-testing\/)?(galleri|wyndly)$/.exec(route.tab);
-  if(kit)return kit[1];
+  if(kit)return 'sendout-lab-'+kit[1];
  }
  return route.id==='envi-ordering'||(route.id==='supplies'&&route.tab==='envi')?'envi-ordering':route.id;
 }
@@ -917,10 +929,7 @@ function showNav(){
  const routeChanged=sidebarRenderedRoute!==selected;
  const saved=initial?savedSidebarScroll():null;
  const search=state.search.toLowerCase().trim();
- const kitEntries=[
-  {id:'galleri',title:'Galleri Testing',keywords:'galleri cancer screening blood collection kit fedex testing'},
-  {id:'wyndly',title:'Wyndly Testing',keywords:'wyndly allergy fingerstick collection kit usps testing'}
- ].filter(kit=>window.LAB_MARKET?.allowsSection?.('sendout')!==false&&(!search||normalizeLabQuery(search).split(/\s+/).every(term=>kit.keywords.split(' ').some(word=>word.startsWith(term)))));
+ const labEntries=visibleSendoutLabs().filter(lab=>!search||normalizeLabQuery(search).split(/\s+/).every(term=>normalizeLabQuery(lab.name+' '+lab.keywords).includes(term)));
  const quickVueMatches=!search||window.LAB_POC_KITS.sidebarKits.some(([,kit])=>
   normalizeLabQuery(search).split(/\s+/).every(term=>normalizeLabQuery(kit.name+' '+kit.title+' '+kit.target).includes(term)));
  let out=`<div class="nav-section"><button class="nav-link ${r.id==='home'?'active':''}" data-go="home"><span class="nav-icon">${navIconSvg('home','book')}</span>Overview</button>`;
@@ -934,22 +943,26 @@ function showNav(){
    const trainingIndex=list.findIndex(s=>s.id==='training-competency');
    if(trainingIndex>=0)list.unshift(...list.splice(trainingIndex,1));
   }
-  if(!list.length&&!(cat==='Send-outs'&&kitEntries.length))continue;
+  if(!list.length&&!(cat==='Send-outs'&&labEntries.length))continue;
   const isArchive=cat==='Archived';
   const expanded=!isArchive||Boolean(search)||list.some(item=>item.id===r.id);
-  out+=isArchive?`<details class="nav-section archive-nav" ${expanded?'open':''}><summary class="nav-label archive-summary"><span>${safeHtml(cat)}</span><span class="archive-summary-end"><em>${list.length}</em><span class="lab-shared-chevron" aria-hidden="true"></span></span></summary><div class="archive-nav-content">`:`<div class="nav-section"><div class="nav-label"><span>${safeHtml(cat)}</span><em>${list.length+(cat==='Quality & compliance'?2:cat==='Send-outs'?kitEntries.length:0)}</em></div>`;
+  out+=isArchive?`<details class="nav-section archive-nav" ${expanded?'open':''}><summary class="nav-label archive-summary"><span>${safeHtml(cat)}</span><span class="archive-summary-end"><em>${list.length}</em><span class="lab-shared-chevron" aria-hidden="true"></span></span></summary><div class="archive-nav-content">`:`<div class="nav-section"><div class="nav-label"><span>${safeHtml(cat)}</span><em>${list.length+(cat==='Quality & compliance'?2:cat==='Send-outs'?(labEntries.length?1:0):0)}</em></div>`;
   if(cat==='Quality & compliance')out+=`<button type="button" class="nav-link ${r.id==='socal-daily'?'active':''}" data-go="socal-daily"><span class="nav-icon">${navIconSvg('socal-daily','clipboard-check')}</span>Lab Daily Checklist</button><button type="button" class="nav-link ${r.id==='lab-monthly-checklist'?'active':''}" data-go="lab-monthly-checklist"><span class="nav-icon">${navIconSvg('lab-monthly-checklist','calendar-check')}</span>Lab Monthly Checklist</button>`;
   for(const s of list){
    out+=`<button type="button" class="nav-link ${selected===s.id?'active':''}" data-go="${safeHtml(s.id)}"><span class="nav-icon">${sectionSvg(s)}</span><span>${safeHtml(s.title)}</span>${s.archived?'<span class="nav-end">OLD</span>':''}</button>`;
   }
   if(cat==='Operations'&&list.some(s=>s.id==='supplies'))out+=`<button type="button" class="nav-link ${selected==='envi-ordering'?'active':''}" data-go="supplies" data-target-tab="envi"><span class="nav-icon">${navIconSvg('envi-ordering','package')}</span>Envi Ordering</button>`;
   if(cat==='Home collection')out+=`<button type="button" class="nav-link ${r.id==='specimen-dropoff'?'active':''}" data-go="specimen-dropoff"><span class="nav-icon">${navIconSvg('specimen-dropoff','clipboard-check')}</span>Specimen drop-off</button>`;
-  if(cat==='Send-outs')for(const kit of kitEntries)out+=`<button type="button" class="nav-link ${selected===kit.id?'active':''}" data-go="sendout" data-target-tab="${kit.id}"><span class="nav-icon">${navIconSvg(kit.id,kit.id==='galleri'?'test-tube-2':'package')}</span><span>${safeHtml(kit.title)}</span></button>`;
+  if(cat==='Send-outs'&&labEntries.length){
+   const opened=sendoutLabsExpanded||selected.startsWith('sendout-lab-')||Boolean(search);
+   out+='<details class="sendout-labs-nav"'+(opened?' open':'')+'><summary class="nav-link sendout-labs-summary"><span class="nav-icon">'+navIconSvg('sendout','test-tube-2')+'</span><span>Labs</span><span class="nav-end">'+labEntries.length+'</span><span class="lab-shared-chevron" aria-hidden="true"></span></summary><div class="sendout-labs-children">'+labEntries.map(lab=>'<button type="button" class="nav-link '+(selected==='sendout-lab-'+lab.id?'active':'')+'" data-go="sendout" data-target-tab="'+(['galleri','wyndly'].includes(lab.id)?lab.id:'labs/'+lab.id)+'"><span class="sendout-nav-logo"><img src="assets/lab-logos/'+lab.id+'.png" alt=""></span><span>'+safeHtml(lab.name)+'</span></button>').join('')+'</div></details>';
+  }
   if(cat==='Send-outs')out+=`<button type="button" class="nav-link ${r.id==='lab-container-gallery'?'active':''}" data-go="lab-container-gallery"><span class="nav-icon">${navIconSvg('lab-container-gallery','test-tube-2')}</span>Lab Container Gallery</button>`;
   if(cat==='Send-outs')out+=`<button type="button" class="nav-link ${r.id==='sendout-log'?'active':''}" data-go="sendout-log"><span class="nav-icon">${navIconSvg('sendout-log','file-text')}</span>Lab Sendout Log</button>`;
   out+=isArchive?'</div></details>':'</div>';
  }
  nav.innerHTML=out;
+ const labsNav=nav.querySelector('.sendout-labs-nav');if(labsNav)labsNav.addEventListener('toggle',()=>{if(!state.search.trim())sendoutLabsExpanded=labsNav.open;});
  const active=nav.querySelector('.nav-link.active');
  if(active)active.setAttribute('aria-current','page');
  // Preserve the user's independent sidebar scroll when its HTML is rebuilt.
@@ -2546,6 +2559,7 @@ function renderCalculators(){
 
  h+=window.LAB_CALCULATORS_GUIDE?.functionGuide?.()||'';
  h+=window.LAB_CALCULATORS_GUIDE?.nextActions()||'';
+ if(['quest','labcorp','cedars','pathmd'].includes(calcLab))h+='<section class="lc-lab-page-card"><h2>Take-home specimen collection</h2><p>Find the applicable patient handouts and specimen return instructions in the laboratory reference.</p><button type="button" class="lc-lab-page-link" data-go="sendout" data-target-tab="labs/'+calcLab+'">Open take-home collection instructions <span aria-hidden="true">›</span></button></section>';
  el('mainContent').innerHTML=h;
  window.LAB_CALCULATORS_GUIDE?.scrollToSearchResult?.();
 }
@@ -3846,7 +3860,28 @@ function renderHemoAvailability(group){
       return '<div class="hcu-location-card"><span aria-hidden="true">⌖</span><div><strong>'+safeHtml(name)+'</strong><small>HemoCue Hb 201+ · Hemoglobin testing</small></div></div>';
     }).join('')+'</div></section>';
 }
+function renderSendoutLab(id){
+ const lab=sendoutLabDirectory.find(l=>l.id===id);
+ if(!lab||!visibleSendoutLabs().some(l=>l.id===id)){el('mainContent').innerHTML=toolHeader('SENDOUT LABS','Laboratory unavailable','Select an applicable market to view its laboratory references.');return;}
+ const market=window.LAB_MARKET?.get(),markets=window.LAB_MARKET.availability[id],regional=markets.length<window.LAB_MARKET.markets.length;
+ const btn=(go,tab,label)=>'<button type="button" class="lc-lab-page-link" data-go="'+go+'" data-target-tab="'+tab+'">'+safeHtml(label)+' <span aria-hidden="true">›</span></button>';
+ const link=(url,label)=>'<a class="lc-lab-page-link" href="'+safeHtml(url)+'" target="_blank" rel="noopener noreferrer">'+safeHtml(label)+' <span aria-hidden="true">↗</span></a>';
+ const handouts={pathmd:[['pathmd-stool','PathMD stool collection'],['pathmd-urine','PathMD urine collection']],cedars:[['cedars-stool','Cedars three-vial stool kit'],['cedars-urine-culture','Cedars urine culture'],['cedars-urine-ua','Cedars urinalysis'],['cedars-urine-ua-culture','Cedars UA with culture']]};
+ const handoutLinks=(handouts[id]||[]).map(([key,label])=>link('collection-handouts.html?guide='+key+(market?'&market='+encodeURIComponent(market):'')+'&v=20261204-cedars-ua-culture',label+' · Patient handout')).join('');
+ const localGuide=regional&&!market?'<div class="lc-lab-market-gate"><p>Select a supported market for the local collection and handoff guide.</p><div class="lc-common-actions">'+markets.map(m=>'<button type="button" data-common-market="'+m+'" data-market-direct>'+safeHtml(window.LAB_MARKET.markets.find(x=>x.id===m).name)+'</button>').join('')+'</div></div>':'';
+ const calculatorsAvailable=['quest','labcorp','cedars','pathmd'].includes(id);
+ const calculator=calculators.find(c=>c.accent===id);
+ const guide=calculatorsAvailable?(market?btn('calculators',id,id==='pathmd'?'Open PathMD molecular test guide':'Open '+lab.name+' collection guide'):calculator&&!regional?link(calculator.url,'Open '+lab.name+' calculator'):localGuide):(localGuide||btn('sendout','clinics','CPMC collection and drop-off reference'));
+ const official={quest:['https://testdirectory.questdiagnostics.com/test/home','Quest Test Directory'],labcorp:['https://www.labcorp.com/test-menu/search','Labcorp Test Menu']};
+ const pickup=(!regional||market)?btn('sendout','clinics','Pickup schedules & instructions'):'';
+ el('currentCrumb').textContent=lab.name;
+ el('mainContent').innerHTML='<div class="lc-lab-page"><button type="button" class="back-link" data-go="sendout">‹ &nbsp;Lab Pickup Logistics</button><header class="lc-lab-page-head">'+labTile(id,'package')+'<div><span class="lc-lab-page-kicker">SENDOUT LABORATORY · '+safeHtml(window.LAB_MARKET.marketTag(id))+'</span><h1 class="page-h1">'+safeHtml(lab.name)+'</h1><p>'+safeHtml(lab.purpose)+'</p></div></header>'+
+ '<div class="lc-lab-page-grid"><section class="lc-lab-page-card"><h2>Testing &amp; collection resources</h2><p>Verify the exact ordered test, collection container, processing and stability before collecting.</p>'+guide+(official[id]?link(...official[id]):'')+'</section>'+
+ '<section class="lc-lab-page-card"><h2>Take-home specimen collection</h2><p>'+(handoutLinks?'Choose the patient handout matching the ordered test and collection kit.':'No dedicated lab-specific take-home handout is currently listed. Verify the receiving laboratory’s test-specific requirements before issuing a kit.')+'</p>'+handoutLinks+btn('outside','staff','Take-home kit preparation')+btn('outside','stool','General stool collection instructions')+btn('outside','urine','General urine collection instructions')+btn('specimen-dropoff','overview','Specimen return & drop-off')+'</section>'+
+ '<section class="lc-lab-page-card"><h2>Sendout logistics</h2><p>Follow the approved market and clinic procedure for specimen packaging, documentation and handoff.</p>'+pickup+btn('orders','overview','Lab Sendout Workflow')+btn('sendout-log','overview','Lab Sendout Log')+'</section></div></div>';
+}
 function sectionRender(sec,tab){
+ if(sec.id==='sendout'&&tab.startsWith('labs/')){state.tab=tab;renderSendoutLab(tab.slice(5));return;}
  if(sec.id==='poc'){
   state.tab=tab;
   el('currentCrumb').textContent=sec.title;
@@ -3963,7 +3998,7 @@ function sectionRender(sec,tab){
  else if(tab==='result-interpretation'&&sec.id==='febridx')h+=febridxResultInterpretation();
  else if(sec.id==='sendout'&&tab==='overview')h+=sendoutLogisticsOverview();
  else if(sec.id==='sendout'&&tab==='clinics')h+='<div class="sendout-logistics-clinic-intro"><h2>Pickup schedules &amp; instructions</h2><p>Select a clinic and receiving lab to review courier scheduling, handoff and packaging instructions.</p></div>'+window.LAB_SENDOUT_MARKETS.render('guide');
- else if(specialtyKit)h+=window.LAB_SENDOUT_MARKETS.specialtyTesting(specialtyKit,labTile);
+ else if(specialtyKit)h+=window.LAB_SENDOUT_MARKETS.specialtyTesting(specialtyKit,labTile)+'<section class="lc-lab-page-card"><h2>Take-home specimen collection instructions</h2>'+ (specialtyKit==='wyndly'?'<p>Use the Wyndly kit-specific fingerstick collection instructions and confirm the collection and shipping plan.</p><a class="lc-lab-page-link" href="https://www.wyndly.com/pages/allergy-test-how-to" target="_blank" rel="noopener noreferrer">Wyndly patient collection guide ↗</a>':'<p>Galleri is a clinic-collected blood test, not a take-home stool or urine kit. Use the supplied collection kit and clinician instructions.</p><a class="lc-lab-page-link" href="https://assets.galleri.com/statics/Downloads/Standard-Galleri-Kit-Sample-Collection-Instructions_V2_pages.pdf" target="_blank" rel="noopener noreferrer">Galleri specimen collection instructions ↗</a>')+'</section>';
  else if(sec.id==='sendout'&&tab==='collection')h+=tubeReferencePanel('general');
  else if(sec.id==='sendout'&&tab==='lockbox')h+=tubeReferencePanel('for-lockbox-pickups');
  else if(sec.id==='calver'&&['preparation','testing','filing'].includes(tab))h+=window.LAB_QUALITY_GUIDE.calverReference(groups.find(g=>g.id===tab));
@@ -4044,7 +4079,7 @@ function renderContainerGallery(tab='overview'){
 }
 const sharedMarketRoutes=new Set(['calculators','orders','order-sets','socal-daily','lab-monthly-checklist','envi-ordering','sendout-log','outside','supplies']);
 function isSharedMarketRoute(route){
- if(route.id==='poc'||route.id==='order-sets')return false;
+ if(route.id==='poc'||route.id==='order-sets'||route.id==='outside')return false;
  return !window.LAB_MARKET?.get()&&(sharedMarketRoutes.has(route.id)||(route.id==='sendout'&&route.tab==='resources')||(route.id==='hemocue'&&route.tab==='available-locations')||route.tab==='order-sets'||route.tab==='pt-testing'||(route.id==='lab-container-gallery'&&route.tab==='cedars-urine'));
 }
 function apiEventChecklist(){
