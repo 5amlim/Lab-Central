@@ -308,7 +308,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
   background:#f3ecff;color:#7c4dcc;
 }
 </style>
-<link rel="stylesheet" href="market-context.css?v=20261204-lab-landing-dashboard" media="all">
+<link rel="stylesheet" href="market-context.css?v=20261204-compact-lab-handouts" media="all">
 <link rel="stylesheet" href="lab-search.css?v=20261203-popup-spacing" media="all">
 <script src="market-context.js?v=20261204-market-glow"></script>
 <link rel="stylesheet" href="athena-ehr-guides.css?v=20261112-dymo-print" media="all">
@@ -3877,8 +3877,8 @@ function renderSendoutLab(id){
  const actionCopy=(label,desc,arrow)=>'<span class="lc-lab-action-copy"><strong>'+safeHtml(label)+'</strong>'+(desc?'<small>'+safeHtml(desc)+'</small>':'')+'</span><span class="lc-lab-action-arrow" aria-hidden="true">'+arrow+'</span>';
  const btn=(go,tab,label,desc='',primary=false)=>'<button type="button" class="lc-lab-page-link'+(primary?' is-primary':'')+'" data-go="'+go+'" data-target-tab="'+tab+'">'+actionCopy(label,desc,'›')+'</button>';
  const link=(url,label,desc='',primary=false)=>'<a class="lc-lab-page-link'+(primary?' is-primary':'')+'" href="'+safeHtml(url)+'" target="_blank" rel="noopener noreferrer">'+actionCopy(label,desc,'↗')+'</a>';
- const handouts={pathmd:[['pathmd-stool','PathMD stool collection'],['pathmd-urine','PathMD urine collection']],cedars:[['cedars-stool','Cedars three-vial stool kit'],['cedars-urine-culture','Cedars urine culture'],['cedars-urine-ua','Cedars urinalysis'],['cedars-urine-ua-culture','Cedars UA with culture']]};
- const handoutLinks=(handouts[id]||[]).map(([key,label],i)=>link('collection-handouts.html?guide='+key+(market?'&market='+encodeURIComponent(market):'')+'&v=20261204-cedars-ua-culture',label,'Illustrated patient handout',i===0)).join('');
+ const handouts={pathmd:[['pathmd-stool','Stool collection'],['pathmd-urine','Urine collection']],cedars:[['cedars-stool','Stool · three-vial kit'],['cedars-urine-culture','Urine culture'],['cedars-urine-ua','Urinalysis'],['cedars-urine-ua-culture','UA with culture']]};
+ const handoutLinks=(handouts[id]||[]).map(([key,label])=>link('collection-handouts.html?guide='+key+(market?'&market='+encodeURIComponent(market):'')+'&v=20261204-cedars-ua-culture',label)).join('');
  const localGuide=regional&&!market?'<div class="lc-lab-market-gate"><p>Select a supported market to open the local guide.</p><div class="lc-common-actions">'+markets.map(m=>'<button type="button" data-common-market="'+m+'" data-market-direct data-selection-prompt>'+safeHtml(window.LAB_MARKET.markets.find(x=>x.id===m).name)+'</button>').join('')+'</div></div>':'';
  const calculator=calculators.find(c=>c.accent===id);
  const guide=specialty?btn('sendout',id,'Open '+lab.name+' testing guide','Kit preparation, collection and packing',true):
@@ -3886,14 +3886,17 @@ function renderSendoutLab(id){
  (localGuide||btn('sendout','clinics','CPMC collection & drop-off','Local handoff reference',true));
  const official={quest:['https://testdirectory.questdiagnostics.com/test/home','Quest Test Directory'],labcorp:['https://www.labcorp.com/test-menu/search','Labcorp Test Menu']};
  const pickup=specialty?btn('sendout',id,id==='galleri'?'FedEx pickup & scheduling':'USPS pickup & scheduling','Carrier instructions and handoff',true):(!regional||market)?btn('sendout','clinics','Pickup schedules & instructions','Clinic-specific courier and handoff',true):'';
- const homeActions=specialty?(id==='wyndly'?link('https://www.wyndly.com/pages/allergy-test-how-to','Wyndly patient collection guide','Fingerstick collection and return',true):link('https://assets.galleri.com/statics/Downloads/Standard-Galleri-Kit-Sample-Collection-Instructions_V2_pages.pdf','Galleri collection instructions','Clinician instructions for the supplied kit',true)):
- handoutLinks+btn('outside','staff','Take-home kit preparation','Staff checklist',!handoutLinks)+btn('outside','stool','General stool collection','Order-specific collection guidance')+btn('outside','urine','General urine collection','Order-specific collection guidance')+btn('specimen-dropoff','overview','Specimen return & drop-off','Athena return encounter');
- const homeDesc=id==='galleri'?'Galleri is collected in clinic, not a take-home stool or urine kit.':id==='wyndly'?'Follow the kit-specific patient instructions.':handoutLinks?'Choose the handout matching the ordered test and collection kit.':'No dedicated lab-specific handout is listed. Confirm test-specific requirements before issuing a kit.';
- const card=(icon,title,desc,actions)=>'<section class="lc-lab-page-card"><header class="lc-lab-card-head"><span class="lc-lab-card-icon">'+svg(icon)+'</span><h2>'+title+'</h2></header><p>'+safeHtml(desc)+'</p><div class="lc-lab-card-actions">'+actions+'</div></section>';
+ const compactGroup=(title,mark,actions)=>'<div class="lc-lab-compact-group"><div class="lc-lab-compact-heading">'+mark+'<h3>'+safeHtml(title)+'</h3></div><div class="lc-lab-compact-list">'+actions+'</div></div>';
+ const patientGroup=handoutLinks?compactGroup('Patient handouts',labTile(id,'file-text'),handoutLinks):'';
+ const staffGroup=compactGroup('Staff reference','<span class="lc-lab-compact-icon">'+svg('clipboard-check')+'</span>',
+  btn('outside','staff','Kit preparation')+btn('outside','stool','General stool collection')+btn('outside','urine','General urine collection')+btn('specimen-dropoff','overview','Specimen return & drop-off'));
+ const homeActions=specialty?compactGroup(id==='galleri'?'Clinician instructions':'Patient instructions',labTile(id,'file-text'),id==='wyndly'?link('https://www.wyndly.com/pages/allergy-test-how-to','Fingerstick collection and return'):link('https://assets.galleri.com/statics/Downloads/Standard-Galleri-Kit-Sample-Collection-Instructions_V2_pages.pdf','Galleri collection instructions')):patientGroup+staffGroup;
+ const homeDesc=id==='galleri'?'Clinic-collected blood test; follow the supplied kit instructions.':id==='wyndly'?'Follow the kit-specific patient instructions.':handoutLinks?'Print the handout for the ordered test and kit.':'No lab-specific handout listed. Verify requirements before issuing a kit.';
+ const card=(icon,title,desc,actions,compact=false)=>'<section class="lc-lab-page-card'+(compact?' lc-lab-home-card':'')+'"><header class="lc-lab-card-head"><span class="lc-lab-card-icon">'+svg(icon)+'</span><h2>'+title+'</h2></header><p>'+safeHtml(desc)+'</p><div class="lc-lab-card-actions">'+actions+'</div></section>';
  el('currentCrumb').textContent=lab.name;
  el('mainContent').innerHTML='<div class="lc-lab-page" data-lab-hub="'+id+'"><button type="button" class="back-link" data-go="sendout">‹ &nbsp;Lab Pickup Logistics</button><header class="lc-lab-page-hero"><div class="lc-lab-page-head">'+labTile(id,'package')+'<div><span class="lc-lab-page-kicker">SENDOUT LABORATORY</span><h1 class="page-h1">'+safeHtml(lab.name)+'</h1><p>'+safeHtml(lab.purpose)+'</p></div></div><div class="lc-lab-quickfacts">'+[['Market availability',window.LAB_MARKET.marketTag(id)],['Laboratory type',details.type],['Primary use',details.use]].map(([label,value])=>'<div><span>'+safeHtml(label)+'</span><strong>'+safeHtml(value)+'</strong></div>').join('')+'</div></header>'+
  '<div class="lc-lab-page-grid">'+card('test-tube-2','Testing &amp; collection','Find the correct test and collection requirements.',guide+(official[id]?link(...official[id],'Official test lookup'):'')+(!specialty?btn('lab-container-gallery','overview','Lab Container Gallery','Tube and kit visual reference'):''))+
- card('file-text',id==='galleri'?'Specimen collection instructions':'Take-home specimen collection',homeDesc,homeActions)+
+ card('file-text',id==='galleri'?'Specimen collection instructions':'Take-home specimen collection',homeDesc,homeActions,true)+
  card('truck','Sendout logistics','Review handoff, documentation and pickup instructions.',pickup+btn('orders','overview','Lab Sendout Workflow','Market-specific procedures')+btn('sendout-log','overview','Lab Sendout Log','Specimen tracking and documentation'))+'</div>'+
  '<aside class="lc-lab-page-note"><span class="lc-lab-card-icon">'+svg('info')+'</span><div><h2>Important notes</h2><p>'+safeHtml(details.notes)+'</p></div></aside></div>';
 }

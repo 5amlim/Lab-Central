@@ -227,3 +227,19 @@
 @media(max-width:1050px){.lc-lab-page .lc-lab-page-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lc-lab-page .lc-lab-page-card:last-child{grid-column:1/-1}.lc-lab-page .lc-lab-page-card:last-child .lc-lab-card-actions{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}}
 @media(max-width:700px){.lc-lab-page .lc-lab-page-grid,.lc-lab-quickfacts{grid-template-columns:minmax(0,1fr)}.lc-lab-page .lc-lab-page-card:last-child .lc-lab-card-actions{grid-template-columns:minmax(0,1fr)}.lc-lab-page-hero{padding:16px}.lc-lab-page .lc-lab-page-head>.lab-logo-tile{width:50px;height:50px}.lc-lab-quickfacts{gap:9px}}
 @media(prefers-reduced-motion:reduce){.lc-lab-page .lc-lab-page-link{transition:none}}
+
+/* Patient handouts and staff references are quiet lists, not eight competing buttons. */
+.lc-lab-page .lc-lab-home-card .lc-lab-card-actions{gap:13px;margin-top:0}
+.lc-lab-compact-group{min-width:0}
+.lc-lab-compact-group+.lc-lab-compact-group{border-top:1px solid #e7edf0;padding-top:12px}
+.lc-lab-compact-heading{display:flex;align-items:center;gap:8px;margin:0 0 5px}
+.lc-lab-compact-heading h3{font-size:11px;font-weight:750;letter-spacing:.045em;text-transform:uppercase;color:#647d8d;margin:0}
+.lc-lab-compact-heading>.lab-logo-tile,.lc-lab-compact-icon{display:grid;place-items:center;flex:none;width:25px;height:25px;min-width:25px;min-height:25px;padding:0;margin:0;border:1px solid #e0e8ec;border-radius:6px;background:#fff;box-sizing:border-box;color:#6a8995}
+.lc-lab-compact-heading>.lab-logo-tile img{display:block;width:18px;height:18px;object-fit:contain;object-position:center;margin:0}
+.lc-lab-compact-icon svg{width:15px;height:15px}
+.lc-lab-compact-list{display:grid;gap:0}
+.lc-lab-page .lc-lab-home-card .lc-lab-page-link{min-height:36px;padding:7px 6px;gap:8px;border:1px solid transparent;border-radius:6px;background:transparent;color:#29485a}
+.lc-lab-page .lc-lab-home-card .lc-lab-page-link:hover{background:var(--hub-soft);border-color:var(--hub-line);color:var(--hub-ink)}
+.lc-lab-home-card .lc-lab-action-copy strong{font-weight:600;font-size:12.5px}
+.lc-lab-home-card .lc-lab-action-arrow{font-size:15px;color:#78939e}
+@media print{.lc-lab-home-card .lc-lab-page-link{border:0!important}}
