@@ -101,7 +101,8 @@ h1{font-size:clamp(24px,3vw,31px);line-height:1.15;letter-spacing:-.035em;color:
 .cedars-kit-id>.cedars-tube-pair{flex:0 0 102px}
 .cedars-kit-id .cedars-tube-pair img{width:44%;flex:0 1 auto}
 @media screen{
- .embedded-handout{background:#f4f7fa}
+ html.handout-embed-root{overflow:hidden}
+ .embedded-handout{background:#f4f7fa;overflow:hidden}
  .embedded-handout .toolbar,.embedded-handout .handout-sidebar,.embedded-handout .cedars-back{display:none!important}
  .embedded-handout .handout-layout{display:block;width:100%;margin:0;padding:12px}
  .embedded-handout main{max-width:760px}
@@ -224,7 +225,20 @@ const guides=[
 ];
 const picture=window.LAB_COLLECTION_HANDOUT_ART.picture;
 const params=new URLSearchParams(location.search);
-if(params.get("embed")==="1")document.body.classList.add("embedded-handout");
+if(params.get("embed")==="1"){
+ document.documentElement.classList.add("handout-embed-root");
+ document.body.classList.add("embedded-handout");
+ // Size the preview to its content, not to the viewport. The parent page owns scrolling.
+ try{
+  const frame=window.frameElement,layout=document.querySelector('.handout-layout');
+  if(frame&&layout){
+   const resize=()=>{const height=Math.ceil(layout.getBoundingClientRect().height)+2;if(height>0&&frame.style.height!==height+'px')frame.style.height=height+'px';};
+   new ResizeObserver(resize).observe(layout);
+   window.addEventListener('load',resize,{once:true});
+   document.fonts?.ready.then(resize);
+  }
+ }catch(_){}
+}
 const market=window.LAB_MARKET.get();
 const availableGuides=guides.filter(g=>{
  const vendor=g.id.startsWith("cedars-")?"cedars":g.id.startsWith("pathmd-")?"pathmd":null;
