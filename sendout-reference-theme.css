@@ -498,7 +498,32 @@
  .logistics-pickup-body .nc-pickup-schedules dl dd{margin:4px 0 0 23px}
  .logistics-lab-reference,.logistics-lockbox{border:1px solid #dbe6e9;border-radius:10px;margin-top:16px;padding:13px 15px;background:#f8fbfc}
  .logistics-lab-reference summary,.logistics-lockbox summary{font-weight:750;color:#2b6171;cursor:pointer}
- .logistics-quest-links{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+ .logistics-lab-reference .logistics-reference-intro{margin:12px 0;color:#466475;line-height:1.55}
+ .logistics-lab-reference .logistics-reference-steps{padding-left:1.15em;margin:12px 0 16px;display:grid;gap:10px;line-height:1.55}
+ .logistics-reference-steps li{padding-left:3px}
+ .logistics-reference-steps li::marker{color:#41847c}
+ .logistics-resources{min-width:0;margin:16px 0 0;padding-top:14px;border-top:1px solid #dce8eb}
+ .logistics-resources h4{font-size:13px;font-weight:750;margin:0 0 9px;color:#426476}
+ .logistics-resource-list{display:grid;gap:8px;min-width:0}
+ .logistics-resource-list .logistics-resource-link{appearance:none;display:grid;grid-template-columns:32px minmax(0,1fr) 16px;align-items:center;gap:10px;width:100%;min-width:0;margin:0;padding:11px;border:1px solid #d7e5e9;border-radius:10px;background:#fff;color:#285568;text-align:left;text-decoration:none;font:inherit;cursor:pointer;line-height:1.35;box-shadow:none;transition:background .16s,border-color .16s,transform .16s}
+ .logistics-resource-list .logistics-resource-link.is-primary{background:#eaf5f3;border-color:#9acac1;color:#17665f}
+ .logistics-resource-list .logistics-resource-link:hover{background:#f0f8f7;border-color:#83b7b1}
+ .logistics-resource-list .logistics-resource-link:active{transform:translateY(1px)}
+ .logistics-resource-list .logistics-resource-link:focus-visible{outline:2px solid #278e82;outline-offset:2px}
+ .logistics-resource-icon{width:32px;height:32px;display:grid;place-items:center;background:#edf5f6;border-radius:8px;color:#397b80}
+ .logistics-resource-icon svg{width:18px;height:18px;display:block}
+ .logistics-resource-icon .calculator-logo-svg{width:27px;height:27px}
+ .logistics-resource-copy{min-width:0;display:grid;gap:3px;overflow-wrap:anywhere}
+ .logistics-resource-copy strong{font-size:13px;font-weight:750;color:inherit}
+ .logistics-resource-copy small{font-size:11.5px;font-weight:450;color:#587483;line-height:1.4}
+ .logistics-resource-arrow{justify-self:end;font-size:16px;color:#4b8290;white-space:nowrap}
+ .logistics-resources-page{display:grid;gap:14px;padding:0 20px 22px;min-width:0}
+ .logistics-resource-section{border:1px solid #dce7eb;border-radius:12px;background:#fff;padding:16px;min-width:0}
+ .logistics-resource-section>header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+ .logistics-resource-section h3{font-size:15px;color:#315469;margin:0 0 10px}
+ .logistics-resource-section>header h3{margin:0}
+ .logistics-resource-section .logistics-resources{padding:0;border:0;margin:0}
+ @media(max-width:480px){.logistics-lab-reference{padding:12px}.logistics-resources-page{padding:0 12px 16px}.logistics-resource-section{padding:12px}.logistics-resource-list .logistics-resource-link{padding:10px;gap:8px}}
  .logistics-lockbox .tube-ref{max-width:100%;margin:14px 0 0}
  @media(max-width:660px){.sendout-reference-layout .logistics-pickup-reference{padding-inline:15px}}
  @container logistics-pickup (max-width:690px){
