@@ -109,6 +109,27 @@ h1{font-size:clamp(24px,3vw,31px);line-height:1.15;letter-spacing:-.035em;color:
  .embedded-handout .sheet{padding:24px 28px;box-shadow:0 2px 12px #1a385008}
 }
 @media screen and (max-width:480px){.embedded-handout .handout-layout{padding:6px}.embedded-handout .sheet{padding:16px 12px}}
+/* Narrow screen handouts: full-width readable instructions with the illustration next to the heading. */
+.mobile-guide-picker{display:none}
+@media screen and (max-width:760px){
+ .handout-sidebar{max-height:none;overflow:visible;padding:12px}
+ .handout-sidebar .chooser{display:none}
+ .mobile-guide-picker{display:block;width:100%;font:inherit;font-size:16px;color:#24574f;background:#f2faf8;border:1px solid #a9d5cd;border-radius:8px;min-height:44px;padding:9px}
+ .toolbar-main{gap:10px}.print-button{min-height:44px}
+}
+@media screen and (max-width:480px){
+ .embedded-handout .handout-layout{padding:4px}
+ .embedded-handout .sheet,.sheet{padding:15px 12px}
+ .letterhead{gap:6px}.brand{font-size:9px;letter-spacing:.08em}.kind{font-size:8px;letter-spacing:.06em}
+ h1{font-size:22px;overflow-wrap:anywhere}.intro{font-size:13px}.kit{padding:10px;font-size:13px}
+ .step{grid-template-columns:25px minmax(0,1fr) 54px;gap:6px 8px;align-items:center;padding:10px 0;min-height:0}
+ .step-no{grid-column:1;grid-row:1;width:25px;height:25px;font-size:11px}
+ .step-body{display:contents}.step-body h2{grid-column:2;grid-row:1;font-size:14px;line-height:1.35;margin:0}
+ .step-body p{grid-column:2/-1;grid-row:2;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+ .step-picture{grid-column:3;grid-row:1;width:54px;height:50px}.step-picture svg,.step-picture img{width:52px;height:48px}
+ .cedars-kit-id{gap:8px;padding:9px}.cedars-kit-id svg,.cedars-kit-id img{width:70px;height:65px;flex-basis:70px}.cedars-kit-id>.cedars-tube-pair{flex-basis:70px;gap:3px}
+ .return{gap:8px;padding:10px}.return-picture,.return-picture svg{width:40px;height:40px;flex-basis:40px}.return p,.warning{font-size:12px}
+}
 /* One US Letter sheet per selected patient guide; screen layout is unchanged. */
 @page{size:letter portrait;margin:.4in}
 @media print{
@@ -156,7 +177,7 @@ h1{font-size:clamp(24px,3vw,31px);line-height:1.15;letter-spacing:-.035em;color:
   <div class="toolbar-main"><div><b>Printable patient collection guides</b><small>Choose the exact kit given to the patient.</small></div><button id="print" class="print-button" type="button">Print selected guide</button></div>
 </div>
 <div class="handout-layout">
- <aside class="handout-sidebar"><h2 class="sidebar-heading">Patient handouts</h2><span class="sidebar-context" id="sidebar-market"></span><nav class="chooser" id="chooser" aria-label="Choose patient handout"></nav></aside>
+ <aside class="handout-sidebar"><h2 class="sidebar-heading">Patient handouts</h2><span class="sidebar-context" id="sidebar-market"></span><nav class="chooser" id="chooser" aria-label="Choose patient handout"></nav><select class="mobile-guide-picker" id="mobile-guide-picker" aria-label="Choose patient handout"></select></aside>
  <main id="content"></main>
 </div>
 <script src="market-context.js?v=20261204-cedars-ua-culture"></script>
@@ -251,6 +272,11 @@ const choice=document.getElementById("chooser"),content=document.getElementById(
 const navigationGroups=[['BioFire (in-house)',['biofire-stool']],['PathMD',['pathmd-stool','pathmd-urine']],['Cedars',['cedars-stool','cedars-urine-culture','cedars-urine-ua','cedars-urine-ua-culture']],['Specimen return',['dropoff']]];
 document.getElementById('sidebar-market').textContent=window.LAB_MARKET.label();
 function drawNavigation(){
+ const mobile=document.getElementById('mobile-guide-picker');
+ mobile.innerHTML=(!chosen||chosen.id==='cedars-urine'?'<option value="" selected disabled>Choose a handout</option>':'')+navigationGroups.map(([label,ids])=>{
+  const items=ids.map(id=>availableGuides.find(g=>g.id===id)).filter(Boolean);
+  return items.length?'<optgroup label="'+label+'">'+items.map(g=>'<option value="'+g.id+'"'+(chosen?.id===g.id?' selected':'')+'>'+g.short+'</option>').join('')+'</optgroup>':'';
+ }).join('');
  choice.innerHTML=navigationGroups.map(([label,ids])=>{
   const items=ids.map(id=>availableGuides.find(g=>g.id===id)).filter(Boolean);
   return items.length?'<div class="chooser-group"><span class="chooser-label">'+label+'</span>'+items.map(g=>'<button type="button" data-guide="'+g.id+'" aria-pressed="'+(chosen?.id===g.id)+'"'+(chosen?.id===g.id?' aria-current="page"':'')+'>'+g.short+'</button>').join('')+'</div>':'';
@@ -335,6 +361,7 @@ function draw(){
   '<span class="footer-meta">Follow the instructions for your exact kit.<br>Do not leave specimens unattended.</span></footer></article>';
  document.title='Sollis Patient Instructions | '+chosen.short;
 }
+document.getElementById('mobile-guide-picker').addEventListener('change',function(){const next=availableGuides.find(g=>g.id===this.value);if(next){chosen=next;setGuideURL(next.id);draw();}});
 choice.addEventListener('click',function(e){const button=e.target.closest('[data-guide]');if(!button)return;const selected=availableGuides.find(g=>g.id===button.dataset.guide);if(!selected)return;chosen=selected;setGuideURL(chosen.id);draw();choice.querySelector('[aria-current="page"]')?.focus({preventScroll:true});window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
 content.addEventListener('click',function(event){
  const guideChoice=event.target.closest('[data-cedars-choice]');

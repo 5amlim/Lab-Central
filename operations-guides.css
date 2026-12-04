@@ -634,3 +634,20 @@
 .ops-handout-item-label{flex:1;min-width:0}.ops-handout-group button>span:last-child{flex:0 0 auto;margin-left:auto}
 .ops-handout-group button[aria-pressed=true] .ops-handout-specimen-icon{background:#d6ebe5;color:#146c66}
 .ops-handout-group button:focus:not(:focus-visible){outline:none}
+
+/* Native grouped picker on phones; avoid stacking the entire desktop sidebar above the preview. */
+.ops-handout-mobile-picker{display:none}
+@media screen and (max-width:720px){
+ .ops-handout-panel{padding:12px;min-width:0}
+ .ops-handout-panel>p{margin-bottom:10px}
+ .ops-handout-layout{gap:10px}
+ .ops-handout-nav{display:none}
+ .ops-handout-mobile-picker{display:grid;gap:6px;padding:10px;background:#fff;border:1px solid #dce8e9;border-radius:10px;min-width:0}
+ .ops-handout-mobile-picker>span{font-size:11px;color:#536b7d;font-weight:750}
+ .ops-handout-mobile-picker select{width:100%;min-width:0;min-height:44px;padding:9px 10px;border:1px solid #a9d5cd;border-radius:8px;background:#f2faf8;color:#24574f;font:inherit;font-size:16px;font-weight:650}
+ .ops-handout-tools{gap:8px;padding:10px}
+ .ops-handout-tools>span{flex-basis:100%;font-size:11px}
+ .ops-handout-tools>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%;gap:8px}
+ .ops-handout-open,.ops-handout-print{min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;padding:8px;border-radius:8px}
+ .ops-handout-open{border:1px solid #c5dfda;background:#f8fcfb}
+}

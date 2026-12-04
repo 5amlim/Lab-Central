@@ -14,7 +14,7 @@ function accordion(title,body,opened){return '<details class="ops-accordion" '+(
 function action(route,label,color){return '<button type="button" class="ops-action '+(color||"")+'" data-go="'+route+'">'+label+' <span aria-hidden="true">→</span></button>';}
 function handout(id,label){var market=window.LAB_MARKET?.get();return '<a class="ops-print-link" href="collection-handouts.html?guide='+id+(market?'&amp;market='+encodeURIComponent(market):'')+'&amp;v=20261204-cedars-ua-culture" target="_blank" rel="noopener noreferrer">'+(label||'Open illustrated patient guide')+' ↗</a>';}
 var selectedHandout='biofire-stool';
-function handoutURL(id,embed){var market=window.LAB_MARKET?.get();return 'collection-handouts.html?guide='+encodeURIComponent(id)+(market?'&market='+encodeURIComponent(market):'')+(embed?'&embed=1':'')+'&v=20261204-handout-scroll';}
+function handoutURL(id,embed){var market=window.LAB_MARKET?.get();return 'collection-handouts.html?guide='+encodeURIComponent(id)+(market?'&market='+encodeURIComponent(market):'')+(embed?'&embed=1':'')+'&v=20261204-handout-mobile';}
 function handoutGroups(){return [
  ['BioFire (in-house)',[['biofire-stool','TORCH stool']]],
  ...(allows('pathmd')?[['PathMD',[['pathmd-stool','Stool collection'],['pathmd-urine','Urine collection']]]]:[]),
@@ -29,17 +29,23 @@ function printHandoutPanel(){
  var groups=handoutGroups(),items=groups.flatMap(g=>g[1]);
  if(!items.some(x=>x[0]===selectedHandout))selectedHandout=items[0][0];
  var menu=groups.map(([lab,entries])=>'<div class="ops-handout-group"><span class="ops-handout-lab-heading">'+lab+'</span>'+entries.map(([id,label])=>{var type=id==='dropoff'?'return':id.endsWith('-stool')?'stool':'urine';return '<button type="button" data-handout-id="'+id+'" aria-pressed="'+(id===selectedHandout)+'"><span class="ops-handout-specimen-icon '+type+'">'+handoutIcon(type)+'</span><span class="ops-handout-item-label">'+label+'</span><span aria-hidden="true">›</span></button>';}).join('')+'</div>').join('');
- return '<section class="ops-print-panel ops-handout-panel" aria-label="Patient handout printouts"><strong>Print an illustrated patient handout</strong><p>Choose the correct lab and specimen to preview the one-page patient instructions.</p><div class="ops-handout-layout"><nav class="ops-handout-nav" aria-label="Patient handouts by lab">'+menu+'</nav><div class="ops-handout-preview"><div class="ops-handout-tools"><span>Patient handout preview</span><div><a class="ops-handout-open" href="'+handoutURL(selectedHandout,false).replaceAll('&','&amp;')+'" target="_blank" rel="noopener noreferrer">Open full size ↗</a><button type="button" class="ops-handout-print" data-handout-print>Print handout</button></div></div><iframe title="Selected patient collection handout" src="'+handoutURL(selectedHandout,true).replaceAll('&','&amp;')+'" tabindex="-1"></iframe></div></div></section>';
+ var mobileOptions=groups.map(([lab,entries])=>'<optgroup label="'+lab+'">'+entries.map(([id,label])=>'<option value="'+id+'"'+(id===selectedHandout?' selected':'')+'>'+label+'</option>').join('')+'</optgroup>').join('');
+ return '<section class="ops-print-panel ops-handout-panel" aria-label="Patient handout printouts"><strong>Print an illustrated patient handout</strong><p>Choose the correct lab and specimen to preview the one-page patient instructions.</p><div class="ops-handout-layout"><nav class="ops-handout-nav" aria-label="Patient handouts by lab">'+menu+'</nav><label class="ops-handout-mobile-picker"><span>Choose a patient handout</span><select data-handout-select aria-label="Patient handouts by lab">'+mobileOptions+'</select></label><div class="ops-handout-preview"><div class="ops-handout-tools"><span>Patient handout preview</span><div><a class="ops-handout-open" href="'+handoutURL(selectedHandout,false).replaceAll('&','&amp;')+'" target="_blank" rel="noopener noreferrer">Open full size ↗</a><button type="button" class="ops-handout-print" data-handout-print>Print handout</button></div></div><iframe title="Selected patient collection handout" src="'+handoutURL(selectedHandout,true).replaceAll('&','&amp;')+'" tabindex="-1"></iframe></div></div></section>';
 }
 document.addEventListener('click',function(e){
  var button=e.target.closest('[data-handout-id],[data-handout-print]');if(!button)return;
  var panel=button.closest('.ops-handout-panel');if(!panel)return;
  var frame=panel.querySelector('iframe'),open=panel.querySelector('.ops-handout-open');
  if(button.hasAttribute('data-handout-print')){try{if(frame.contentDocument?.readyState!=='complete'||!frame.contentDocument.querySelector('.steps')||new URL(frame.contentWindow.location.href).searchParams.get('guide')!==selectedHandout){window.open(open.href,'_blank','noopener');return;}frame.contentWindow.print();}catch(_){window.open(open.href,'_blank','noopener');}return;}
- var id=button.dataset.handoutId;if(!handoutGroups().some(g=>g[1].some(x=>x[0]===id)))return;
- selectedHandout=id;panel.querySelectorAll('[data-handout-id]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.handoutId===id)));
- frame.src=handoutURL(id,true);open.href=handoutURL(id,false);
+ selectHandout(panel,button.dataset.handoutId);
 });
+function selectHandout(panel,id){
+ if(!handoutGroups().some(g=>g[1].some(x=>x[0]===id)))return;
+ selectedHandout=id;panel.querySelectorAll('[data-handout-id]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.handoutId===id)));
+ panel.querySelector('[data-handout-select]').value=id;
+ panel.querySelector('iframe').src=handoutURL(id,true);panel.querySelector('.ops-handout-open').href=handoutURL(id,false);
+}
+document.addEventListener('change',function(e){if(e.target.matches('[data-handout-select]'))selectHandout(e.target.closest('.ops-handout-panel'),e.target.value);});
 function tabs(active){return '<div class="ops-tabs" role="group" aria-label="Home collection topics">'+[
 ['staff','Preparing take-home kits'],['stool','Stool instructions'],['urine','Urine instructions']
 ].map(function(x){return '<button type="button" data-ops-tab="'+x[0]+'" class="'+(active===x[0]?'active':'')+'" aria-pressed="'+(active===x[0])+'">'+x[1]+'</button>';}).join("")+'<button type="button" data-go="specimen-dropoff">Specimen drop-off ↗</button></div>';}
