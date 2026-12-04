@@ -39,7 +39,7 @@ main{width:100%;max-width:800px;margin:0 auto;min-width:0}
 h1{font-size:clamp(24px,3vw,31px);line-height:1.15;letter-spacing:-.035em;color:#253a52;margin:8px 0}
 .intro{font-size:13px;line-height:1.55;color:#5e7487;margin:0 0 17px}
 .kit{display:flex;align-items:flex-start;gap:13px;padding:12px 15px;border:1px solid #cde5e1;background:#f2faf8;border-radius:9px;font-size:12px;line-height:1.55;color:#3b6170;margin-bottom:23px}
-.kit strong{flex:0 0 116px;font-size:10px;letter-spacing:.08em;color:#187e79}
+.kit-items{flex:1;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 20px;padding:0 0 0 16px;margin:0}.kit-items li{padding-left:1px}.kit-items li::marker{color:#187e79}.kit strong{flex:0 0 116px;font-size:10px;letter-spacing:.08em;color:#187e79}
 .steps-title{font-size:13px;color:#274357;font-weight:850;margin:0 0 9px}
 .steps{display:flex;flex-direction:column;border-top:1px solid #e0eaf0}
 .step{display:grid;grid-template-columns:38px minmax(0,1fr) 86px;align-items:center;gap:17px;padding:13px 6px 13px 1px;border-bottom:1px solid #e2eaf0;break-inside:avoid;page-break-inside:avoid;min-height:101px}
@@ -71,7 +71,8 @@ h1{font-size:clamp(24px,3vw,31px);line-height:1.15;letter-spacing:-.035em;color:
  .step-body h2{font-size:13px}
  .step-body p{font-size:11px}
  .kit{display:block}
- .kit strong{display:block;margin-bottom:3px}
+ .kit strong{display:block;margin-bottom:5px}
+ .kit-items{grid-template-columns:minmax(0,1fr)}
  .footer{align-items:flex-start;flex-direction:column}
  .footer .footer-meta{text-align:left}
 }
@@ -111,7 +112,9 @@ h1{font-size:clamp(24px,3vw,31px);line-height:1.15;letter-spacing:-.035em;color:
  .section-kicker{margin-top:10px;font-size:10px}
  h1{font-size:23px;margin:4px 0 5px;line-height:1.15}
  .intro{font-size:13px;line-height:1.35;margin:0 0 8px}
- .kit{margin-bottom:9px;padding:7px 10px;font-size:12.5px;line-height:1.35;gap:9px;align-items:center}
+ .kit{margin-bottom:9px;padding:7px 10px;font-size:12px;line-height:1.25;gap:9px;align-items:flex-start}
+ .kit-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 14px;padding-left:13px}
+ .kit-items li{break-inside:avoid}
  .kit strong{flex-basis:104px;font-size:10px}
  .cedars-stool-kit{padding:4px 9px;margin-bottom:8px}
  .cedars-stool-kit img{max-height:82px;object-fit:contain}
@@ -222,7 +225,7 @@ const availableGuides=guides.filter(g=>{
  let chosen=requested?(availableGuides.includes(requested)?requested:null):availableGuides[0];
  function setGuideURL(id){const url=new URL(location.href);url.searchParams.set("guide",id);history.replaceState(null,"",url.pathname+url.search+url.hash);}
 const choice=document.getElementById("chooser"),content=document.getElementById("content");
-const navigationGroups=[['Stool collection',['biofire-stool','pathmd-stool','cedars-stool']],['Urine collection',['pathmd-urine','cedars-urine-culture','cedars-urine-ua','cedars-urine-ua-culture']],['Specimen return',['dropoff']]];
+const navigationGroups=[['BioFire (in-house)',['biofire-stool']],['PathMD',['pathmd-stool','pathmd-urine']],['Cedars',['cedars-stool','cedars-urine-culture','cedars-urine-ua','cedars-urine-ua-culture']],['Specimen return',['dropoff']]];
 document.getElementById('sidebar-market').textContent=window.LAB_MARKET.label();
 function drawNavigation(){
  choice.innerHTML=navigationGroups.map(([label,ids])=>{
@@ -241,7 +244,17 @@ function draw(){
   return;
  }
  const isDrop=chosen.id==='dropoff';
- const supplied=chosen.kit+(isDrop?'':(chosen.id.endsWith('-stool')?' · Gloves · Stool collection hat':' · Gloves')+' · Specimen label(s) · Specimen bag · Drawstring bag');
+ const kitItems={
+  'biofire-stool':['Orange-lid Para-Pak C&S / Cary-Blair vial'],
+  'pathmd-stool':['PathMD white-top transport tube','Thick swab'],
+  'cedars-stool':['Three-vial Para-Pak kit (C&S medium, 10% formalin, clean vial), when supplied for your order'],
+  'pathmd-urine':['Sterile urine cup','Thick swab','PathMD white-top transport tube'],
+  'cedars-urine-culture':['Sterile urine cup','Gray-top C&S preservative tube (4 mL, BD REF 364951)'],
+  'cedars-urine-ua':['Sterile urine cup','Red/yellow swirl-top UA preservative tube (8 mL, BD REF 364992)'],
+  'cedars-urine-ua-culture':['Sterile urine cup','Gray-top C&S tube (BD REF 364951)','Red/yellow swirl-top UA tube (BD REF 364992)'],
+  'dropoff':['Sealed specimen container','Specimen bag','Drawstring bag']
+ };
+ const supplied=[...(kitItems[chosen.id]||[chosen.kit]),...(isDrop?[]:['Gloves',...(chosen.id.endsWith('-stool')?['Stool collection hat']:[]),'Specimen label(s)','Specimen bag','Drawstring bag'])];
  const isCedarsChooser=chosen.id==='cedars-urine';
  const isCedarsType=!!chosen.subguide;
  const combined=chosen.id==='cedars-urine-ua-culture';
@@ -287,7 +300,7 @@ function draw(){
   '<div class="section-kicker">'+(isDrop?'SPECIMEN RETURN':'AT-HOME COLLECTION')+'</div>'+
   '<h1>'+chosen.title+'</h1><p class="intro">'+chosen.intro+'</p>'+
   (isCedarsType?'<button type="button" class="cedars-back" data-cedars-back>← Choose a different Cedars urine test</button>':'')+
-  '<div class="kit"><strong>'+(isDrop?'BRING WITH YOU':'WHAT’S PROVIDED')+'</strong><span>'+supplied+'</span></div>'+
+  '<div class="kit"><strong>'+(isDrop?'BRING WITH YOU':'WHAT’S PROVIDED')+'</strong><ul class="kit-items">'+supplied.map(item=>'<li>'+item+'</li>').join('')+'</ul></div>'+
   (stoolKitPhoto?'<figure class="cedars-stool-kit"><img src="'+stoolKitPhoto+'" width="400" height="200" alt="Left to right: yellow-cap C&amp;S medium, pink-cap 10% formalin, white-cap clean vial"><figcaption>Match the vial labels to the kit your clinic gave you.</figcaption></figure>':'')+
   (isCedarsType?'<div class="cedars-kit-id">'+picture(cedarsImage)+'<div><strong>'+(combined?'GRAY-TOP · CULTURE + RED/YELLOW · UA':chosen.id==='cedars-urine-culture'?'GRAY-TOP · URINE CULTURE (C&amp;S)':'RED/YELLOW SWIRL-TOP · URINALYSIS')+'</strong><span>Match the tubes supplied by the clinic to the tests that were ordered.</span></div></div>':'')+
   '<h2 class="steps-title">'+(isDrop?'Before you come to the clinic':'How to collect your specimen')+'</h2>'+
