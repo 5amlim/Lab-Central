@@ -75,3 +75,36 @@
  .cedars-test-row{break-inside:avoid}
  .cedars-test-row .cedars-test-detail{display:block!important}
 }
+/* Compact illustrated directory. Keep specimen and source details in the expanded row. */
+.calc2-panel-cedars .cedars-menu{margin-top:14px}
+.cedars-brand-icon img{display:block;width:38px;height:38px;object-fit:contain;object-position:center;margin:auto}
+.calc2-panel-cedars .calc2-panel-actions{max-width:none}
+.calc2-panel-cedars .cedars-menu-head{padding:17px 18px 12px;align-items:center}
+.calc2-panel-cedars .cedars-menu-head h4{margin:0 0 5px;font-size:19px}
+.calc2-panel-cedars .cedars-menu-search{margin:3px 18px 12px}
+.calc2-panel-cedars .cedars-menu-search input{flex:1;box-sizing:border-box;padding-left:40px}
+.cedars-test-results{display:grid;gap:13px}
+.cedars-test-results-heading{margin:0;flex-wrap:wrap}
+.cedars-test-group{min-width:0;border:1px solid #e2e9ed;border-radius:10px;overflow:hidden}
+.cedars-test-group-heading,.cedars-test-group-heading:first-of-type{margin:0;display:flex;align-items:center;justify-content:space-between;padding:10px 13px;background:#f8f9fa;border-left:3px solid #b98591;border-bottom:1px solid #e6ecef;font-size:12px;letter-spacing:.015em;text-transform:none;color:#304e62}
+.cedars-test-group-heading small{font-size:11px;color:#758c9a;font-weight:550}
+.cedars-test-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:6px;align-items:start}
+.cedars-test-grid .cedars-test-row{margin:0;border-color:transparent;border-radius:7px}
+.cedars-test-grid .cedars-test-row[open]{grid-column:1/-1;border-color:#e2cbd1;box-shadow:none}
+.cedars-test-grid .cedars-test-row>summary{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:9px;min-height:74px;padding:7px 8px}
+.cedars-row-art{display:grid;place-items:center;width:64px;height:64px;background:#f6f9fa;border-radius:7px;overflow:hidden}
+.cedars-row-art svg{display:block;width:100%;height:100%;max-width:64px;max-height:64px}
+.cedars-row-art .cedars-container-art{display:block;width:100%;height:100%}
+.cedars-art-fallback{font-size:10px;color:#758c9a;text-align:center}
+.cedars-test-row-main{gap:3px}
+.cedars-test-row-main strong{font-size:13px}
+.cedars-test-row-main small{font-size:11px}
+.cedars-test-row-main .cedars-row-container{color:#576e7d;font-weight:650}
+.cedars-test-grid .cedars-test-row-meta{flex-wrap:wrap;max-width:115px;gap:5px}
+.cedars-test-grid .cedars-test-tag.local{display:none}
+.cedars-checkpoints{margin:14px 0 0;border:1px solid #e3e9ed;border-radius:9px;padding:12px 15px;background:#fff}
+.cedars-checkpoints>summary{cursor:pointer;font-size:13px;color:#304e62;font-weight:650}
+.cedars-checkpoints[open]>.calc2-panel-steps{margin-top:12px}
+@media(max-width:1050px){.cedars-test-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.cedars-test-grid .cedars-test-row>summary{grid-template-columns:48px minmax(0,1fr) auto;gap:6px}.cedars-row-art{width:48px;height:48px}.cedars-test-grid .cedars-test-row-meta{max-width:84px}.cedars-test-grid .cedars-test-tag.stat{white-space:normal;text-align:center}}
+@media print{.cedars-test-grid{display:block}.cedars-test-group{break-inside:auto}.cedars-checkpoints>.calc2-panel-steps{display:block!important}}
