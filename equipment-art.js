@@ -881,6 +881,9 @@ function collectionPhotoMarkup(sec,kind,title){
  const a=hasPhoto?' class="device-media-picture device-media-has-photo" tabindex="0" role="button" data-collection-photo="'+visualEsc(galleryId)+'" aria-label="View reference photo: '+visualEsc(title)+'" title="Hover or click to view reference photo"':' class="device-media-picture"';
  return '<div'+a+'>'+mediaSvg(kind)+'</div>';
 }
+function collectionPanelBadge(mark,mini,title,specimen,nyOnly=false){
+ return '<span class="device-collection-panel device-collection-panel-detail"><span class="collection-pouch-mark'+(mini?' collection-pouch-mini':'')+'" aria-hidden="true"><span class="collection-pouch-face"><strong>'+visualEsc(mark)+'</strong>'+(mini?'<small>MINI</small>':'')+'</span></span><span class="collection-panel-copy"><span>'+visualEsc(title)+(nyOnly?' <b>NY only</b>':'')+'</span><small>'+visualEsc(specimen)+'</small></span></span>';
+}
 function specimenGuide(sec){
  if(!sec||!collection[sec.id])return "";
  if(sec.id==="febridx")return febridxCollectionGuide().replace(/<\/section>$/,""+collectionTestWindow(sec)+"</div></section>");
@@ -893,8 +896,8 @@ function specimenGuide(sec){
  '<div class="device-collection-frame"><div class="device-collection-main"><div class="device-collection-list">'+items.map(x=>'<article class="device-collection-item">'+collectionPhotoMarkup(sec,x[0],x[1])+'<div class="device-collection-copy"><strong>'+visualEsc(x[1])+'</strong><span>'+visualEsc(x[2])+'</span>'+
  (sec.id==='pathfast'?'<p class="device-collection-label-warning"><b>IMPORTANT:</b> Collection Date and Time</p>':'')+
  (sec.id==='spotfire'?'<div class="device-collection-panels" aria-label="Compatible SPOTFIRE panel options">'+
-  (x[0]==='utm'?'<span class="device-collection-panel device-collection-panel-detail"><span>Full respiratory panel</span><small>Nasopharyngeal swab only</small></span><span class="device-collection-panel device-collection-panel-detail"><span>R/ST Mini respiratory panel</span><small>Nasopharyngeal or anterior nasal swab</small></span>':
-   '<span class="device-collection-panel device-collection-panel-detail"><span>Full sore throat panel <b>NY only</b></span><small>Throat swab only</small></span><span class="device-collection-panel device-collection-panel-detail"><span>Mini sore throat panel</span><small>Throat swab only</small></span>')+
+  (x[0]==='utm'?collectionPanelBadge('R',false,'Full respiratory panel','Nasopharyngeal swab only')+collectionPanelBadge('R',true,'R/ST Mini respiratory panel','Nasopharyngeal or anterior nasal swab'):
+   collectionPanelBadge('ST',false,'Full sore throat panel','Throat swab only',true)+collectionPanelBadge('ST',true,'Mini sore throat panel','Throat swab only'))+
  '</div>'+(x[0]==='utm'?'<p class="device-collection-caveat">Respiratory-only Mini kits require a nasopharyngeal swab.</p>':''):'')+'</div></article>').join('')+'</div>'+
  (sec.id==='triage'||sec.id==='spotfire'||sec.id==='poc'||sec.id==='sofia'?'<p class="device-collection-caveat">Specimen and kit depend on the selected assay. Confirm the current assay IFU and approved site SOP.</p>':'')+
  '</div>'+collectionTestWindow(sec)+'</div></section>';
