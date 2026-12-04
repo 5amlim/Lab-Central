@@ -176,3 +176,17 @@
 .lc-lab-market-gate{padding:10px;border-radius:8px;background:#f4f8fa}
 .lc-lab-market-gate .lc-common-actions{margin-top:8px}
 @media(max-width:700px){.lc-lab-page-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Prompt for a specific market on the shared sendout workflow. */
+@keyframes lc-regional-market-glow{
+ 0%,100%{box-shadow:0 0 0 1px rgba(30,151,140,.15),0 0 5px rgba(30,151,140,.12)}
+ 50%{box-shadow:0 0 0 3px rgba(30,151,140,.27),0 0 13px rgba(30,151,140,.37);border-color:#62b4ad}
+}
+@media screen{
+ #mainContent.orders-overview .workflow-filter-options:has([data-orders-market="all"][aria-pressed="true"]) button[data-orders-market]:not([data-orders-market="all"]){
+  animation:lc-regional-market-glow 2.5s ease-in-out 2;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #mainContent.orders-overview .workflow-filter-options button[data-orders-market]{animation:none!important}
+}

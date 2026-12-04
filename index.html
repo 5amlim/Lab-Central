@@ -308,7 +308,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
   background:#f3ecff;color:#7c4dcc;
 }
 </style>
-<link rel="stylesheet" href="market-context.css?v=20261204-sendout-labs" media="all">
+<link rel="stylesheet" href="market-context.css?v=20261204-market-buttons" media="all">
 <link rel="stylesheet" href="lab-search.css?v=20261203-popup-spacing" media="all">
 <script src="market-context.js?v=20261204-market-glow"></script>
 <link rel="stylesheet" href="athena-ehr-guides.css?v=20261112-dymo-print" media="all">
@@ -4122,7 +4122,7 @@ function sharedMarketView(route){
  };
  const purpose=id=>labPurposes[id]?'<div class="lc-lab-purpose"><span class="lc-lab-purpose-label">'+safeHtml(labPurposes[id][0])+'</span><p>'+safeHtml(labPurposes[id][1])+'</p></div>':'';
  const logistics=(label,detail)=>'<div class="lc-lab-logistics"><span>'+safeHtml(label)+'</span><p>'+safeHtml(detail)+'</p></div>';
- const regionalHandoff={cpmc:'Staff drop-off; follow the routine or STAT location instructions.',cedars:'Local courier on weekdays; Apollo on weekends.',pathmd:'Use the approved site-specific courier arrangement.'};
+ const regionalHandoff={cpmc:'San Francisco staff drop-off; use the designated routine or STAT location.',cedars:'Pickup varies by clinic. Follow the location-specific Cedars or Apollo schedule.',pathmd:'Use the approved site-specific courier arrangement.'};
  const ids=route.id==='calculators'?['quest','labcorp','cedars','pathmd']:route.id==='supplies'?['mckesson','quest','labcorp','cedars','pathmd']:['sendout','sendout-log','orders','order-sets','outside'].includes(route.id)?['quest','labcorp','cedars','pathmd','cpmc','galleri','wyndly']:[];
  const lettermarks={quest:'Q',labcorp:'Lc',cedars:'CS',pathmd:'PMD',cpmc:'CP',galleri:'G',wyndly:'W',mckesson:'M'};
  const resourceLogo=(id,icon)=>{
