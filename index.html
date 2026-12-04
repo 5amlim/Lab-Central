@@ -276,7 +276,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 <link rel="stylesheet" href="pathfast-visual-refresh.css?v=20261105-inplace-navigation" media="all">
 <link rel="stylesheet" href="home-device-cards.css?v=20261203-sendout-feature" media="all">
 <link rel="stylesheet" href="triage-meterpro-visual.css?v=20261104" media="all">
-<link rel="stylesheet" href="athena-ordering-guide.css?v=20261204-logo-center" media="all">
+<link rel="stylesheet" href="athena-ordering-guide.css?v=20261204-stable-selection" media="all">
 <script src="athena-ordering-guide.js?v=20261204-directory-rail"></script>
 <link rel="stylesheet" href="envi-ordering-guide.css?v=20261104" media="all">
 <link rel="stylesheet" href="tube-reference.css?v=20261104" media="all">
@@ -3464,8 +3464,8 @@ function renderOrderSetDirectory(tab){
  const catalog=inst.map(section=>({section,orders:orderSetsFor(section).filter(o=>section.id!=='poc'||o.kit!=='mono')}));
  const external=window.LAB_ATHENA_ORDER_GUIDE;
  const labChoices=external.availableLabs();
- const currentLab=active==='sendout'&&labChoices.some(l=>l.id===selectedId)?selectedId:null;
- const selected=active==='in-house'?catalog.find(item=>item.section.id===selectedId):null;
+ let currentLab=active==='sendout'&&labChoices.some(l=>l.id===selectedId)?selectedId:null;
+ let selected=active==='in-house'?catalog.find(item=>item.section.id===selectedId):null;
  const total=catalog.reduce((sum,item)=>sum+item.orders.length,0);
  const row=(id,title,subtitle,glyph,chosen)=>'<button type="button" class="ao-rail-choice" data-ao-directory-choice="'+safeHtml(id)+'"'+(chosen?' aria-current="page"':'')+'><span class="ao-rail-icon">'+glyph+'</span><span><strong>'+safeHtml(title)+'</strong><small>'+safeHtml(subtitle)+'</small></span><span class="ao-rail-arrow" aria-hidden="true">›</span></button>';
  const rail=(items,filtering=false)=>instrumentCategories.map(category=>{
@@ -3501,7 +3501,25 @@ function renderOrderSetDirectory(tab){
  input.addEventListener('input',update);
  input.addEventListener('keydown',event=>{if(event.key==='Escape'&&input.value){event.stopPropagation();input.value='';update();}});
  clear.addEventListener('click',()=>{input.value='';update();input.focus();});
- results.addEventListener('click',event=>{const b=event.target.closest('[data-ao-directory-choice]');if(b)navigate('order-sets',b.dataset.aoDirectoryChoice);});
+ results.addEventListener('click',event=>{
+  const button=event.target.closest('[data-ao-directory-choice]');if(!button)return;
+  const choice=button.dataset.aoDirectoryChoice,[kind,id]=choice.split('/');
+  const next=kind==='in-house'?catalog.find(item=>item.section.id===id):null;
+  const lab=kind==='sendout'&&labChoices.some(item=>item.id===id)?id:null;
+  if(!next&&!lab)return;
+  if(selected?.section.id===next?.section.id&&currentLab===lab)return;
+  selected=next||null;currentLab=lab;
+  const url=urlFor('order-sets',choice);
+  if(location.hash!==url)history.pushState(history.state,'',url);
+  results.removeAttribute('data-ao-unselected');
+  results.querySelectorAll('[data-ao-directory-choice]').forEach(item=>{
+   if(item===button)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current');
+  });
+  const filtered=input.value.trim()?filterAthenaCatalog(catalog,input.value.trim()):catalog;
+  const detail=el('ao-workspace-detail');
+  detail.innerHTML=selected?selectedMarkup(filtered.find(item=>item.section.id===selected.section.id)||selected):(external.selectLab(currentLab),external.render());
+  button.focus({preventScroll:true});
+ });
 }
 function videoURL(slot){
  const saved=typeof localVideos?.[slot.id]==='string'?localVideos[slot.id].trim():'';

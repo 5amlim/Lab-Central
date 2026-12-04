@@ -607,3 +607,6 @@
  .ao-workspace .ao-empty-topics span{background:#f5f8fa;color:#60798b}
  .ao-workspace .ao-empty-topics svg{color:#6e969e}
 }
+
+/* The rail owns its own scroll position; detail changes must not anchor the page to replaced content. */
+@media screen{.ao-workspace-detail{overflow-anchor:none}.ao-workspace-rail{overscroll-behavior:contain}}
