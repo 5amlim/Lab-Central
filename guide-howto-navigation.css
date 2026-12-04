@@ -236,3 +236,49 @@
   .lc-pathfast-howto-heading, .lc-pathfast-howto-footer,
   .ae-guide > .ae-howto-nav { display: none !important; }
 }
+
+/* PATHFAST: smaller workflow tiles, retaining the horizontal navigation. */
+@media screen {
+  .lc-scroll-cue-frame.lc-pathfast-howto-frame:has(>.pfux-primary-nav) {
+    margin: 10px 0 16px;
+    padding: 11px 12px 0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(30,66,83,.07);
+  }
+  .lc-pathfast-howto-heading { padding: 0 2px 8px; }
+  .lc-pathfast-howto-heading .lc-howto-kicker { margin-bottom: 2px; font-size: 11px; }
+  .lc-pathfast-howto-heading .lc-howto-intro p { margin-top: 3px; font-size: 11px; }
+  .lc-pathfast-howto-heading .lc-howto-guide-tag { padding: 4px 8px; }
+  .lc-scroll-cue-frame.lc-pathfast-howto-frame > .pfux-primary-nav {
+    gap: 8px;
+    padding: 9px 1px;
+  }
+  .lc-pathfast-howto-frame > .pfux-primary-nav .pfux-route {
+    flex: 0 0 216px;
+    min-width: 216px;
+    max-width: 216px;
+    min-height: 70px;
+    padding: 9px 10px;
+    gap: 9px;
+    border-radius: 9px;
+  }
+  .lc-pathfast-howto-frame > .pfux-primary-nav .pfux-route .pfux-route-body { gap: 3px; }
+  .lc-pathfast-howto-frame > .pfux-primary-nav .pfux-route .pfux-route-body strong { font-size: 13px !important; line-height: 1.3 !important; }
+  .lc-pathfast-howto-frame > .pfux-primary-nav .pfux-route .pfux-route-body small { font-size: 11px !important; line-height: 1.35 !important; }
+  .lc-pathfast-howto-frame > .pfux-primary-nav .pfux-route .pfux-route-index {
+    width: 32px !important; height: 32px !important; min-width: 32px !important;
+    flex: 0 0 32px !important; font-size: 11px !important; border-radius: 7px !important;
+  }
+  .lc-pathfast-howto-frame > .pfux-primary-nav .pfux-route .pfux-route-arrow { font-size: 14px; }
+  .lc-pathfast-howto-frame .lc-pathfast-howto-footer {
+    margin-inline: -12px;
+    padding: 5px 12px;
+    min-height: 38px;
+    border-radius: 0 0 11px 11px;
+  }
+  .lc-pathfast-howto-frame .lc-pathfast-howto-footer > :is(.lc-scroll-cue-left,.lc-scroll-cue-right) { min-height: 29px; padding: 5px 9px; font-size: 11px; }
+}
+@media screen and (max-width:620px) {
+  .lc-pathfast-howto-frame > .pfux-primary-nav .pfux-route { flex-basis: min(208px,76vw); min-width: min(208px,76vw); max-width: min(208px,76vw); }
+  .lc-pathfast-howto-frame .lc-pathfast-howto-hint { flex-basis: auto; }
+}

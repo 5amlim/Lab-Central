@@ -312,7 +312,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 <link rel="stylesheet" href="lab-search.css?v=20261203-popup-spacing" media="all">
 <script src="market-context.js?v=20261204-market-glow"></script>
 <link rel="stylesheet" href="athena-ehr-guides.css?v=20261112-dymo-print" media="all">
-<link rel="stylesheet" href="guide-howto-navigation.css?v=20261112-athena-inline-tabs-v2" media="all">
+<link rel="stylesheet" href="guide-howto-navigation.css?v=20261204-compact-pathfast" media="all">
   <link rel="stylesheet" href="interaction-motion.css?v=20261202-mode-slider" media="screen">
   <link rel="stylesheet" href="sysmex-insight-visual.css?v=20261125-1">
   <style>.sx-realistic-screen .qc-poch-qc-main svg{display:block;width:100%;height:auto;max-width:440px;margin:auto}.lc-poc-art svg[viewBox="0 0 424 324"]{max-width:470px;margin:auto;display:block;width:100%;height:auto}</style>
@@ -4023,14 +4023,14 @@ function sectionRender(sec,tab){
  if(sec.id==='pathfast'){
   h+=`<a class="pfux-clinical-guide-link" href="${safeHtml(pathfastClinicalGuide.url)}" target="_blank" rel="noopener noreferrer"><span class="pfux-clinical-guide-icon" aria-hidden="true">${svg('file-text')}</span><span class="pfux-clinical-guide-copy"><strong>${safeHtml(pathfastClinicalGuide.name)}</strong><small>Sollis SharePoint · Clinical reference</small></span><span class="pfux-clinical-guide-action">Open guide <span aria-hidden="true">↗</span></span></a>`;
   const workflows=[
-   {id:'overview',title:'Overview',subtitle:'Instrument and test reference',index:'01'},
-   {id:'rn-collection',title:'RN collection',subtitle:'Collect, mix & record draw time',index:'02'},
-   {id:'patient',title:'Patient testing',subtitle:'Prepare cartridge & run analyzer',index:'03'},
-   {id:'chest-pain',title:'Chest pain pathway',subtitle:'hs-Troponin I · approved pathways',index:'04'},
-   {id:'cal-qc',title:'Calibration + QC',subtitle:'Every 28 days · run when required by IFU/SOP',index:'28D'},
-   {id:'weekly-monthly-maint',title:'Weekly / Monthly Maintenance',subtitle:'Routine cleaning · original maintenance log',index:'W/M'},
-   {id:'six-month-linearity',title:'6-Month Linearity',subtitle:'Semiannual calibration verification',index:'6M'},
-   {id:'pt-testing',title:'Proficiency testing',subtitle:'American Proficiency Institute (API)',index:'PT'}
+   {id:'overview',title:'Overview',subtitle:'Instrument & test guide',index:'01'},
+   {id:'rn-collection',title:'RN collection',subtitle:'Collection & draw timing',index:'02'},
+   {id:'patient',title:'Patient testing',subtitle:'Cartridge prep & testing',index:'03'},
+   {id:'chest-pain',title:'Chest pain pathway',subtitle:'hs-Troponin I pathways',index:'04'},
+   {id:'cal-qc',title:'Calibration + QC',subtitle:'28 days · per IFU/SOP',index:'28D'},
+   {id:'weekly-monthly-maint',title:'Weekly / monthly maintenance',subtitle:'Cleaning & log',index:'W/M'},
+   {id:'six-month-linearity',title:'6-Month Linearity',subtitle:'Calibration verification',index:'6M'},
+   {id:'pt-testing',title:'Proficiency testing',subtitle:'API testing',index:'PT'}
   ];
   h+=`<nav class="pfux-primary-nav" aria-label="PATHFAST daily clinical workflow">${workflows.map(x=>`<button type="button" class="pfux-route ${tab===x.id?'active':''} ${x.id==='chest-pain'?'clinical':''} ${x.id==='cal-qc'?'maintenance':''} ${x.id==='six-month-linearity'?'linearity':''}" data-gotab="${tab===x.id?'overview':x.id}" aria-expanded="${tab===x.id}" ${tab===x.id?'aria-current="page"':''} aria-label="${tab===x.id?'Collapse':'Open'} ${x.title}"><span class="pfux-route-index">${x.index}</span><span class="pfux-route-body"><strong>${x.title}</strong><small>${x.subtitle}</small></span><span class="pfux-route-arrow" aria-hidden="true"></span></button>`).join('')}</nav>`;
   const supporting=tabs.filter(x=>x.id!=='overview'&&x.id!=='cal-qc'&&!workflows.some(y=>y.id===x.id));
