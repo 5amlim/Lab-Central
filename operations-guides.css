@@ -623,3 +623,17 @@
 .ops-handout-open{font-size:11px;font-weight:700;color:#176e69}.ops-handout-open:hover{text-decoration:underline}.ops-handout-print{border:1px solid #147e79;background:#147e79;color:#fff;border-radius:7px;padding:8px 12px;font-size:12px;font-weight:750}.ops-handout-print:hover{background:#096d68}
 .ops-handout-preview iframe{display:block;border:0;width:100%;height:1100px;pointer-events:none;background:#f4f7fa}
 @media(max-width:720px){.ops-handout-layout{grid-template-columns:minmax(0,1fr)}.ops-handout-nav{position:static;max-height:none}.ops-handout-group{grid-template-columns:repeat(2,minmax(0,1fr))}.ops-handout-group>span{grid-column:1/-1}.ops-handout-tools>div{justify-content:flex-end}}
+
+/* Compact brand marks and specimen cues in the handout navigation. */
+.ops-handout-group+.ops-handout-group{border-top:1px solid #edf2f3;padding-top:9px}
+.ops-handout-group>.ops-handout-lab-heading{display:flex;align-items:center;gap:7px;padding:3px 5px 4px;font-size:10px;letter-spacing:.045em}
+.ops-handout-lab-mark{display:grid;place-items:center;width:32px;height:25px;flex:0 0 32px;border:1px solid #dfe9ec;border-radius:6px;background:#f5f9fa;color:#337b77}
+.ops-handout-lab-mark.has-logo{width:42px;flex-basis:42px;background:#fff;padding:3px}
+.ops-handout-lab-mark img{display:block;width:100%;height:100%;object-fit:contain}
+.ops-handout-lab-mark svg,.ops-handout-specimen-icon svg{width:16px;height:16px;display:block}
+.ops-handout-group button{gap:7px;padding:8px 6px;justify-content:flex-start}
+.ops-handout-specimen-icon{width:25px;height:25px;flex:0 0 25px;display:grid;place-items:center;border-radius:6px;background:#f2f6f7;color:#567c86}
+.ops-handout-specimen-icon.stool{background:#f8f1e7;color:#986631}.ops-handout-specimen-icon.urine{background:#edf4fa;color:#42799e}.ops-handout-specimen-icon.return{background:#eaf5f1;color:#278277}
+.ops-handout-item-label{flex:1;min-width:0}.ops-handout-group button>span:last-child{flex:0 0 auto;margin-left:auto}
+.ops-handout-group button[aria-pressed=true] .ops-handout-specimen-icon{background:#d6ebe5;color:#146c66}
+.ops-handout-group button:focus:not(:focus-visible){outline:none}
