@@ -36,7 +36,7 @@ function containerVisual(t){
  const item=micro?window.LAB_CONTAINER_REFERENCE?.items?.find(x=>x.id==='microtainer-sst'):null;
  const art=item?window.LAB_CONTAINER_REFERENCE.draw(item):micro?'':window.CEDARS_CONTAINER_ART?.(t.collect||t.submit,'small');
  const alternative=t.id==='bone-marrow-culture';
- return '<span class="cedars-row-art"'+(alternative?' title="Myco/F Lytic shown; verify whether SPS is required"':'')+'>'+ (art||'<span class="cedars-art-fallback">Verify kit</span>')+'</span>';
+ return '<span class="cedars-row-art" tabindex="0" data-cedars-art-preview="'+E(t.collect||t.submit||'Verify collection container')+'"'+(alternative?' data-cedars-art-note="Myco/F Lytic shown; verify whether SPS is required"':'')+' aria-label="'+E('Container illustration: '+(t.collect||t.submit||'Verify kit'))+'">'+ (art||'<span class="cedars-art-fallback">Verify kit</span>')+'</span>';
 }
 function testRow(t){
  const badge=t.statLocalWorkflow?'<span class="cedars-test-tag stat">Local STAT workflow</span>':
@@ -53,8 +53,8 @@ function testRow(t){
   (t.orderInstructions?'<p><strong>Requisition:</strong> '+E(t.orderInstructions)+'</p>':"")+'</div>':"";
  const source=t.sourceNote?'<p class="cedars-test-source">'+E(t.sourceNote)+'</p>':"";
  return '<details class="cedars-test-row"><summary>'+
-  containerVisual(t)+'<span class="cedars-test-row-main"><strong>'+E(t.name)+'</strong><small>'+E(t.specimen||"Confirm specimen source")+'</small><small class="cedars-row-container">'+E(t.containerType==='Microtainer'?'Amber SST microtainer':t.containerType||t.collect||'Verify collection container')+(t.id==='bone-marrow-culture'?' / SPS (verify)':'')+'</small></span>'+
-  '<span class="cedars-test-row-meta">'+code+badge+'<span class="cedars-test-chevron" aria-hidden="true"></span></span>'+
+  '<span class="cedars-test-row-main"><strong>'+E(t.name)+'</strong><small>'+E(t.specimen||"Confirm specimen source")+'</small><small class="cedars-row-container">'+E(t.containerType==='Microtainer'?'Amber SST microtainer':t.containerType||t.collect||'Verify collection container')+(t.id==='bone-marrow-culture'?' / SPS (verify)':'')+'</small></span>'+
+  '<span class="cedars-test-row-meta">'+code+badge+'</span>'+containerVisual(t)+'<span class="cedars-test-chevron" aria-hidden="true"></span>'+
   '</summary><div class="cedars-test-detail"><dl class="cedars-test-fields">'+details+'</dl>'+
   (t.notes?'<p class="cedars-test-notes">'+E(t.notes)+'</p>':"")+stat+source+
   '<a class="cedars-test-source-link" href="https://5amlim.github.io/Lab-Calculator/cedars.html?test='+encodeURIComponent(t.id)+'" target="_blank" rel="noopener noreferrer">View in full Cedars lab guide <span aria-hidden="true">↗</span></a>'+
@@ -80,6 +80,7 @@ function render(){
  '</section>';
 }
 function refresh(){
+ hideContainerPreview();
  const chips=document.getElementById("cedars-menu-chips");
  const target=document.getElementById("cedars-test-results");
  if(chips)chips.innerHTML=menuChips();
@@ -94,6 +95,42 @@ document.addEventListener("click",event=>{
  if(chip){category=chip.dataset.cedarsCategory;refresh();document.querySelector('[data-cedars-category="'+category+'"]')?.focus({preventScroll:true});}
 
 });
+// A viewport-positioned preview avoids clipping inside the test and category cards.
+let previewAnchor=null,preview=null;
+function hideContainerPreview(){
+ if(preview)preview.hidden=true;
+ previewAnchor=null;
+}
+function showContainerPreview(anchor){
+ if(!anchor)return;
+ if(!preview){
+  preview=document.createElement('div');preview.className='cedars-container-preview';
+  preview.setAttribute('aria-hidden','true');preview.hidden=true;document.body.append(preview);
+ }
+ previewAnchor=anchor;
+ const image=anchor.cloneNode(true);image.removeAttribute('tabindex');image.removeAttribute('aria-label');image.removeAttribute('data-cedars-art-preview');
+ preview.replaceChildren(image);
+ const label=document.createElement('strong');label.textContent=anchor.dataset.cedarsArtPreview;preview.append(label);
+ const note=document.createElement('small');note.textContent=anchor.dataset.cedarsArtNote||'Illustration only. Verify the exact collection kit.';preview.append(note);
+ preview.hidden=false;
+ const r=anchor.getBoundingClientRect(),w=preview.offsetWidth,h=preview.offsetHeight;
+ let left=r.right+10;if(left+w>window.innerWidth-10)left=r.left-w-10;
+ preview.style.left=Math.max(10,Math.min(left,window.innerWidth-w-10))+'px';
+ preview.style.top=Math.max(10,Math.min(r.top+(r.height-h)/2,window.innerHeight-h-10))+'px';
+}
+document.addEventListener('pointerover',event=>{
+ const anchor=event.target.closest?.('[data-cedars-art-preview]');
+ if(anchor&&event.pointerType!=='touch'&&!anchor.contains(event.relatedTarget))showContainerPreview(anchor);
+});
+document.addEventListener('pointerout',event=>{
+ if(previewAnchor&&previewAnchor.contains(event.target)&&!previewAnchor.contains(event.relatedTarget)&&document.activeElement!==previewAnchor)hideContainerPreview();
+});
+document.addEventListener('focusin',event=>{const anchor=event.target.closest?.('[data-cedars-art-preview]');if(anchor)showContainerPreview(anchor);});
+document.addEventListener('focusout',event=>{if(previewAnchor===event.target)hideContainerPreview();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&previewAnchor)hideContainerPreview();});
+document.addEventListener('scroll',hideContainerPreview,true);
+window.addEventListener('resize',hideContainerPreview);
+document.addEventListener('labcentral:navigation-rendered',hideContainerPreview);
 function open(){
  const section=document.getElementById("calc2-cedars-menu");
  section?.scrollIntoView({behavior:"smooth",block:"start"});
