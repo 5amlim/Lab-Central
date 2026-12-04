@@ -100,6 +100,14 @@ h1{font-size:clamp(24px,3vw,31px);line-height:1.15;letter-spacing:-.035em;color:
 .cedars-choice-visual .cedars-tube-pair img,.step-picture .cedars-tube-pair img{width:42%;min-width:0}
 .cedars-kit-id>.cedars-tube-pair{flex:0 0 102px}
 .cedars-kit-id .cedars-tube-pair img{width:44%;flex:0 1 auto}
+@media screen{
+ .embedded-handout{background:#f4f7fa}
+ .embedded-handout .toolbar,.embedded-handout .handout-sidebar,.embedded-handout .cedars-back{display:none!important}
+ .embedded-handout .handout-layout{display:block;width:100%;margin:0;padding:12px}
+ .embedded-handout main{max-width:760px}
+ .embedded-handout .sheet{padding:24px 28px;box-shadow:0 2px 12px #1a385008}
+}
+@media screen and (max-width:480px){.embedded-handout .handout-layout{padding:6px}.embedded-handout .sheet{padding:16px 12px}}
 /* One US Letter sheet per selected patient guide; screen layout is unchanged. */
 @page{size:letter portrait;margin:.4in}
 @media print{
@@ -216,6 +224,7 @@ const guides=[
 ];
 const picture=window.LAB_COLLECTION_HANDOUT_ART.picture;
 const params=new URLSearchParams(location.search);
+if(params.get("embed")==="1")document.body.classList.add("embedded-handout");
 const market=window.LAB_MARKET.get();
 const availableGuides=guides.filter(g=>{
  const vendor=g.id.startsWith("cedars-")?"cedars":g.id.startsWith("pathmd-")?"pathmd":null;
