@@ -114,7 +114,7 @@ h1{font-size:clamp(24px,3vw,31px);line-height:1.15;letter-spacing:-.035em;color:
 @media screen and (max-width:760px){
  .handout-sidebar{max-height:none;overflow:visible;padding:12px}
  .handout-sidebar .chooser{display:none}
- .mobile-guide-picker{display:block;width:100%;font:inherit;font-size:16px;color:#24574f;background:#f2faf8;border:1px solid #a9d5cd;border-radius:8px;min-height:44px;padding:9px}
+ .mobile-guide-picker{display:block;width:100%}
  .toolbar-main{gap:10px}.print-button{min-height:44px}
 }
 @media screen and (max-width:480px){
@@ -130,6 +130,23 @@ h1{font-size:clamp(24px,3vw,31px);line-height:1.15;letter-spacing:-.035em;color:
  .cedars-kit-id{gap:8px;padding:9px}.cedars-kit-id svg,.cedars-kit-id img{width:70px;height:65px;flex-basis:70px}.cedars-kit-id>.cedars-tube-pair{flex-basis:70px;gap:3px}
  .return{gap:8px;padding:10px}.return-picture,.return-picture svg{width:40px;height:40px;flex-basis:40px}.return p,.warning{font-size:12px}
 }
+/* Portal-styled disclosure selector, no native OS menu. */
+.handout-portal-picker{position:relative;min-width:0;color:#263d54}
+.handout-portal-picker>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:10px 12px;border:1px solid #a9d5cd;border-radius:8px;background:#f2faf8;color:#24574f;font-size:14px;font-weight:700;cursor:pointer}
+.handout-portal-picker>summary::-webkit-details-marker{display:none}
+.handout-picker-chevron{width:9px;height:9px;flex:0 0 9px;border-right:2px solid #527b78;border-bottom:2px solid #527b78;transform:rotate(45deg);margin:0 4px 4px;transition:transform .15s}
+.handout-portal-picker[open]>summary .handout-picker-chevron{transform:rotate(225deg);margin-bottom:0}
+.handout-portal-picker[open]>summary{border-color:#75b7ae}
+.handout-picker-options{margin-top:7px;padding:8px;background:#fff;border:1px solid #d6e1e9;border-radius:10px;box-shadow:0 5px 18px #243a5310}
+.handout-picker-group{display:grid;gap:3px;padding:4px 0}
+.handout-picker-group+.handout-picker-group{border-top:1px solid #e8eef1;margin-top:4px;padding-top:8px}
+.handout-picker-group>span{color:#637d8e;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px}
+.handout-picker-group button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:8px 10px;border:1px solid transparent;border-radius:7px;background:#fff;color:#36546a;text-align:left;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+.handout-picker-group button[aria-pressed=true]{background:#e7f4f1;border-color:#9bcfc6;color:#146c66}
+.handout-picker-check{visibility:hidden;color:#146c66}.handout-picker-group button[aria-pressed=true] .handout-picker-check{visibility:visible}
+.handout-portal-picker summary:focus-visible,.handout-picker-group button:focus-visible{outline:2px solid #75b7ae;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.handout-picker-chevron{transition:none}}
+
 /* One US Letter sheet per selected patient guide; screen layout is unchanged. */
 @page{size:letter portrait;margin:.4in}
 @media print{
@@ -177,7 +194,7 @@ h1{font-size:clamp(24px,3vw,31px);line-height:1.15;letter-spacing:-.035em;color:
   <div class="toolbar-main"><div><b>Printable patient collection guides</b><small>Choose the exact kit given to the patient.</small></div><button id="print" class="print-button" type="button">Print selected guide</button></div>
 </div>
 <div class="handout-layout">
- <aside class="handout-sidebar"><h2 class="sidebar-heading">Patient handouts</h2><span class="sidebar-context" id="sidebar-market"></span><nav class="chooser" id="chooser" aria-label="Choose patient handout"></nav><select class="mobile-guide-picker" id="mobile-guide-picker" aria-label="Choose patient handout"></select></aside>
+ <aside class="handout-sidebar"><h2 class="sidebar-heading">Patient handouts</h2><span class="sidebar-context" id="sidebar-market"></span><nav class="chooser" id="chooser" aria-label="Choose patient handout"></nav><details class="mobile-guide-picker handout-portal-picker" id="mobile-guide-picker"><summary><span data-handout-value>Choose a handout</span><span class="handout-picker-chevron" aria-hidden="true"></span></summary><div class="handout-picker-options" aria-label="Patient handouts by lab"></div></details></aside>
  <main id="content"></main>
 </div>
 <script src="market-context.js?v=20261204-cedars-ua-culture"></script>
@@ -273,9 +290,10 @@ const navigationGroups=[['BioFire (in-house)',['biofire-stool']],['PathMD',['pat
 document.getElementById('sidebar-market').textContent=window.LAB_MARKET.label();
 function drawNavigation(){
  const mobile=document.getElementById('mobile-guide-picker');
- mobile.innerHTML=(!chosen||chosen.id==='cedars-urine'?'<option value="" selected disabled>Choose a handout</option>':'')+navigationGroups.map(([label,ids])=>{
+ mobile.querySelector('[data-handout-value]').textContent=chosen&&chosen.id!=='cedars-urine'?chosen.short:'Choose a handout';
+ mobile.querySelector('.handout-picker-options').innerHTML=navigationGroups.map(([label,ids])=>{
   const items=ids.map(id=>availableGuides.find(g=>g.id===id)).filter(Boolean);
-  return items.length?'<optgroup label="'+label+'">'+items.map(g=>'<option value="'+g.id+'"'+(chosen?.id===g.id?' selected':'')+'>'+g.short+'</option>').join('')+'</optgroup>':'';
+  return items.length?'<div class="handout-picker-group"><span>'+label+'</span>'+items.map(g=>'<button type="button" data-mobile-guide="'+g.id+'" aria-pressed="'+(chosen?.id===g.id)+'"><span>'+g.short+'</span><span class="handout-picker-check" aria-hidden="true">✓</span></button>').join('')+'</div>':'';
  }).join('');
  choice.innerHTML=navigationGroups.map(([label,ids])=>{
   const items=ids.map(id=>availableGuides.find(g=>g.id===id)).filter(Boolean);
@@ -361,7 +379,10 @@ function draw(){
   '<span class="footer-meta">Follow the instructions for your exact kit.<br>Do not leave specimens unattended.</span></footer></article>';
  document.title='Sollis Patient Instructions | '+chosen.short;
 }
-document.getElementById('mobile-guide-picker').addEventListener('change',function(){const next=availableGuides.find(g=>g.id===this.value);if(next){chosen=next;setGuideURL(next.id);draw();}});
+const mobilePicker=document.getElementById('mobile-guide-picker');
+mobilePicker.addEventListener('click',function(e){const button=e.target.closest('[data-mobile-guide]');if(!button)return;const next=availableGuides.find(g=>g.id===button.dataset.mobileGuide);if(next){chosen=next;setGuideURL(next.id);mobilePicker.open=false;draw();mobilePicker.querySelector('summary').focus({preventScroll:true});}});
+document.addEventListener('click',e=>{if(!mobilePicker.contains(e.target))mobilePicker.open=false;});
+mobilePicker.addEventListener('keydown',e=>{if(e.key==='Escape'){mobilePicker.open=false;mobilePicker.querySelector('summary').focus();}});
 choice.addEventListener('click',function(e){const button=e.target.closest('[data-guide]');if(!button)return;const selected=availableGuides.find(g=>g.id===button.dataset.guide);if(!selected)return;chosen=selected;setGuideURL(chosen.id);draw();choice.querySelector('[aria-current="page"]')?.focus({preventScroll:true});window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
 content.addEventListener('click',function(event){
  const guideChoice=event.target.closest('[data-cedars-choice]');
