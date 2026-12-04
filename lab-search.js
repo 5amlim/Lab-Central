@@ -67,8 +67,7 @@ const quickGuideRoutes=[
  ['In-house testing','QuickVue Dipstick Strep A','Kit procedure, QC, Athena orders and Relaymed manual results','quickvue strep throat group a rapid dipstick package insert','#poc/strep'],
  ['In-house testing','QuickVue SARS Antigen','Kit procedure, QC, Athena orders and Relaymed manual results','quickvue covid 19 sars cov 2 antigen swab package insert','#poc/sars'],
  ['In-house testing','QuickVue Adenoviral Conjunctivitis','Kit procedure, QC, Athena and Relaymed reference','quickvue conjunctivitis adenovirus pink eye tear fluid package insert','#poc/adeno'],
- ['Workflows','HemoCue Relaymed Manual Entry','Enter a hemoglobin result and verify it in Athena','hemocue hb hgb hemoglobin relaymed manual tests patient id results','#hemocue/relaymed'],
- ['Workflows','Relaymed manual result entry','Point-of-care result entry and illustrated Influenza A/B w/ IQC example','relaymed manual tests patient id enter results iqc lateral flow','#poc/relaymed'],
+ ['Workflows','Relaymed Manual Entry','Enter point-of-care results manually and verify they post in Athena','relaymed manual tests patient id enter results iqc lateral flow','#relaymed'],
  ['Sendout testing','Galleri','Collection kit photos, specimen packing and FedEx pickup instructions','galleri grail multi cancer early detection mced blood specimen streck kit collection packing fedex courier shipping schedule pickup','#sendout/galleri'],
  ['Sendout testing','Wyndly Allergy','Fingerstick kit photos, collection instructions and USPS pickup','wyndly allergy environmental allergens fingerstick collection card kit blood spot usps mail shipping schedule pickup','#sendout/wyndly'],
  ['Tools','Athena EHR guides','Print DYMO specimen labels and file lab documents','athena ehr guide quickview printer classify upload chart','#athena-ehr'],
@@ -141,7 +140,7 @@ const referenceDocs=[
 ];
 let cached=null, cachedRestricted={};
  const allowsHiv=market=>!['ny','fl'].includes(market);
- const isHivReference=item=>/^#hiv(?:\/|$)/i.test(item.href||'')||/Abbott_HIV_Combo_Training\.pdf$/i.test(item.href||'');
+ const isHivReference=item=>/^#(?:relaymed\/)?hiv(?:\/|$)/i.test(item.href||'')||/Abbott_HIV_Combo_Training\.pdf$/i.test(item.href||'');
  const allowsReference=(item,market)=>allowsHiv(market)||!isHivReference(item);
 let externalCatalog=null, pendingCatalog=null, catalogFailed=false;
 // Public, generated data only. A configurable base permits independent hosting
@@ -212,6 +211,14 @@ function baseIndex(ctx){
  if(cached)return cached;
  const out=[];
  items.concat(quickGuideRoutes).forEach(x=>add(out,{category:x[0],title:x[1],description:x[2],keywords:x[3],href:x[4],markets:x[5]||null,requireMarket:Boolean(x[6])}));
+ Object.entries(window.LAB_POC_KITS?.relaymedTests||{}).forEach(([id,test])=>add(out,{
+  category:'Workflows',title:test.name+' · Relaymed Manual Entry',
+  description:'Enter and verify the result in Athena',
+  keywords:'relaymed manual entry manual tests '+test.entry+
+   ({flu:' influenza flu',sars:' sars cov 2 covid',adeno:' adenovirus pink eye',
+    'drug-screen':' mckesson urine tox drug screen',mono:' monospot mononucleosis',hemocue:' hgb hb hemoglobin'}[id]||''),
+  href:'#relaymed/'+id
+ }));
  templates.forEach(x=>add(out,{category:'Documents',title:x[1],description:'Printable laboratory template · QC, maintenance or tracking record',keywords:'pdf document form template log '+x[2],href:'lab-templates.html?template='+encodeURIComponent(x[0])}));
  checklists.forEach(x=>add(out,{category:'Documents',title:x[1],description:'PDF training and competency record',keywords:'pdf training competency document template form checklist '+x[2],href:'assets/training-checklists/'+x[0]}));
  referenceDocs.forEach(x=>add(out,{category:'Documents',title:x[1],description:'Reference PDF',keywords:'pdf document reference '+x[2],href:'assets/reference-pdfs/'+x[0],markets:/^pathmd/.test(x[0])?['socal','norcal','fl']:null}));

@@ -537,7 +537,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 @media print{html.lc-sidebar-collapsed .workspace{margin:0!important}}
 </style>
 <link rel="stylesheet" href="lab-requests-workflow.css?v=reference-motion-20261201">
-<link rel="stylesheet" href="poc-kit-guide.css?v=20261202-local-pamphlets">
+<link rel="stylesheet" href="poc-kit-guide.css?v=20261204-manual-entry">
 <link rel="stylesheet" href="sendout-reference-theme.css?v=20261203-logistics-resources">
 <link rel="stylesheet" href="instrument-step-sidebar.css?v=20261202-pickup-rail-lacienega">
 </head>
@@ -766,8 +766,8 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="analyzer-icons.js?v=20261104"></script>
 <script src="sidebar-icons.js?v=20261104"></script>
 <script src="lab-smart-search.js?v=20261130-pathmd-lockbox"></script>
-<script src="lab-search.js?v=20261203-hemocue-relaymed"></script>
-<script src="poc-kit-guide.js?v=20261203-hemocue-relaymed"></script>
+<script src="lab-search.js?v=20261204-manual-entry"></script>
+<script src="poc-kit-guide.js?v=20261204-manual-entry"></script>
 <script>
 (()=>{
 'use strict';
@@ -874,6 +874,8 @@ function sectionFromHash(){
  const hash=decodeURIComponent(location.hash.replace(/^#/,''))||'home';
  const [id,...rest]=hash.split('/');
  const tab=rest.join('/')||'overview';
+ if(tab==='relaymed'&&id==='hemocue')return {id:'relaymed',tab:'hemocue'};
+ if(tab==='relaymed'&&id==='poc')return {id:'relaymed',tab:'overview'};
  if(window.LAB_MARKET?.allowsSection?.(id)===false)return {id:'home',tab:'overview'};
  // Preserve previous Lab Container Reference bookmarks and direct links.
  if(id==='tubes'){
@@ -887,7 +889,7 @@ function sectionFromHash(){
 const sidebarScrollKey='labCentralSidebarScroll';
 let sidebarRenderedRoute=null;
 function sidebarSelection(route){
- if(route.id==='hemocue'&&route.tab==='relaymed')return 'hemocue-relaymed';
+ if(route.id==='poc'&&window.LAB_POC_KITS.sidebarKits.some(([id])=>id===route.tab))return 'poc/'+route.tab;
  if(route.id==='sendout'){
   const kit=/^(?:specialty-testing\/)?(galleri|wyndly)$/.exec(route.tab);
   if(kit)return kit[1];
@@ -918,31 +920,30 @@ function showNav(){
   {id:'galleri',title:'Galleri Testing',keywords:'galleri cancer screening blood collection kit fedex testing'},
   {id:'wyndly',title:'Wyndly Testing',keywords:'wyndly allergy fingerstick collection kit usps testing'}
  ].filter(kit=>window.LAB_MARKET?.allowsSection?.('sendout')!==false&&(!search||normalizeLabQuery(search).split(/\s+/).every(term=>kit.keywords.split(' ').some(word=>word.startsWith(term)))));
+ const pocSection=availableSections().find(s=>s.id==='poc');
+ const sidebarKits=pocSection?window.LAB_POC_KITS.sidebarKits.filter(([,kit])=>
+  !search||normalizeLabQuery(search).split(/\s+/).every(term=>normalizeLabQuery(kit.name+' '+kit.title+' '+kit.target).includes(term))):[];
  let out=`<div class="nav-section"><button class="nav-link ${r.id==='home'?'active':''}" data-go="home"><span class="nav-icon">${navIconSvg('home','book')}</span>Overview</button>`;
  const visibleFavs=favs.filter(id=>window.LAB_MARKET?.allowsSection?.(id)!==false);
  if(visibleFavs.length)out+=`<button class="nav-link ${selected==='favorites'?'active':''}" data-go="favorites"><span class="nav-icon">${navIconSvg('favorites','heart')}</span>Favorites <span class="nav-end">${visibleFavs.length}</span></button>`;
  out+='</div>';
- out+=`<div class="nav-section tool-navigation"><div class="nav-label"><span>TOOLS &amp; WORKFLOWS</span></div><button type="button" class="nav-link ${r.id==='calculators'?'active':''}" data-go="calculators"><span class="nav-icon calc-nav-icon">${calculatorLogo()}</span>Lab calculators/guides <span class="nav-end" id="calc2-nav-count">${window.LAB_CALCULATORS_GUIDE?.count()||3}</span></button><button type="button" class="nav-link ${r.id==='orders'?'active':''}" data-go="orders"><span class="nav-icon">${navIconSvg('orders','clipboard-check')}</span>Lab Sendout Workflow</button><button type="button" class="nav-link ${r.id==='order-sets'?'active':''}" data-go="order-sets"><span class="nav-icon athena-nav-icon">${navIconSvg('order-sets','file-text')}</span>Athena Order Sets</button><button type="button" class="nav-link ${r.id==='athena-ehr'?'active':''}" data-go="athena-ehr" data-target-tab="labels"><span class="nav-icon athena-nav-icon">${navIconSvg('order-sets','file-text')}</span>Athena EHR Guides</button></div>`;
+ out+=`<div class="nav-section tool-navigation"><div class="nav-label"><span>TOOLS &amp; WORKFLOWS</span></div><button type="button" class="nav-link ${r.id==='calculators'?'active':''}" data-go="calculators"><span class="nav-icon calc-nav-icon">${calculatorLogo()}</span>Lab calculators/guides <span class="nav-end" id="calc2-nav-count">${window.LAB_CALCULATORS_GUIDE?.count()||3}</span></button><button type="button" class="nav-link ${r.id==='orders'?'active':''}" data-go="orders"><span class="nav-icon">${navIconSvg('orders','clipboard-check')}</span>Lab Sendout Workflow</button><button type="button" class="nav-link ${r.id==='order-sets'?'active':''}" data-go="order-sets"><span class="nav-icon athena-nav-icon">${navIconSvg('order-sets','file-text')}</span>Athena Order Sets</button><button type="button" class="nav-link ${r.id==='athena-ehr'?'active':''}" data-go="athena-ehr" data-target-tab="labels"><span class="nav-icon athena-nav-icon">${navIconSvg('order-sets','file-text')}</span>Athena EHR Guides</button><button type="button" class="nav-link ${r.id==='relaymed'?'active':''}" data-go="relaymed"><span class="nav-icon">${svg('clipboard-check')}</span>Relaymed Manual Entry</button></div>`;
  for(const cat of categories){
-  const list=availableSections().filter(s=>s.category===cat&&(!search||isMatch(s,search)));
-  // Keep Other POC tests last in its sidebar category without reordering guides elsewhere.
-  if(cat==='Point of care'){
-   const otherIndex=list.findIndex(s=>s.id==='poc');
-   if(otherIndex>=0)list.push(...list.splice(otherIndex,1));
-  }
+  const list=availableSections().filter(s=>s.category===cat&&s.id!=='poc'&&(!search||isMatch(s,search)));
+  const pocKits=cat==='Point of care'?sidebarKits:[];
   if(cat==='Quality & compliance'){
    const trainingIndex=list.findIndex(s=>s.id==='training-competency');
    if(trainingIndex>=0)list.unshift(...list.splice(trainingIndex,1));
   }
-  if(!list.length&&!(cat==='Send-outs'&&kitEntries.length))continue;
+  if(!list.length&&!pocKits.length&&!(cat==='Send-outs'&&kitEntries.length))continue;
   const isArchive=cat==='Archived';
   const expanded=!isArchive||Boolean(search)||list.some(item=>item.id===r.id);
-  out+=isArchive?`<details class="nav-section archive-nav" ${expanded?'open':''}><summary class="nav-label archive-summary"><span>${safeHtml(cat)}</span><span class="archive-summary-end"><em>${list.length}</em><span class="lab-shared-chevron" aria-hidden="true"></span></span></summary><div class="archive-nav-content">`:`<div class="nav-section"><div class="nav-label"><span>${safeHtml(cat)}</span><em>${list.length+(cat==='Quality & compliance'?2:cat==='Send-outs'?kitEntries.length:0)}</em></div>`;
+  out+=isArchive?`<details class="nav-section archive-nav" ${expanded?'open':''}><summary class="nav-label archive-summary"><span>${safeHtml(cat)}</span><span class="archive-summary-end"><em>${list.length}</em><span class="lab-shared-chevron" aria-hidden="true"></span></span></summary><div class="archive-nav-content">`:`<div class="nav-section"><div class="nav-label"><span>${safeHtml(cat)}</span><em>${list.length+pocKits.length+(cat==='Quality & compliance'?2:cat==='Send-outs'?kitEntries.length:0)}</em></div>`;
   if(cat==='Quality & compliance')out+=`<button type="button" class="nav-link ${r.id==='socal-daily'?'active':''}" data-go="socal-daily"><span class="nav-icon">${navIconSvg('socal-daily','clipboard-check')}</span>Lab Daily Checklist</button><button type="button" class="nav-link ${r.id==='lab-monthly-checklist'?'active':''}" data-go="lab-monthly-checklist"><span class="nav-icon">${navIconSvg('lab-monthly-checklist','calendar-check')}</span>Lab Monthly Checklist</button>`;
   for(const s of list){
    out+=`<button type="button" class="nav-link ${selected===s.id?'active':''}" data-go="${safeHtml(s.id)}"><span class="nav-icon">${sectionSvg(s)}</span><span>${safeHtml(s.title)}</span>${s.archived?'<span class="nav-end">OLD</span>':''}</button>`;
-   if(s.id==='hemocue')out+=`<button type="button" class="nav-link nav-link-child ${selected==='hemocue-relaymed'?'active':''}" data-go="hemocue" data-target-tab="relaymed" aria-label="HemoCue Relaymed Manual Entry"><span class="nav-icon">${svg('clipboard-check')}</span><span>Relaymed Manual Entry</span></button>`;
   }
+  for(const [id,kit] of pocKits)out+=`<button type="button" class="nav-link ${selected==='poc/'+id?'active':''}" data-go="poc" data-target-tab="${id}"><span class="nav-icon">${svg(kit.icon)}</span><span>${safeHtml(kit.name)}</span></button>`;
   if(cat==='Operations'&&list.some(s=>s.id==='supplies'))out+=`<button type="button" class="nav-link ${selected==='envi-ordering'?'active':''}" data-go="supplies" data-target-tab="envi"><span class="nav-icon">${navIconSvg('envi-ordering','package')}</span>Envi Ordering</button>`;
   if(cat==='Home collection')out+=`<button type="button" class="nav-link ${r.id==='specimen-dropoff'?'active':''}" data-go="specimen-dropoff"><span class="nav-icon">${navIconSvg('specimen-dropoff','clipboard-check')}</span>Specimen drop-off</button>`;
   if(cat==='Send-outs')for(const kit of kitEntries)out+=`<button type="button" class="nav-link ${selected===kit.id?'active':''}" data-go="sendout" data-target-tab="${kit.id}"><span class="nav-icon">${navIconSvg(kit.id,kit.id==='galleri'?'test-tube-2':'package')}</span><span>${safeHtml(kit.title)}</span></button>`;
@@ -3821,7 +3822,7 @@ function renderHemoAvailability(group){
 function sectionRender(sec,tab){
  if(sec.id==='poc'){
   state.tab=tab;
-  el('currentCrumb').textContent=sec.title;
+  el('currentCrumb').textContent=window.LAB_POC_KITS.relaymedTests[tab]?.name||sec.title;
   el('mainContent').innerHTML=window.LAB_POC_KITS.render(tab,{orders:orderSetsFor(sec),icon:svg,favorite:favs.includes(sec.id)});
   return;
  }
@@ -3848,7 +3849,6 @@ function sectionRender(sec,tab){
   const patientIndex=tabs.findIndex(t=>/^(patient-testing|patient|ua-strip|running-(?:patient-)?samples?(?:-|$)|running-tests(?:-|$))$/.test(t.id)||/^(?:Patient testing|Running (?:Patient )?Samples|Running tests)(?:\b|\s|$)/i.test(t.fullTitle||t.title));
   if(patientIndex>1)tabs.splice(1,0,tabs.splice(patientIndex,1)[0]);
  }
- if(sec.id==='hemocue')tabs.splice(tabs.findIndex(t=>t.id==='patient-testing')+1,0,{id:'relaymed',title:'Relaymed Manual Entry'});
  if(sec.id==='api'){
   const oldCategory=tabs.findIndex(t=>t.id==='pt-categories');
   if(oldCategory>=0)tabs.splice(oldCategory,1);
@@ -3979,7 +3979,6 @@ function sectionRender(sec,tab){
  else if(tab==='gallery')h+=tubeGallery();
  else if(tab==='resources')h+=sec.id==='sendout'?sendoutLogisticsResources():resources(sec);
  else if(sec.id==='clinitek'&&tab==='references')h+=renderClinitekReferenceCards(groups.find(g=>g.id==='references'));
- else if(sec.id==='hemocue'&&tab==='relaymed')h+='<div class="poc-kit-page">'+window.LAB_POC_KITS.hemocueRelaymed(orderSetsFor(sec)[0]?.name||'for hemoglobin')+'</div>';
  else if(sec.id==='hemocue'&&tab==='available-locations')h+=renderHemoAvailability(groups.find(g=>g.id==='available-locations'));
  else if(sec.id==='febridx'&&tab==='reference-notes')h+=renderFebridxReferences();
  else{
@@ -3990,8 +3989,9 @@ function sectionRender(sec,tab){
  if(window.LAB_PT_TESTING?.supports(sec)&&tab!=='pt-testing'&&/^(patient|patient-testing|ua-strip|hcg-cassette|running-(?:patient-)?samples?(?:-|$)|running-tests(?:-|$))/.test(tab)){
   h+='<div class="ptg-patient-shortcut"><div><span>PROFICIENCY TESTING</span><strong>Working with an API PT sample?</strong><p>Use the same patient procedure, with the PT-specific ID, instrument mode, materials and documentation requirements.</p></div><button type="button" class="lc-pt-shortcut" data-gotab="pt-testing" aria-label="Proficiency testing, American Proficiency Institute (API)"><span class="lc-pt-shortcut-copy"><strong>Proficiency testing</strong><small>American Proficiency Institute (API)</small></span><span class="lc-pt-shortcut-arrow" aria-hidden="true">→</span></button></div>';
  }
- if(sec.id==='hemocue'&&tab==='patient-testing')h+='<div class="poc-kit-page poc-action-row"><button type="button" class="poc-action" data-gotab="relaymed">Open Relaymed Manual Entry</button></div>';
- if(sec.id!=='pathfast'&&tab!=='pt-testing'&&!(sec.id==='hemocue'&&tab==='relaymed'))h+=`<p class="source-footnote">${instrumentCategories.includes(sec.category)?'Verify procedures against the approved SOP and manufacturer IFU. For patient testing, confirm patient identifiers against the order and enter the MRN where prompted by the instrument.':'Verify operational instructions against the current approved policy, vendor requirements and local procedures.'}</p>`;
+ if(Object.hasOwn(window.LAB_POC_KITS.relaymedTests,sec.id)&&
+    (tab==='overview'||/^(patient-testing|running-samples)/.test(tab)))h+=window.LAB_POC_KITS.relaymedShortcut(sec.id);
+ if(sec.id!=='pathfast'&&tab!=='pt-testing')h+=`<p class="source-footnote">${instrumentCategories.includes(sec.category)?'Verify procedures against the approved SOP and manufacturer IFU. For patient testing, confirm patient identifiers against the order and enter the MRN where prompted by the instrument.':'Verify operational instructions against the current approved policy, vendor requirements and local procedures.'}</p>`;
  h+='</div>';
  if(sec.id==='sendout')h+='</div>';
  el('mainContent').innerHTML=h;
@@ -4139,6 +4139,10 @@ function render(){
  }
  else if(route.id==='lab-monthly-checklist'){el('currentCrumb').textContent='Lab Monthly Checklist';el('mainContent').innerHTML=window.LAB_MONTHLY_CHECKLIST.render();}
  else if(route.id==='training-competency'){el('currentCrumb').textContent='Training & Competency';el('mainContent').innerHTML=window.LAB_TRAINING_COMPETENCY.render();}
+ else if(route.id==='relaymed'){
+  el('currentCrumb').textContent='Relaymed Manual Entry';
+  el('mainContent').innerHTML=window.LAB_POC_KITS.manualEntry(route.tab,{allowsTest:id=>window.LAB_MARKET?.allowsSection?.(id)!==false});
+ }
  else if(sec)sectionRender(sec,route.tab);
  else if(route.id==='lab-container-gallery')renderContainerGallery(route.tab);
  else if(route.id==='favorites')renderHome('favorites');

@@ -91,7 +91,6 @@ const kits={
  }
 };
 const external=(href,label,extra='')=>'<a class="poc-action '+extra+'" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';
-const sectionLink=(tab,label)=>'<a class="poc-action" href="#poc/'+tab+'">'+esc(label)+'</a>';
 const rows=items=>'<dl class="poc-guide-rows">'+items.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl>';
 const steps=items=>'<ol class="poc-guide-steps">'+items.map(([label,value])=>'<li><strong>'+esc(label)+'</strong><p>'+esc(value)+'</p></li>').join('')+'</ol>';
 function ordersMarkup(orders){
@@ -109,40 +108,55 @@ const figures=[
  ['patient-id','Enter a patient ID','Manual Tests card with the demonstration ID 000000 and Enter results enabled'],
  ['flu-entry','Review the flu example','Influenza A/B w/ IQC form showing the separate Flu A and Flu B fields, Internal Control, Specimen source, and Send']
 ];
-function relaymed(kit,open){
- const entry=kit?.entry||'Select the authorized manual test mapping for the assay you ran. The screenshots show an influenza example.';
- const instructions=[
-   ['Verify the Athena order and patient','Confirm the patient using two identifiers and check the corresponding Athena order. In Relaymed’s Dashboard, find Manual Tests. Enter the correct Patient ID and choose Enter results. The ID in the screenshot is an example.'],
-   ['Confirm the patient match','If Relaymed cannot find the patient in the EHR, stop and verify the ID, order and site before sending anything. Use the clinic’s escalation workflow if the match cannot be resolved.'],
-   ['Enter the test and the observed result','Confirm Location and Operator. Select the mapped test and enter the actual test date and time. '+(kit?.relay?'For flu, the screenshot shows '+kit.relay+'. ':'')+entry],
-   ['Review and send','Cross-check the result and internal control against the original read and confirm the specimen source. Send the entry once, then verify it posted to the intended Athena order. If it does not post, check the Relaymed status and resolve the issue before re-entering.']
-  ];
- return relaymedGuide({
-  instructions,
-  images:[figures.slice(0,3),[],figures.slice(3),[]],
-  open
- });
-}
-function relaymedGuide({instructions,images,open=true,title='Enter results manually in Relaymed'}) {
+function relaymedGuide(instructions,images) {
  const figure=([file,caption,alt])=>'<figure><a href="assets/relaymed-manual/'+file+'.webp" target="_blank" rel="noopener"><img src="assets/relaymed-manual/'+file+'.webp" alt="'+esc(alt)+'"></a><figcaption>'+esc(caption)+'</figcaption></figure>';
  const body='<div class="poc-relay-body"><div class="poc-relay-steps">'+instructions.map(([heading,copy],i)=>{
   const examples=images[i]||[];
   return '<article class="poc-relay-step"><div class="poc-relay-step-heading"><span class="poc-relay-step-no" aria-hidden="true">'+(i+1)+'</span><div><h3>'+esc(heading)+'</h3><p>'+esc(copy)+'</p></div></div>'+
    (examples.length?'<div class="poc-relay-figures'+(examples.some(([file])=>file==='flu-entry')?' poc-relay-result-example':'')+'">'+examples.map(figure).join('')+'</div>':'')+'</article>';
  }).join('')+'</div><div class="poc-action-row">'+external('https://portal.myrelaymed.com/','Open my.relaymed')+external('https://relaymed.com/features/manual-test-entry/','Relaymed manual entry reference')+'</div></div>';
- return open?'<section class="poc-guide-card poc-relay poc-relay-standalone"><header class="poc-relay-header">'+pocBrand('relaymed')+'<h2>'+esc(title)+'</h2><p>Dashboard → Manual Tests</p></header>'+body+'</section>':'<details class="poc-guide-card poc-relay"><summary><strong>'+esc(title)+'</strong><span>Dashboard → Manual Tests</span></summary>'+body+'</details>';
+ return '<section class="poc-guide-card poc-relay poc-relay-standalone"><header class="poc-relay-header">'+pocBrand('relaymed')+'<h2>Enter results</h2><p>Dashboard → Manual Tests</p></header>'+body+'</section>';
 }
-function hemocueRelaymed(orderName) {
- return relaymedGuide({
-  title:'Enter a HemoCue result in Relaymed',
-  instructions:[
-   ['Confirm the patient and Athena order','Use two patient identifiers and confirm the Athena order '+orderName+'. Have the verified analyzer value and units available.'],
-   ['Find the patient in Manual Tests','Open the Relaymed Dashboard and find Manual Tests. Enter the Patient ID and choose Enter results. Confirm the displayed patient matches. If the patient or order is missing, verify the ID and location before proceeding.'],
-   ['Enter the hemoglobin value','Confirm the location and operator. Select your site’s mapped hemoglobin test. Enter the actual test date and time, and copy the numeric value and units from the analyzer. If the units differ or the mapping is missing, stop and check with the lab team.'],
-   ['Send and verify in Athena','Review the patient, value and units, then select Send once. Verify the result posted to the correct Athena order. If it is missing or incorrect, check the Relaymed status and follow the site’s correction process before re-entering. Follow site policy for critical-result notification.']
-  ],
-  images:[[],figures.slice(1,3)]
- });
+const relaymedTests = {
+ ...Object.fromEntries(Object.entries(kits).map(([id,kit])=>[id,{
+  name:kit.name, entry:(kit.relay?'In Relaymed, use '+kit.relay+' if it matches your clinic’s approved mapping. ':'')+kit.entry, guide:id==='mono'?'#mono/patient-testing':'#poc/'+id
+ }])),
+ 'drug-screen':{
+  name:'McKesson 14-panel drug screen', guide:'#drug-screen/patient-testing',
+  entry:'Match each result to its analyte abbreviation in the clinic’s mapped drug screen. Review the panel against the original read before sending.'
+ },
+ hiv:{
+  name:'Abbott Determine HIV Ag/Ab', guide:'#hiv/patient-testing',
+  entry:'Use the site’s approved HIV Ag/Ab mapping. Verify the observed antigen, antibody and control findings against the approved reporting workflow, including any required notification and follow-up.'
+ },
+ febridx:{
+  name:'FebriDx', guide:'#febridx/patient-testing',
+  entry:'Use the site’s mapped FebriDx test. Verify the observed MxA and CRP findings and procedural control against the fields configured for your clinic.'
+ },
+ hemocue:{
+  name:'HemoCue Hb 201+', guide:'#hemocue/patient-testing',
+  entry:'Select the mapped hemoglobin test and copy the verified numeric value and units as displayed on the analyzer. If the units differ, check with the lab team before sending.'
+ }
+};
+function relaymedShortcut(test){
+ return '<div class="poc-kit-page poc-action-row relaymed-guide-shortcut"><a class="poc-action" href="#relaymed/'+esc(test)+'">Open Relaymed Manual Entry</a></div>';
+}
+function manualEntry(tab,{allowsTest}){
+ const available=Object.entries(relaymedTests).filter(([id])=>allowsTest(id));
+ const test=available.find(([id])=>id===tab)?.[1];
+ const guidance=test?'<section class="poc-guide-card relaymed-test-note"><h2>'+esc(test.name)+'</h2><p>'+esc(test.entry)+'</p><a class="poc-action" href="'+test.guide+'">Open test guide</a></section>':'';
+ const instructions=[
+  ['Verify the patient and order','Use two patient identifiers and confirm the Athena order. Open the Relaymed Dashboard and find Manual Tests.'],
+  ['Open the patient’s entry form','Enter the Patient ID, select Enter results and confirm the patient match. If the patient or order is missing, verify the ID and site before sending anything.'],
+  ['Enter the observed result','Confirm location, operator and test date and time. Choose the clinic’s approved test mapping. Enter the observed result and complete any required control, specimen or unit fields. If the mapping is missing, check with the lab team.'],
+  ['Send once and verify in Athena','Review the patient, test and result, then select Send. Verify that the result posted to the intended Athena order. If it is missing or incorrect, check the Relaymed status and follow the clinic’s correction process before re-entering.']
+ ];
+ return '<div class="poc-kit-page relaymed-manual-page"><button type="button" class="back-link" data-go="home">‹ &nbsp;Back to all references</button>'+
+  '<h1 class="page-h1">Relaymed Manual Entry</h1><nav class="relaymed-test-nav" aria-label="Manual entry by test">'+
+  '<a class="poc-action" href="#relaymed"'+(!test?' aria-current="page"':'')+'>All tests</a>'+
+  available.map(([id,details])=>'<a class="poc-action" href="#relaymed/'+id+'"'+(test===details?' aria-current="page"':'')+'>'+esc(details.name)+'</a>').join('')+
+  '</nav>'+guidance+relaymedGuide(instructions,[[figures[0]],figures.slice(1,3),tab==='flu'?[figures[3]]:[]])+
+  '</div>';
 }
 const procedureCards={
   "flu": {
@@ -203,8 +217,8 @@ document.addEventListener('error',event=>{
  message.textContent='Preview could not load. Use Open illustrated card above to view the source document.';
  page.prepend(message);
 },true);
-function kitMarkup(kit,orders){
- return '<article class="poc-kit-detail" aria-label="'+esc(kit.name)+'"><div class="poc-kit-header"><div class="poc-kit-heading-copy">'+pocBrand(kit.name.startsWith('McKesson')?'mckesson':'quidel')+'<h2>'+esc(kit.name)+'</h2><p>REF '+esc(kit.ref)+' · '+esc(kit.target)+'</p></div><div class="poc-action-row">'+external(kit.product,'Manufacturer reference')+'</div></div>'+
+function kitMarkup(id,kit,orders){
+ return '<article class="poc-kit-detail" aria-label="'+esc(kit.name)+'"><div class="poc-kit-header"><div class="poc-kit-heading-copy">'+pocBrand(kit.name.startsWith('McKesson')?'mckesson':'quidel')+'<h1 class="page-h1">'+esc(kit.name)+'</h1><p>REF '+esc(kit.ref)+' · '+esc(kit.target)+'</p></div><div class="poc-action-row">'+external(kit.product,'Manufacturer reference')+'</div></div>'+
   '<div class="poc-kit-facts">'+rows([['Specimen',kit.specimen],['Read time',kit.read],['Kit storage',kit.storage]])+'</div>'+
   (kit.notice?'<aside class="poc-kit-notice"><strong>'+esc(kit.notice[0])+'</strong><p>'+esc(kit.notice[1])+'</p>'+external(kit.notice[2],'FDA reference')+'</aside>':'')+
   pamphletMarkup(kit)+
@@ -218,7 +232,7 @@ function kitMarkup(kit,orders){
    ['Missing control or unreadable background','Hold the result. Check storage, expiry, extraction, volumes and timing against the kit insert before repeating.'],
    ['Faint or ambiguous line','Read in the approved window with adequate light. Use the insert’s valid control and line criteria. Escalate an ambiguous reading rather than entering an assumed result.'],
    ['Result missing in Athena','Verify the patient ID, encounter order and test mapping in Relaymed. Check the result status before sending another entry.']
-  ])+'</div></details>'+relaymed(kit,false)+
+  ])+'</div></details>'+relaymedShortcut(id)+
   '<p class="poc-reference-links">'+external(docs,'QuidelOrtho document library')+'</p></article>';
 }
 const pocBrandUrls={quidel:'https://upload.wikimedia.org/wikipedia/commons/2/27/QuidelOrtho_logo.svg',mckesson:'https://upload.wikimedia.org/wikipedia/commons/d/d9/McKesson_logo.svg',relaymed:'https://relaymed.com/wp-content/uploads/2024/02/Relaymed_Master-Icon.png',athena:'assets/lab-logos/athenahealth.webp'};
@@ -229,19 +243,19 @@ function pocBrand(id,fallback=''){
 function render(tab,{orders,icon,favorite}){
  const kit=Object.hasOwn(kits,tab)?kits[tab]:null;
  const chevron='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
- const utility=(id,label,caption,glyph)=>'<a class="poc-utility" href="#poc/'+id+'"'+(tab===id?' aria-current="page"':'')+'><span class="poc-utility-icon" aria-hidden="true">'+pocBrand(id==='relaymed'?'relaymed':'athena',icon(glyph))+'</span><span><strong>'+esc(label)+'</strong><small>'+esc(caption)+'</small></span>'+chevron+'</a>';
+ const utility=(id,label,caption,glyph)=>'<a class="poc-utility" href="'+(id==='relaymed'?'#relaymed':'#poc/'+id)+'"'+(tab===id?' aria-current="page"':'')+'><span class="poc-utility-icon" aria-hidden="true">'+pocBrand(id==='relaymed'?'relaymed':'athena',icon(glyph))+'</span><span><strong>'+esc(label)+'</strong><small>'+esc(caption)+'</small></span>'+chevron+'</a>';
  const nav='<section class="poc-selector-section" aria-labelledby="poc-selector-heading"><div class="poc-section-heading"><h2 id="poc-selector-heading">Select a test</h2><span>'+Object.keys(kits).length+' available guides</span></div><nav class="poc-kit-selector" aria-label="Choose a point-of-care test">'+Object.entries(kits).map(([id,k])=>
   '<button type="button" data-gotab="'+id+'"'+(kit===k?' aria-current="page"':'')+'><span class="poc-kit-symbol" aria-hidden="true">'+pocBrand(id==='mono'?'mckesson':'quidel',icon(k.icon))+'</span><span class="poc-kit-choice-copy"><strong>'+esc(id==='mono'?'McKesson Consult Mono':'QuickVue '+k.title)+'</strong><small>'+esc(k.specimen)+'</small></span><span class="poc-kit-chevron">'+chevron+'</span></button>'
  ).join('')+'</nav></section>';
  const related='<section class="poc-related" aria-labelledby="poc-related-title"><div class="poc-section-heading"><h2 id="poc-related-title">Related instrument guides</h2></div><div class="poc-related-grid"><a href="#sofia"><span class="poc-related-brand" aria-hidden="true">'+pocBrand('quidel',icon('test-tube-2'))+'</span><span><strong>Sofia 2</strong><small>Instrument-based testing</small></span>'+chevron+'</a><a href="#coagsense"><span class="poc-related-brand" aria-hidden="true">'+icon('droplet')+'</span><span><strong>Coag-Sense</strong><small>PT/INR testing</small></span>'+chevron+'</a></div></section>';
- const content=kit?kitMarkup(kit,orders.filter(order=>order.kit===tab)):
-  tab==='relaymed'?relaymed(null,true):
+ const content=kit?kitMarkup(tab,kit,orders.filter(order=>order.kit===tab)):
   tab==='order-sets'?'<section class="poc-guide-card"><div class="poc-branded-title">'+pocBrand('athena',icon('file-text'))+'<h2>Athena orders</h2></div>'+ordersMarkup(orders)+'</section>':
   '<aside class="poc-kit-prompt" aria-label="Test selection instructions"><div><h2>Choose a test to get started</h2><p>Select a test above for collection instructions, read times, quality control, Athena orders and its illustrated procedure card.</p></div></aside>'+related;
+ if(kit)return '<div class="poc-kit-page"><button type="button" class="back-link" data-go="home">‹ &nbsp;Back to all references</button>'+content+'</div>';
  return '<div class="poc-kit-page"><button type="button" class="back-link" data-go="home">‹ &nbsp;Back to all references</button>'+
   '<header class="poc-page-header"><div><h1 class="page-h1">Other POC tests</h1><p class="poc-page-intro">Rapid test procedures, quality control and result entry.</p></div>'+
   '<button type="button" class="icon-button" data-favorite="poc" aria-label="Favorite Other POC tests" aria-pressed="'+favorite+'">'+(favorite?'★':'☆')+'</button></header>'+
   '<nav class="poc-utility-grid" aria-label="Ordering and result entry">'+utility('order-sets','Athena orders','Find the correct order name','file-text')+utility('relaymed','Relaymed manual entry','Enter and verify test results','clipboard-check')+'</nav>'+nav+content+'</div>';
 }
-window.LAB_POC_KITS={render,hemocueRelaymed};
+window.LAB_POC_KITS={render,manualEntry,relaymedShortcut,relaymedTests,sidebarKits:Object.entries(kits).filter(([id])=>id!=='mono')};
 })();

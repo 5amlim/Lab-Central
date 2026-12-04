@@ -14,7 +14,7 @@
 }
 .poc-page-header {margin: 12px 0 20px}
 .poc-page-header h1 {margin-bottom: 12px}
-.poc-kit-header h2 {margin: 0; font-size: clamp(1.35rem, 3vw, 1.85rem)}
+.poc-kit-header h1 {margin: 0; font-size: clamp(1.35rem, 3vw, 1.85rem)}
 .poc-kit-header p {margin: 5px 0 0; color: var(--poc-muted)}
 .poc-action-row {display: flex; flex-wrap: wrap; gap: 8px}
 .poc-action {
@@ -286,3 +286,11 @@
 .poc-pamphlet-page figcaption a{color:var(--poc-teal);font-weight:700;text-decoration:none}
 .poc-pamphlet-load-error{padding:12px;margin:0;font-size:.85rem;color:var(--poc-muted)}
 @media(max-width:600px){.poc-pamphlet-page>a{padding:3px}}
+
+/* Separate the manual-entry shortcut from the preceding procedure and footnotes. */
+.relaymed-guide-shortcut{margin-block:18px 22px}
+.relaymed-test-nav{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}
+.relaymed-test-nav .poc-action[aria-current="page"]{color:#fff;background:#226c72;border-color:#226c72}
+.relaymed-test-note{margin-bottom:18px}
+.relaymed-test-note h2{margin:0;font-size:1.15rem}
+.relaymed-test-note p{margin:6px 0 12px}
