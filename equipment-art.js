@@ -470,7 +470,7 @@ function body(shape,a){
  }else if(shape==="sofia"){
  v='<path d="M210 92 Q219 62 262 59 L460 69 Q507 76 519 126 L524 241 Q522 258 503 264 L253 266 Q218 258 214 230Z" fill="#223440" stroke="#1a313d" stroke-width="4"/>'+'<path d="M205 119 L223 77 Q245 60 270 59 L270 263 L237 264Z" fill="#117b9b"/>'+rect(284,87,204,121,15,"#1d2835","#638ca1",2)+rect(303,106,166,80,7,"#d9e9ef")+circle(387,146,24,"#edb76c")+txt(388,153,"+",29,"#fff",800)+rect(390,216,103,36,8,"#0d283a")+rect(415,220,55,27,6,"#1587a5")+txt(329,236,"Sofia 2",16,"#e5edf2",800);
  }else if(shape==="hemocue"){
- v='<path d="M309 38 Q317 27 340 28 L451 30 Q464 40 465 58 L471 236 Q462 258 449 267 L316 266 Q302 249 302 233Z" fill="#c83c46" stroke="#9e2b34" stroke-width="4"/>'+rect(322,68,129,106,15,"#393e7d","#262e65",3)+rect(337,84,99,50,4,"#d2dfdf")+txt(387,164,"Hb 201+",13,"#fff",750)+rect(342,211,91,39,10,"#272d3b")+rect(349,220,73,16,5,"#151b2a")+txt(386,59,"HemoCue",13,"#fff",850);
+  v='<g transform="translate(264 21) scale(1.07)">'+(window.LAB_HEMOCUE_ART?.analyzer()||'')+'</g>';
  }else if(shape==="coag"){
  v=coagSenseDeviceMarkup("home");
  }else if(shape==="cup"){
@@ -824,7 +824,7 @@ const collectionStabilitySources={
  febridx:[["FebriDx instructions","https://www.lumosdiagnostics.com/products/febridx/usa/how-to-use"]],
  coagsense:[["Professional manual","https://coag-sense.com/wp-content/uploads/2021/02/PN-200220-PT2-Professional-User-Manual-Rev-AD.pdf"]],
  sofia:[["Flu + SARS IFU","https://www.fda.gov/media/142704/download"],["Strep A+ package insert","https://maxanim.com/content/quidel/sofia-strepa-insert.PDF"],["RSV reference","https://maxanim.com/content/quidel/sofia-rsv-fia-faq.PDF"]],
- hemocue:[["FDA device instructions","https://www.accessdata.fda.gov/CDRH510K/K032203.pdf"]]
+ hemocue:[["HemoCue Hb 201+ manufacturer guide","https://hemocue.com/us/products/hematology/hemocue-hb-201plus-system/"]]
 };
 /* Label boundaries for the shared stability card.
    Keep the source sentences intact and change only the HTML presentation. */
@@ -1419,11 +1419,8 @@ function kitShape(id,filled,context){
   return illustratedSvg(h,"Coag-Sense PT INR test strip with capillary sample well "+(filled?"filled":"empty"));
  }
  if(id==="hemocue"){
-  h='<path d="M62 84 H222 Q243 84 246 101 V136 Q239 148 225 148 H64 Q50 147 50 134 V99 Q55 84 62 84Z" fill="#eef3f6" stroke="'+outline+'" stroke-width="3"/>'+
-   '<rect x="72" y="99" width="125" height="34" rx="3" fill="'+(filled?"#c04653":"#f7fcfd")+'" stroke="#a5c2ce" stroke-width="2"/>'+
-   '<path d="M196 109 H254 L271 100 L271 138 L254 130 H196Z" fill="#f1f5f8" stroke="#abc4d0" stroke-width="2"/>'+
-   '<text x="145" y="70" text-anchor="middle" font-size="12" fill="'+dark+'" font-weight="820">MICROCUVETTE</text>';
-  return illustratedSvg(h,"HemoCue Hb 201+ single-use microcuvette "+(filled?"filled with blood":"before filling"));
+  h='<g transform="translate(52 70) scale(1.5)">'+(window.LAB_HEMOCUE_ART?.microcuvette(filled)||'')+'</g>';
+  return illustratedSvg(h,"HemoCue Hb 201 microcuvette "+(filled?"filled with blood":"before filling"));
  }
  if(id==="sofia"||id==="poc"){
   h='<rect x="40" y="76" width="240" height="87" rx="15" fill="#fafcfd" stroke="'+outline+'" stroke-width="3"/>'+

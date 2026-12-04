@@ -75,6 +75,16 @@
 @media(max-width:650px){.lc-focus-art{min-height:130px;padding:7px}.lc-focus-figure figcaption{font-size:12px}}
 @media print{.lc-focus-figure{break-inside:avoid}}
 
+/* Keep the HemoCue illustrations compact beside the step text on wide screens. */
+.hemocue-step-figure .lc-focus-art{min-height:0;padding:8px}
+.hemocue-step-figure .lc-focus-art svg{max-width:620px}
+.hemocue-step-figure figcaption{color:#345969}
+@media screen and (min-width:1200px){
+ #mainContent .guide-card:has(.hemocue-step-figure){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+ #mainContent .guide-card:has(.hemocue-step-figure)>.guide-card-head{grid-column:1/-1}
+ #mainContent .guide-card:has(.hemocue-step-figure)>.guide-card-art{padding:19px 20px 20px 0;align-content:start}
+}
+
 /* Larger, more legible scroll affordances for long pages and horizontal stage bars. */
 .lc-page-scroll-cue{height:65px;padding-bottom:8px}
 .lc-page-scroll-cue>span,.lc-scroll-cue-bottom>span,.lc-scroll-cue-right>span{
