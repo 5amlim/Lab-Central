@@ -39,7 +39,7 @@
       'The Hb 201+ usually displays a result in 15–60 seconds. Check the value and units before opening the holder.',
       'For HHH, an error or an unexpected result, pause reporting and follow the analyzer IFU and site escalation procedure.'),
     ...p('Record the result and discard the cuvette',
-      'Enter the verified value manually in Relaymed against the correct patient and Athena order. Follow site policy for critical or unexpected values.',
+      'Document the verified value before opening the holder. Use the Relaymed Manual Entry tab to send the result to Athena.',
       'Pull out the holder, discard the cuvette in biohazard waste and clean the work area.'),
     h('External QC (when required)'),
     ...p('Check QC requirements and prepare approved controls',

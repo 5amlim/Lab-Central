@@ -117,10 +117,32 @@ function relaymed(kit,open){
    ['Enter the test and the observed result','Confirm Location and Operator. Select the mapped test and enter the actual test date and time. '+(kit?.relay?'For flu, the screenshot shows '+kit.relay+'. ':'')+entry],
    ['Review and send','Cross-check the result and internal control against the original read and confirm the specimen source. Send the entry once, then verify it posted to the intended Athena order. If it does not post, check the Relaymed status and resolve the issue before re-entering.']
   ];
+ return relaymedGuide({
+  instructions,
+  images:[figures.slice(0,3),[],figures.slice(3),[]],
+  open
+ });
+}
+function relaymedGuide({instructions,images,open=true,title='Enter results manually in Relaymed'}) {
  const figure=([file,caption,alt])=>'<figure><a href="assets/relaymed-manual/'+file+'.webp" target="_blank" rel="noopener"><img src="assets/relaymed-manual/'+file+'.webp" alt="'+esc(alt)+'"></a><figcaption>'+esc(caption)+'</figcaption></figure>';
- const images=[figures.slice(0,3),[],figures.slice(3),[]];
- const body='<div class="poc-relay-body"><div class="poc-relay-steps">'+instructions.map(([title,copy],i)=>'<article class="poc-relay-step"><div class="poc-relay-step-heading"><span class="poc-relay-step-no" aria-hidden="true">'+(i+1)+'</span><div><h3>'+esc(title)+'</h3><p>'+esc(copy)+'</p></div></div>'+(images[i].length?'<div class="poc-relay-figures'+(i===2?' poc-relay-result-example':'')+'">'+images[i].map(figure).join('')+'</div>':'')+'</article>').join('')+'</div><div class="poc-action-row">'+external('https://portal.myrelaymed.com/','Open my.relaymed')+external('https://relaymed.com/features/manual-test-entry/','Relaymed manual entry reference')+'</div></div>';
- return open?'<section class="poc-guide-card poc-relay poc-relay-standalone"><header class="poc-relay-header">'+pocBrand('relaymed')+'<h2>Enter results manually in Relaymed</h2><p>Dashboard → Manual Tests</p></header>'+body+'</section>':'<details class="poc-guide-card poc-relay"><summary><strong>Enter results manually in Relaymed</strong><span>Dashboard → Manual Tests</span></summary>'+body+'</details>';
+ const body='<div class="poc-relay-body"><div class="poc-relay-steps">'+instructions.map(([heading,copy],i)=>{
+  const examples=images[i]||[];
+  return '<article class="poc-relay-step"><div class="poc-relay-step-heading"><span class="poc-relay-step-no" aria-hidden="true">'+(i+1)+'</span><div><h3>'+esc(heading)+'</h3><p>'+esc(copy)+'</p></div></div>'+
+   (examples.length?'<div class="poc-relay-figures'+(examples.some(([file])=>file==='flu-entry')?' poc-relay-result-example':'')+'">'+examples.map(figure).join('')+'</div>':'')+'</article>';
+ }).join('')+'</div><div class="poc-action-row">'+external('https://portal.myrelaymed.com/','Open my.relaymed')+external('https://relaymed.com/features/manual-test-entry/','Relaymed manual entry reference')+'</div></div>';
+ return open?'<section class="poc-guide-card poc-relay poc-relay-standalone"><header class="poc-relay-header">'+pocBrand('relaymed')+'<h2>'+esc(title)+'</h2><p>Dashboard → Manual Tests</p></header>'+body+'</section>':'<details class="poc-guide-card poc-relay"><summary><strong>'+esc(title)+'</strong><span>Dashboard → Manual Tests</span></summary>'+body+'</details>';
+}
+function hemocueRelaymed(orderName) {
+ return relaymedGuide({
+  title:'Enter a HemoCue result in Relaymed',
+  instructions:[
+   ['Confirm the patient and Athena order','Use two patient identifiers and confirm the Athena order '+orderName+'. Have the verified analyzer value and units available.'],
+   ['Find the patient in Manual Tests','Open the Relaymed Dashboard and find Manual Tests. Enter the Patient ID and choose Enter results. Confirm the displayed patient matches. If the patient or order is missing, verify the ID and location before proceeding.'],
+   ['Enter the hemoglobin value','Confirm the location and operator. Select your site’s mapped hemoglobin test. Enter the actual test date and time, and copy the numeric value and units from the analyzer. If the units differ or the mapping is missing, stop and check with the lab team.'],
+   ['Send and verify in Athena','Review the patient, value and units, then select Send once. Verify the result posted to the correct Athena order. If it is missing or incorrect, check the Relaymed status and follow the site’s correction process before re-entering. Follow site policy for critical-result notification.']
+  ],
+  images:[[],figures.slice(1,3)]
+ });
 }
 const procedureCards={
   "flu": {
@@ -221,5 +243,5 @@ function render(tab,{orders,icon,favorite}){
   '<button type="button" class="icon-button" data-favorite="poc" aria-label="Favorite Other POC tests" aria-pressed="'+favorite+'">'+(favorite?'★':'☆')+'</button></header>'+
   '<nav class="poc-utility-grid" aria-label="Ordering and result entry">'+utility('order-sets','Athena orders','Find the correct order name','file-text')+utility('relaymed','Relaymed manual entry','Enter and verify test results','clipboard-check')+'</nav>'+nav+content+'</div>';
 }
-window.LAB_POC_KITS={render};
+window.LAB_POC_KITS={render,hemocueRelaymed};
 })();

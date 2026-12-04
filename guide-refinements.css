@@ -75,6 +75,8 @@
 @media(max-width:650px){.lc-focus-art{min-height:130px;padding:7px}.lc-focus-figure figcaption{font-size:12px}}
 @media print{.lc-focus-figure{break-inside:avoid}}
 
+.nav-link.nav-link-child{padding-inline-start:26px;font-size:12px}
+
 /* Keep the HemoCue illustrations compact beside the step text on wide screens. */
 .hemocue-step-figure .lc-focus-art{min-height:0;padding:8px}
 .hemocue-step-figure .lc-focus-art svg{max-width:620px}

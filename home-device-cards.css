@@ -227,16 +227,19 @@
 @media(max-width:720px){.lc-home-whats-new .lc-home-featured,.lc-home-shortcut-groups{grid-template-columns:minmax(0,1fr)}.lc-home-shortcut-group:first-child{grid-row:auto}.lc-home-related{display:flex;padding:10px;gap:6px}.lc-home-related .mini-feature{min-height:72px}}
 @media print{.lc-home-guide-group{break-inside:auto}.lc-home-guide-heading{break-after:avoid}}
 
-/* Fit two related clinical resources alongside the existing PATHFAST hero. */
-.lc-home-whats-new .lc-home-related{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto repeat(2,minmax(0,1fr));align-content:stretch;justify-content:stretch;gap:9px;padding:13px}
+/* Fit the featured shortcuts alongside the PATHFAST card. */
+.lc-home-whats-new .lc-home-related{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto repeat(3,minmax(0,1fr));align-content:stretch;justify-content:stretch;gap:9px;padding:13px}
 .lc-home-whats-new .lc-home-related .mini-feature{min-height:0;width:100%;padding:13px 14px;gap:12px;border-radius:12px}
 .lc-home-whats-new .lc-home-related .mini-feature .feature-small-icon{width:36px;height:36px;border-radius:9px}
 .lc-home-whats-new .lc-home-related .mini-feature strong{font-size:14px;line-height:1.35}
 .lc-home-whats-new .lc-home-related .mini-feature small{font-size:11px;line-height:1.4}
+.lc-home-related .lc-home-sendout{border-left:4px solid #6587ac;background:#f0f5fb}
+.lc-home-related .lc-home-sendout .feature-small-icon{background:#e2ebf7;color:#315f88}
+.lc-home-related .lc-home-sendout:hover{background:#e8f0fa}
 .lc-home-related .lc-home-egfr{border-left:4px solid #529c94;background:#f1f8f6}
 .lc-home-related .lc-home-egfr .feature-small-icon{background:#e1f0ec;color:#327d77}
 .lc-home-related .lc-home-egfr:hover{background:#e9f5f1}
-@media(max-width:720px){.lc-home-whats-new .lc-home-related{grid-template-rows:auto repeat(2,minmax(68px,auto))}}
+@media(max-width:720px){.lc-home-whats-new .lc-home-related{grid-template-rows:auto repeat(3,minmax(68px,auto))}}
 
 /* Action-first homepage shortcuts; the sidebar and guide titles stay unchanged. */
 .lc-home-shortcuts .lc-home-shortcut-group{box-shadow:0 3px 12px rgba(31,61,82,.045)}
