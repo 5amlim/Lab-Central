@@ -255,7 +255,7 @@ function scheduled(){
   '<div class="lc-sop-volume-card lc-sop-volume-triage"><div class="lc-sop-volume-count">≥ 16 <span>TESTS</span></div><strong>Assign the Navigator task to Clinical Triage</strong></div>'+
   '</div></div>';
  h+=note('Triage Provider · Required for 16 or more tests','Before scheduling, discuss the increased risk of ordering, collection or processing errors with the patient. Return the request and preparation instructions to FDC. <b>Suggested wording:</b> “Your order includes more than 15 lab tests, which increases the chance of an error during ordering, collection, or processing. We would like to review this with you before scheduling.”',true);
- h+=step('Schedule the patient','<p>Once the required handoff is complete, FDC schedules the appointment and communicates any <b>fasting, dietary, timed-draw, or other preparation restrictions</b>.</p>','FDC',4);
+ h+=step('Schedule the patient','<p>Once the required handoff is complete, FDC schedules the appointment and communicates any <b>fasting, dietary, timed-draw, or other preparation restrictions</b>.</p><p><b>Scheduling recommendation:</b> Try to schedule large blood draws (10+) Monday to Friday whenever possible.</p>','FDC',4);
  h+=step('On the appointment day, print both documents',bullet(
   'Before collection, print each current <b>LAB REQUISITION</b> and the <b>LAB FLOWSHEET</b> from the chart.',
   'Open the Lab Calculator using <b>View Original Image</b> to preserve color-coded tube and bag instructions.'
