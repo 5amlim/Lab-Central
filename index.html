@@ -186,7 +186,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
   
   
   
-  <link rel="stylesheet" href="flow-navigation.css?v=20261202-all-workflow-rails" media="all">
+  <link rel="stylesheet" href="flow-navigation.css?v=20261204-order-wrap" media="all">
 <link rel="stylesheet" href="ny-scheduled-workflow.css?v=20261107-timeline" media="all">
   <link rel="stylesheet" href="procedure-guide.css?v=20261119-instrument-steps" media="all">
   <link rel="stylesheet" href="operations-guides.css?v=20261119-scrollable-quick-nav" media="all">
@@ -276,7 +276,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 <link rel="stylesheet" href="pathfast-visual-refresh.css?v=20261105-inplace-navigation" media="all">
 <link rel="stylesheet" href="home-device-cards.css?v=20261203-sendout-feature" media="all">
 <link rel="stylesheet" href="triage-meterpro-visual.css?v=20261104" media="all">
-<link rel="stylesheet" href="athena-ordering-guide.css?v=20261204-stable-selection" media="all">
+<link rel="stylesheet" href="athena-ordering-guide.css?v=20261204-rail-scroll" media="all">
 <script src="athena-ordering-guide.js?v=20261204-directory-rail"></script>
 <link rel="stylesheet" href="envi-ordering-guide.css?v=20261104" media="all">
 <link rel="stylesheet" href="tube-reference.css?v=20261104" media="all">
@@ -537,7 +537,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 @media print{html.lc-sidebar-collapsed .workspace{margin:0!important}}
 </style>
 <link rel="stylesheet" href="lab-requests-workflow.css?v=reference-motion-20261201">
-<link rel="stylesheet" href="poc-kit-guide.css?v=20261204-quickvue-workspace">
+<link rel="stylesheet" href="poc-kit-guide.css?v=20261204-order-wrap">
 <link rel="stylesheet" href="sendout-reference-theme.css?v=20261203-logistics-resources">
 <link rel="stylesheet" href="instrument-step-sidebar.css?v=20261202-pickup-rail-lacienega">
 </head>
@@ -3469,6 +3469,15 @@ function athenaCatalogMarkup(catalog){
   h+='</div>';
   return h;
 }
+// Fit the scrollable rail below its actual on-screen starting point, not just the topbar.
+function updateAthenaRailViewport(){
+ const rail=document.querySelector('#mainContent .ao-workspace-rail');
+ if(!rail)return;
+ const top=Math.max(document.querySelector('.topbar')?.getBoundingClientRect().bottom||0,rail.getBoundingClientRect().top);
+ rail.style.setProperty('--ao-rail-available',Math.max(170,Math.floor(window.innerHeight-top-18))+'px');
+}
+window.addEventListener('scroll',updateAthenaRailViewport,{passive:true});
+window.addEventListener('resize',updateAthenaRailViewport,{passive:true});
 function renderOrderSetDirectory(tab){
  el('currentCrumb').textContent='Athena orders';
  const market=window.LAB_MARKET?.get();
@@ -3499,9 +3508,10 @@ function renderOrderSetDirectory(tab){
  let h=toolHeader('ATHENA / ORDERING REFERENCE','Athena orders & order sets','Find in-house orders and external laboratory ordering instructions.');
  h+='<section class="ao-directory-panel ao-workspace" aria-label="Athena order directory"><aside class="ao-workspace-rail"><div class="ao-rail-head"><h2>Order directory</h2><span>'+total+' orders</span></div>'+
  '<div class="ao-catalog-search"><span class="ao-catalog-search-icon" aria-hidden="true">'+svg('search')+'</span><input type="search" id="ao-catalog-search" aria-label="Search Athena orders" placeholder="Search orders or tests…" autocomplete="off"><button type="button" id="ao-catalog-clear" class="ao-catalog-clear" aria-label="Clear order search" hidden>×</button></div>'+
- '<p id="ao-catalog-result-count" class="ao-catalog-result-count" role="status" aria-live="polite">'+(!market?'Shared orders · select a market for local entries':window.LAB_MARKET.label()+' · '+total+' entries')+'</p><nav id="ao-catalog-results" aria-label="Order reference choices"'+(!selected&&!currentLab?' data-ao-unselected':'')+'>'+rail(catalog)+'</nav></aside>'+
+ '<p id="ao-catalog-result-count" class="ao-catalog-result-count" role="status" aria-live="polite">'+(!market?'Shared orders · select a market for local entries':window.LAB_MARKET.label()+' · '+total+' entries')+'</p><nav id="ao-catalog-results" tabindex="0" aria-label="Order reference choices"'+(!selected&&!currentLab?' data-ao-unselected':'')+'>'+rail(catalog)+'</nav></aside>'+
  '<div class="ao-workspace-detail" id="ao-workspace-detail">'+(selected?selectedMarkup(selected):currentLab?(external.selectLab(currentLab),external.render()):empty(active==='sendout'))+'</div></section>';
  el('mainContent').innerHTML=h;
+ updateAthenaRailViewport();
  const input=el('ao-catalog-search'),clear=el('ao-catalog-clear'),results=el('ao-catalog-results'),status=el('ao-catalog-result-count');
  const initialStatus=status.textContent;
  const update=()=>{

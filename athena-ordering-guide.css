@@ -610,3 +610,14 @@
 
 /* The rail owns its own scroll position; detail changes must not anchor the page to replaced content. */
 @media screen{.ao-workspace-detail{overflow-anchor:none}.ao-workspace-rail{overscroll-behavior:contain}}
+
+/* Keep the directory controls visible and scroll only the choices, including the last lab. */
+@media screen{
+ .ao-workspace .ao-workspace-rail{display:flex;flex-direction:column;box-sizing:border-box;max-height:var(--ao-rail-available,calc(100dvh - var(--topbar-height,69px) - 32px));overflow:hidden;min-height:0;overscroll-behavior:auto}
+ .ao-workspace .ao-rail-head,.ao-workspace .ao-catalog-search,.ao-workspace .ao-catalog-result-count{flex:0 0 auto}
+ .ao-workspace #ao-catalog-results{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:auto;scrollbar-width:thin;scrollbar-color:#b9cdd2 transparent;scrollbar-gutter:stable;padding:3px 5px 14px 1px;scroll-padding:8px}
+ body:has(#mainContent .ao-workspace) .lc-page-scroll-cue{background:none;left:auto;right:18px;width:auto;height:auto}
+ @media(max-width:780px){
+  .ao-workspace .ao-workspace-rail{position:static;max-height:min(420px,65dvh,var(--ao-rail-available,65dvh))}
+ }
+}

@@ -3372,3 +3372,15 @@
  #mainContent .order-directory-item .card-icon{background:#f0ebf7;color:#7052a0}
  @media(max-width:620px){#mainContent .athena-order-group-title{padding:12px 14px}#mainContent .athena-order-row{align-items:flex-start;flex-wrap:wrap;gap:4px 12px;padding:11px 14px}#mainContent .athena-order-name{flex:1 1 100%}#mainContent .athena-order-row small{max-width:100%;text-align:left}}
 }
+
+/* Order names must never be squeezed into a character-wide column by metadata. */
+#mainContent .athena-order-group{container-type:inline-size;min-width:0}
+#mainContent .athena-order-row:has(>small:nth-of-type(2)){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px 12px;align-items:start}
+#mainContent .athena-order-row:has(>small:nth-of-type(2))>.athena-order-name{grid-column:1/-1}
+#mainContent .athena-order-row:has(>small:nth-of-type(2))>small{max-width:none;text-align:left;overflow-wrap:break-word}
+@container (max-width:520px){
+ #mainContent .athena-order-row{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;align-items:start}
+ #mainContent .athena-order-row:has(>small:nth-of-type(2)){grid-template-columns:minmax(0,1fr)}
+ #mainContent .athena-order-row>small{max-width:none;text-align:left;overflow-wrap:break-word}
+}
+@media print{#mainContent .athena-order-group{container-type:normal}}

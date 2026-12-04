@@ -386,3 +386,11 @@
   .qv-empty-topics{grid-template-columns:minmax(0,1fr)}
  }
 }
+
+/* Two readable order cards per row instead of four narrow columns. */
+#mainContent .relaymed-order-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px}
+#mainContent .relaymed-order-grid>article{min-width:0;padding:12px}
+#mainContent .relaymed-order-grid .athena-order-row,#mainContent .relaymed-athena-orders .athena-order-row,#mainContent .qv-test-content .athena-order-row{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;align-items:start}
+#mainContent .relaymed-order-grid .athena-order-row>small,#mainContent .relaymed-athena-orders .athena-order-row>small,#mainContent .qv-test-content .athena-order-row>small{max-width:none;text-align:left;overflow-wrap:break-word}
+#mainContent .relaymed-order-grid .athena-order-name{overflow-wrap:break-word}
+@media(max-width:760px){#mainContent .relaymed-order-grid{grid-template-columns:minmax(0,1fr)}}
