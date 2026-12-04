@@ -355,3 +355,41 @@
 @media(prefers-reduced-motion:reduce){
  .pmd-menu-card.is-targeted{scroll-behavior:auto}
 }
+
+/* Scan by clinical category; expand a panel for its full existing reference. */
+.pmd-reference .pmd-reference-head{padding:15px 18px;background:#fff;align-items:center}
+.pmd-reference .pmd-reference-head h3{margin:0 0 4px}
+.pmd-reference .pmd-source-chip{border-radius:7px;background:#f4f7f8;border-color:#e1e8ec;color:#647d8d;white-space:nowrap}
+.pmd-reference .pmd-tab-panel{padding:16px 18px}
+.pmd-reference .pmd-filter-list{flex-wrap:wrap;gap:6px;padding:12px 0 3px}
+.pmd-menu-categories{display:grid;gap:15px}
+.pmd-menu-category{--category-accent:#81aaa9;min-width:0;border:1px solid #e1e8ec;border-radius:10px;overflow:hidden}
+.pmd-menu-category[data-pmd-group="Respiratory"]{--category-accent:#739ab8}
+.pmd-menu-category[data-pmd-group="Gastrointestinal"]{--category-accent:#c5a36c}
+.pmd-menu-category[data-pmd-group="Urinary"]{--category-accent:#78a8a1}
+.pmd-menu-category[data-pmd-group="Sexual health"]{--category-accent:#aa8caa}
+.pmd-menu-category[data-pmd-group="Wound"]{--category-accent:#bf8b85}
+.pmd-menu-category[data-pmd-group="Fungal"]{--category-accent:#a298bb}
+.pmd-category-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;border-left:3px solid var(--category-accent);border-bottom:1px solid #e7edf0;background:#f6f9fa}
+.pmd-category-heading h4{font-size:13px;color:#304e67;margin:0;line-height:1.4}
+.pmd-category-heading>span{font-size:11px;color:#708596;white-space:nowrap}
+.pmd-menu-category .pmd-menu-grid{padding:7px;gap:5px}
+.pmd-menu-category .pmd-menu-card{border-color:transparent;border-radius:7px}
+.pmd-menu-category .pmd-menu-card>summary{min-height:48px;padding:9px 11px;gap:10px}
+.pmd-menu-category .pmd-menu-card>summary:hover{background:#f3f7f8}
+.pmd-menu-category .pmd-panel-heading{gap:3px}
+.pmd-menu-category .pmd-panel-heading strong{font-size:13px}
+.pmd-menu-category .pmd-panel-heading small{color:#748a98;font-size:11px}
+.pmd-menu-category .pmd-menu-card[open]{border-color:#dce7eb;box-shadow:none}
+.pmd-menu-category .pmd-menu-card.is-targeted{border-color:#a88bd1}
+.pmd-menu-source{color:#708596;font-size:11px}
+.pmd-reference .pmd-downloads{padding:12px 18px;border-top:1px solid #e8ebf1;border-bottom:0;background:#fcfdfe}
+.pmd-downloads-summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;color:#304e67;font-size:12px}
+.pmd-downloads-summary::-webkit-details-marker{display:none}
+.pmd-downloads-summary>span:nth-child(2){margin-left:auto;color:#708596;font-size:11px}
+.pmd-downloads[open] .pmd-expand-arrow{transform:rotate(225deg)}
+.pmd-downloads-caption{font-size:11px;color:#708596;margin:12px 0}
+.pmd-advanced-finder{margin:14px 0;border:1px solid #dce7eb;border-radius:10px;background:#fff;padding:12px 15px}
+.pmd-advanced-finder>summary{cursor:pointer;color:#304e67;font-weight:650;font-size:13px}
+@media(max-width:600px){.pmd-reference .pmd-tab-panel{padding:12px}.pmd-reference .pmd-reference-head{padding:12px}.pmd-menu-category .pmd-menu-grid{grid-template-columns:1fr}}
+@media print{.pmd-downloads,.pmd-advanced-finder{display:none!important}.pmd-menu-category{break-inside:auto}}

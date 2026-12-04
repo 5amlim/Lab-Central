@@ -200,7 +200,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 <link rel="stylesheet" href="api-submission.css?v=20261104" media="all">
 <link rel="stylesheet" href="lab-calculators-guide.css?v=20261202-relaymed-topic-rails" media="all">
   <link rel="stylesheet" href="cedars-test-directory.css?v=20261109-cedars-v1" media="all">
-<link rel="stylesheet" href="pathmd-reference.css?v=20261104" media="all">
+<link rel="stylesheet" href="pathmd-reference.css?v=20261204-scan" media="all">
   <link rel="stylesheet" href="qc-guide.css?v=20261125-sysmex-mock-barcodes" media="all">
   <link rel="stylesheet" href="biofire-visual.css?v=20261125-spotfire-manual-ui" media="all">
   <link rel="stylesheet" href="biofire-polished-steps.css?v=20261104" media="all">
@@ -720,7 +720,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="cedars-test-data.js?v=20261109-cedars-v1"></script>
   <script src="cedars-test-directory.js?v=20261109-cedars-v1"></script>
   <script src="lab-calculators-guide.js?v=20261204-selection-glow"></script>
-<script src="pathmd-reference.js?v=20261203-pathmd-fl"></script>
+<script src="pathmd-reference.js?v=20261204-scan"></script>
 <script src="operations-guides.js?v=20261204-cedars-ua-culture"></script>
 <script src="socal-daily-checklist.js?v=20261202-clinitek-cadence"></script>
 <script src="training-competency.js?v=20261204-shared-reference"></script>
@@ -955,7 +955,7 @@ function showNav(){
   if(cat==='Home collection')out+=`<button type="button" class="nav-link ${r.id==='specimen-dropoff'?'active':''}" data-go="specimen-dropoff"><span class="nav-icon">${navIconSvg('specimen-dropoff','clipboard-check')}</span>Specimen drop-off</button>`;
   if(cat==='Send-outs'&&labEntries.length){
    const opened=sendoutLabsExpanded||selected.startsWith('sendout-lab-')||Boolean(search);
-   out+='<details class="sendout-labs-nav"'+(opened?' open':'')+'><summary class="nav-link sendout-labs-summary"><span class="nav-icon">'+navIconSvg('sendout','test-tube-2')+'</span><span>Labs</span><span class="nav-end">'+labEntries.length+'</span><span class="lab-shared-chevron" aria-hidden="true"></span></summary><div class="sendout-labs-children">'+labEntries.map(lab=>'<button type="button" class="nav-link '+(selected==='sendout-lab-'+lab.id?'active':'')+'" data-go="sendout" data-target-tab="'+('labs/'+lab.id)+'"><span class="sendout-nav-logo"><img src="assets/lab-logos/'+lab.id+'.png" alt=""></span><span>'+safeHtml(lab.name)+'</span></button>').join('')+'</div></details>';
+   out+='<details class="sendout-labs-nav"'+(opened?' open':'')+'><summary class="nav-link sendout-labs-summary"><span class="nav-icon">'+navIconSvg('sendout','test-tube-2')+'</span><span>Labs</span><span class="nav-end">'+labEntries.length+'</span><span class="lab-shared-chevron" aria-hidden="true"></span></summary><div class="sendout-labs-children">'+labEntries.map(lab=>'<button type="button" class="nav-link '+(selected==='sendout-lab-'+lab.id?'active':'')+'" data-go="sendout" data-target-tab="'+(['galleri','wyndly'].includes(lab.id)?lab.id:'labs/'+lab.id)+'"><span class="sendout-nav-logo"><img src="assets/lab-logos/'+lab.id+'.png" alt=""></span><span>'+safeHtml(lab.name)+'</span></button>').join('')+'</div></details>';
   }
   if(cat==='Send-outs')out+=`<button type="button" class="nav-link ${r.id==='lab-container-gallery'?'active':''}" data-go="lab-container-gallery"><span class="nav-icon">${navIconSvg('lab-container-gallery','test-tube-2')}</span>Lab Container Gallery</button>`;
   if(cat==='Send-outs')out+=`<button type="button" class="nav-link ${r.id==='sendout-log'?'active':''}" data-go="sendout-log"><span class="nav-icon">${navIconSvg('sendout-log','file-text')}</span>Lab Sendout Log</button>`;
@@ -2554,8 +2554,8 @@ function renderCalculators(){
  let h=toolHeader('COLLECTION & SEND-OUT TOOLS','Lab calculators/guides',window.LAB_MARKET?.get()?'Browse receiving lab calculators, collection guides and molecular sendout references for the selected market.':'Select a market to find receiving lab calculators, collection guides and molecular sendout references.');
  h+=window.LAB_CALCULATORS_GUIDE?.selector()||'';
  h+=window.LAB_CALCULATORS_GUIDE?.tabs()||'';
- if(calcLab==='pathmd')h+=window.LAB_CALCULATORS_GUIDE?.molecularFinder()||'';
  h+=window.LAB_CALCULATORS_GUIDE?.panel(calculators,calculatorLogo())||'';
+ if(calcLab==='pathmd')h+='<details class="pmd-advanced-finder"><summary>Advanced molecular search</summary>'+(window.LAB_CALCULATORS_GUIDE?.molecularFinder()||'')+'</details>';
 
  h+=window.LAB_CALCULATORS_GUIDE?.functionGuide?.()||'';
  h+=window.LAB_CALCULATORS_GUIDE?.nextActions()||'';

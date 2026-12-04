@@ -169,11 +169,17 @@ function pmdTargetSection(p){
 }
 function menuCards(){
  const arr=filtered();
+ const card=p=>{
+  const count=Object.values(p.groups).reduce((sum,items)=>sum+items.length,0);
+  const open=selectedPanelId?selectedPanelId===p.id:query.trim().length>1&&arr.length===1;
+  return '<details class="pmd-menu-card'+(selectedPanelId===p.id?' is-targeted':'')+'" data-pmd-panel-id="'+e(p.id)+'" '+(open?'open':'')+'><summary><span class="pmd-panel-heading"><strong>'+highlighted(p.name)+'</strong><small>'+count+' listed '+(count===1?'target':'targets')+'</small></span><span class="pmd-expand-arrow" aria-hidden="true"></span></summary>'+
+   '<div class="pmd-menu-body">'+pmdTargetSection(p)+pmdCollection(p)+'<small class="pmd-menu-source">Vendor menu guide · page '+p.page+'</small></div></details>';
+ };
  return '<div class="pmd-results-count" id="pmd-result-count"><strong>'+arr.length+'</strong> of '+panels.length+' menus'+(query?' matching “'+e(query)+'”':'')+'</div>'+
- (arr.length?'<div class="pmd-menu-grid">'+arr.map(p=>
-   '<details class="pmd-menu-card'+(selectedPanelId===p.id?' is-targeted':'')+'" data-pmd-panel-id="'+e(p.id)+'" '+(selectedPanelId? (selectedPanelId===p.id?'open':''):(query.trim().length>1&&arr.length===1?'open':''))+'><summary><span class="pmd-panel-heading"><span class="pmd-panel-category">'+e(p.category)+'</span><strong>'+highlighted(p.name)+'</strong><small>Menu guide · page '+p.page+'</small></span><span class="pmd-expand-arrow" aria-hidden="true"></span></summary>'+
-   '<div class="pmd-menu-body">'+pmdTargetSection(p)+pmdCollection(p)+'</div></details>').join("")+'</div>':
- '<div class="pmd-no-results"><strong>No matching test menus</strong><p>Try a pathogen name, panel name or category, or clear the search.</p><button type="button" data-pmd-clear>Clear search &amp; filters</button></div>');
+ (arr.length?'<div class="pmd-menu-categories">'+categoryOptions.filter(c=>c!=='All').map(c=>{
+  const group=arr.filter(p=>p.category===c);
+  return group.length?'<section class="pmd-menu-category" data-pmd-group="'+e(c)+'"><header class="pmd-category-heading"><h4>'+e(c)+'</h4><span>'+group.length+' '+(group.length===1?'panel':'panels')+'</span></header><div class="pmd-menu-grid">'+group.map(card).join('')+'</div></section>':'';
+ }).join('')+'</div>':'<div class="pmd-no-results"><strong>No matching test menus</strong><p>Try a pathogen name, panel name or category, or clear the search.</p><button type="button" data-pmd-clear>Clear search &amp; filters</button></div>');
 }
 function menu(){
  return '<div class="pmd-searchbar"><label for="pmd-test-search">Search test menus &amp; pathogens</label>'+
@@ -253,17 +259,16 @@ function pricing(){
 function renderContent(){return tab==="menu"?menu():tab==="ordering"?ordering():tab==="shipping"?shipping():tab==="results"?results():pricing();}
 function render(){
  return '<section class="pmd-reference" id="pathmd-reference" aria-label="PathMD searchable laboratory reference">'+
- '<div class="pmd-reference-head"><div><span class="pmd-overline">PATHMD REFERENCE LIBRARY</span><h3>Test menus &amp; workflows</h3><p>Search panels and pathogens, or review the current Athena aftercare, paper requisition, courier and results workflow.</p></div><span class="pmd-source-chip">2026 vendor guides</span></div>'+
- '<div class="pmd-reference-stats"><span><strong>15</strong> test menus</span><span><strong>3</strong> source documents</span><span><strong>5</strong> reference sections</span></div>'+
- '<div class="pmd-downloads"><div class="pmd-downloads-heading"><strong>Quick-reference summaries</strong><small>These are shortened Lab Central reference sheets, not the original PathMD documents</small></div>'+
+ '<div class="pmd-reference-head"><div><h3>Test menus &amp; workflows</h3><p>Find a panel or pathogen, then review its collection instructions.</p></div><span class="pmd-source-chip">'+panels.length+' panels</span></div>'+
+ '<div class="pmd-tabs" role="tablist" aria-label="PathMD reference sections">'+tabOptions.map(([id,label])=>
+  '<button type="button" role="tab" id="pmd-tab-'+id+'" data-pmd-tab="'+id+'" aria-selected="'+(id===tab)+'" aria-controls="pmd-tab-panel" tabindex="'+(tab===id?'0':'-1')+'" class="pmd-tab'+(tab===id?' is-active':'')+'">'+e(label)+'</button>').join("")+'</div>'+
+ '<div id="pmd-tab-panel" role="tabpanel" aria-labelledby="pmd-tab-'+tab+'" tabindex="0" class="pmd-tab-panel">'+renderContent()+'</div>'+
+ '<details class="pmd-downloads"><summary class="pmd-downloads-summary"><strong>Reference documents</strong><span>3 PDF summaries</span><span class="pmd-expand-arrow" aria-hidden="true"></span></summary><p class="pmd-downloads-caption">Shortened Lab Central reference sheets, not the original PathMD documents.</p>'+
  '<div class="pmd-download-grid">'+
  '<a target="_blank" rel="noopener noreferrer" href="assets/reference-pdfs/pathmd-order-shipping-reference.pdf"><span class="pmd-download-icon">PDF</span><span><strong>Vendor quick-guide summary</strong><small>Legacy portal &amp; FedEx reference, not the current Sollis ordering workflow</small></span><span aria-hidden="true">↗</span></a>'+
  '<a target="_blank" rel="noopener noreferrer" href="assets/reference-pdfs/pathmd-test-menu-index.pdf"><span class="pmd-download-icon">PDF</span><span><strong>Molecular menu index</strong><small>15 panels by clinical category</small></span><span aria-hidden="true">↗</span></a>'+
  '<a target="_blank" rel="noopener noreferrer" href="assets/reference-pdfs/pathmd-cash-pay-cap-reference.pdf"><span class="pmd-download-icon">PDF</span><span><strong>Cash-pay cap</strong><small>$150 maximum per test</small></span><span aria-hidden="true">↗</span></a>'+
- '</div></div>'+
- '<div class="pmd-tabs" role="tablist" aria-label="PathMD reference sections">'+tabOptions.map(([id,label])=>
-  '<button type="button" role="tab" id="pmd-tab-'+id+'" data-pmd-tab="'+id+'" aria-selected="'+(id===tab)+'" aria-controls="pmd-tab-panel" tabindex="'+(tab===id?'0':'-1')+'" class="pmd-tab'+(tab===id?' is-active':'')+'">'+e(label)+'</button>').join("")+'</div>'+
- '<div id="pmd-tab-panel" role="tabpanel" aria-labelledby="pmd-tab-'+tab+'" tabindex="0" class="pmd-tab-panel">'+renderContent()+'</div>'+
+ '</div></details>'+
  '<div class="pmd-source-foot"><strong>Source references</strong><span>PathMD Molecular Test Menu Guide, pages 1–3 · PathMD Portal, Paper Requisition, Shipping &amp; Results Quick Guide · 2026 Patient Cash Pay Fee Schedule</span></div>'+
  '</section>';
 }
