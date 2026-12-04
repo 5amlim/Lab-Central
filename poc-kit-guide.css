@@ -14,7 +14,7 @@
 }
 .poc-page-header {margin: 12px 0 20px}
 .poc-page-header h1 {margin-bottom: 12px}
-.poc-kit-header h1 {margin: 0; font-size: clamp(1.35rem, 3vw, 1.85rem)}
+.poc-kit-header :is(h1,h2) {margin: 0; font-size: clamp(1.35rem, 3vw, 1.85rem)}
 .poc-kit-header p {margin: 5px 0 0; color: var(--poc-muted)}
 .poc-action-row {display: flex; flex-wrap: wrap; gap: 8px}
 .poc-action {

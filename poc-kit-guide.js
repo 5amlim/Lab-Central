@@ -221,7 +221,7 @@ document.addEventListener('error',event=>{
  page.prepend(message);
 },true);
 function kitMarkup(id,kit,orders){
- return '<article class="poc-kit-detail" aria-label="'+esc(kit.name)+'"><div class="poc-kit-header"><div class="poc-kit-heading-copy">'+pocBrand(kit.name.startsWith('McKesson')?'mckesson':'quidel')+'<h1 class="page-h1">'+esc(kit.name)+'</h1><p>REF '+esc(kit.ref)+' · '+esc(kit.target)+'</p></div><div class="poc-action-row">'+external(kit.product,'Manufacturer reference')+'</div></div>'+
+ return '<article class="poc-kit-detail" aria-label="'+esc(kit.name)+'"><div class="poc-kit-header"><div class="poc-kit-heading-copy">'+pocBrand(kit.name.startsWith('McKesson')?'mckesson':'quidel')+'<'+(id==='mono'?'h1':'h2')+' class="page-h1">'+esc(kit.name)+'</'+(id==='mono'?'h1':'h2')+'><p>REF '+esc(kit.ref)+' · '+esc(kit.target)+'</p></div><div class="poc-action-row">'+external(kit.product,'Manufacturer reference')+'</div></div>'+
   '<div class="poc-kit-facts">'+rows([['Specimen',kit.specimen],['Read time',kit.read],['Kit storage',kit.storage]])+'</div>'+
   (kit.notice?'<aside class="poc-kit-notice"><strong>'+esc(kit.notice[0])+'</strong><p>'+esc(kit.notice[1])+'</p>'+external(kit.notice[2],'FDA reference')+'</aside>':'')+
   pamphletMarkup(kit)+
@@ -245,19 +245,21 @@ function pocBrand(id,fallback=''){
 }
 function render(tab,{orders,icon,favorite}){
  const kit=Object.hasOwn(kits,tab)?kits[tab]:null;
+ const quickVueKits=Object.entries(kits).filter(([id])=>id!=='mono');
+ const quickVueOrders=orders.filter(order=>order.kit!=='mono');
  const chevron='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
  const utility=(id,label,caption,glyph)=>'<a class="poc-utility" href="'+(id==='relaymed'?'#relaymed':'#poc/'+id)+'"'+(tab===id?' aria-current="page"':'')+'><span class="poc-utility-icon" aria-hidden="true">'+pocBrand(id==='relaymed'?'relaymed':'athena',icon(glyph))+'</span><span><strong>'+esc(label)+'</strong><small>'+esc(caption)+'</small></span>'+chevron+'</a>';
- const nav='<section class="poc-selector-section" aria-labelledby="poc-selector-heading"><div class="poc-section-heading"><h2 id="poc-selector-heading">Select a test</h2><span>'+Object.keys(kits).length+' available guides</span></div><nav class="poc-kit-selector" aria-label="Choose a point-of-care test">'+Object.entries(kits).map(([id,k])=>
+ const nav='<section class="poc-selector-section" aria-labelledby="poc-selector-heading"><div class="poc-section-heading"><h2 id="poc-selector-heading">Select a test</h2><span>'+quickVueKits.length+' available guides</span></div><nav class="poc-kit-selector" aria-label="Choose a point-of-care test">'+quickVueKits.map(([id,k])=>
   '<button type="button" data-gotab="'+id+'"'+(kit===k?' aria-current="page"':'')+'><span class="poc-kit-symbol" aria-hidden="true">'+pocBrand(id==='mono'?'mckesson':'quidel',icon(k.icon))+'</span><span class="poc-kit-choice-copy"><strong>'+esc(id==='mono'?'McKesson Consult Mono':'QuickVue '+k.title)+'</strong><small>'+esc(k.specimen)+'</small></span><span class="poc-kit-chevron">'+chevron+'</span></button>'
  ).join('')+'</nav></section>';
  const related='<section class="poc-related" aria-labelledby="poc-related-title"><div class="poc-section-heading"><h2 id="poc-related-title">Related instrument guides</h2></div><div class="poc-related-grid"><a href="#sofia"><span class="poc-related-brand" aria-hidden="true">'+pocBrand('quidel',icon('test-tube-2'))+'</span><span><strong>Sofia 2</strong><small>Instrument-based testing</small></span>'+chevron+'</a><a href="#coagsense"><span class="poc-related-brand" aria-hidden="true">'+icon('droplet')+'</span><span><strong>Coag-Sense</strong><small>PT/INR testing</small></span>'+chevron+'</a></div></section>';
  const content=kit?kitMarkup(tab,kit,orders.filter(order=>order.kit===tab)):
-  tab==='order-sets'?'<section class="poc-guide-card"><div class="poc-branded-title">'+pocBrand('athena',icon('file-text'))+'<h2>Athena orders</h2></div>'+ordersMarkup(orders)+'</section>':
+  tab==='order-sets'?'<section class="poc-guide-card"><div class="poc-branded-title">'+pocBrand('athena',icon('file-text'))+'<h2>Athena orders</h2></div>'+ordersMarkup(quickVueOrders)+'</section>':
   '<aside class="poc-kit-prompt" aria-label="Test selection instructions"><div><h2>Choose a test to get started</h2><p>Select a test above for collection instructions, read times, quality control, Athena orders and its illustrated procedure card.</p></div></aside>'+related;
- if(kit)return '<div class="poc-kit-page"><button type="button" class="back-link" data-go="home">‹ &nbsp;Back to all references</button>'+content+'</div>';
+ if(tab==='mono')return '<div class="poc-kit-page"><button type="button" class="back-link" data-go="poc">‹ &nbsp;Back to QuickVue</button>'+content+'</div>';
  return '<div class="poc-kit-page"><button type="button" class="back-link" data-go="home">‹ &nbsp;Back to all references</button>'+
-  '<header class="poc-page-header"><div><h1 class="page-h1">Other POC tests</h1><p class="poc-page-intro">Rapid test procedures, quality control and result entry.</p></div>'+
-  '<button type="button" class="icon-button" data-favorite="poc" aria-label="Favorite Other POC tests" aria-pressed="'+favorite+'">'+(favorite?'★':'☆')+'</button></header>'+
+  '<header class="poc-page-header"><div><h1 class="page-h1">QuickVue</h1><p class="poc-page-intro">Rapid test procedures, quality control and result entry.</p></div>'+
+  '<button type="button" class="icon-button" data-favorite="poc" aria-label="Favorite QuickVue" aria-pressed="'+favorite+'">'+(favorite?'★':'☆')+'</button></header>'+
   '<nav class="poc-utility-grid" aria-label="Ordering and result entry">'+utility('order-sets','Athena orders','Find the correct order name','file-text')+utility('relaymed','Relaymed manual entry','Enter and verify test results','clipboard-check')+'</nav>'+nav+content+'</div>';
 }
 window.LAB_POC_KITS={render,manualEntry,relaymedShortcut,relaymedTests,sidebarKits:Object.entries(kits).filter(([id])=>id!=='mono')};
