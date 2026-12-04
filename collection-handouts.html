@@ -221,7 +221,7 @@ function draw(){
   return;
  }
  const isDrop=chosen.id==='dropoff';
- const supplied=chosen.kit+(isDrop?'':(chosen.id.endsWith('-stool')?' · Gloves · Stool collection hat':' · Gloves')+' · Specimen bag · Drawstring bag');
+ const supplied=chosen.kit+(isDrop?'':(chosen.id.endsWith('-stool')?' · Gloves · Stool collection hat':' · Gloves')+' · Specimen label(s) · Specimen bag · Drawstring bag');
  const isCedarsChooser=chosen.id==='cedars-urine';
  const isCedarsType=!!chosen.subguide;
  const combined=chosen.id==='cedars-urine-ua-culture';
