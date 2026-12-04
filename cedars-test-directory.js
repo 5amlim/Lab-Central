@@ -31,12 +31,24 @@ function field(title,value){
  if(!value)return "";
  return '<div class="cedars-test-field"><dt>'+E(title)+'</dt><dd>'+E(value)+'</dd></div>';
 }
+// Use the same representative photo as the container gallery; keep the row drawing.
+const galleryContainerIds={
+ fungal:'cedars-fungal',peds:'cedars-peds',adult:'cedars-adult',
+ parapak:'cedars-three',ua:'ua-yellow',urine:'urine-gray',
+ cobasUrine:'cobas-urine',cobasSwab:'cobas-swab',affirm:'cedars-affirm',
+ utm:'cedars-utm',eswab:'cedars-eswab',goldSst:'gold-sst',
+ lavenderEdta:'lavender-edta',greenHeparin:'green-lithium',sterile:'sterile-cup'
+};
+function galleryContainerId(t){
+ if(t.containerType==='Microtainer')return 'microtainer-sst';
+ return galleryContainerIds[window.CEDARS_CONTAINER_KIND?.(t.collect||t.submit)]||'';
+}
 function containerVisual(t){
  const micro=t.containerType==='Microtainer';
  const item=micro?window.LAB_CONTAINER_REFERENCE?.items?.find(x=>x.id==='microtainer-sst'):null;
  const art=item?window.LAB_CONTAINER_REFERENCE.draw(item):micro?'':window.CEDARS_CONTAINER_ART?.(t.collect||t.submit,'small');
  const alternative=t.id==='bone-marrow-culture';
- return '<span class="cedars-row-art" tabindex="0" data-cedars-art-preview="'+E(t.collect||t.submit||'Verify collection container')+'"'+(alternative?' data-cedars-art-note="Myco/F Lytic shown; verify whether SPS is required"':'')+' aria-label="'+E('Container illustration: '+(t.collect||t.submit||'Verify kit'))+'">'+ (art||'<span class="cedars-art-fallback">Verify kit</span>')+'</span>';
+ return '<span class="cedars-row-art" tabindex="0" data-cedars-art-preview="'+E(t.collect||t.submit||'Verify collection container')+'" data-cedars-gallery-id="'+E(galleryContainerId(t))+'"'+(alternative?' data-cedars-art-note="Myco/F Lytic shown; verify whether SPS is required"':'')+' aria-label="'+E('Container illustration: '+(t.collect||t.submit||'Verify kit'))+'">'+ (art||'<span class="cedars-art-fallback">Verify kit</span>')+'</span>';
 }
 function testRow(t){
  const badge=t.statLocalWorkflow?'<span class="cedars-test-tag stat">Local STAT workflow</span>':
@@ -108,10 +120,31 @@ function showContainerPreview(anchor){
   preview.setAttribute('aria-hidden','true');preview.hidden=true;document.body.append(preview);
  }
  previewAnchor=anchor;
- const image=anchor.cloneNode(true);image.removeAttribute('tabindex');image.removeAttribute('aria-label');image.removeAttribute('data-cedars-art-preview');
- preview.replaceChildren(image);
- const label=document.createElement('strong');label.textContent=anchor.dataset.cedarsArtPreview;preview.append(label);
- const note=document.createElement('small');note.textContent=anchor.dataset.cedarsArtNote||'Illustration only. Verify the exact collection kit.';preview.append(note);
+ const gallery=window.LAB_CONTAINER_REFERENCE,id=anchor.dataset.cedarsGalleryId;
+ const picture=gallery?.photoForId?.(id);
+ const drawing=anchor.cloneNode(true);
+ for(const attr of ['tabindex','aria-label','data-cedars-art-preview','data-cedars-gallery-id','data-cedars-art-note'])drawing.removeAttribute(attr);
+ const media=document.createElement('div');media.className='cedars-preview-media';
+ const caption=document.createElement('span');caption.className='cedars-preview-kind';
+ const label=document.createElement('strong');label.textContent=anchor.dataset.cedarsArtPreview;
+ const note=document.createElement('small');
+ const caution=anchor.dataset.cedarsArtNote||(id==='green-lithium'?'Verify the exact heparin additive and required tube.':'Verify the exact collection kit.');
+ const fallback=()=>{
+  media.replaceChildren(drawing);
+  caption.textContent='Illustration';
+  note.textContent='Reference photo unavailable. '+caution;
+ };
+ if(picture){
+  const photo=document.createElement('img');
+  const item=gallery.items?.find(x=>x.id===id);
+  photo.alt='Representative reference photo of '+(item?.name||label.textContent);
+  photo.addEventListener('error',fallback,{once:true});
+  media.append(photo);
+  caption.textContent='Reference photo';
+  note.textContent=caution;
+  photo.src=picture;
+ }else fallback();
+ preview.replaceChildren(caption,media,label,note);
  preview.hidden=false;
  const r=anchor.getBoundingClientRect(),w=preview.offsetWidth,h=preview.offsetHeight;
  let left=r.right+10;if(left+w>window.innerWidth-10)left=r.left-w-10;
