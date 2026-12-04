@@ -308,7 +308,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
   background:#f3ecff;color:#7c4dcc;
 }
 </style>
-<link rel="stylesheet" href="market-context.css?v=20261204-market-glow-strong" media="all">
+<link rel="stylesheet" href="market-context.css?v=20261204-lab-hubs" media="all">
 <link rel="stylesheet" href="lab-search.css?v=20261203-popup-spacing" media="all">
 <script src="market-context.js?v=20261204-market-glow"></script>
 <link rel="stylesheet" href="athena-ehr-guides.css?v=20261112-dymo-print" media="all">
@@ -4076,6 +4076,18 @@ function sharedMarketView(route){
  const resources={
  quest:['Quest Diagnostics','Test directory and collection calculator'],labcorp:['Labcorp','Test directory and collection calculator'],cedars:['Cedars-Sinai','Test and specimen collection reference'],pathmd:['PathMD','Molecular testing reference'],cpmc:['CPMC','Local receiving laboratory'],galleri:['Galleri (FedEx)','FDC pickup scheduling'],wyndly:['Wyndly (USPS)','FDC pickup scheduling'],mckesson:['McKesson','Supply ordering reference']
  };
+ const labPurposes={
+  quest:['General reference testing','Routine laboratory sendouts and approved STAT testing where available.'],
+  labcorp:['General reference testing','Routine and specialty laboratory sendouts. Confirm local STAT availability.'],
+  cedars:['Local hospital laboratory','SoCal laboratory testing with local courier routing. Confirm STAT acceptance and patient insurance eligibility.'],
+  pathmd:['Molecular testing','PCR-based infectious disease testing using the approved panel and collection kit. Confirm clinic service activation.'],
+  cpmc:['Local hospital laboratory','San Francisco routine and STAT specimen drop-offs using the designated CPMC handoff.'],
+  galleri:['Multi-cancer early detection','Provider-ordered blood test using the dedicated Galleri collection and shipping kit.'],
+  wyndly:['Environmental allergy testing','Dedicated fingerstick blood collection kit for environmental allergy testing.']
+ };
+ const purpose=id=>labPurposes[id]?'<div class="lc-lab-purpose"><span class="lc-lab-purpose-label">'+safeHtml(labPurposes[id][0])+'</span><p>'+safeHtml(labPurposes[id][1])+'</p></div>':'';
+ const logistics=(label,detail)=>'<div class="lc-lab-logistics"><span>'+safeHtml(label)+'</span><p>'+safeHtml(detail)+'</p></div>';
+ const regionalHandoff={cpmc:'Staff drop-off; follow the routine or STAT location instructions.',cedars:'Local courier on weekdays; Apollo on weekends.',pathmd:'Use the approved site-specific courier arrangement.'};
  const ids=route.id==='calculators'?['quest','labcorp','cedars','pathmd']:route.id==='supplies'?['mckesson','quest','labcorp','cedars','pathmd']:['sendout','sendout-log','orders','order-sets','outside'].includes(route.id)?['quest','labcorp','cedars','pathmd','cpmc','galleri','wyndly']:[];
  const lettermarks={quest:'Q',labcorp:'Lc',cedars:'CS',pathmd:'PMD',cpmc:'CP',galleri:'G',wyndly:'W',mckesson:'M'};
  const resourceLogo=(id,icon)=>{
@@ -4095,7 +4107,7 @@ function sharedMarketView(route){
   const action=calc?'<a class="lc-common-link" href="'+safeHtml(calc.url)+'" target="_blank" rel="noopener noreferrer">Open calculator '+external+'</a>':
    markets.length===1?marketButton(markets[0],lab,'View '+marketLabel(markets[0])+' guide'):
    markets.length<4?'<details class="lc-common-details"><summary>View guide <span class="lab-shared-chevron" aria-hidden="true"></span></summary><div class="lc-common-actions">'+markets.map(m=>marketButton(m,lab)).join('')+'</div></details>':'';
-  return '<article class="lc-common-resource" data-common-resource="'+id+'">'+head(r[0],route.id==='orders'?markets.map(marketLabel).join(' · '):window.LAB_MARKET.marketTag(id),['galleri','wyndly'].includes(id)?'package':id==='mckesson'?'package':'test-tube-2',id)+'<p>'+safeHtml(r[1])+'</p>'+(action?'<div class="lc-common-actions">'+action+'</div>':'')+'</article>';
+  return '<article class="lc-common-resource" data-common-resource="'+id+'">'+head(r[0],route.id==='orders'?markets.map(marketLabel).join(' · '):window.LAB_MARKET.marketTag(id),['galleri','wyndly'].includes(id)?'package':id==='mckesson'?'package':'test-tube-2',id)+(['orders','calculators'].includes(route.id)?purpose(id):'<p>'+safeHtml(r[1])+'</p>')+(route.id==='orders'&&regionalHandoff[id]?logistics('Handoff',regionalHandoff[id]):'')+(action?'<div class="lc-common-actions">'+action+'</div>':'')+'</article>';
  };
  const buttons=ids.map(resourceCard).join('');
  const pickupDirectory=[
@@ -4104,7 +4116,7 @@ function sharedMarketView(route){
  ['Galleri (FedEx)','800-463-3339','https://www.fedex.com/secure-login/#/credentials','FDC: have the prepaid label, tracking number, pickup details and ready time; record confirmation.'],
  ['Wyndly (USPS)','','https://www.usps.com/','FDC: schedule a pickup with the prepaid label and record confirmation.']
  ];
- const carrierCard=([name,phone,url,desc],id)=>'<article class="lc-common-resource"'+(id?' data-common-resource="'+id+'"':'')+'>'+head(name,route.id==='orders'?'':'All markets','truck',id)+'<p>'+safeHtml(desc)+'</p><div class="lc-common-actions">'+(phone?'<a href="tel:'+phone+'">'+(name==='Galleri (FedEx)'?'FedEx pickup · ':'')+phone+'</a>':'')+'<a href="'+safeHtml(url)+'" target="_blank" rel="noopener noreferrer">Open portal '+external+'</a>'+
+ const carrierCard=([name,phone,url,desc],id)=>'<article class="lc-common-resource"'+(id?' data-common-resource="'+id+'"':'')+'>'+head(name,'All markets','truck',id)+(route.id==='orders'?purpose(id)+logistics(['galleri','wyndly'].includes(id)?'Shipping':'Pickup',desc):'<p>'+safeHtml(desc)+'</p>')+'<div class="lc-common-actions">'+(phone?'<a href="tel:'+phone+'">'+(name==='Galleri (FedEx)'?'FedEx pickup · ':'')+phone+'</a>':'')+'<a href="'+safeHtml(url)+'" target="_blank" rel="noopener noreferrer">Open portal '+external+'</a>'+
   (['galleri','wyndly'].includes(id)?'<button type="button" data-go="sendout" data-target-tab="'+id+'">Testing guide</button>':'')+'</div></article>';
  const carrier=['sendout','sendout-log'].includes(route.id)?'<section class="lc-common-overview"><h2>Common pickup options</h2><div class="lc-common-grid">'+pickupDirectory.map(x=>carrierCard(x)).join('')+'</div></section>':'';
  const steps=common[route.id]||['Use the current approved procedure and confirm the assigned test or program.','Select a market for local ordering, enrollment or specimen requirements.'];
@@ -4112,14 +4124,21 @@ function sharedMarketView(route){
   const universal=ids.filter(id=>window.LAB_MARKET.availability[id].length===window.LAB_MARKET.markets.length);
   const regional=ids.filter(id=>!universal.includes(id));
   const pickupIds=['quest','labcorp','galleri','wyndly'];
-  const groups=(title,items)=>'<section class="lc-common-overview lc-orders-lab-section"><h2>'+safeHtml(title)+'</h2><div class="lc-common-grid">'+items.join('')+'</div></section>';
-  return workflowTitle()+'<section class="orders-setup-panel workflow-filters">'+orderRegionSelector(true)+'</section>'+
-   '<section class="lc-orders-market-placeholder" aria-label="Select a market"><span class="lc-orders-market-placeholder-icon" aria-hidden="true">'+svg('map-pin')+'</span><h2>Select a market</h2><p>Choose your market above to view the full lab sendout workflow, including local procedures, pickup instructions and Sendout Log requirements.</p></section>'+
-   groups('Common labs and services',universal.map(id=>{
-    const pickup=pickupDirectory[pickupIds.indexOf(id)];
-    return pickup?carrierCard(pickup,id):resourceCard(id);
-   }))+
-   groups('Market-specific labs',regional.map(resourceCard));
+  const groups=(title,items,desc)=>'<section class="lc-common-overview lc-orders-lab-section"><div class="lc-hub-section-head"><h2>'+safeHtml(title)+'</h2><p>'+safeHtml(desc)+'</p></div><div class="lc-common-grid">'+items.join('')+'</div></section>';
+  const pickupCard=id=>carrierCard(pickupDirectory[pickupIds.indexOf(id)],id);
+  return workflowTitle()+'<p class="lc-hub-intro">Select your market for the complete workflow, or use the laboratory directory below for quick reference.</p><section class="orders-setup-panel workflow-filters">'+orderRegionSelector(true)+'</section>'+
+   '<section class="lc-orders-market-placeholder" aria-label="Select a market"><span class="lc-orders-market-placeholder-icon" aria-hidden="true">'+svg('map-pin')+'</span><div><h2>Select a market to open the workflow</h2><p>View local ordering, collection, processing, Sendout Log and pickup instructions.</p></div></section>'+
+   groups('Reference laboratories',universal.filter(id=>['quest','labcorp'].includes(id)).map(pickupCard),'Available across all markets.')+
+   groups('Market-specific laboratories',regional.map(resourceCard),'Use the laboratory approved for the selected clinic and test.')+
+   groups('Specialty testing kits',universal.filter(id=>['galleri','wyndly'].includes(id)).map(pickupCard),'Available across all markets. Follow the kit-specific collection and shipping guide.');
+
+ }
+ if(route.id==='calculators'){
+  const group=(title,desc,items)=>'<section class="lc-common-overview lc-calculator-hub-section"><div class="lc-hub-section-head"><h2>'+safeHtml(title)+'</h2><p>'+safeHtml(desc)+'</p></div><div class="lc-common-grid">'+items.map(resourceCard).join('')+'</div></section>';
+  return toolHeader('COLLECTION & SENDOUT TOOLS','Lab Calculators & Guides','Specimen requirements, collection planning and processing instructions.')+
+   group('Collection calculators','Available across all markets.',['quest','labcorp'])+
+   group('Regional laboratory guides','Select the applicable market to open the collection reference.',['cedars','pathmd'])+
+   '<section class="lc-common-overview lc-hub-checkpoints"><h2>Before collecting</h2><div class="lc-hub-checkpoint-grid">'+steps.map((t,i)=>'<div><span class="lc-hub-checkpoint-icon">'+svg(['search','test-tube-2','file-text'][i])+'</span><p>'+safeHtml(t)+'</p></div>').join('')+'</div></section>';
  }
  return toolHeader('ALL MARKETS · SHARED REFERENCE',title,'Common reference only. Select a market to view local procedures, pickup schedules, account details and forms.')+
  '<section class="lc-common-overview"><h2>Shared workflow</h2><ol>'+steps.map(t=>'<li>'+safeHtml(t)+'</li>').join('')+'</ol></section>'+
@@ -4147,6 +4166,7 @@ function render(){
  state.section=sec||null;
  el('mainContent').classList.toggle('sendout-wide',route.id==='orders');
  el('mainContent').classList.toggle('orders-overview',route.id==='orders'&&!state.search&&isSharedMarketRoute(route));
+ el('mainContent').classList.toggle('calculators-overview',route.id==='calculators'&&!state.search&&isSharedMarketRoute(route));
  showNav();
  if(state.search)renderHome('search');
  else if(isSharedMarketRoute(route)){el('currentCrumb').textContent=route.id==='orders'?'Lab Sendout Workflow':'Shared reference';el('mainContent').innerHTML=sharedMarketView(route);}

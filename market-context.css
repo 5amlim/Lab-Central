@@ -120,3 +120,36 @@
  #mainContent :is([data-selection-prompt],.pf-panel-trigger,.lc-select-trigger,.dqc-location-trigger,.poc-kit-selector button,.ao-lab-chip,.lc-common-market-panel [data-common-market],.dqc-market-choice,.calc2-tab,[data-nc-pickup-lab],[data-clinitek-qc],.lc-orders-market-trigger){animation:none!important}
 }
 @media(forced-colors:active){#mainContent [data-selection-prompt]{outline:1px solid Highlight}}
+
+/* Shared laboratory hubs: purpose first, logistics separate, compact actions. */
+@media screen{
+ #mainContent:is(.orders-overview,.calculators-overview) .lc-hub-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-bottom:10px}
+ #mainContent:is(.orders-overview,.calculators-overview) .lc-hub-section-head h2{margin:0;font-size:18px}
+ .lc-hub-section-head>p,.lc-hub-intro{font-size:13px;line-height:1.5;color:#647d8d;margin:0}
+ #mainContent.orders-overview .lc-hub-intro{margin:-8px 0 18px}
+ #mainContent.orders-overview .lc-orders-market-placeholder{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #dce7eb;border-left:3px solid #86bfb9;border-radius:11px;padding:14px 16px;margin:14px 0 24px}
+ #mainContent.orders-overview .lc-orders-market-placeholder-icon{display:grid;place-items:center;width:36px;height:36px;flex:none;background:#edf6f5;color:#398b87;border-radius:8px}
+ #mainContent.orders-overview .lc-orders-market-placeholder h2{font-size:15px;margin:0 0 3px}
+ #mainContent.orders-overview .lc-orders-market-placeholder p{font-size:12px;max-width:none}
+ #mainContent:is(.orders-overview,.calculators-overview) .lc-common-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ #mainContent.orders-overview .lc-orders-lab-section:has([data-common-resource="cpmc"]) .lc-common-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #mainContent:is(.orders-overview,.calculators-overview) .lc-common-resource{gap:10px;padding:16px}
+ #mainContent:is(.orders-overview,.calculators-overview) .lc-common-resource-head{align-items:center}
+ .lc-lab-purpose{display:grid;gap:5px}
+ .lc-lab-purpose-label{font-size:11px;font-weight:750;color:var(--lc-accent);letter-spacing:.015em}
+ #mainContent:is(.orders-overview,.calculators-overview) .lc-lab-purpose p{font-size:13px;line-height:1.5}
+ .lc-lab-logistics{display:grid;gap:3px;padding:10px 11px;background:#f6f9fa;border:1px solid #edf1f3;border-radius:8px}
+ .lc-lab-logistics>span{font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:750;color:#647e8d}
+ #mainContent.orders-overview .lc-lab-logistics p{font-size:12px;line-height:1.5}
+ #mainContent.orders-overview .lc-common-actions{display:flex;align-items:stretch;gap:7px}
+ #mainContent.orders-overview .lc-common-actions>a,#mainContent.orders-overview .lc-common-actions>button{flex:1 1 auto;justify-content:center}
+ #mainContent:is(.orders-overview,.calculators-overview) .lc-common-actions>.lc-common-details{width:100%}
+ #mainContent:is(.orders-overview,.calculators-overview) .lc-common-actions>.lc-common-details>summary{width:100%;box-sizing:border-box}
+ #mainContent.calculators-overview .lc-common-actions>a,#mainContent.calculators-overview .lc-common-actions>button{width:100%;box-sizing:border-box}
+ .lc-hub-checkpoint-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px;background:#fff;border:1px solid #dce7eb;border-radius:12px}
+ .lc-hub-checkpoint-grid>div{display:flex;align-items:flex-start;gap:9px;min-width:0}
+ .lc-hub-checkpoint-icon{display:grid;place-items:center;width:30px;height:30px;flex:none;background:#edf5f6;border-radius:7px;color:#39817f}
+ .lc-hub-checkpoint-grid p{margin:0;color:#506b7b;font-size:12px;line-height:1.5}
+ @media(max-width:900px){#mainContent.orders-overview .lc-orders-lab-section:has([data-common-resource="cpmc"]) .lc-common-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ @media(max-width:620px){#mainContent:is(.orders-overview,.calculators-overview) .lc-common-grid,#mainContent.orders-overview .lc-orders-lab-section:has([data-common-resource="cpmc"]) .lc-common-grid,.lc-hub-checkpoint-grid{grid-template-columns:minmax(0,1fr)}}
+}
