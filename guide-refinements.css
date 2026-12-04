@@ -1427,3 +1427,8 @@
 .device-collection-copy .collection-pouch-mini .collection-pouch-face>strong{font-size:15px}
 .device-collection-copy .collection-pouch-face>small{font-size:6px;font-weight:900;line-height:1;letter-spacing:.045em;color:#70b1c3;margin:1px 0 0;padding:0}
 @media print{.device-collection-copy .collection-pouch-mark,.device-collection-copy .collection-pouch-face{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+/* Center the inset independently of inherited collection-text spacing. */
+.device-collection-copy .device-collection-panel-detail .collection-pouch-mark{position:relative;display:block;box-sizing:border-box;padding:0;margin:0;flex:0 0 35px;width:35px;height:35px;overflow:hidden;line-height:1}
+.device-collection-copy .collection-pouch-mark>.collection-pouch-face{position:absolute;inset:3px;width:auto;height:auto;min-width:0;min-height:0;box-sizing:border-box;margin:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;line-height:1}
+.device-collection-copy .collection-pouch-face>strong,.device-collection-copy .collection-pouch-face>small{display:block;flex:none;width:auto;margin:0;padding:0;text-align:center;line-height:1;color:#62a5bb}
