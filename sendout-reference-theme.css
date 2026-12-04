@@ -537,3 +537,12 @@
 @media screen{
  #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.requisition-intake-header>.req-intake-heading-icon,.branch-title .branch-title-symbol,.handoff-step-header>.collection-handoff-icon,.workflow-step-heading .workflow-title-icon){display:none}
 }
+
+/* Internal Quest account references in each clinic row. */
+.nc-pickup-schedules .quest-clinic-accounts{display:flex;flex-wrap:wrap;gap:6px;margin-block:5px 3px}
+.quest-account-chip{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;border:1px solid #d5e5e8;border-radius:7px;background:#f1f7f8;padding:4px 7px;color:#365f68;font-size:12px;line-height:1.4}
+.quest-account-chip small{font-size:10px;color:#637d87;font-weight:600}
+.quest-account-chip strong{font-variant-numeric:tabular-nums;font-weight:750}
+.quest-account-chip button{border:1px solid #b6ced3;border-radius:5px;background:#fff;color:#286b77;font:inherit;font-size:10px;padding:2px 5px;cursor:pointer}
+.quest-account-chip button:focus-visible{outline:2px solid #1f7a6d;outline-offset:2px}
+.quest-account-chip .nc-pickup-status:empty{display:none}

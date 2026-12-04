@@ -86,6 +86,21 @@ const socalSchedules={
  ]
 };
 function socalPickupSchedule(lab){return socalSchedules[lab]||[];}
+// Quest account references by market and clinic.
+const questClinicAccounts={
+ socal:[['bh','Beverly Hills Flagship','90211393'],['sm','Santa Monica','90401021'],['mb','Manhattan Beach','90266060'],['annex','La Cienega (Beverly Hills Annex)','90211560']],
+ norcal:[['sf','San Francisco','94109026'],['pa','Palo Alto','94301027']],
+ ny:[['ues','Upper East Side','48000151','48046353'],['tribeca','Tribeca','48050010'],['hamptons','Hamptons','48049895'],['fifth','5th Avenue','48002624'],['gramercy','Gramercy','48053433'],['hudson','Hudson Yards','48006907'],['hq','NY - HQ','48000143']],
+ fl:[['palm','Palm Beach','39725605'],['boca','Boca Raton','11560194'],['coral','Coral Gables','11560194']]
+};
+function clinicPickupSchedule(region,lab){
+ if(lab!=='quest')return region==='socal'?socalPickupSchedule(lab):[];
+ return (questClinicAccounts[region]||[]).map(([id,name,current,legacy])=>{
+  const schedule=region==='socal'?socalPickupSchedule('quest').find(row=>row[0]===id)?.[2]:null;
+  return [id,name,schedule||'Pickup instructions pending update. Confirm the local pickup arrangements.',[{label:legacy?'Current account':'Quest account',number:current},...(legacy?[{label:'Legacy account',number:legacy}]:[])]];
+ });
+}
+
 function socalPickupText(lab,clinic){
  const aliases={"bh-satellite":"annex","lc":"annex","bh-annex":"annex"};
  const row=socalPickupSchedule(lab).find(r=>r[0]===(aliases[clinic]||clinic));
@@ -317,5 +332,5 @@ document.addEventListener('labcentral:marketchange',event=>{
  open='';
  focusedLab=null;
 });
-window.LAB_SENDOUT_MARKETS={render,select,receivingLabReference,getSelection:()=>({market,site,sites:markets[market].sites}),specialtyTesting,pickupConfirmation,pickupSchedulingPoints,pickupSchedulingHtml,pickupSchedulingLabs,pickupSchedulingLead,kitPickupLabs,socalPickupSchedule,socalPickupText,pickupModeText,pickupOwner};
+window.LAB_SENDOUT_MARKETS={render,select,receivingLabReference,getSelection:()=>({market,site,sites:markets[market].sites}),specialtyTesting,pickupConfirmation,pickupSchedulingPoints,pickupSchedulingHtml,pickupSchedulingLabs,pickupSchedulingLead,kitPickupLabs,clinicPickupSchedule,socalPickupSchedule,socalPickupText,pickupModeText,pickupOwner};
 })();
