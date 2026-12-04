@@ -623,5 +623,5 @@ function renderAllForPrint(){
  try{showAllSteps=true;return render();}
  finally{showAllSteps=oldAll;currentStep=oldStep;}
 }
-window.LAB_PATHFAST_UI={render:render,renderAllForPrint:renderAllForPrint,hasSelectedPanel:function(){return !!selectedGroup();},selectedPanelLabel:function(){return selectedGroup()?.label||'';},lanes:lanes,assays:groups.map(x=>x.id)};
+window.LAB_PATHFAST_UI={selectPanel:function(id){if(!groups.some(g=>g.id===id))return false;selectedPanel=id;panelDropdownOpen=false;currentStep=1;stepMenuOpen=false;return true;},render:render,renderAllForPrint:renderAllForPrint,hasSelectedPanel:function(){return !!selectedGroup();},selectedPanelLabel:function(){return selectedGroup()?.label||'';},lanes:lanes,assays:groups.map(x=>x.id)};
 })();

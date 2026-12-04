@@ -269,7 +269,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 <link rel="stylesheet" href="instrument-accuracy.css?v=20261104">
   <link rel="stylesheet" href="lab-guide-polish.css?v=20261104-no-outer">
   <link rel="stylesheet" href="guide-refinements.css?v=20261203-coagsense-pt2">
-<link rel="stylesheet" href="assay-catalog.css?v=20261125-gip-sage" media="all">
+<link rel="stylesheet" href="assay-catalog.css?v=20261204-panel-drawer" media="all">
 <link rel="stylesheet" href="result-interpretation-guides.css?v=20261104" media="all">
 <link rel="stylesheet" href="egfr-calculator.css?v=20261104" media="all">
 <link rel="stylesheet" href="instrument-troubleshooting.css?v=20261109-technical-contacts" media="all">
@@ -725,7 +725,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="socal-daily-checklist.js?v=20261202-clinitek-cadence"></script>
 <script src="training-competency.js?v=20261204-shared-reference"></script>
 <script src="instrument-qc-overview.js?v=20261202-clinitek-cadence"></script>
-<script src="pathfast-calibration.js?v=20261202-natural-fonts"></script>
+<script src="pathfast-calibration.js?v=20261204-panel-drawer"></script>
 <script src="pathfast-maintenance.js?v=20261202-wordmark"></script>
 <script src="pathfast-linearity.js?v=20261202-step-numbers"></script>
 <script src="pathfast-screen-guide.js?v=20261125-stop-control"></script>
@@ -755,7 +755,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="biofire-polished-steps.js?v=20261104"></script>
 <script src="biofire-reference-polish.js?v=20261125-biofire-qc-screen-priority"></script>
 <script src="sendout-market-guide.js?v=20261203-calculator-guidance"></script>
-<script src="assay-catalog.js?v=20261125-gip-sage"></script>
+<script src="assay-catalog.js?v=20261204-panel-drawer"></script>
 <script src="instrument-troubleshooting.js?v=20261202-step-numbers"></script>
 <script src="triage-meterpro-visual.js?v=20261202-step-numbers"></script>
 <script src="lab-container-art.js?v=20261104"></script>
@@ -4153,6 +4153,54 @@ function render(){
  else renderHome('home');
 }
 document.addEventListener('click',event=>{const picker=document.querySelector('.relaymed-test-picker[open]');if(picker&&!picker.contains(event.target))picker.open=false;});
+// Assay cards stay expanded; open the workflow chooser without changing the catalog.
+function openAssayDrawer(card){
+ const id=card.dataset.assayDevice,index=Number(card.dataset.assayIndex);
+ const sec=all.find(s=>s.id===id),panel=window.LAB_ASSAY_CATALOG?.tests?.[id]?.[index];
+ if(!sec||!panel||!window.LAB_ASSAY_CATALOG.availableTests(id).includes(panel))return;
+ const groups=buildGroups(sec),actions=[];
+ const add=(label,tab,desc,prepare)=>{if(tab)actions.push({label,tab,desc,prepare});};
+ const patient=groups.find(g=>/^(patient|patient-testing|running-(?:patient-)?samples|running-tests)/i.test(g.id)||/^(Patient testing|Running (?:Patient )?Samples|Running tests)/i.test(g.title));
+ const qc=groups.filter(g=>/\bqc\b|quality control/i.test(g.title));
+ if(id==='pathfast'){
+  const assay=['troponin','ntprobnp','ddimer'][index];
+  add('Patient testing','patient','Prepare cartridges and run a patient specimen.');
+  add('Calibration + QC','cal-qc','Open the selected assay’s calibrators and controls.',()=>window.LAB_PATHFAST_UI.selectPanel(assay));
+  if(index===0)add('Chest pain pathway','chest-pain','Review the 0/1-hour and 0/2-hour pathways.');
+ }else if(id==='clinitek'){
+  const target=index===0?'ua-strip':'hcg';
+  const match=groups.find(g=>g.id===target)||groups.find(g=>index===0?/urinalysis|ua-strip/i.test(g.id+' '+g.title)&&!/qc/i.test(g.id):/pregnancy|hcg/i.test(g.id+' '+g.title)&&!/qc/i.test(g.id));
+  add('Patient testing',match?.id||patient?.id,'Open the selected test procedure.');
+  add('Monthly QC','combined-qc','Open the corresponding QC method.',()=>{state.clinitekQc=index===0?'ua-qc':'hcg-qc';});
+ }else{
+  add('Patient testing',patient?.id,'Open the instrument’s patient-testing procedure.');
+  for(const g of qc)add(qc.length===1?'Quality control':g.title,g.id,'Open the applicable QC procedure.');
+ }
+ const orders=searchPanelAthenaOrders(sec,panel);
+ if(orders.length)add('Athena orders','order-sets','Review verified order names.');
+ let dialog=el('lcAssayDrawer');
+ if(!dialog){
+  dialog=document.createElement('dialog');dialog.id='lcAssayDrawer';dialog.className='ac-workflow-drawer';dialog.setAttribute('aria-labelledby','acDrawerTitle');
+  dialog.innerHTML='<header><span class="ac-drawer-kicker">PANEL WORKFLOWS</span><button type="button" class="ac-drawer-close" aria-label="Close panel workflows">×</button><h2 id="acDrawerTitle"></h2><p class="ac-drawer-device"></p></header><div class="ac-drawer-body"></div>';
+  document.body.append(dialog);
+  dialog.querySelector('.ac-drawer-close').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+  dialog.addEventListener('close',()=>{if(!dialog._navigating)dialog._trigger?.focus({preventScroll:true});});
+ }
+ dialog._navigating=false;dialog._trigger=card.querySelector('[data-assay-open]');
+ dialog.querySelector('h2').textContent=panel.title;dialog.querySelector('.ac-drawer-device').textContent=sec.title;
+ const body=dialog.querySelector('.ac-drawer-body');
+ body.innerHTML='<p>Choose a procedure for this panel.</p><div class="ac-drawer-actions">'+actions.map((a,i)=>'<button type="button" data-assay-action="'+i+'"><span class="ac-drawer-action-icon">'+svg(a.tab==='order-sets'?'file-text':/qc|calibration/i.test(a.tab)?'clipboard-check':'test-tube')+'</span><span><strong>'+safeHtml(a.label)+'</strong><small>'+safeHtml(a.desc)+'</small></span><span aria-hidden="true">›</span></button>').join('')+'</div>'+
+ (!actions.some(a=>/qc|quality control/i.test(a.label))?'<p class="ac-drawer-note">No separate QC guide is listed here. Refer to the approved SOP and manufacturer instructions for quality control.</p>':'')+
+ (orders.length?'<div class="ac-drawer-orders"><h3>Athena order reference</h3>'+orders.map(o=>'<p>'+safeHtml(o.name)+'</p>').join('')+'</div>':'');
+ body.onclick=e=>{const b=e.target.closest('[data-assay-action]');if(!b)return;const a=actions[Number(b.dataset.assayAction)];if(!a)return;a.prepare?.();dialog._navigating=true;dialog.close();navigate(id,a.tab);};
+ dialog.showModal();
+}
+document.addEventListener('click',e=>{
+ const card=e.target.closest?.('[data-assay-card]');if(!card)return;
+ if(e.target.closest('a,input,select,textarea,button:not([data-assay-open])')||window.getSelection()?.toString())return;
+ openAssayDrawer(card);
+});
 function openEditor(id){
  const slot=DATA.videoSlots.find(x=>x.id===id);if(!slot)return;
  state.editingSlot=id;el('dialogTitle').textContent=slot.name;el('videoUrl').value=videoURL(slot);el('videoError').hidden=true;

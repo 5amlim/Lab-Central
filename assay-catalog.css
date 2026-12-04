@@ -7,7 +7,7 @@
 .ac-count{border:1px solid #d1e3ed;border-radius:99px;padding:7px 12px;white-space:nowrap;font-size:11px;font-weight:850;color:#446780;background:#f5f9fc}
 .ac-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:14px}
 .assay-catalog .ac-card{position:relative;min-width:0;border:1px solid #d9e6ee;border-top:4px solid var(--ac-strip,#8db9c8);border-radius:14px;background:#fbfdff;overflow:hidden;box-shadow:none}
-.assay-catalog .ac-card[open]{background:#fff}
+.assay-catalog .ac-card{background:#fff}
 .assay-catalog .ac-card-head{display:flex;align-items:center;gap:13px;padding:14px;cursor:pointer;list-style:none;user-select:none;min-height:80px}
 .assay-catalog .ac-card-head::-webkit-details-marker{display:none}
 .assay-catalog .ac-card-head:focus-visible{outline:3px solid #64abb8;outline-offset:-3px}
@@ -20,7 +20,7 @@
 .ac-waived{background:#e9f6f1;border:1px solid #b8ddd0;color:#236d58}
 .ac-header-badge{margin-top:10px;font-size:12px;padding:8px 12px;width:max-content}
 .ac-chevron{flex:none;width:12px;height:12px;border-right:2px solid #48738b;border-bottom:2px solid #48738b;transform:rotate(45deg);transition:transform .18s;align-self:center;margin:0 5px 5px}
-.ac-card[open] .ac-chevron{transform:rotate(225deg);margin-top:9px;margin-bottom:0}
+
 .ac-card-body{padding:0 16px 17px;border-top:1px solid #e8eff3}
 .ac-group{margin-top:15px}
 .ac-group h4{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:#087a81;margin:0 0 8px}
@@ -711,3 +711,35 @@
 .assay-catalog .ac-gip-mark{background:#b5d6c1;border-color:#a5c7b1}
 .assay-catalog .ac-gip-mark .ac-spotfire-mark-face{background:#f2f8f4;border-color:#d8e9de;color:#447b5d}
 .assay-catalog .ac-gip-mark b{font-size:17px;letter-spacing:-.025em}
+
+/* Always-visible assay details and right-side workflow chooser. */
+.assay-catalog .ac-card{cursor:pointer;transition:border-color .18s,box-shadow .18s}
+.assay-catalog .ac-card:hover{box-shadow:0 4px 16px rgba(35,71,87,.09);border-color:#a9c8d2;border-top-color:var(--ac-strip,#8db9c8)}
+.assay-catalog button.ac-card-head{width:100%;border:0;border-radius:0;background:transparent;text-align:left;font:inherit;color:inherit}
+.assay-catalog .ac-kit-coded button.ac-card-head{background:linear-gradient(100deg,var(--ac-kit-tint),#fff 88%)}
+.ac-action-arrow{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:6px;font-size:27px;line-height:1;color:#48738b;margin-left:2px;transition:transform .18s}
+.ac-card:hover .ac-action-arrow{transform:translateX(2px)}
+.ac-workflow-drawer{position:fixed;inset:0 0 0 auto;margin:0;box-sizing:border-box;width:min(420px,100vw);max-width:100vw;height:100%;max-height:100%;padding:0;border:0;border-left:1px solid #dce7ed;background:#fff;color:#25445d;box-shadow:-12px 0 45px rgba(21,48,64,.18)}
+.ac-workflow-drawer[open]{display:flex;flex-direction:column;animation:ac-drawer-enter .22s ease-out}
+.ac-workflow-drawer::backdrop{background:rgba(21,43,55,.38)}
+@keyframes ac-drawer-enter{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.ac-workflow-drawer header{position:relative;padding:25px 25px 20px;background:#f5fafb;border-bottom:1px solid #e2ebef}
+.ac-drawer-kicker{display:block;color:#237d7c;font-size:10px;font-weight:800;letter-spacing:.13em;margin:0 42px 12px 0}
+.ac-workflow-drawer h2{font-size:22px;line-height:1.3;margin:0 28px 6px 0;color:#25445d}
+.ac-drawer-device{color:#647e90;font-size:13px;margin:0}
+.ac-drawer-close{position:absolute;right:16px;top:16px;width:36px;height:36px;border:1px solid #dbe7ed;border-radius:9px;background:#fff;color:#365b6c;font-size:24px;cursor:pointer}
+.ac-drawer-body{padding:21px 24px;overflow:auto;flex:1;min-height:0}
+.ac-drawer-body>p{font-size:13px;color:#60798b;margin:0 0 16px}
+.ac-drawer-actions{display:grid;gap:10px}
+.ac-drawer-actions button{display:grid;grid-template-columns:38px minmax(0,1fr) 16px;align-items:center;gap:12px;width:100%;padding:13px;border:1px solid #dce8ed;background:#fff;border-radius:11px;text-align:left;font:inherit;color:#25445d;cursor:pointer}
+.ac-drawer-actions button:hover{background:#f0f8f7;border-color:#93bfbd}
+.ac-drawer-actions button:focus-visible,.ac-drawer-close:focus-visible{outline:2px solid #4c9eac;outline-offset:2px}
+.ac-drawer-actions strong,.ac-drawer-actions small{display:block}
+.ac-drawer-actions small{font-size:12px;line-height:1.5;color:#647e90;margin-top:4px}
+.ac-drawer-action-icon{display:grid;place-items:center;width:38px;height:38px;background:#e6f3f1;color:#257c79;border-radius:9px}
+.ac-drawer-body .ac-drawer-note{margin-top:16px;padding:12px;border-radius:8px;background:#f5f8fa}
+.ac-drawer-orders{margin-top:22px;border-top:1px solid #e0e8ee;padding-top:16px}
+.ac-drawer-orders h3{font-size:13px;margin:0 0 9px}
+.ac-drawer-orders p{font-size:12px;color:#536e80;margin:7px 0;padding:9px;background:#f5f8fa;border-radius:7px}
+@media(prefers-reduced-motion:reduce){.ac-workflow-drawer[open]{animation:none}.ac-action-arrow,.assay-catalog .ac-card{transition:none}}
+@media print{.ac-workflow-drawer,.ac-action-arrow{display:none!important}.assay-catalog .ac-card{box-shadow:none}}
