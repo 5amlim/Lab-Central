@@ -152,10 +152,11 @@ function manualEntry(tab,{allowsTest}){
   ['Send once and verify in Athena','Review the patient, test and result, then select Send. Verify that the result posted to the intended Athena order. If it is missing or incorrect, check the Relaymed status and follow the clinic’s correction process before re-entering.']
  ];
  return '<div class="poc-kit-page relaymed-manual-page"><button type="button" class="back-link" data-go="home">‹ &nbsp;Back to all references</button>'+
-  '<h1 class="page-h1">Relaymed Manual Entry</h1><nav class="relaymed-test-nav" aria-label="Manual entry by test">'+
-  '<a class="poc-action" href="#relaymed"'+(!test?' aria-current="page"':'')+'>All tests</a>'+
-  available.map(([id,details])=>'<a class="poc-action" href="#relaymed/'+id+'"'+(test===details?' aria-current="page"':'')+'>'+esc(details.name)+'</a>').join('')+
-  '</nav>'+guidance+relaymedGuide(instructions,[[figures[0]],figures.slice(1,3),tab==='flu'?[figures[3]]:[]])+
+  '<h1 class="page-h1">Relaymed Manual Entry</h1>'+
+  '<div class="relaymed-test-filter"><label for="relaymed-test">Choose a test</label><select id="relaymed-test">'+
+  '<option value="overview"'+(!test?' selected':'')+'>All tests</option>'+
+  available.map(([id,details])=>'<option value="'+id+'"'+(test===details?' selected':'')+'>'+esc(details.name)+'</option>').join('')+
+  '</select></div>'+guidance+relaymedGuide(instructions,[[figures[0]],figures.slice(1,3),tab==='flu'?[figures[3]]:[]])+
   '</div>';
 }
 const procedureCards={

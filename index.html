@@ -537,7 +537,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 @media print{html.lc-sidebar-collapsed .workspace{margin:0!important}}
 </style>
 <link rel="stylesheet" href="lab-requests-workflow.css?v=reference-motion-20261201">
-<link rel="stylesheet" href="poc-kit-guide.css?v=20261204-manual-entry">
+<link rel="stylesheet" href="poc-kit-guide.css?v=20261204-relaymed-dropdown">
 <link rel="stylesheet" href="sendout-reference-theme.css?v=20261203-logistics-resources">
 <link rel="stylesheet" href="instrument-step-sidebar.css?v=20261202-pickup-rail-lacienega">
 </head>
@@ -730,7 +730,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="pathfast-linearity.js?v=20261202-step-numbers"></script>
 <script src="pathfast-screen-guide.js?v=20261125-stop-control"></script>
 <script src="pathfast-interactive.js?v=20261104"></script>
-<script src="pathfast-clinical.js?v=20261204-sollis-pathway"></script>
+<script src="pathfast-clinical.js?v=20261204-total-criteria"></script>
 <script src="sysmex-lcd.js?v=20261125-menu-gallery"></script>
 <script src="clinitek-lcd.js?v=20261125-siemens-screen-reference"></script>
 <script src="equipment-art.js?v=20261203-coagsense-pt2"></script>
@@ -767,7 +767,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="sidebar-icons.js?v=20261104"></script>
 <script src="lab-smart-search.js?v=20261130-pathmd-lockbox"></script>
 <script src="lab-search.js?v=20261204-cedars-ua-culture"></script>
-<script src="poc-kit-guide.js?v=20261204-manual-entry"></script>
+<script src="poc-kit-guide.js?v=20261204-relaymed-dropdown"></script>
 <script>
 (()=>{
 'use strict';
@@ -4132,6 +4132,11 @@ function render(){
  else if(route.id==='relaymed'){
   el('currentCrumb').textContent='Relaymed Manual Entry';
   el('mainContent').innerHTML=window.LAB_POC_KITS.manualEntry(route.tab,{allowsTest:id=>window.LAB_MARKET?.allowsSection?.(id)!==false});
+  el('relaymed-test').addEventListener('change',event=>{
+   const tab=event.currentTarget.value;
+   window.addEventListener('hashchange',()=>el('relaymed-test')?.focus({preventScroll:true}),{once:true});
+   navigate('relaymed',tab);
+  });
  }
  else if(sec)sectionRender(sec,route.tab);
  else if(route.id==='lab-container-gallery')renderContainerGallery(route.tab);

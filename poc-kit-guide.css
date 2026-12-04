@@ -289,8 +289,11 @@
 
 /* Separate the manual-entry shortcut from the preceding procedure and footnotes. */
 .relaymed-guide-shortcut{margin-block:18px 22px}
-.relaymed-test-nav{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}
-.relaymed-test-nav .poc-action[aria-current="page"]{color:#fff;background:#226c72;border-color:#226c72}
+.relaymed-test-filter{display:grid;gap:6px;width:min(100%,26rem);margin:0 0 18px}
+.relaymed-test-filter label{font-size:13px;font-weight:750;color:var(--poc-ink)}
+.relaymed-test-filter select{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--poc-line);border-radius:9px;background:#fff;color:var(--poc-ink);font:inherit}
+.relaymed-test-filter select:focus-visible{outline:3px solid #8acbc5;outline-offset:2px}
+@media print{.relaymed-test-filter{display:none}}
 .relaymed-test-note{margin-bottom:18px}
 .relaymed-test-note h2{margin:0;font-size:1.15rem}
 .relaymed-test-note p{margin:6px 0 12px}
