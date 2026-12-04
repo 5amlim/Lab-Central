@@ -6,7 +6,7 @@
 function e(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
 // Portrait LCD reconstruction based on PHC manual v4.70EN, chapters 5–9.
 const assays=["hs-Troponin I","NT-proBNP","D-dimer"];
-const short=a=>({"hs-Troponin I":"cTnI","NT-proBNP":"NTproBNP","D-dimer":"D-Dimer"})[a]||a||"cTnI";
+const short=a=>({"hs-Troponin I":"hs-cTnI","NT-proBNP":"NTproBNP","D-dimer":"D-Dimer"})[a]||a||"hs-cTnI";
 let n=0;
 function lcd(mode,options={}){
  const id="pfLCD"+(++n),blue="url(#"+id+"b)",dark="url(#"+id+"d)",gray="url(#"+id+"g)",footbg="url(#"+id+"f)";
@@ -40,7 +40,7 @@ function lcd(mode,options={}){
  if(mode==="menu")body=title("ASSAY")+nav("menu")+rowList(["SAMPLE","QC","CAL/QC","MC ENTRY"],true)+footer(["HOME"]);
  else if(mode==="check")body=title("CHECK")+nav("menu","CHECK")+rowList(["RESULT CHECK","QC CHECK","CAL CHECK","Hct% CORRECTION","TEMP CHECK"],true)+footer(["HOME"]);
  else if(mode==="admin")body=title("ADMIN")+nav("menu","ADMIN")+rowList(["SHUT DOWN","USER SWITCH","SYSTEM","FILE UTILITY","MAINTENANCE"],true)+footer(["HOME"]);
- else if(mode==="item")body=title("CAL/QC")+sub("SELECT ITEM.")+["cTnI","D-Dimer","NTproBNP"].map((v,i)=>{const y=95+i*34;return rect(0,y,240,34,"#fff","#b7b7b7")+t(12,y+21,v,13,"#555",700)+(v===short(options.analyte)?mark(1,y+1,238,32):"");}).join("")+footer(["OK","CANCEL"]);
+ else if(mode==="item")body=title("CAL/QC")+sub("SELECT ITEM.")+["hs-cTnI","D-Dimer","NTproBNP"].map((v,i)=>{const y=95+i*34;return rect(0,y,240,34,"#fff","#b7b7b7")+t(12,y+21,v,13,"#555",700)+(v===short(options.analyte)?mark(1,y+1,238,32):"");}).join("")+footer(["OK","CANCEL"]);
  else if(mode==="home")body=title("ASSAY/HOME","PUSH START BUTTON TO ASSAY.")+nav("ready")+tabs("REAGENT STATUS")+[0,1,2].map(i=>{const x=7+i*78;return key(x,133,72,30,short(assays[i]),options.locked&&i===0?"#f2accd":gray,"#444");}).join("")+footer(["BACK"]);
  else if(mode==="lanes"||mode==="start")body=ready();
  else if(mode==="running")body=ready(true);
