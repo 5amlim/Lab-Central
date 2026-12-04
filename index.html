@@ -200,7 +200,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 <link rel="stylesheet" href="api-submission.css?v=20261104" media="all">
 <link rel="stylesheet" href="lab-calculators-guide.css?v=20261202-relaymed-topic-rails" media="all">
   <link rel="stylesheet" href="cedars-test-directory.css?v=20261204-container-preview" media="all">
-<link rel="stylesheet" href="pathmd-reference.css?v=20261204-scan" media="all">
+<link rel="stylesheet" href="pathmd-reference.css?v=20261204-shared-workspace" media="all">
   <link rel="stylesheet" href="qc-guide.css?v=20261125-sysmex-mock-barcodes" media="all">
   <link rel="stylesheet" href="biofire-visual.css?v=20261125-spotfire-manual-ui" media="all">
   <link rel="stylesheet" href="biofire-polished-steps.css?v=20261104" media="all">
@@ -720,7 +720,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="cedars-test-data.js?v=20261109-cedars-v1"></script>
   <script src="cedars-test-directory.js?v=20261204-container-preview"></script>
   <script src="lab-calculators-guide.js?v=20261204-cedars-cleanup"></script>
-<script src="pathmd-reference.js?v=20261204-scan"></script>
+<script src="pathmd-reference.js?v=20261204-shared-workspace"></script>
 <script src="operations-guides.js?v=20261204-cedars-ua-culture"></script>
 <script src="socal-daily-checklist.js?v=20261202-clinitek-cadence"></script>
 <script src="training-competency.js?v=20261204-shared-reference"></script>
@@ -2538,10 +2538,21 @@ function calculatorLogo(){
 function calculatorCards(){
  return `<div class="calculator-grid">${calculators.filter(c=>window.LAB_CALCULATORS_GUIDE?.allows(c.accent)!==false).map((c,i)=>`<article class="calculator-card ${c.accent}"><div class="calculator-top"><span class="calculator-tag">${safeHtml(c.tag)}</span></div><div class="calculator-brand-title">${calculatorLogo()}<h2>${safeHtml(c.name)} ${c.accent==='cedars'?'lab guide':'calculator'}</h2></div><p>${safeHtml(c.note)}</p>${c.extra?`<a class="calculator-extra" href="${safeHtml(c.extra)}" target="_blank" rel="noopener noreferrer">Cedars container guide ↗</a>`:'' }<a class="calculator-go" href="${safeHtml(c.url)}" target="_blank" rel="noopener noreferrer">Open ${safeHtml(c.name)} ${c.accent==='cedars'?'lab guide':'calculator'} <span>↗</span></a></article>`).join('')}</div>`;
 }
-document.addEventListener('lc-calculators-change',()=>{if(sectionFromHash().id==='calculators')renderCalculators();});
+document.addEventListener('lc-calculators-change',()=>{
+ const route=sectionFromHash();
+ if(route.id==='calculators'){
+  const lab=window.LAB_CALCULATORS_GUIDE?.selectedLab?.();
+  if(lab&&window.LAB_MARKET?.get()&&location.hash!==urlFor('calculators',lab))history.replaceState(history.state,'',urlFor('calculators',lab));
+  renderCalculators();
+ }else if(route.id==='sendout'&&route.tab==='pathmd')renderPathmdGuide();
+});
 function renderCalculators(){
  const calcMarket=window.LAB_CALCULATORS_GUIDE?.market()||'socal';
  const calcLab=window.LAB_CALCULATORS_GUIDE?.selectedLab?.()||'quest';
+ if(calcLab==='pathmd'&&window.LAB_MARKET?.get()){
+  renderPathmdGuide(window.LAB_CALCULATORS_GUIDE?.tabs()||'');
+  window.LAB_CALCULATORS_GUIDE?.scrollToSearchResult?.();return;
+ }
  const calcLabName=calcLab==='cedars'?'Cedars lab guide':calcLab==='labcorp'?'Labcorp calculator':'Quest calculator';
  const calcLabSearch=calcLab==='cedars'
   ?'<li>Use the Cedars test and collection guide to find the requested test. Check specimen source, collection media and any special handling.</li><li><strong>Container guide:</strong> Use the illustrated reference for dedicated media and tubes.</li><li><strong>Missing test?</strong> Verify directly with the Cedars directory and receiving lab. Manual entries are not available in the Cedars guide.</li>'
@@ -2556,7 +2567,6 @@ function renderCalculators(){
  h+=window.LAB_CALCULATORS_GUIDE?.selector()||'';
  h+=window.LAB_CALCULATORS_GUIDE?.tabs()||'';
  h+=window.LAB_CALCULATORS_GUIDE?.panel(calculators,calculatorLogo())||'';
- if(calcLab==='pathmd')h+='<details class="pmd-advanced-finder"><summary>Advanced molecular search</summary>'+(window.LAB_CALCULATORS_GUIDE?.molecularFinder()||'')+'</details>';
 
  h+=window.LAB_CALCULATORS_GUIDE?.functionGuide?.()||'';
  h+=window.LAB_CALCULATORS_GUIDE?.nextActions()||'';
@@ -3911,16 +3921,24 @@ function renderSendoutLab(id){
  card('truck','Sendout logistics','Review handoff, documentation and pickup instructions.',pickup+btn('orders','overview','Lab Sendout Workflow','Market-specific procedures')+btn('sendout-log','overview','Lab Sendout Log','Specimen tracking and documentation'))+'</div>'+
  '<aside class="lc-lab-page-note"><span class="lc-lab-card-icon">'+svg('info')+'</span><div><h2>Important notes</h2><p>'+safeHtml(details.notes)+'</p></div></aside></div>';
 }
-function renderPathmdGuide(){
+// Both navigation entry points use this one PathMD guide, including the same search state.
+function renderPathmdGuide(labTabs=''){
  const market=window.LAB_MARKET?.get(),markets=window.LAB_MARKET.availability.pathmd;
  el('currentCrumb').textContent='PathMD';
  if(market&&!markets.includes(market)){
   el('mainContent').innerHTML=toolHeader('MOLECULAR SENDOUT GUIDE','PathMD unavailable','PathMD is not listed for this market. Select an approved market to view the guide.');return;
  }
- const prompt=!market?'<section class="lc-lab-market-gate"><p>Choose a supported market for local transport instructions. The test menu below is a shared reference.</p><div class="lc-common-actions">'+markets.map(id=>'<button type="button" data-common-market="'+safeHtml(id)+'" data-market-direct data-selection-prompt>'+safeHtml(window.LAB_MARKET.markets.find(x=>x.id===id).name)+'</button>').join('')+'</div></section>':'';
+ const prompt=!market?'<section class="lc-lab-market-gate pmd-market-gate"><p>Choose a supported market for local transport instructions. The test menu below is a shared reference.</p><div class="lc-common-actions">'+markets.map(id=>'<button type="button" data-common-market="'+safeHtml(id)+'" data-market-direct data-selection-prompt>'+safeHtml(window.LAB_MARKET.markets.find(x=>x.id===id).name)+'</button>').join('')+'</div></section>':'';
+ const marketLabel=market?window.LAB_MARKET.markets.find(x=>x.id===market)?.name:'All markets · shared reference';
  window.LAB_PATHMD_REFERENCE.setLocation(market,null);
- el('mainContent').innerHTML='<div class="lc-lab-page" data-lab-hub="pathmd"><header class="lc-lab-page-head">'+labTile('pathmd','package')+'<div><span class="lc-lab-page-kicker">MOLECULAR SENDOUT GUIDE</span><h1 class="page-h1">PathMD</h1><p>Test menus, collection, ordering and clinic-approved transport.</p></div></header>'+prompt+window.LAB_PATHMD_REFERENCE.render()+
- '<section class="lc-lab-page-card"><h2>Patient handouts &amp; logistics</h2><p>View take-home collection instructions and related sendout references.</p><button type="button" class="lc-lab-page-link" data-go="sendout" data-target-tab="labs/pathmd">Collection handouts &amp; sendout resources <span aria-hidden="true">›</span></button></section></div>';
+ const suffix=market?'&market='+encodeURIComponent(market):'';
+ const handout=(id,label)=>'<a href="collection-handouts.html?guide=pathmd-'+id+suffix+'&amp;v=20261204-cedars-ua-culture" target="_blank" rel="noopener noreferrer">'+svg('file-text')+'<span>'+label+'</span><span aria-hidden="true">↗</span></a>';
+ const finder=market?window.LAB_CALCULATORS_GUIDE?.molecularFinder()||'':'';
+ el('mainContent').innerHTML='<div class="lc-lab-page pmd-guide-page" data-lab-hub="pathmd">'+(labTabs?'<div class="pmd-guide-lab-tabs">'+labTabs+'</div>':'')+
+ '<header class="pmd-guide-hero"><div class="lc-lab-page-head">'+labTile('pathmd','package')+'<div><span class="lc-lab-page-kicker">MOLECULAR SENDOUT GUIDE</span><h1 class="page-h1">PathMD</h1><p>Test menus, collection, ordering and clinic-approved transport.</p></div></div><div class="pmd-guide-facts"><span>'+svg('map-pin')+safeHtml(marketLabel)+'</span><span>'+svg('test-tube-2')+'15 test panels</span><span>'+svg('clipboard-check')+'Confirm clinic activation</span></div></header>'+prompt+
+ window.LAB_PATHMD_REFERENCE.render()+
+ '<section class="pmd-guide-resources" aria-label="Patient handouts and sendout resources"><div><h2>Patient handouts</h2><p>Print the instructions for the ordered specimen.</p></div><div class="pmd-guide-resource-links">'+handout('stool','Stool collection')+handout('urine','Urine collection')+'<button type="button" data-go="sendout" data-target-tab="labs/pathmd">'+svg('package')+'<span>Sendout resources</span><span aria-hidden="true">›</span></button></div></section>'+
+ (finder?'<details class="pmd-advanced-finder"><summary>Advanced molecular search</summary>'+finder+'</details>':'')+'</div>';
 }
 function sectionRender(sec,tab){
  if(sec.id==='sendout'&&tab==='pathmd'){state.tab=tab;renderPathmdGuide();return;}
@@ -4122,7 +4140,7 @@ function renderContainerGallery(tab='overview'){
 }
 const sharedMarketRoutes=new Set(['calculators','orders','order-sets','socal-daily','lab-monthly-checklist','envi-ordering','sendout-log','outside','supplies']);
 function isSharedMarketRoute(route){
- if(route.id==='poc'||route.id==='order-sets'||route.id==='outside'||(route.id==='sendout'&&route.tab==='pathmd'))return false;
+ if(route.id==='poc'||route.id==='order-sets'||route.id==='outside'||(['sendout','calculators'].includes(route.id)&&route.tab==='pathmd'))return false;
  return !window.LAB_MARKET?.get()&&(sharedMarketRoutes.has(route.id)||(route.id==='sendout'&&route.tab==='resources')||(route.id==='hemocue'&&route.tab==='available-locations')||route.tab==='order-sets'||route.tab==='pt-testing'||(route.id==='lab-container-gallery'&&route.tab==='cedars-urine'));
 }
 function apiEventChecklist(){
@@ -4272,7 +4290,7 @@ function render(){
  else if(sec)sectionRender(sec,route.tab);
  else if(route.id==='lab-container-gallery')renderContainerGallery(route.tab);
  else if(route.id==='favorites')renderHome('favorites');
- else if(route.id==='calculators'){window.LAB_CALCULATORS_GUIDE?.selectLab?.(route.tab);renderCalculators();}
+ else if(route.id==='calculators'){const market=window.LAB_MARKET?.get();if(route.tab==='pathmd'&&(!market||!window.LAB_MARKET.availability.pathmd.includes(market)))renderPathmdGuide();else{window.LAB_CALCULATORS_GUIDE?.selectLab?.(route.tab);renderCalculators();}}
   else if(route.id==='envi-ordering'){el('currentCrumb').textContent='Envi Ordering';el('mainContent').innerHTML=window.LAB_ENVI_ORDERING.render();}
  else if(route.id==='orders')renderOrders(route.tab);
  else if(route.id==='order-sets')renderOrderSetDirectory(route.tab);

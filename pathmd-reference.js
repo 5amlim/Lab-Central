@@ -172,7 +172,9 @@ function menuCards(){
  const card=p=>{
   const count=Object.values(p.groups).reduce((sum,items)=>sum+items.length,0);
   const open=selectedPanelId?selectedPanelId===p.id:query.trim().length>1&&arr.length===1;
-  return '<details class="pmd-menu-card'+(selectedPanelId===p.id?' is-targeted':'')+'" data-pmd-panel-id="'+e(p.id)+'" '+(open?'open':'')+'><summary><span class="pmd-panel-heading"><strong>'+highlighted(p.name)+'</strong><small>'+count+' listed '+(count===1?'target':'targets')+'</small></span><span class="pmd-expand-arrow" aria-hidden="true"></span></summary>'+
+  const specimen={urine:'Urine',stool:'Stool','urine-or-swab':'Urine or site swab',swab:'Site swab'}[pmdCollectionMode(p)];
+  const collectionLabel='Confirm approved specimen source';
+  return '<details class="pmd-menu-card'+(selectedPanelId===p.id?' is-targeted':'')+'" data-pmd-panel-id="'+e(p.id)+'" '+(open?'open':'')+'><summary><span class="pmd-panel-heading"><strong>'+highlighted(p.name)+'</strong><small>'+count+' listed '+(count===1?'target':'targets')+'</small></span><span class="pmd-specimen-chip" title="'+collectionLabel+'">'+e(specimen)+'</span><span class="pmd-expand-arrow" aria-hidden="true"></span></summary>'+
    '<div class="pmd-menu-body">'+pmdTargetSection(p)+pmdCollection(p)+'<small class="pmd-menu-source">Vendor menu guide · page '+p.page+'</small></div></details>';
  };
  return '<div class="pmd-results-count" id="pmd-result-count"><strong>'+arr.length+'</strong> of '+panels.length+' menus'+(query?' matching “'+e(query)+'”':'')+'</div>'+
@@ -185,7 +187,7 @@ function menu(){
  return '<div class="pmd-searchbar"><label for="pmd-test-search">Search test menus &amp; pathogens</label>'+
   '<div class="pmd-search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="pmd-test-search" type="search" autocomplete="off" placeholder="e.g. RSV, Candida, UTI, mecA, GI..." value="'+e(query)+'"><span class="pmd-search-key">15 menus</span></div></div>'+
   '<div class="pmd-filter-list" aria-label="Filter PathMD test panels">'+categoryOptions.map(c=>
-    '<button type="button" data-pmd-category="'+e(c)+'" aria-pressed="'+(category===c)+'" class="pmd-filter'+(category===c?' is-selected':'')+'">'+e(c)+'</button>').join("")+'</div>'+
+    '<button type="button" data-pmd-category="'+e(c)+'" aria-pressed="'+(category===c)+'" class="pmd-filter'+(category===c?' is-selected':'')+'">'+e(c)+' <span class="pmd-filter-count">'+(c==='All'?panels.length:panels.filter(p=>p.category===c).length)+'</span></button>').join("")+'</div>'+
   '<div id="pmd-menu-results">'+menuCards()+'</div>'+
   '<p class="pmd-reference-warning"><strong>Collection reference:</strong> Use one white-top PathMD tube per panel, with the specimen-source technique shown inside each menu. Confirm approved sources, collection details and handling with the current PathMD SOP. Resistance genes are not the same as phenotypic susceptibility results.</p>';
 }
@@ -259,7 +261,7 @@ function pricing(){
 function renderContent(){return tab==="menu"?menu():tab==="ordering"?ordering():tab==="shipping"?shipping():tab==="results"?results():pricing();}
 function render(){
  return '<section class="pmd-reference" id="pathmd-reference" aria-label="PathMD searchable laboratory reference">'+
- '<div class="pmd-reference-head"><div><h3>Test menus &amp; workflows</h3><p>Find a panel or pathogen, then review its collection instructions.</p></div><span class="pmd-source-chip">'+panels.length+' panels</span></div>'+
+ '<div class="pmd-reference-head"><div><h3>Test menus &amp; workflows</h3><p>Search by panel or pathogen, or browse by specimen and clinical category.</p></div><span class="pmd-source-chip">'+panels.length+' panels</span></div>'+
  '<div class="pmd-tabs" role="tablist" aria-label="PathMD reference sections">'+tabOptions.map(([id,label])=>
   '<button type="button" role="tab" id="pmd-tab-'+id+'" data-pmd-tab="'+id+'" aria-selected="'+(id===tab)+'" aria-controls="pmd-tab-panel" tabindex="'+(tab===id?'0':'-1')+'" class="pmd-tab'+(tab===id?' is-active':'')+'">'+e(label)+'</button>').join("")+'</div>'+
  '<div id="pmd-tab-panel" role="tabpanel" aria-labelledby="pmd-tab-'+tab+'" tabindex="0" class="pmd-tab-panel">'+renderContent()+'</div>'+
