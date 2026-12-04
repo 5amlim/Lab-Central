@@ -562,6 +562,8 @@
  .ao-rail-choice small{font-size:10px;color:#758497;margin-top:3px}
  .ao-rail-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:#e8f4f2;color:#318582;overflow:hidden}
  .ao-rail-icon svg,.ao-rail-icon img{max-width:24px;max-height:24px;object-fit:contain}
+ .ao-rail-icon>.lab-logo-tile{display:grid;place-items:center;width:100%;height:100%;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;box-sizing:border-box}
+ .ao-rail-icon>.lab-logo-tile img{display:block;width:24px;height:24px;margin:0;padding:0;object-fit:contain;object-position:center}
  .ao-rail-arrow{font-size:20px;color:#6e969e}
  .ao-workspace-detail{min-width:0}
  .ao-empty-panel,.ao-selected-panel{border:1px solid #e2e7eb;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(30,62,78,.025)}
