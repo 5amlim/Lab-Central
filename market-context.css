@@ -190,3 +190,40 @@
 @media(prefers-reduced-motion:reduce){
  #mainContent.orders-overview .workflow-filter-options button[data-orders-market]{animation:none!important}
 }
+
+/* Consistent, brand-accented landing dashboard for every sendout lab. */
+.lc-lab-page{--hub-ink:#287c79;--hub-soft:#edf6f5;--hub-line:#c6e1de}
+.lc-lab-page[data-lab-hub="quest"]{--hub-ink:#526d42;--hub-soft:#f0f5ec;--hub-line:#cdddc4}
+.lc-lab-page[data-lab-hub="labcorp"]{--hub-ink:#356488;--hub-soft:#edf4fa;--hub-line:#c6d9e9}
+.lc-lab-page[data-lab-hub="cedars"]{--hub-ink:#9b505b;--hub-soft:#faf1f2;--hub-line:#e3cdd0}
+.lc-lab-page[data-lab-hub="pathmd"]{--hub-ink:#706186;--hub-soft:#f4f1f7;--hub-line:#ddd3e7}
+.lc-lab-page-hero{margin:14px 0 20px;border:1px solid #dce7eb;border-top:3px solid var(--hub-line);border-radius:14px;background:#fff;padding:20px 23px;box-shadow:0 2px 8px rgba(30,62,78,.03)}
+.lc-lab-page .lc-lab-page-head{margin:0 0 20px;align-items:center}
+.lc-lab-page .lc-lab-page-head>.lab-logo-tile{display:grid;place-items:center;width:66px;height:66px;border-color:var(--hub-line);flex:none}
+.lc-lab-page .lc-lab-page-head .page-h1{font-size:clamp(28px,3.2vw,42px);line-height:1.15;letter-spacing:-.035em}
+.lc-lab-page .lc-lab-page-kicker{color:var(--hub-ink)}
+.lc-lab-quickfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid #edf1f3;padding-top:16px}
+.lc-lab-quickfacts>div{display:grid;gap:4px;padding:0 12px;border-left:2px solid var(--hub-line);min-width:0}
+.lc-lab-quickfacts span{font-size:11px;color:#718896}
+.lc-lab-quickfacts strong{font-size:13px;color:#263f57;line-height:1.4}
+.lc-lab-page .lc-lab-page-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:14px}
+.lc-lab-page .lc-lab-page-card{display:flex;flex-direction:column;gap:11px;padding:17px;box-shadow:0 2px 8px rgba(30,62,78,.025)}
+.lc-lab-card-head{display:flex;align-items:center;gap:10px;min-height:38px}
+.lc-lab-card-icon{display:grid;place-items:center;flex:none;width:36px;height:36px;background:var(--hub-soft,#edf6f5);color:var(--hub-ink,#287c79);border-radius:9px}
+.lc-lab-card-icon svg{width:19px;height:19px}
+.lc-lab-page .lc-lab-card-head h2{font-size:16px;line-height:1.3}
+.lc-lab-card-actions{display:grid;align-content:start;gap:8px;margin-top:3px}
+.lc-lab-page .lc-lab-page-link{background:#fff;padding:11px;min-height:55px;box-sizing:border-box;border-color:#e0e8ec;transition:background .16s,border-color .16s}
+.lc-lab-page .lc-lab-page-link.is-primary{background:var(--hub-soft);border-color:var(--hub-line);color:var(--hub-ink)}
+.lc-lab-action-copy{display:grid;gap:3px;min-width:0}
+.lc-lab-action-copy strong{font-size:12.5px;font-weight:750;line-height:1.4;color:inherit}
+.lc-lab-action-copy small{font-size:11px;font-weight:500;line-height:1.4;color:#647d8d}
+.lc-lab-action-arrow{flex:none;color:var(--hub-ink);font-size:18px}
+.lc-lab-page .lc-lab-page-link:hover{background:var(--hub-soft);border-color:var(--hub-ink)}
+.lc-lab-page .lc-lab-page-link:focus-visible{outline:2px solid var(--hub-ink);outline-offset:2px}
+.lc-lab-page-note{display:flex;align-items:flex-start;gap:12px;padding:16px 18px;margin-top:16px;border:1px solid #dce7eb;border-radius:12px;background:#f8fbfc}
+.lc-lab-page-note h2{font-size:14px;color:#263f57;margin:0 0 5px}
+.lc-lab-page-note p{font-size:13px;color:#647d8d;line-height:1.6;margin:0}
+@media(max-width:1050px){.lc-lab-page .lc-lab-page-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lc-lab-page .lc-lab-page-card:last-child{grid-column:1/-1}.lc-lab-page .lc-lab-page-card:last-child .lc-lab-card-actions{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}}
+@media(max-width:700px){.lc-lab-page .lc-lab-page-grid,.lc-lab-quickfacts{grid-template-columns:minmax(0,1fr)}.lc-lab-page .lc-lab-page-card:last-child .lc-lab-card-actions{grid-template-columns:minmax(0,1fr)}.lc-lab-page-hero{padding:16px}.lc-lab-page .lc-lab-page-head>.lab-logo-tile{width:50px;height:50px}.lc-lab-quickfacts{gap:9px}}
+@media(prefers-reduced-motion:reduce){.lc-lab-page .lc-lab-page-link{transition:none}}
