@@ -10,6 +10,9 @@ const colors={
  white:['#aabfc5','#fbffff','#e4ecee','#96aeb8'],
  blue:['#1b5b7c','#58a7cb','#377fa6','#1d5a7b'],
  gray:['#7a888f','#d5dbde','#aab4ba','#667780'],
+ yellow:['#a58c2a','#f5dc70','#dbc34d','#9b8124'],
+ pink:['#8c546b','#e3a8c2','#ca88a6','#8a516b'],
+ stool:['#654735','#ad8564','#916849','#674630'],
  orange:['#a83b0e','#ff9a4d','#e56c27','#ab410f'],
  straw:['#dba736','#f9e4a6','#edc160','#ce9d33'],
  red:['#a5293e','#d87989','#c04c62','#9e3149']
@@ -51,9 +54,9 @@ function drawTube(type,{capped=true,filled=false,label=true}={}){
  const top=long?19:34;
  const bottom=type==='ua'?'L94 103Q90 119 76 125H72Q57 117 53 103':'V111Q94 126 74 126Q54 126 54 111';
  const body='M54 '+top+'H94'+bottom+'Z';
- const fluid=type==='orange'?'red':'straw';
- const name={gray:'C&amp;S',ua:'UA',pathmd:'TRANSPORT',orange:'CARY-BLAIR',plain:'LABEL'}[type];
- const cap=type==='ua'?'red':type==='gray'?'gray':type==='orange'?'orange':'white';
+ const fluid=type==='orange'?'red':['yellow','pink','clean'].includes(type)?'stool':'straw';
+ const name={gray:'C&amp;S',ua:'UA',pathmd:'TRANSPORT',orange:'CARY-BLAIR',yellow:'C&amp;S',pink:'FORMALIN',clean:'CLEAN',plain:'LABEL'}[type];
+ const cap=type==='ua'?'red':type==='gray'?'gray':['orange','yellow','pink'].includes(type)?type:'white';
  return '<path d="'+body+'" fill="url(#art-glass)" stroke="#7b98a8" stroke-width="1.6"/>'+
   (filled?'<path d="M57 79Q74 85 91 79V108Q85 120 74 123Q59 120 57 108Z" fill="url(#art-'+fluid+')" opacity=".79"/>':'')+
   '<path d="M59 '+(top+6)+'v69" stroke="#fff" stroke-opacity=".8" stroke-width="2.5"/>'+
@@ -98,6 +101,11 @@ function transfer(type){
   '<g transform="translate(9 17) scale(.86)">'+cup({closed:true,transfer:true})+'</g>'+
   '<g transform="translate(39 59) scale(.46 -.46)">'+drawTube(type,{label:true})+'</g>';
 }
+function stoolKit(filled){
+ return shadow(74,122,58)+['yellow','pink','clean'].map((type,i)=>
+  '<g transform="translate('+(-22+i*42)+' 25) scale(.74)">'+drawTube(type,{filled})+'</g>'
+ ).join('');
+}
 function guideTube(guide){
  if(guide.startsWith('pathmd-'))return 'pathmd';
  if(guide==='biofire-stool')return 'orange';
@@ -126,12 +134,8 @@ function picture(kind,guide=''){
   'white-tube':()=>shadow(80)+
     '<g transform="translate(30 16) scale(.87)">'+drawTube('pathmd',{capped:false})+'</g>'+
     swab(94,62,-15)+'<g transform="translate(9 65) scale(.56)">'+lid(12,22,46,'white')+'</g>',
-  vials:()=>shadow(74,124,56)+
-    '<g transform="translate(-12 31) scale(.7)">'+drawTube('plain',{filled:false})+'</g>'+
-    '<g transform="translate(52 9) scale(.88)">'+drawTube('plain',{filled:false})+'</g>',
-  'vials-fill':()=>shadow(74,124,56)+
-    '<g transform="translate(-13 30) scale(.7)">'+drawTube('plain',{capped:false,filled:true})+'</g>'+
-    '<g transform="translate(48 8) scale(.88)">'+drawTube('plain',{capped:false,filled:true})+'</g>',
+  vials:()=>stoolKit(false),
+  'vials-fill':()=>stoolKit(true),
   urine:()=>shadow()+cup(),
   mix:()=>shadow()+cup()+swab(74,88,-25)+arrow+text(122,39,'×10',13,'#176d62'),
   'cedars-transfer-gray':()=>transfer('gray'),

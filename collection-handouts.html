@@ -45,6 +45,10 @@ h1{font-size:clamp(24px,3vw,31px);line-height:1.15;letter-spacing:-.035em;color:
 .return-picture svg{display:block;width:58px;height:58px}
 .return h2{font-size:14px;color:#176f69;margin:0 0 3px}
 .return p{font-size:11.5px;line-height:1.48;color:#466b70;margin:0}
+.cedars-stool-kit{margin:0 0 17px;padding:10px 14px;border:1px solid #dce8ee;border-radius:9px;break-inside:avoid}
+.cedars-stool-kit img{display:block;width:min(100%,400px);height:auto;margin:auto}
+.cedars-stool-kit figcaption{font-size:11.5px;line-height:1.45;color:#466477;text-align:center}
+@media print{.cedars-stool-kit{padding:5px 10px;margin-bottom:8px}.cedars-stool-kit img{max-height:77px;object-fit:contain}.cedars-stool-kit figcaption{font-size:9px}}
 .warning{margin-top:15px;padding:11px 13px;border-radius:9px;background:#fffaef;border:1px solid #eddcba;color:#73531c;font-size:11.5px;line-height:1.5;break-inside:avoid}
 .warning strong{color:#77501a}
 .footer{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;border-top:1px solid #dfe8ee;margin-top:22px;padding-top:11px;font-size:10.5px;line-height:1.5;color:#647a89}
@@ -118,7 +122,8 @@ h1{font-size:clamp(24px,3vw,31px);line-height:1.15;letter-spacing:-.035em;color:
   <nav class="chooser" id="chooser" aria-label="Choose patient handout"></nav>
 </div>
 <main id="content"></main>
-<script src="collection-handout-art.js?v=20261204-containers"></script>
+<script src="lab-container-photo-updates.js"></script>
+<script src="collection-handout-art.js?v=20261204-cedars-stool"></script>
 <script>
 (function(){
 "use strict";
@@ -137,10 +142,10 @@ const guides=[
 ["Label the tube","Add your full name, date of birth, specimen source, and the date and time you collected it. Do not cover any barcode.","label"],
 ["Double bag","Put the sealed tube in its biohazard bag, then in the external bag provided. Do not include the collection hat.","bag"]
 ]},
-{id:"cedars-stool",short:"Cedars stool",title:"Stool collection · Cedars",kit:"The specific Cedars stool vials supplied for your ordered test",intro:"Cedars uses different stool containers for different orders. Follow the labels and the clinic's markings on the specific vials you received.",warning:"Some vials contain different preservatives. Never mix liquids between containers, pour the preservative out or assume all tests need all three vials. Contact the clinic if you are unsure which vials to fill.",steps:[
+{id:"cedars-stool",short:"Cedars stool",title:"Stool collection · Cedars",kit:"Three-vial Para-Pak kit when supplied for your order: C&S medium, 10% formalin, and a clean vial",intro:"If your clinic gave you the three-vial kit for this collection, use all three labeled vials as directed. If you received a different kit or separate instructions, follow those instructions.",warning:"Keep the liquid already in the C&S and formalin vials. Do not pour it out or mix liquids between vials. The clean vial starts empty. Call the clinic if you are unsure which vials to use.",steps:[
 ["Prepare collection hat","Urinate first, then collect stool in the hat. Do not let urine, toilet water or toilet paper touch the specimen.","hat"],
-["Check the selected vials","Use only the Cedars stool containers the clinic instructed you to fill. A kit may include more than one vial or an unpreserved cup.","vials"],
-["Add stool to marked line","Use the scoop in each lid or the supplied tongue depressor. Follow each specific vial's fill marking; do not overfill.","vials-fill"],
+["Match all three labels","Find C&S medium (yellow cap), 10% formalin (pink cap), and the clean vial (white cap). Read the labels before filling.","vials"],
+["Fill each vial as directed","Use the scoop attached to each lid or the supplied tongue depressor. Add stool separately to each required vial. Follow its fill mark or the clinic’s amount for the clean vial.","vials-fill"],
 ["Seal and label each vial","Close every filled vial tightly. Put your name, date of birth, collection date and time on each container.","label"],
 ["Bag all requested containers","Place closed containers together in the provided biohazard bag, then in the external bag provided.","bag"]
 ]},
@@ -218,6 +223,7 @@ function draw(){
   '<div class="step-picture">'+picture(entry[2],chosen.id)+'</div></article>'
  ).join('');
  const returnNote='Call your clinic before drop-off and return the labeled, sealed sample the same day when possible. Give it directly to staff. Storage requirements vary by test.';
+ const stoolKitPhoto=chosen.id==='cedars-stool'?window.CEDARS_CONTAINER_PHOTOS?.parapak:'';
  const cedarsImage=isCedarsType?(chosen.id==='cedars-urine-culture'?'cedars-gray':'cedars-ua'):'';
  content.innerHTML='<article class="sheet"><header class="letterhead"><div class="brand">SOLLIS HEALTH / LABORATORY</div>'+
   '<div class="kind">PATIENT TAKE-HOME GUIDE</div></header>'+
@@ -225,6 +231,7 @@ function draw(){
   '<h1>'+chosen.title+'</h1><p class="intro">'+chosen.intro+'</p>'+
   (isCedarsType?'<button type="button" class="cedars-back" data-cedars-back>← Choose a different Cedars urine test</button>':'')+
   '<div class="kit"><strong>'+(isDrop?'BRING WITH YOU':'COLLECTION KIT')+'</strong><span>'+chosen.kit+'</span></div>'+
+  (stoolKitPhoto?'<figure class="cedars-stool-kit"><img src="'+stoolKitPhoto+'" width="400" height="200" alt="Left to right: yellow-cap C&amp;S medium, pink-cap 10% formalin, white-cap clean vial"><figcaption>Match the vial labels to the kit your clinic gave you.</figcaption></figure>':'')+
   (isCedarsType?'<div class="cedars-kit-id">'+picture(cedarsImage)+'<div><strong>'+(chosen.id==='cedars-urine-culture'?'GRAY-TOP · URINE CULTURE (C&amp;S)':'RED/YELLOW SWIRL-TOP · URINALYSIS')+'</strong><span>Make sure the cap color matches the actual tube provided by the clinic before collecting.</span></div></div>':'')+
   '<h2 class="steps-title">'+(isDrop?'Before you come to the clinic':'How to collect your specimen')+'</h2>'+
   '<section class="steps" aria-label="'+(isDrop?'Specimen drop-off checklist':'Collection instructions')+'">'+rows+'</section>'+
