@@ -94,12 +94,12 @@ const external=(href,label,extra='')=>'<a class="poc-action '+extra+'" href="'+e
 const rows=items=>'<dl class="poc-guide-rows">'+items.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl>';
 const steps=items=>'<ol class="poc-guide-steps">'+items.map(([label,value])=>'<li><strong>'+esc(label)+'</strong><p>'+esc(value)+'</p></li>').join('')+'</ol>';
 function ordersMarkup(orders){
- if(!orders.length)return '<p>No kit-specific Athena display name has been verified for conjunctivitis. Confirm the approved entry with the lab team.</p>';
+ if(!orders.length)return '<p>No verified Athena order is listed for this test. Confirm the approved entry with the lab team.</p>';
  const groups=[['poc','Point Of Care Tests'],['set','Order Sets']];
  return '<div class="athena-order-groups poc-athena-order-groups">'+groups.map(([kind,label])=>{
   const entries=orders.filter(order=>(order.kind||'set')===kind);
   if(!entries.length)return '';
-  return '<section class="athena-order-group" aria-label="'+esc(label)+'"><h3 class="athena-order-group-title">'+esc(label)+' <span>('+entries.length+')</span></h3><div class="athena-order-rows">'+entries.map(order=>'<div class="athena-order-row"><span class="athena-order-name">'+esc(order.name)+'</span>'+(order.code?'<small>Athena order code: '+esc(order.code)+'</small>':'')+'</div>').join('')+'</div></section>';
+  return '<section class="athena-order-group" aria-label="'+esc(label)+'"><h3 class="athena-order-group-title">'+esc(label)+' <span>('+entries.length+')</span></h3><div class="athena-order-rows">'+entries.map(order=>'<div class="athena-order-row"><span class="athena-order-name">'+esc(order.name)+'</span>'+(order.code?'<small>Athena order code: '+esc(order.code)+'</small>':'')+(order.note?'<small>'+esc(order.note)+'</small>':'')+'</div>').join('')+'</div></section>';
  }).join('')+'</div>';
 }
 const figures=[
@@ -141,10 +141,13 @@ const relaymedTests = {
 function relaymedShortcut(test){
  return '<div class="poc-kit-page poc-action-row relaymed-guide-shortcut"><a class="poc-action" href="#relaymed/'+esc(test)+'">Open Relaymed Manual Entry</a></div>';
 }
-function manualEntry(tab,{allowsTest}){
+function manualEntry(tab,{allowsTest,orderSets}){
  const available=Object.entries(relaymedTests).filter(([id])=>allowsTest(id));
  const test=available.find(([id])=>id===tab)?.[1];
- const guidance=test?'<section class="poc-guide-card relaymed-test-note"><h2>'+esc(test.name)+'</h2><p>'+esc(test.entry)+'</p><a class="poc-action" href="'+test.guide+'">Open test guide</a></section>':'';
+ const ordersFor=id=>Object.hasOwn(kits,id)?orderSets('poc').filter(order=>order.kit===id):orderSets(id);
+ const orderCard=id=>'<div class="relaymed-athena-orders"><div class="poc-branded-title">'+pocBrand('athena')+'<h3>Athena orders</h3></div>'+ordersMarkup(ordersFor(id))+'</div>';
+ const guidance=test?'<section class="poc-guide-card relaymed-test-note"><h2>'+esc(test.name)+'</h2><p>'+esc(test.entry)+'</p>'+orderCard(tab)+'<a class="poc-action" href="'+test.guide+'">Open test guide</a></section>':'';
+ const orderDirectory=!test?'<section class="poc-guide-card relaymed-order-directory"><div class="poc-branded-title">'+pocBrand('athena')+'<h2>Athena orders by test</h2></div><div class="relaymed-order-grid">'+available.map(([id,details])=>'<article><h3>'+esc(details.name)+'</h3>'+ordersMarkup(ordersFor(id))+'</article>').join('')+'</div></section>':'';
  const instructions=[
   ['Verify the patient and order','Use two patient identifiers and confirm the Athena order. Open the Relaymed Dashboard and find Manual Tests.'],
   ['Open the patient’s entry form','Enter the Patient ID, select Enter results and confirm the patient match. If the patient or order is missing, verify the ID and site before sending anything.'],
@@ -153,10 +156,9 @@ function manualEntry(tab,{allowsTest}){
  ];
  return '<div class="poc-kit-page relaymed-manual-page"><button type="button" class="back-link" data-go="home">‹ &nbsp;Back to all references</button>'+
   '<h1 class="page-h1">Relaymed Manual Entry</h1>'+
-  '<div class="relaymed-test-filter"><label for="relaymed-test">Choose a test</label><select id="relaymed-test">'+
-  '<option value="overview"'+(!test?' selected':'')+'>All tests</option>'+
-  available.map(([id,details])=>'<option value="'+id+'"'+(test===details?' selected':'')+'>'+esc(details.name)+'</option>').join('')+
-  '</select></div>'+guidance+relaymedGuide(instructions,[[figures[0]],figures.slice(1,3),tab==='flu'?[figures[3]]:[]])+
+  '<div class="relaymed-test-filter"><span id="relaymed-test-label">Choose a test</span><details class="relaymed-test-picker"><summary id="relaymed-test" aria-labelledby="relaymed-test-label relaymed-test-value"'+(!test?' data-selection-prompt':'')+'><span id="relaymed-test-value">'+esc(test?.name||'All tests')+'</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="relaymed-test-options" aria-label="Available tests">'+
+  [['overview',{name:'All tests'}],...available].map(([id,details])=>'<button type="button" data-relaymed-test="'+esc(id)+'" aria-pressed="'+(id===(test?tab:'overview'))+'">'+esc(details.name)+(id===(test?tab:'overview')?'<span aria-hidden="true">✓</span>':'')+'</button>').join('')+
+  '</div></details></div>'+guidance+relaymedGuide(instructions,[[figures[0]],figures.slice(1,3),tab==='flu'?[figures[3]]:[]])+orderDirectory+
   '</div>';
 }
 const procedureCards={

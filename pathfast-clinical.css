@@ -444,3 +444,18 @@
   margin-left:auto;
  }
 }
+
+/* Expand the unchanged clinical chart inside the portal. */
+.pcr-chart-zoom-link{display:block;cursor:zoom-in}
+.pcr-chart-zoom-link:focus-visible{outline:2px solid #4c9eac;outline-offset:3px}
+.pcr-pathway-zoom{box-sizing:border-box;width:min(1500px,96vw);max-width:96vw;height:min(92vh,1100px);max-height:92vh;padding:0;border:1px solid #dce7ed;border-radius:16px;background:#fff;color:#253e59;overflow:hidden}
+.pcr-pathway-zoom[open]{display:flex;flex-direction:column}
+.pcr-pathway-zoom::backdrop{background:rgba(18,38,51,.68)}
+.pcr-pathway-zoom header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid #e0e8ee}
+.pcr-pathway-zoom header h2{font-size:16px;margin:0}
+.pcr-zoom-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pcr-zoom-controls button,.pcr-zoom-controls a{display:inline-flex;align-items:center;justify-content:center;min-height:35px;min-width:35px;padding:6px 10px;border:1px solid #d5e2e8;border-radius:8px;background:#f5fafb;color:#28586c;font:inherit;font-size:13px;text-decoration:none;cursor:pointer}
+.pcr-zoom-controls button:hover,.pcr-zoom-controls a:hover{background:#e4f3f3}
+.pcr-zoom-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px;background:#f1f5f8}
+.pcr-zoom-scroll img{display:block;width:100%;max-width:none;height:auto;background:#fff;margin:0}
+@media print{.pcr-pathway-zoom{display:none!important}.pcr-chart-zoom-link{display:block}}

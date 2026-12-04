@@ -211,7 +211,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
   <link rel="stylesheet" href="pathfast-maintenance.css?v=20261107-qc-footer" media="all">
   <link rel="stylesheet" href="pathfast-linearity.css?v=20261113-auditor-illustrations" media="all">
   <link rel="stylesheet" href="pathfast-polish.css?v=20261104" media="all">
-  <link rel="stylesheet" href="pathfast-clinical.css?v=20261104" media="all">
+  <link rel="stylesheet" href="pathfast-clinical.css?v=20261204-pathway-zoom" media="all">
   <link rel="stylesheet" href="pathfast-interactive.css?v=20261104" media="all">
   <link rel="stylesheet" href="equipment-art.css?v=20261104" media="all">
 <style id="lab-central-shared-chevron-style">
@@ -308,7 +308,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
   background:#f3ecff;color:#7c4dcc;
 }
 </style>
-<link rel="stylesheet" href="market-context.css?v=20261204-market-glow" media="all">
+<link rel="stylesheet" href="market-context.css?v=20261204-selection-glow" media="all">
 <link rel="stylesheet" href="lab-search.css?v=20261203-popup-spacing" media="all">
 <script src="market-context.js?v=20261204-market-glow"></script>
 <link rel="stylesheet" href="athena-ehr-guides.css?v=20261112-dymo-print" media="all">
@@ -537,7 +537,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 @media print{html.lc-sidebar-collapsed .workspace{margin:0!important}}
 </style>
 <link rel="stylesheet" href="lab-requests-workflow.css?v=reference-motion-20261201">
-<link rel="stylesheet" href="poc-kit-guide.css?v=20261204-relaymed-chevron">
+<link rel="stylesheet" href="poc-kit-guide.css?v=20261204-relaymed-portal-picker">
 <link rel="stylesheet" href="sendout-reference-theme.css?v=20261203-logistics-resources">
 <link rel="stylesheet" href="instrument-step-sidebar.css?v=20261202-pickup-rail-lacienega">
 </head>
@@ -719,7 +719,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="api-submission.js?v=20261204-shared-reference"></script>
 <script src="cedars-test-data.js?v=20261109-cedars-v1"></script>
   <script src="cedars-test-directory.js?v=20261109-cedars-v1"></script>
-  <script src="lab-calculators-guide.js?v=20261203-pathmd-fl"></script>
+  <script src="lab-calculators-guide.js?v=20261204-selection-glow"></script>
 <script src="pathmd-reference.js?v=20261203-pathmd-fl"></script>
 <script src="operations-guides.js?v=20261204-cedars-ua-culture"></script>
 <script src="socal-daily-checklist.js?v=20261202-clinitek-cadence"></script>
@@ -730,7 +730,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="pathfast-linearity.js?v=20261202-step-numbers"></script>
 <script src="pathfast-screen-guide.js?v=20261125-stop-control"></script>
 <script src="pathfast-interactive.js?v=20261104"></script>
-<script src="pathfast-clinical.js?v=20261204-total-criteria"></script>
+<script src="pathfast-clinical.js?v=20261204-pathway-zoom"></script>
 <script src="sysmex-lcd.js?v=20261125-menu-gallery"></script>
 <script src="clinitek-lcd.js?v=20261125-siemens-screen-reference"></script>
 <script src="equipment-art.js?v=20261203-coagsense-pt2"></script>
@@ -767,7 +767,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="sidebar-icons.js?v=20261104"></script>
 <script src="lab-smart-search.js?v=20261130-pathmd-lockbox"></script>
 <script src="lab-search.js?v=20261204-cedars-ua-culture"></script>
-<script src="poc-kit-guide.js?v=20261204-relaymed-dropdown"></script>
+<script src="poc-kit-guide.js?v=20261204-relaymed-portal-picker"></script>
 <script>
 (()=>{
 'use strict';
@@ -4131,12 +4131,18 @@ function render(){
  else if(route.id==='training-competency'){el('currentCrumb').textContent='Training & Competency';el('mainContent').innerHTML=window.LAB_TRAINING_COMPETENCY.render();}
  else if(route.id==='relaymed'){
   el('currentCrumb').textContent='Relaymed Manual Entry';
-  el('mainContent').innerHTML=window.LAB_POC_KITS.manualEntry(route.tab,{allowsTest:id=>window.LAB_MARKET?.allowsSection?.(id)!==false});
-  el('relaymed-test').addEventListener('change',event=>{
-   const tab=event.currentTarget.value;
-   window.addEventListener('hashchange',()=>el('relaymed-test')?.focus({preventScroll:true}),{once:true});
+  el('mainContent').innerHTML=window.LAB_POC_KITS.manualEntry(route.tab,{allowsTest:id=>window.LAB_MARKET?.allowsSection?.(id)!==false,orderSets:id=>orderSetsFor({id})});
+  const picker=el('relaymed-test').closest('details');
+  picker.addEventListener('click',event=>{
+   const choice=event.target.closest('[data-relaymed-test]');if(!choice)return;
+   const tab=choice.dataset.relaymedTest;
+   picker.open=false;
+   if(urlFor('relaymed',tab)!==location.hash)window.addEventListener('hashchange',()=>el('relaymed-test')?.focus({preventScroll:true}),{once:true});
    navigate('relaymed',tab);
+   el('relaymed-test')?.focus({preventScroll:true});
   });
+  picker.addEventListener('keydown',event=>{if(event.key==='Escape'&&picker.open){event.preventDefault();picker.open=false;el('relaymed-test').focus();}});
+  picker.addEventListener('focusout',event=>{if(event.relatedTarget&&!picker.contains(event.relatedTarget))picker.open=false;});
  }
  else if(sec)sectionRender(sec,route.tab);
  else if(route.id==='lab-container-gallery')renderContainerGallery(route.tab);
@@ -4148,6 +4154,7 @@ function render(){
  else if(route.id==='athena-ehr')renderAthenaEhrGuides(route.tab);
  else renderHome('home');
 }
+document.addEventListener('click',event=>{const picker=document.querySelector('.relaymed-test-picker[open]');if(picker&&!picker.contains(event.target))picker.open=false;});
 function openEditor(id){
  const slot=DATA.videoSlots.find(x=>x.id===id);if(!slot)return;
  state.editingSlot=id;el('dialogTitle').textContent=slot.name;el('videoUrl').value=videoURL(slot);el('videoError').hidden=true;

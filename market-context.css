@@ -49,18 +49,18 @@
 .topbar .topbar-actions{gap:12px}
 .topbar .lc-global-market,.topbar .lc-global-market.is-open{position:relative;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
 .topbar .lc-global-market-trigger{width:auto;min-height:44px;background:#f3f8fc;box-shadow:none}
-/* A gentle prompt until a specific market is chosen. Keep a static highlight after the pulse. */
-.topbar .lc-global-market-trigger.is-market-unset[aria-expanded="false"]{
+/* Keep the global market prompt active until a specific market is chosen. */
+.topbar .lc-global-market-trigger.is-market-unset{
  border-color:#70b9b7;background:#f3faf9;
  box-shadow:0 0 0 3px rgba(57,157,150,.13),0 0 12px rgba(57,157,150,.18);
- animation:lc-market-prompt-glow 2.4s ease-in-out 2;
+ animation:lc-market-prompt-glow 2.5s ease-in-out infinite;
 }
 @keyframes lc-market-prompt-glow{
  0%,100%{box-shadow:0 0 0 3px rgba(57,157,150,.13),0 0 12px rgba(57,157,150,.18)}
  50%{box-shadow:0 0 0 5px rgba(57,157,150,.10),0 0 18px rgba(57,157,150,.32)}
 }
 @media(prefers-reduced-motion:reduce){.topbar .lc-global-market-trigger.is-market-unset{animation:none!important}}
-@media(forced-colors:active){.topbar .lc-global-market-trigger.is-market-unset[aria-expanded="false"]{border-color:Highlight;animation:none;box-shadow:none}}
+@media(forced-colors:active){.topbar .lc-global-market-trigger.is-market-unset{border-color:Highlight;animation:none;box-shadow:none}}
 
 .topbar .lc-global-market-label{margin:0;white-space:nowrap}
 .topbar .lc-global-market-options{position:absolute;top:calc(100% + 7px);right:0;width:min(226px,calc(100vw - 28px));max-height:min(300px,65vh);overflow:auto;z-index:2;margin:0;padding:5px;box-shadow:0 10px 28px rgba(28,61,88,.17)}
@@ -95,3 +95,28 @@
   .api2-site-selector,
   .calver2-site-selector { margin-top:22px; }
 }
+
+/* Page-level choice prompts: two gentle pulses, then return to normal. */
+@keyframes lc-page-selection-glow{
+ 0%,100%{box-shadow:0 0 0 0 rgba(57,157,150,0)}
+ 50%{box-shadow:0 0 0 3px rgba(57,157,150,.16),0 0 15px rgba(57,157,150,.30)}
+}
+@media screen{
+ #mainContent :is([data-selection-prompt],.pf-panel-trigger:not(.has-selection),.lc-market-choice .lc-select-trigger,.dqc-location-trigger),
+ #mainContent .poc-kit-page:has(.poc-kit-prompt) .poc-kit-selector button,
+ #mainContent .ao-guide-labs:not(:has(.is-selected)) .ao-lab-chip,
+ #mainContent .lc-common-market-panel [data-common-market],
+ #mainContent .dqc-market-picker .dqc-market-choice,
+ #mainContent .calc2-tabs[data-selection-prompt-group] .calc2-tab,
+ #mainContent .nc-pickup-labs:not(:has([aria-pressed="true"])) [data-nc-pickup-lab],
+ #mainContent .cl-qc-switch:not(:has([aria-pressed="true"])) [data-clinitek-qc],
+ #mainContent .lc-orders-market-trigger{
+  animation:lc-page-selection-glow 2.5s ease-in-out 2;
+ }
+ #mainContent :is([data-selection-prompt],.pf-panel-trigger:not(.has-selection),.lc-select-trigger,.dqc-location-trigger,.lc-orders-market-trigger)[aria-expanded="true"],
+ #mainContent .relaymed-test-picker[open]>summary{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+ #mainContent :is([data-selection-prompt],.pf-panel-trigger,.lc-select-trigger,.dqc-location-trigger,.poc-kit-selector button,.ao-lab-chip,.lc-common-market-panel [data-common-market],.dqc-market-choice,.calc2-tab,[data-nc-pickup-lab],[data-clinitek-qc],.lc-orders-market-trigger){animation:none!important}
+}
+@media(forced-colors:active){#mainContent [data-selection-prompt]{outline:1px solid Highlight}}
