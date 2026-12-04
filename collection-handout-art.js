@@ -118,7 +118,7 @@ function bag(guide,handoff){
   '<path d="M22 25l103 2-5 92-93 2Z" fill="#e3f0ed" fill-opacity=".66" stroke="#8eadae" stroke-width="1.8"/>'+
   '<path d="M24 38l100 2m-98 4 96 2" stroke="#18847a" stroke-width="2"/>'+
   '<path d="M29 53l4 54m79-56-2 59" stroke="#fff" stroke-width="3" opacity=".72"/>'+
-  '<g transform="translate(35 42) scale(.6)">'+drawTube(guideTube(guide),{filled:true})+'</g>'+
+  (guide==='cedars-urine-ua-culture'?'<g transform="translate(19 47) scale(.52)">'+drawTube('gray',{filled:true})+'</g><g transform="translate(56 47) scale(.52)">'+drawTube('ua',{filled:true})+'</g>':'<g transform="translate(35 42) scale(.6)">'+drawTube(guideTube(guide),{filled:true})+'</g>')+
   (handoff?'<path d="M4 101l24-11 23 4q7 2 4 9l-23 7-25 3m132-13-25-13-20 5q-8 2-7 9l19 7 27 2" fill="#e6c2a9" stroke="#ab846e" stroke-width="1.3"/>':'');
 }
 
@@ -126,6 +126,7 @@ function picture(kind,guide=''){
  if(kind==='orange-seal')return photo('para-pak-cs');
  if(kind==='cedars-gray')return grayPhoto();
  if(kind==='cedars-ua')return uaPhoto();
+ if(kind==='cedars-pair')return '<div class="cedars-tube-pair">'+grayPhoto()+uaPhoto()+'</div>';
  const art={
   hat,
   orange:paraPakOpen,

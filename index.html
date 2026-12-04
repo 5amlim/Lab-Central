@@ -310,7 +310,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 </style>
 <link rel="stylesheet" href="market-context.css?v=20261203-header-market" media="all">
 <link rel="stylesheet" href="lab-search.css?v=20261203-popup-spacing" media="all">
-<script src="market-context.js?v=20261203-pathmd-fl"></script>
+<script src="market-context.js?v=20261204-cedars-ua-culture"></script>
 <link rel="stylesheet" href="athena-ehr-guides.css?v=20261112-dymo-print" media="all">
 <link rel="stylesheet" href="guide-howto-navigation.css?v=20261112-athena-inline-tabs-v2" media="all">
   <link rel="stylesheet" href="interaction-motion.css?v=20261202-mode-slider" media="screen">
@@ -721,7 +721,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
   <script src="cedars-test-directory.js?v=20261109-cedars-v1"></script>
   <script src="lab-calculators-guide.js?v=20261203-pathmd-fl"></script>
 <script src="pathmd-reference.js?v=20261203-pathmd-fl"></script>
-<script src="operations-guides.js?v=20261204-cedars-stool"></script>
+<script src="operations-guides.js?v=20261204-cedars-ua-culture"></script>
 <script src="socal-daily-checklist.js?v=20261202-clinitek-cadence"></script>
 <script src="training-competency.js?v=20261204-shared-reference"></script>
 <script src="instrument-qc-overview.js?v=20261202-clinitek-cadence"></script>
@@ -761,12 +761,12 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="lab-container-art.js?v=20261104"></script>
 <script src="lab-container-photos.js?v=20261104"></script>
 <script src="lab-container-photo-updates.js?v=20261104"></script>
-<script src="lab-container-reference.js?v=20261204-cedars-stool"></script>
+<script src="lab-container-reference.js?v=20261204-cedars-ua-culture"></script>
 <script src="collection-photo-preview.js?v=20261104"></script>
 <script src="analyzer-icons.js?v=20261104"></script>
 <script src="sidebar-icons.js?v=20261104"></script>
 <script src="lab-smart-search.js?v=20261130-pathmd-lockbox"></script>
-<script src="lab-search.js?v=20261204-cedars-stool"></script>
+<script src="lab-search.js?v=20261204-cedars-ua-culture"></script>
 <script src="poc-kit-guide.js?v=20261204-manual-entry"></script>
 <script>
 (()=>{
@@ -4008,7 +4008,7 @@ function sectionRender(sec,tab){
  }
 }
 function renderContainerGallery(tab='overview'){
- if(tab==='cedars-urine'){
+ if(tab==='cedars-urine'&&window.LAB_MARKET?.get()==='socal'){
   window.LAB_CONTAINER_REFERENCE?.setLab?.('C');
   window.LAB_CONTAINER_REFERENCE?.setCategory?.('Urine');
  }

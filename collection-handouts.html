@@ -97,7 +97,7 @@ h1{font-size:clamp(24px,3vw,31px);line-height:1.15;letter-spacing:-.035em;color:
 
 /* Cedars patient guide chooser: deliberately separate culture vs UA tubes. */
 .cedars-choice-intro{font-size:13px;line-height:1.55;color:#5d7485;margin:0 0 17px}
-.cedars-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:17px 0 22px}
+.cedars-choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:17px 0 22px}
 .cedars-choice{border:1.5px solid #cfdee6;background:#fff;border-radius:13px;padding:19px;display:flex;flex-direction:column;gap:7px;min-width:0}
 .cedars-choice-visual{height:156px;display:grid;place-items:center;background:#f5f9fa;border-radius:10px;margin:0 0 6px}
 .cedars-choice-visual svg,.cedars-choice-visual img{width:156px;height:145px;max-width:100%;object-fit:contain}
@@ -111,7 +111,12 @@ h1{font-size:clamp(24px,3vw,31px);line-height:1.15;letter-spacing:-.035em;color:
 .cedars-kit-id svg,.cedars-kit-id img{width:102px;height:91px;flex:0 0 102px;object-fit:contain}
 .cedars-kit-id strong{display:block;font-size:12px;color:#217b75;margin-bottom:4px}
 .cedars-kit-id span{font-size:11px;color:#536e7d;line-height:1.45}
-@media(max-width:640px){.cedars-choice-grid{grid-template-columns:1fr}.cedars-choice-visual{height:124px}.cedars-choice-visual svg,.cedars-choice-visual img{height:120px}}
+@media(max-width:720px){.cedars-choice-grid{grid-template-columns:1fr}.cedars-choice-visual{height:124px}.cedars-choice-visual svg,.cedars-choice-visual img{height:120px}}
+.cedars-tube-pair{display:flex;justify-content:center;gap:10px;width:100%;min-width:0}
+.cedars-choice-visual .cedars-tube-pair img,.step-picture .cedars-tube-pair img{width:42%;min-width:0}
+.cedars-kit-id>.cedars-tube-pair{flex:0 0 102px}
+.cedars-kit-id .cedars-tube-pair img{width:44%;flex:0 1 auto}
+@media print{.cedars-kit-id>.cedars-tube-pair{flex-basis:62px}}
 @media print{.cedars-choice-grid,.cedars-back{display:none!important}.cedars-kit-id{padding:7px 11px;margin:0 0 8px}.cedars-kit-id svg,.cedars-kit-id img{width:62px;height:57px;flex-basis:62px}}
 
 </style>
@@ -122,8 +127,9 @@ h1{font-size:clamp(24px,3vw,31px);line-height:1.15;letter-spacing:-.035em;color:
   <nav class="chooser" id="chooser" aria-label="Choose patient handout"></nav>
 </div>
 <main id="content"></main>
+<script src="market-context.js?v=20261204-cedars-ua-culture"></script>
 <script src="lab-container-photo-updates.js"></script>
-<script src="collection-handout-art.js?v=20261204-cedars-stool"></script>
+<script src="collection-handout-art.js?v=20261204-cedars-ua-culture"></script>
 <script>
 (function(){
 "use strict";
@@ -156,7 +162,7 @@ const guides=[
 ["Place in white-top tube","Put the urine-exposed swab into the PathMD white-top tube and seal it. Leave the tube's transport medium in place.","white-tube"],
 ["Label and bag","Label the tube with your name, date of birth, specimen source, date and time. Seal it in the biohazard bag, then in the external bag provided.","bag"]
 ]},
-{id:"cedars-urine",short:"Cedars urine",title:"Urine collection · Cedars",kit:"Choose the collection tube that matches the ordered urine test",intro:"Cedars uses different preservative tubes for urinalysis and urine culture. Select the test below so the correct tube and instructions appear.",steps:[]},
+{id:"cedars-urine",short:"Cedars urine",title:"Urine collection · Cedars",kit:"Choose the collection tube that matches the ordered urine test",intro:"Cedars uses different preservative tubes for urinalysis and urine culture. Select the ordered test or choose UA with urine culture if both were ordered.",steps:[]},
 {id:"cedars-urine-culture",subguide:true,short:"Cedars urine culture",title:"Urine culture · Cedars (gray-top tube)",kit:"Sterile urine cup + GRAY-top C&S preservative tube (4 mL, BD REF 364951)",intro:"Use the gray-top preservative tube for urine culture only when your clinic provided and instructed you to use this kit. Do not substitute the red/yellow urinalysis tube.",warning:"Urine culture and urinalysis tubes are different. Some collection lids and transfer straws contain a concealed needle. Only transfer urine if clinic staff demonstrated the device; otherwise keep the sterile cup sealed and contact the clinic for transfer instructions. Never handle an exposed needle.",steps:[
 ["Collect urine in the sterile cup","Wash hands, clean as directed, then collect the urine specimen using the method specified by the clinic. Keep the inside of the cup and cap clean.","urine"],
 ["Identify the GRAY-top tube","For a urine CULTURE, use the short gray-cap C&S preservative tube supplied by the clinic, not the red/yellow swirl-top UA tube.","cedars-gray"],
@@ -171,6 +177,13 @@ const guides=[
 ["Check fill and invert 8–10 times","Confirm urine is between the tube's MIN and MAX fill marks. Invert the UA preservative tube 8–10 times to mix after filling.","cedars-invert-ua"],
 ["Label, seal and bag","Label the tube with full name, date of birth and collection date/time. Place it in the biohazard bag, then in the external bag provided.","bag"]
 ]},
+{id:"cedars-urine-ua-culture",subguide:true,short:"Cedars UA with urine culture",title:"Urinalysis (UA) with urine culture · Cedars",kit:"One sterile urine cup, a gray-top C&S tube (BD REF 364951), and a red/yellow swirl-top UA tube (BD REF 364992)",intro:"Use this guide when both tests were ordered and the clinic gave you both tubes. Collect urine once and use a separate tube for each test.",warning:"Some lids and transfer straws contain a concealed needle. Only transfer urine if clinic staff demonstrated the device. If you were not shown how, if a tube is missing, or if there is too little urine to fill both tubes as marked, keep the cup sealed and call the clinic.",steps:[
+["Collect once in the sterile cup","Wash your hands, clean as directed, and collect urine using the method the clinic specified. Avoid touching the inside of the cup or cap.","urine"],
+["Match both tubes to the tests","The short gray-top tube is for urine culture. The taller red/yellow swirl-top tube is for urinalysis (UA).","cedars-pair"],
+["Fill and mix the gray culture tube first","If trained, use the supplied protected transfer device. Hold the gray tube in place until flow stops, confirm it reached its fill mark, then shake it vigorously as directed. Keep the device protected and never touch an exposed needle.","cedars-transfer-gray"],
+["Fill and mix the red/yellow UA tube second","Use the same protected transfer device as demonstrated. Hold the UA tube in place until flow stops. Check that the level is between MIN and MAX, then invert the tube 8–10 times.","cedars-transfer-ua"],
+["Label and bag both tubes","Check that each tube has your full name, date of birth, and collection date and time. Put both sealed tubes in the biohazard bag, then in the outer bag provided.","bag"]
+]},
 {id:"dropoff",short:"Specimen drop-off",title:"Returning your stool or urine specimen",kit:"Sealed specimen container, biohazard bag and external bag provided",intro:"Before bringing a specimen to the clinic, complete these four checks. Follow the collection guide for your specific test and container.",warning:"Storage and time limits depend on the test. If you cannot return your sample the same day, call the clinic first for exact instructions. Do not assume room-temperature or overnight storage is acceptable.",steps:[
 ["Check the specimen label","Make sure each container has your full name, date of birth, and collection date and time. Use the label the clinic provided.","label"],
 ["Seal and bag the specimen","Tighten each cap. Keep any preservative liquid in its container. Place the sealed specimen in its biohazard bag and then in the external bag provided.","bag"],
@@ -180,14 +193,29 @@ const guides=[
 ];
 const picture=window.LAB_COLLECTION_HANDOUT_ART.picture;
 const params=new URLSearchParams(location.search);
-const availableGuides=params.get("market")==="ny"?guides.filter(g=>!g.id.startsWith("pathmd-")):guides;
- let chosen=availableGuides.find(g=>g.id===params.get("guide"))||availableGuides[0];
+const market=window.LAB_MARKET.get();
+const availableGuides=guides.filter(g=>{
+ const vendor=g.id.startsWith("cedars-")?"cedars":g.id.startsWith("pathmd-")?"pathmd":null;
+ return !market||!vendor||window.LAB_MARKET.availability[vendor].includes(market);
+});
+ const requested=guides.find(g=>g.id===params.get("guide"));
+ let chosen=requested?(availableGuides.includes(requested)?requested:null):availableGuides[0];
  function setGuideURL(id){const url=new URL(location.href);url.searchParams.set("guide",id);history.replaceState(null,"",url.pathname+url.search+url.hash);}
 const choice=document.getElementById("chooser"),content=document.getElementById("content");
 function draw(){
+ if(!chosen){
+  choice.innerHTML=availableGuides.filter(g=>!g.subguide).map(g=>'<button type="button" data-guide="'+g.id+'">'+g.short+'</button>').join('');
+  const printButton=document.getElementById('print');
+  printButton.disabled=true;
+  printButton.textContent='Choose a guide to print';
+  content.innerHTML='<article class="sheet"><h1>Choose a collection guide</h1><p class="intro">This handout is unavailable in the selected market. Choose an available guide above or contact the clinic for the correct instructions.</p></article>';
+  document.title='Sollis Patient Instructions | Choose a guide';
+  return;
+ }
  const isDrop=chosen.id==='dropoff';
  const isCedarsChooser=chosen.id==='cedars-urine';
  const isCedarsType=!!chosen.subguide;
+ const combined=chosen.id==='cedars-urine-ua-culture';
  const topChoice=isCedarsChooser||isCedarsType?'cedars-urine':chosen.id;
  choice.innerHTML=availableGuides.filter(g=>!g.subguide).map(g=>
   '<button type="button" data-guide="'+g.id+'" aria-pressed="'+(g.id===topChoice)+'">'+g.short+'</button>'
@@ -200,7 +228,7 @@ function draw(){
    '<div class="kind">PATIENT TAKE-HOME GUIDE</div></header>'+
    '<div class="section-kicker">CEDARS URINE COLLECTION</div>'+
    '<h1>Which urine test was ordered?</h1>'+
-   '<p class="cedars-choice-intro">Two different collection tubes are used. Choose the one printed on your order or given to you by the clinic. If you are unsure, call the clinic before collecting.</p>'+
+   '<p class="cedars-choice-intro">Choose the option that matches your order and the tubes supplied by the clinic. If you are unsure, call the clinic before collecting.</p>'+
    '<div class="cedars-choice-grid">'+
     '<article class="cedars-choice"><div class="cedars-choice-visual">'+picture('cedars-gray')+'</div>'+
     '<span class="cedars-choice-tag">OPTION 1 · URINE CULTURE</span><h2>Gray-top C&amp;S tube</h2>'+
@@ -210,6 +238,10 @@ function draw(){
     '<span class="cedars-choice-tag">OPTION 2 · URINALYSIS</span><h2>Red/yellow swirl-top UA tube</h2>'+
     '<p>Taller UA preservative tube with a distinctive red and yellow swirled cap and tapered base.</p>'+
     '<button type="button" data-cedars-choice="cedars-urine-ua">Open urinalysis instructions</button></article>'+
+    '<article class="cedars-choice"><div class="cedars-choice-visual">'+picture('cedars-pair')+'</div>'+
+    '<span class="cedars-choice-tag">OPTION 3 · BOTH TESTS</span><h2>UA with urine culture</h2>'+
+    '<p>Use one collection cup and both tubes when urinalysis and culture were ordered.</p>'+
+    '<button type="button" data-cedars-choice="cedars-urine-ua-culture">Open combined instructions</button></article>'+
    '</div>'+
    '<div class="warning"><strong>Important:</strong> Only use the tube(s) your clinic provided and instructed you to collect. The tube for a urine culture is not interchangeable with the UA preservative tube.</div>'+
    '<footer class="footer"><span>Questions? Call your clinic and ask for a nurse.<br><strong>310-870-0400</strong></span>'+
@@ -224,7 +256,7 @@ function draw(){
  ).join('');
  const returnNote='Call your clinic before drop-off and return the labeled, sealed sample the same day when possible. Give it directly to staff. Storage requirements vary by test.';
  const stoolKitPhoto=chosen.id==='cedars-stool'?window.CEDARS_CONTAINER_PHOTOS?.parapak:'';
- const cedarsImage=isCedarsType?(chosen.id==='cedars-urine-culture'?'cedars-gray':'cedars-ua'):'';
+ const cedarsImage=isCedarsType?(combined?'cedars-pair':chosen.id==='cedars-urine-culture'?'cedars-gray':'cedars-ua'):'';
  content.innerHTML='<article class="sheet"><header class="letterhead"><div class="brand">SOLLIS HEALTH / LABORATORY</div>'+
   '<div class="kind">PATIENT TAKE-HOME GUIDE</div></header>'+
   '<div class="section-kicker">'+(isDrop?'SPECIMEN RETURN':'AT-HOME COLLECTION')+'</div>'+
@@ -232,7 +264,7 @@ function draw(){
   (isCedarsType?'<button type="button" class="cedars-back" data-cedars-back>← Choose a different Cedars urine test</button>':'')+
   '<div class="kit"><strong>'+(isDrop?'BRING WITH YOU':'COLLECTION KIT')+'</strong><span>'+chosen.kit+'</span></div>'+
   (stoolKitPhoto?'<figure class="cedars-stool-kit"><img src="'+stoolKitPhoto+'" width="400" height="200" alt="Left to right: yellow-cap C&amp;S medium, pink-cap 10% formalin, white-cap clean vial"><figcaption>Match the vial labels to the kit your clinic gave you.</figcaption></figure>':'')+
-  (isCedarsType?'<div class="cedars-kit-id">'+picture(cedarsImage)+'<div><strong>'+(chosen.id==='cedars-urine-culture'?'GRAY-TOP · URINE CULTURE (C&amp;S)':'RED/YELLOW SWIRL-TOP · URINALYSIS')+'</strong><span>Make sure the cap color matches the actual tube provided by the clinic before collecting.</span></div></div>':'')+
+  (isCedarsType?'<div class="cedars-kit-id">'+picture(cedarsImage)+'<div><strong>'+(combined?'GRAY-TOP · CULTURE + RED/YELLOW · UA':chosen.id==='cedars-urine-culture'?'GRAY-TOP · URINE CULTURE (C&amp;S)':'RED/YELLOW SWIRL-TOP · URINALYSIS')+'</strong><span>Match the tubes supplied by the clinic to the tests that were ordered.</span></div></div>':'')+
   '<h2 class="steps-title">'+(isDrop?'Before you come to the clinic':'How to collect your specimen')+'</h2>'+
   '<section class="steps" aria-label="'+(isDrop?'Specimen drop-off checklist':'Collection instructions')+'">'+rows+'</section>'+
   (isDrop?'':'<aside class="return"><div class="return-picture">'+picture('clinic')+'</div>'+

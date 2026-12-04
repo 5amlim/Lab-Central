@@ -49,6 +49,7 @@ const items=[
  ['Documents','Patient printout · Cedars urine','Choose gray-top urine culture or red/yellow swirl-top UA printout','cedars urine culture ua choose tube specimen sample collect print guide','collection-handouts.html?guide=cedars-urine&v=20261113-urine-kit',['socal']],
  ['Documents','Patient printout · Cedars urine culture','Gray-top C&S culture tube, protected transfer and return','cedars urine culture gray top grey cap c and s 364951 urine transport handout print','collection-handouts.html?guide=cedars-urine-culture&v=20261113-urine-kit',['socal']],
  ['Documents','Patient printout · Cedars urinalysis (UA)','Red/yellow swirl-top UA tube and 8–10 inversions','cedars ua urinalysis red yellow swirl top preservative 364992 urine handout print','collection-handouts.html?guide=cedars-urine-ua&v=20261113-urine-kit',['socal']],
+ ['Documents','Patient printout · Cedars UA with urine culture','Combined handout for urinalysis and urine culture from one collection','cedars ua urinalysis with culture both urine tests gray red yellow combined tubes','collection-handouts.html?guide=cedars-urine-ua-culture',['socal']],
  ['Documents','Patient printout · Specimen drop-off','Illustrated labeling, biohazard bagging and clinic handoff','specimen dropoff drop off clinic collection return patient print','collection-handouts.html?guide=dropoff'],
  ['Workflows','Quest lockbox','Lockbox storage, collection and handoff instructions (if applicable)','quest lockbox evening pickup sendout courier','\x23sendout/lockbox'],
  ['Workflows','Market-specific sendout requirements','Receiving labs and market-specific pickup instructions','socal norcal new york florida laboratory courier logistics','\x23sendout/clinics'],
@@ -299,7 +300,6 @@ function restrictedIndex(ctx,market){
   const copy={...item};
   if(market==='ny'&&copy.href==='#outside/stool')copy.description='BioFire GI and approved receiving-laboratory collection';
   if(market==='ny'&&copy.href==='#outside/urine')copy.description='Order-specific urine collection';
-  if(copy.href.startsWith('collection-handouts.html?'))copy.href+='&market='+market;
   if(copy.href==='#sendout'||copy.href==='#supplies'||copy.href.startsWith('#supplies/')){
    copy.keywords=[copy.title,copy.description,copy.category].join(' ');
   }
@@ -341,7 +341,8 @@ function find(q,ctx){
  const market=ctx.market||null;
  const source=['ny','fl'].includes(market)?restrictedIndex(ctx,market):baseIndex(ctx);
  const scoped=(market?source:source.map(sharedEntry).filter(Boolean)).filter(x=>allowsReference(x,market)&&(!x.requireMarket||Boolean(market))&&(!x.markets||!market||x.markets.includes(market))&&
-  !(x.kind==='sendout-test'&&term===x.lab));
+  !(x.kind==='sendout-test'&&term===x.lab))
+  .map(x=>market&&x.href.startsWith('collection-handouts.html?')?{...x,href:x.href+'&market='+encodeURIComponent(market)}:x);
  const exact=scoped.map((item,i)=>({item,score:relevance(item,term,words,smartQuery,false),i}))
   .filter(x=>x.score>=0)
   .sort((a,b)=>b.score-a.score||a.i-b.i);

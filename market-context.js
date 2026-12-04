@@ -117,7 +117,7 @@
  const availability={
   quest:['socal','norcal','fl','ny'],labcorp:['socal','norcal','fl','ny'],
   cedars:['socal'],pathmd:['socal','norcal','fl'],cpmc:['norcal'],
-  galleri:['socal','norcal','fl','ny'],wyndly:['socal','norcal','fl','ny'],
+  torch:markets.map(m=>m.id),galleri:['socal','norcal','fl','ny'],wyndly:['socal','norcal','fl','ny'],
   hiv:['socal','norcal'],hemocue:['socal'],mckesson:['socal','norcal','fl','ny']
  };
  const availabilityLabel=ids=>Array.isArray(ids)&&ids.length?ids.length===markets.length?'All markets':ids.map(id=>markets.find(m=>m.id===id)?.short||id).join(' · '):'';

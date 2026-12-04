@@ -450,7 +450,7 @@ function svg(item){
  return svgTop+ELL(130,143,83,3,'#e4edf1')+out+T(130,148,'NOT TO SCALE',6.4,'#9baab3',600)+'</svg>';
 }
 function allowedLab(l){const m=window.LAB_MARKET?.get();return l!=='C'||!m||m==='socal';}
-function belongs(x){return x.labs.some(allowedLab)&&(selectedLab==='all'||x.labs.includes(selectedLab))&&(selectedCat==='all'||x.category===selectedCat)&&(!query||[x.name,x.label,x.category,x.desc,x.labs.map(l=>labText[l]).join(' ')].join(' ').toLowerCase().includes(query));}
+function belongs(x){return x.labs.some(allowedLab)&&(selectedLab==='all'||x.labs.includes(selectedLab))&&(selectedCat==='all'||x.category===selectedCat)&&(!query||[x.name,x.label,x.category,x.desc,x.labs.filter(allowedLab).map(l=>labText[l]).join(' ')].join(' ').toLowerCase().includes(query));}
 function labsFor(x){return x.labs.filter(allowedLab).map(l=>'<span class="lcr-lab lcr-'+l+'">'+labText[l]+(l==='C'?' · SoCal':'')+'</span>').join('');}
 function card(x){
  const picture=photo(x),safe=E(x.name);
@@ -470,7 +470,7 @@ function cardsFor(items){
  // both lab systems together. Individual lab filters still show only their lab.
  if(selectedLab==='all'&&selectedCat==='Blood cultures'){
   const groups=[['Q','QUEST · BacT/ALERT'],['C','CEDARS · BACTEC']];
-  return groups.map(([lab,title])=>{
+  return groups.filter(([lab])=>allowedLab(lab)).map(([lab,title])=>{
    const subset=items.filter(x=>x.labs.includes(lab));
    return subset.length?'<div class="lcr-culture-group-heading"><span class="lcr-culture-group-mark lcr-'+lab+'">'+labText[lab]+'</span><strong>'+title+'</strong><small>'+subset.length+' container types</small></div>'+subset.map(card).join(''):'';
   }).join('');
