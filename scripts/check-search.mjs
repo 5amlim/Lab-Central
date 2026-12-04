@@ -139,10 +139,10 @@ for(const market of ['socal','norcal','fl','ny']){
  ];
  const options=quickSuggest('molecular respiratory panel',{market,panelResults:[],sendoutResults:vendorResults});
  assert.ok(!options.some(x=>x.lab==='htrx'||/HealthTrackRx|HTRX/i.test(x.title||'')),market+' exposed retired HTRX suggestions');
- assert.equal(options.some(x=>x.action==='sendout-panel'&&x.lab==='pathmd'&&x.query==='Molecular respiratory panel'),['socal','norcal'].includes(market),market+' PathMD typeahead routing is incorrect');
+ assert.equal(options.some(x=>x.action==='sendout-panel'&&x.lab==='pathmd'&&x.query==='Molecular respiratory panel'),['socal','norcal','fl'].includes(market),market+' PathMD typeahead routing is incorrect');
  const markup=search.render({...renderArgs,market,query:'molecular respiratory panel',panelResults:[],sendoutResults:vendorResults,searchSendoutPanelCard:x=>'<article>'+x.name+'</article>'});
  assert.ok(!markup.includes('lab-search-source-htrx')&&!markup.includes('Retired molecular respiratory panel'),market+' exposed retired HTRX search results');
- assert.equal(markup.includes('lab-search-source-pathmd'),['socal','norcal'].includes(market),market+' PathMD search visibility is incorrect');
+ assert.equal(markup.includes('lab-search-source-pathmd'),['socal','norcal','fl'].includes(market),market+' PathMD search visibility is incorrect');
 }
 
 const documentLink=quickSuggest('clinitek control log',{
@@ -372,13 +372,18 @@ const molecularGroup=externalSearch.render({...renderArgs,query:'flu',panelResul
  ],searchSendoutPanelCard:x=>'<article class="mock-molecular">'+x.name+'</article>'});
 assert.ok(!molecularGroup.includes('lab-search-source-htrx')&&!molecularGroup.includes('Flu COVID RSV'),'Retired HealthTrackRx results must not be shown');
 assert.ok(molecularGroup.includes('lab-search-source-pathmd'),'PathMD must have its own header');
-for(const market of ['ny','fl'])for(const term of ['PathMD','HealthTrackRx','HTRX','home stool','home urine','sendout','supply']){
+for(const market of ['ny'])for(const term of ['PathMD','HealthTrackRx','HTRX','home stool','home urine','sendout','supply']){
  const nyCtx={...ctx,market};
  const rows=externalSearch.find(term,nyCtx);
  assert.ok(rows.every(x=>!/(?:path[ -]?md|health[ -]?track[ -]?rx|\bhtrx\b)/i.test([x.title,x.description,x.href].join(' '))),term+' leaked NY vendor references');
  const suggestions=externalSearch.suggestions(term,nyCtx);
  assert.ok(suggestions.every(x=>!/(?:path[ -]?md|health[ -]?track[ -]?rx|\bhtrx\b)/i.test([x.title,x.detail,x.href].join(' '))),term+' leaked NY suggestions');
 }
+for(const term of ['PathMD','HealthTrackRx','HTRX','home stool','home urine','sendout','supply']){
+ const flCtx={...ctx,market:'fl'};
+ assert.ok(externalSearch.find(term,flCtx).every(x=>!/(?:health[ -]?track[ -]?rx|\bhtrx\b)/i.test([x.title,x.description,x.href].join(' '))),term+' leaked retired vendor references in Florida');
+}
+assert.ok(externalSearch.find('PathMD',{...ctx,market:'fl'}).some(x=>/PathMD/i.test(x.title)),'Florida must expose PathMD references');
 const nyMolecular=externalSearch.render({...renderArgs,market:'ny',query:'flu',panelResults:[],sendoutResults:[{lab:'htrx',name:'Flu HTRX'},{lab:'pathmd',name:'Flu PathMD'}]});
 assert.ok(!/lab-search-source-(?:htrx|pathmd)/.test(nyMolecular),'NY molecular results must be excluded');
 // Abbott rapid HIV availability is independent of send-out HIV tests.

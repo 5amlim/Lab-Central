@@ -3,7 +3,7 @@
 'use strict';
 const E=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 function marketName(){return window.LAB_MARKET?.label?.()||'All markets';}
-function labList(){const market=window.LAB_MARKET?.get();return ['ny','fl'].includes(market)?'Quest Diagnostics or LabCorp':market==='socal'?'Quest Diagnostics, Labcorp, Cedars or PathMD':market==='norcal'?'Quest Diagnostics, Labcorp or PathMD (where active)':'Quest Diagnostics or Labcorp';}
+function labList(){const market=window.LAB_MARKET?.get();return market==='ny'?'Quest Diagnostics or LabCorp':market==='socal'?'Quest Diagnostics, Labcorp, Cedars or PathMD':['norcal','fl'].includes(market)?'Quest Diagnostics, Labcorp or PathMD (where active)':'Quest Diagnostics or Labcorp';}
 function section(title,subtitle){return '<div class="lc-sop-section"><h2>'+E(title)+'</h2>'+(subtitle?'<p>'+E(subtitle)+'</p>':'')+'</div>';}
 // Explicit labels remain readable without color. Unknown roles and phase names stay neutral.
 function roleTone(role){

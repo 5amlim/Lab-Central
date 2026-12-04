@@ -284,7 +284,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 <link rel="stylesheet" href="supply-vendor-reference.css?v=20261104" media="all">
 <script src="envi-ordering-guide.js?v=20261202-all-workflow-rails"></script>
 <link rel="stylesheet" href="sop-print.css?v=20261130-indent" media="all">
-<script src="sop-print.js?v=20261202-clinitek-cadence"></script>
+<script src="sop-print.js?v=20261203-pathmd-fl"></script>
 <script src="ny-scheduled-workflow.js?v=20261201-reference-cards"></script>
 <style id="lab-central-athena-icon-theme">
 /* Athena monogram uses the same tile and glyph dimensions as other sidebar icons. */
@@ -310,7 +310,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 </style>
 <link rel="stylesheet" href="market-context.css?v=20261203-header-market" media="all">
 <link rel="stylesheet" href="lab-search.css?v=20261203-popup-spacing" media="all">
-<script src="market-context.js?v=20261203-header-market"></script>
+<script src="market-context.js?v=20261203-pathmd-fl"></script>
 <link rel="stylesheet" href="athena-ehr-guides.css?v=20261112-dymo-print" media="all">
 <link rel="stylesheet" href="guide-howto-navigation.css?v=20261112-athena-inline-tabs-v2" media="all">
   <link rel="stylesheet" href="interaction-motion.css?v=20261202-mode-slider" media="screen">
@@ -715,8 +715,8 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="api-submission.js?v=20261202-pickup-rail-lacienega"></script>
 <script src="cedars-test-data.js?v=20261109-cedars-v1"></script>
   <script src="cedars-test-directory.js?v=20261109-cedars-v1"></script>
-  <script src="lab-calculators-guide.js?v=20261202-market-only"></script>
-<script src="pathmd-reference.js?v=20261202-market-only"></script>
+  <script src="lab-calculators-guide.js?v=20261203-pathmd-fl"></script>
+<script src="pathmd-reference.js?v=20261203-pathmd-fl"></script>
 <script src="operations-guides.js?v=20261202-envi-norcal"></script>
 <script src="socal-daily-checklist.js?v=20261202-clinitek-cadence"></script>
 <script src="training-competency.js?v=20261202-clinitek-cadence"></script>
@@ -750,7 +750,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="biofire-step-refinement.js?v=20261104"></script>
 <script src="biofire-polished-steps.js?v=20261104"></script>
 <script src="biofire-reference-polish.js?v=20261125-biofire-qc-screen-priority"></script>
-<script src="sendout-market-guide.js?v=20261203-regional-logistics"></script>
+<script src="sendout-market-guide.js?v=20261203-pathmd-fl"></script>
 <script src="assay-catalog.js?v=20261125-gip-sage"></script>
 <script src="instrument-troubleshooting.js?v=20261202-step-numbers"></script>
 <script src="triage-meterpro-visual.js?v=20261202-step-numbers"></script>
@@ -762,7 +762,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="analyzer-icons.js?v=20261104"></script>
 <script src="sidebar-icons.js?v=20261104"></script>
 <script src="lab-smart-search.js?v=20261130-pathmd-lockbox"></script>
-<script src="lab-search.js?v=20261202-search-relevance-fix"></script>
+<script src="lab-search.js?v=20261203-pathmd-fl"></script>
 <script src="poc-kit-guide.js?v=20261202-local-pamphlets"></script>
 <script>
 (()=>{
@@ -3246,7 +3246,7 @@ function marketAllowsVendor(id){
  if(!market)return true;
  if(id==='cedars')return market==='socal';
  if(id==='healthtrackrx')return false;
- if(['ny','fl'].includes(market)&&id==='pathmd')return false;
+ if(market==='ny'&&id==='pathmd')return false;
  return true;
 }
 function athenaOrderName(x){
@@ -3580,7 +3580,7 @@ const operationalGuideMeta={
   ['Recordkeeping','Save order confirmations and follow market tracking requirements']
  ],
  sendout:[
-  ['Receiving labs','Quest · Labcorp · Cedars (SoCal) · PathMD (SoCal / NorCal)'],
+  ['Receiving labs','Quest · Labcorp · Cedars (SoCal) · PathMD (SoCal / NorCal / FL)'],
   ['What this covers','Packaging, order forms and pickups'],
   ['Verify','Current test directory and site pickup schedule']
  ],

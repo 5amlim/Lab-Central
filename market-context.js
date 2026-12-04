@@ -116,7 +116,7 @@
  }
  const availability={
   quest:['socal','norcal','fl','ny'],labcorp:['socal','norcal','fl','ny'],
-  cedars:['socal'],pathmd:['socal','norcal'],cpmc:['norcal'],
+  cedars:['socal'],pathmd:['socal','norcal','fl'],cpmc:['norcal'],
   galleri:['socal','norcal','fl','ny'],wyndly:['socal','norcal','fl','ny'],
   hiv:['socal','norcal'],hemocue:['socal'],mckesson:['socal','norcal','fl','ny']
  };

@@ -55,7 +55,7 @@ function molecular(){
 const labOrder={
  socal:["quest","cedars","labcorp","pathmd"],
  norcal:["quest","labcorp","pathmd"],
- fl:["quest","labcorp"],
+ fl:["quest","labcorp","pathmd"],
  ny:["quest","labcorp"]
 };
 const rememberedLab={socal:"quest",norcal:"quest",fl:"quest",ny:"quest"};

@@ -43,9 +43,9 @@ const items=[
  ['Workflows','Home stool collection steps','BioFire GI, PathMD and Cedars collection','stool at home stool instructions collection hat specimen transport media','\x23outside/stool'],
  ['Workflows','Home urine collection steps','PathMD and Cedars urine collection','urine at home clean catch collection patient sample swab','\x23outside/urine'],
  ['Documents','Patient printout · BioFire GI stool','Illustrated orange-lid Cary-Blair collection and drop-off','biofire gi stool parapak para pak orange lid cary blair print instructions','collection-handouts.html?guide=biofire-stool'],
- ['Documents','Patient printout · PathMD stool','Illustrated white-top thick-swab stool collection and return','pathmd white top stool swab kit printable instructions','collection-handouts.html?guide=pathmd-stool',['socal']],
+ ['Documents','Patient printout · PathMD stool','Illustrated white-top thick-swab stool collection and return','pathmd white top stool swab kit printable instructions','collection-handouts.html?guide=pathmd-stool',['socal','fl']],
  ['Documents','Patient printout · Cedars stool','Illustrated Cedars stool kit collection and return','cedars stool vials sample home printed handout','collection-handouts.html?guide=cedars-stool',['socal']],
- ['Documents','Patient printout · PathMD urine','Illustrated 10-stir swab urine collection and return','pathmd uti urine swab white top home print instructions','collection-handouts.html?guide=pathmd-urine',['socal']],
+ ['Documents','Patient printout · PathMD urine','Illustrated 10-stir swab urine collection and return','pathmd uti urine swab white top home print instructions','collection-handouts.html?guide=pathmd-urine',['socal','fl']],
  ['Documents','Patient printout · Cedars urine','Choose gray-top urine culture or red/yellow swirl-top UA printout','cedars urine culture ua choose tube specimen sample collect print guide','collection-handouts.html?guide=cedars-urine&v=20261113-urine-kit',['socal']],
  ['Documents','Patient printout · Cedars urine culture','Gray-top C&S culture tube, protected transfer and return','cedars urine culture gray top grey cap c and s 364951 urine transport handout print','collection-handouts.html?guide=cedars-urine-culture&v=20261113-urine-kit',['socal']],
  ['Documents','Patient printout · Cedars urinalysis (UA)','Red/yellow swirl-top UA tube and 8–10 inversions','cedars ua urinalysis red yellow swirl top preservative 364992 urine handout print','collection-handouts.html?guide=cedars-urine-ua&v=20261113-urine-kit',['socal']],
@@ -213,7 +213,7 @@ function baseIndex(ctx){
  items.concat(quickGuideRoutes).forEach(x=>add(out,{category:x[0],title:x[1],description:x[2],keywords:x[3],href:x[4],markets:x[5]||null,requireMarket:Boolean(x[6])}));
  templates.forEach(x=>add(out,{category:'Documents',title:x[1],description:'Printable laboratory template · QC, maintenance or tracking record',keywords:'pdf document form template log '+x[2],href:'lab-templates.html?template='+encodeURIComponent(x[0])}));
  checklists.forEach(x=>add(out,{category:'Documents',title:x[1],description:'PDF training and competency record',keywords:'pdf training competency document template form checklist '+x[2],href:'assets/training-checklists/'+x[0]}));
- referenceDocs.forEach(x=>add(out,{category:'Documents',title:x[1],description:'Reference PDF',keywords:'pdf document reference '+x[2],href:'assets/reference-pdfs/'+x[0],markets:/^pathmd/.test(x[0])?['socal','norcal']:null}));
+ referenceDocs.forEach(x=>add(out,{category:'Documents',title:x[1],description:'Reference PDF',keywords:'pdf document reference '+x[2],href:'assets/reference-pdfs/'+x[0],markets:/^pathmd/.test(x[0])?['socal','norcal','fl']:null}));
  (window.CEDARS_TESTS||[]).filter(t=>t&&t.id&&!t.hold).forEach(t=>add(out,{
   category:'Sendout testing',title:'Cedars · '+t.name,
   description:'Cedars test reference'+(t.code?' · '+t.code:'')+(t.specimen?' · '+t.specimen:''),
@@ -284,19 +284,19 @@ function relevance(item,q,terms,smartQuery,allowFuzzy=false){
 function restrictedIndex(ctx,market){
  const all=baseIndex(ctx);
  if(cachedRestricted[market])return cachedRestricted[market];
- const vendor=/path[\s-]?md|health[\s-]?track[\s-]?rx|\bhtrx\b/i;
+ const vendor=market==='ny'?/path[\s-]?md|health[\s-]?track[\s-]?rx|\bhtrx\b/i:/health[\s-]?track[\s-]?rx|\bhtrx\b/i;
  const out=[];
  all.forEach(item=>{
   if(vendor.test(item.title)||vendor.test(item.href)||vendor.test(item.lab||''))return;
   const copy={...item};
-  if(copy.href==='#outside/stool')copy.description='BioFire GI and approved receiving-laboratory collection';
-  if(copy.href==='#outside/urine')copy.description='Order-specific urine collection';
+  if(market==='ny'&&copy.href==='#outside/stool')copy.description='BioFire GI and approved receiving-laboratory collection';
+  if(market==='ny'&&copy.href==='#outside/urine')copy.description='Order-specific urine collection';
   if(copy.href.startsWith('collection-handouts.html?'))copy.href+='&market='+market;
   if(copy.href==='#sendout'||copy.href==='#supplies'||copy.href.startsWith('#supplies/')){
    copy.keywords=[copy.title,copy.description,copy.category].join(' ');
   }
-  copy.description=String(copy.description||'').replace(/path[\s-]?md|health[\s-]?track[\s-]?rx|\bhtrx\b/ig,'');
-  copy.keywords=String(copy.keywords||'').replace(/path[\s-]?md|health[\s-]?track[\s-]?rx|\bhtrx\b/ig,'');
+  copy.description=String(copy.description||'').replace(new RegExp(vendor.source,'ig'),'');
+  copy.keywords=String(copy.keywords||'').replace(new RegExp(vendor.source,'ig'),'');
   add(out,copy);
  });
  cachedRestricted[market]=out;
@@ -471,7 +471,7 @@ function render(arg){
  const q=arg.query||'',filter=CATEGORIES.includes(arg.filter)?arg.filter:'All';
  ensureExternalCatalog(q);
  const records=find(q,arg);
- const panels=(arg.panelResults||[]).filter(x=>allowsHiv(arg.market)||x.section?.id!=='hiv'),sendouts=(arg.sendoutResults||[]).filter(x=>(arg.market||x.lab!=='pathmd')&&x.lab!=='htrx'&&(!['ny','fl'].includes(arg.market)||x.lab!=='pathmd'));
+ const panels=(arg.panelResults||[]).filter(x=>allowsHiv(arg.market)||x.section?.id!=='hiv'),sendouts=(arg.sendoutResults||[]).filter(x=>(arg.market||x.lab!=='pathmd')&&x.lab!=='htrx'&&(arg.market!=='ny'||x.lab!=='pathmd'));
  const directSendoutTests=records.filter(x=>x.kind==='sendout-test');
  const groups=CATEGORIES.map(category=>{
   const rows=records.filter(x=>x.category===category);
@@ -578,7 +578,7 @@ function suggestions(query,ctx){
  ensureExternalCatalog(query);
  const records=find(query,ctx);
  const featured=directDestination(query,records,ctx);
- const panels=(ctx.panelResults||[]).filter(x=>allowsHiv(ctx.market)||x.section?.id!=='hiv'),sendouts=(ctx.sendoutResults||[]).filter(x=>(ctx.market||x.lab!=='pathmd')&&x.lab!=='htrx'&&(!['ny','fl'].includes(ctx.market)||x.lab!=='pathmd'));
+ const panels=(ctx.panelResults||[]).filter(x=>allowsHiv(ctx.market)||x.section?.id!=='hiv'),sendouts=(ctx.sendoutResults||[]).filter(x=>(ctx.market||x.lab!=='pathmd')&&x.lab!=='htrx'&&(ctx.market!=='ny'||x.lab!=='pathmd'));
  const resourceIntent=/\b(?:template|templates|log|logs|form|forms|document|documents|pdf|checklist|checklists|training|competency|calibration|maintenance|qc|quality|workflow|workflows|calculator|pathway|order|orders|ordering|shipping|courier)\b/.test(q);
  const results=[],seen=new Set();
  const grouped=new Map(['quest','labcorp'].map(lab=>[lab,[]]));

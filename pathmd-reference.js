@@ -197,7 +197,7 @@ function ordering(){
   '<section class="pmd-ordering-card"><div class="pmd-order-card-top"><span class="pmd-order-step">02</span><div><span class="pmd-mini-label">PATHMD</span><h5>Complete the paper requisition</h5></div></div>'+
    '<ul class="pmd-order-checklist">'+
     '<li><strong>Full patient name &amp; DOB</strong><small>Apply the Dymo label</small></li>'+
-    '<li><strong>Provider name &amp; signature</strong><small>Dr. B by default</small></li>'+
+    '<li><strong>Provider name &amp; signature</strong><small>'+(selectedMarket==='fl'?'Use the approved Florida ordering provider':'Dr. B by default')+'</small></li>'+
     '<li><strong>Order / panel name</strong><small>Select one test menu only</small></li>'+
     '<li><strong>ICD-10 diagnosis code(s)</strong></li>'+
     '<li><strong>Date of collection &amp; specimen source</strong></li>'+
