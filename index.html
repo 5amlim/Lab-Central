@@ -269,7 +269,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 <link rel="stylesheet" href="instrument-accuracy.css?v=20261104">
   <link rel="stylesheet" href="lab-guide-polish.css?v=20261104-no-outer">
   <link rel="stylesheet" href="guide-refinements.css?v=20261203-coagsense-pt2">
-<link rel="stylesheet" href="assay-catalog.css?v=20261204-panel-drawer" media="all">
+<link rel="stylesheet" href="assay-catalog.css?v=20261204-spotfire-specimen" media="all">
 <link rel="stylesheet" href="result-interpretation-guides.css?v=20261104" media="all">
 <link rel="stylesheet" href="egfr-calculator.css?v=20261104" media="all">
 <link rel="stylesheet" href="instrument-troubleshooting.css?v=20261109-technical-contacts" media="all">
@@ -672,10 +672,10 @@ window.LAB_ORDER_SETS = {
     {name:'gastrointestinal pathogens DNA + RNA panel, NAA+non-probe, stool',kind:'poc',emphasis:'gastrointestinal pathogens'}
   ],
   spotfire: [
-    {name:'Spotfire FULL Respiratory Panel ($500) (2)',kind:'set',emphasis:'Spotfire'},
-    {name:'Spotfire Mini Pharyngitis Panel ($190) (2)',kind:'set',emphasis:'Spotfire',note:'New York only'},
-    {name:'Spotfire MINI Respiratory Panel ($190) (2)',kind:'set',emphasis:'Spotfire'},
-    {name:'Spotfire Full Sore Throat Panel (NY ONLY $500) (2)',kind:'set',emphasis:'Spotfire',note:'New York only'}
+    {name:'Spotfire FULL Respiratory Panel ($500) (2)',kind:'set',emphasis:'Spotfire',note:'Nasopharyngeal swab only'},
+    {name:'Spotfire Mini Pharyngitis Panel ($190) (2)',kind:'set',emphasis:'Spotfire',note:'Throat swab only'},
+    {name:'Spotfire MINI Respiratory Panel ($190) (2)',kind:'set',emphasis:'Spotfire',note:'NP or anterior nasal swab (R/ST Mini only; respiratory-only Mini: NP only)'},
+    {name:'Spotfire Full Sore Throat Panel (NY ONLY $500) (2)',kind:'set',emphasis:'Spotfire',note:'New York only · Throat swab only'}
   ],
   febridx: [
     {name:'FebriDx (Ages 12-64) (2)',kind:'set',emphasis:'FebriDx'}
@@ -733,7 +733,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="pathfast-clinical.js?v=20261204-pathway-zoom"></script>
 <script src="sysmex-lcd.js?v=20261125-menu-gallery"></script>
 <script src="clinitek-lcd.js?v=20261125-siemens-screen-reference"></script>
-<script src="equipment-art.js?v=20261204-pathfast-footer-link"></script>
+<script src="equipment-art.js?v=20261204-spotfire-all-market-mini"></script>
 <script src="step-illustrations.js?v=20261204-render-options"></script>
 <script src="sysmex-maintenance-art.js?v=20261104"></script>
 <script src="pathfast-accurate-details.js?v=20261104"></script>
@@ -753,9 +753,9 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="sofia-visual-guide.js?v=20261204-render-options"></script>
 <script src="biofire-step-refinement.js?v=20261104"></script>
 <script src="biofire-polished-steps.js?v=20261104"></script>
-<script src="biofire-reference-polish.js?v=20261125-biofire-qc-screen-priority"></script>
+<script src="biofire-reference-polish.js?v=20261204-spotfire-specimen"></script>
 <script src="sendout-market-guide.js?v=20261203-calculator-guidance"></script>
-<script src="assay-catalog.js?v=20261204-panel-drawer"></script>
+<script src="assay-catalog.js?v=20261204-spotfire-all-market-mini"></script>
 <script src="instrument-troubleshooting.js?v=20261202-step-numbers"></script>
 <script src="triage-meterpro-visual.js?v=20261204-render-options"></script>
 <script src="lab-container-art.js?v=20261104"></script>
@@ -1168,7 +1168,7 @@ function searchPanelMatches(query,sections=all){
    const targets=Object.entries(panel.groups||{}).flatMap(([group,names])=>
     (Array.isArray(names)?names:[]).map(name=>({group,name})));
    const clinicalCategory=section.category==='Point of care'?'in-house testing point of care':'in-house testing analyzer';
-   const content=[section.title,section.subtitle,section.category,clinicalCategory,panel.title,panel.short,
+   const content=[section.title,section.subtitle,section.category,clinicalCategory,panel.title,panel.short,panel.specimen,
     labPanelSearchAliases[section.id]?.[panel.title]||'',
     ...Object.keys(panel.groups||{}),...targets.map(t=>labTargetText(t.name,section.id))].join(' ');
    const direct=labWordMatch(content,terms)||Boolean(smart?.matches(content,query));
@@ -1338,8 +1338,7 @@ function searchPanelCard({section,panel,targets,hits,approximate=false}){
  // Keep all valid target matches, but clarify why a target such as RSV appears in each.
  const spotfireMenu=section.id==='spotfire'
   ?(panel.spotfireMini?'Mini R/ST pouch':'Full R/ST pouch')+' · '+
-   (panel.spotfireMark==='ST'?'Sore throat menu · Throat swab':
-    'Respiratory menu · '+(panel.spotfireMini?'Nasal/NP swab':'NP swab'))
+   (panel.spotfireMark==='ST'?'Sore throat menu · ':'Respiratory menu · ')+panel.specimen
   :'';
  const spotfireContext=spotfireMenu?'<div class="lab-panel-menu-context">'+safeHtml(spotfireMenu)+
   (panel.marketNote?'<span class="lab-panel-market-tag">'+safeHtml(panel.marketNote)+' only</span>':'')+'</div>':'';
@@ -1728,7 +1727,7 @@ function buildGroups(section){
    ]:[
    ...step('Scan SPOTFIRE pouch barcode','Scan the pouch barcode. If unreadable, select Enter Manually and match lot, serial number, expiration and pouch type.'),
    ...step('Enter SPOTFIRE Sample ID','Scan or enter the approved accession identifier; verify the patient and order in Athena. The published operator manual specifies a non-PHI accession ID rather than direct MRN entry.'),
-   ...step('Select SPOTFIRE sample type','Select the specimen type matching the ordered Respiratory or Sore Throat menu; verify the pouch and applicable IFU.'),
+   ...step('Select SPOTFIRE sample type','Select the actual specimen type matching the order. Full respiratory: NP only. R/ST Mini respiratory: NP or anterior nasal (REF 424537). Full/Mini sore throat: throat only. Respiratory-only Mini: NP only. Verify the current pouch IFU and site SOP.'),
    ...step('Review SPOTFIRE information and insert pouch','Verify sample ID, sample type and test. Insert the prepared pouch into the module with a blinking blue LED. The module pulls in the pouch and the test starts automatically.'),
    ...step('Confirm SPOTFIRE test in progress','Verify the solid green module LED and countdown on Home. Select the active module to view detailed run information if needed.'),
    ...step('Select SPOTFIRE Complete module','Select Complete on Home to open the report before removing the partially ejected pouch.'),
@@ -4336,7 +4335,7 @@ function openAssayDrawer(card){
  dialog._navigating=false;dialog._trigger=card.querySelector('[data-assay-open]');
  dialog.querySelector('h2').textContent=panel.title;dialog.querySelector('.ac-drawer-device').textContent=sec.title;
  const body=dialog.querySelector('.ac-drawer-body');
- body.innerHTML='<p>Choose a procedure for this panel.</p><div class="ac-drawer-actions">'+actions.map((a,i)=>'<button type="button" data-assay-action="'+i+'"><span class="ac-drawer-action-icon">'+svg(a.tab==='order-sets'?'file-text':/qc|calibration/i.test(a.tab)?'clipboard-check':'test-tube')+'</span><span><strong>'+safeHtml(a.label)+'</strong><small>'+safeHtml(a.desc)+'</small></span><span aria-hidden="true">›</span></button>').join('')+'</div>'+
+ body.innerHTML=(panel.specimen?'<p class="ac-drawer-note"><strong>Specimen: </strong>'+safeHtml(panel.specimen)+(panel.specimenNote?' <small>'+safeHtml(panel.specimenNote)+'</small>':'')+'</p>':'')+'<p>Choose a procedure for this panel.</p><div class="ac-drawer-actions">'+actions.map((a,i)=>'<button type="button" data-assay-action="'+i+'"><span class="ac-drawer-action-icon">'+svg(a.tab==='order-sets'?'file-text':/qc|calibration/i.test(a.tab)?'clipboard-check':'test-tube')+'</span><span><strong>'+safeHtml(a.label)+'</strong><small>'+safeHtml(a.desc)+'</small></span><span aria-hidden="true">›</span></button>').join('')+'</div>'+
  (!actions.some(a=>/qc|quality control/i.test(a.label))?'<p class="ac-drawer-note">No separate QC guide is listed here. Refer to the approved SOP and manufacturer instructions for quality control.</p>':'')+
  (orders.length?'<div class="ac-drawer-orders"><h3>Athena order reference</h3>'+orders.map(o=>'<p>'+safeHtml(o.name)+'</p>').join('')+'</div>':'');
  body.onclick=e=>{const b=e.target.closest('[data-assay-action]');if(!b)return;const a=actions[Number(b.dataset.assayAction)];if(!a)return;a.prepare?.();dialog._navigating=true;dialog.close();navigate(id,a.tab);};

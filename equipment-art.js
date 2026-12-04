@@ -626,7 +626,7 @@ const collection={
  triage:[["lavender","EDTA blood","For troponin I, BNP and D-dimer cardiac testing"]],
  clinitek:[["urine","Fresh urine","Clean collection cup"]],
  torch:[["stool","Stool in Cary Blair","GI panel transport medium"]],
- spotfire:[["utm","Respiratory swab","UTM/VTM per assay"],["eswab","Throat swab","eSwab per assay"]],
+ spotfire:[["utm","Respiratory swab","3 mL of approved UTM/VTM. Full: NP only. R/ST Mini: NP or anterior nasal; respiratory-only Mini: NP only."],["eswab","Throat eSwab","1 mL of approved liquid Amies (eSwab). Sore throat menu only."]],
  febridx:[["finger","Fingerstick capillary blood","Use the integrated blood collection tube on the FebriDx device"]],
  "drug-screen":[["urine","Urine specimen","Screening collection cup"]],
  coagsense:[["finger","Fingerstick capillary blood","Transfer tube; no EDTA tube"]],
@@ -884,9 +884,8 @@ function collectionPhotoMarkup(sec,kind,title){
 function specimenGuide(sec){
  if(!sec||!collection[sec.id])return "";
  if(sec.id==="febridx")return febridxCollectionGuide().replace(/<\/section>$/,""+collectionTestWindow(sec)+"</div></section>");
- const market=window.LAB_MARKET?.get();
- const showThroat=!market||market==='ny';
- const items=sec.id==='spotfire'&&!showThroat?collection.spotfire.filter(item=>item[0]==='utm'):collection[sec.id];
+ // Keep both SPOTFIRE collection references visible; assay availability is market-specific.
+ const items=collection[sec.id];
  const arch=!!sec.archived;
  return '<section class="device-collection-guide" aria-label="Collection container reference">'+
  '<div class="device-collection-heading"><div><span class="device-collection-kicker">SPECIMEN & COLLECTION</span><h3>What to collect</h3><p>'+(sec.id==='pathfast'?'Use lithium-heparin whole blood or prepared plasma as permitted by the assay IFU.':'Use the assay-specific container and approved collection volume.')+'</p></div>'+
@@ -894,11 +893,11 @@ function specimenGuide(sec){
  '<div class="device-collection-frame"><div class="device-collection-main"><div class="device-collection-list">'+items.map(x=>'<article class="device-collection-item">'+collectionPhotoMarkup(sec,x[0],x[1])+'<div class="device-collection-copy"><strong>'+visualEsc(x[1])+'</strong><span>'+visualEsc(x[2])+'</span>'+
  (sec.id==='pathfast'?'<p class="device-collection-label-warning"><b>IMPORTANT:</b> Collection Date and Time</p>':'')+
  (sec.id==='spotfire'?'<div class="device-collection-panels" aria-label="Compatible SPOTFIRE panel options">'+
-  (x[0]==='utm'?'<span class="device-collection-panel">Respiratory panel</span><span class="device-collection-panel">Respiratory mini panel</span>':
-   '<span class="device-collection-panel">Sore throat panel <b>NY only</b></span><span class="device-collection-panel">Sore throat mini panel <b>NY only</b></span>')+
- '</div>':'')+'</div></article>').join('')+'</div>'+
+  (x[0]==='utm'?'<span class="device-collection-panel">Full respiratory · NP only</span><span class="device-collection-panel">R/ST Mini respiratory · NP or anterior nasal</span>':
+   '<span class="device-collection-panel">Full sore throat · throat only <b>NY only</b></span><span class="device-collection-panel">Mini sore throat · throat only</span>')+
+ '</div>'+(x[0]==='eswab'?'<p class="device-collection-caveat">Mini sore throat: all markets. Full sore throat: New York only.</p>':''):'')+'</div></article>').join('')+'</div>'+
  (sec.id==='triage'||sec.id==='spotfire'||sec.id==='poc'||sec.id==='sofia'?'<p class="device-collection-caveat">Specimen and kit depend on the selected assay. Confirm the current assay IFU and approved site SOP.</p>':'')+
- '</div>'+collectionTestWindow(sec,showThroat)+'</div></section>';
+ '</div>'+collectionTestWindow(sec)+'</div></section>';
 }
 
 
@@ -1534,7 +1533,7 @@ const visualStepsText={
  triage:[["Identify specimen for panel","Collect lavender-top EDTA whole blood for the approved cardiac-marker panel (troponin I, BNP or D-dimer)."],["Identify test device","Each assay kit includes its test device and an assay-specific transfer pipette."],["Add sample","Transfer sample to the designated device port using the assay kit instructions."],["Read on MeterPro","Insert the prepared device and follow the meter's patient-test prompts."]],
  clinitek:[["Select the applicable workflow","Urinalysis dipstick and CLINITEST hCG cassette are separate consumables with different sampling methods."],["Use the correct consumable","See the two dedicated workflows below."],["Load only after START","Siemens requires pressing START before sample application for both test types."],["Review analyzer output","Verify the intended test mode and patient before recording results."]],
  torch:[["Collect stool in Cary Blair","GI panel specimens require an approved stool transport medium."],["Prepare pouch and loading station","Identify the pouch, blue hydration port, red sample port and corresponding vials."],["Hydrate and transfer sample","Follow the panel IFU. Fluids enter the sealed pouch and are not directly visible afterward."],["Insert prepared pouch","Load the pouch into the correct TORCH module and run the assigned panel."]],
- spotfire:[["Select correct transport media","Choose UTM/VTM for respiratory or eSwab for throat per the selected assay."],["Prepare kit and pouch","Identify the blue hydration vial and red sample injection vial."],["Hydrate and transfer sample","Use the pouch loading station and assay-specific transfer steps."],["Run on SPOTFIRE","Insert the prepared pouch and confirm panel selection on the analyzer."]],
+ spotfire:[["Select correct transport media","Full respiratory: NP swab only. R/ST Mini respiratory: NP or anterior nasal swab in approved 3 mL transport medium. Sore throat menus: throat swab in approved 1 mL medium. Verify pouch IFU."],["Prepare kit and pouch","Identify the blue hydration vial and red sample injection vial."],["Hydrate and transfer sample","Use the pouch loading station and assay-specific transfer steps."],["Run on SPOTFIRE","Insert the prepared pouch and confirm panel selection on the analyzer."]],
  febridx:[["Collect capillary blood","Use the integrated blood collection tube on the FebriDx test device."],["Identify device parts","Locate the lancet tab, blood transfer zone, buffer release button and result window."],["Transfer blood and release buffer","Follow the FebriDx IFU for transfer and buffer activation."],["Read result window","Use the approved development interval and interpretation instructions."]],
  "drug-screen":[["Collect urine","Use the approved urine drug screen collection cup."],["Check the unused screening cup","Confirm the correct panel count, packaging and expiration."],["Fill the cup","Collect and secure the urine specimen using the current kit instructions; do not expose test strips."],["Read and document","Follow the prescribed wait/read window and facility confirmation policy."]],
  coagsense:[["Insert and warm the strip","Hold it by the round end and slide it all the way into the meter."],["Collect capillary blood","Wait for Apply sample, then lance and fill the approved transfer tube."],["Dispense into the sample well","Transfer immediately to the flashing green well and press the plunger fully."],["Read PT and INR","Verify and record both results using the approved site workflow."]],

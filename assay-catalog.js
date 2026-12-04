@@ -27,10 +27,10 @@ const tests={
   {title:'Urine pregnancy (human chorionic gonadotropin)',complexity:'waived',groups:{'Pregnancy marker':A('Human chorionic gonadotropin')}}
  ],
  spotfire:[
-  {title:'Full respiratory panel',spotfireMark:'R',complexity:'waived',groups:{'Viruses':A('Adenovirus|Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Seasonal coronaviruses|Human metapneumovirus|Human rhinovirus / enterovirus|Influenza A virus (including A/H1-2009 and A/H3 subtyping)|Influenza B virus|Parainfluenza viruses|Respiratory syncytial virus'),'Bacteria':A('Bordetella parapertussis|Bordetella pertussis|Chlamydia pneumoniae|Mycoplasma pneumoniae')}},
-  {title:'Full sore throat panel',spotfireMark:'ST',markets:['ny'],marketNote:'NY clinics',complexity:'waived',countLabel:'14 targets (including influenza A subtypes)',groups:{'Viruses':A('Adenovirus|Seasonal coronaviruses|Human metapneumovirus|Human rhinovirus / enterovirus|Influenza A virus (including A/H1-2009 and A/H3 subtyping)|Influenza B virus|Parainfluenza viruses|Respiratory syncytial virus'),'Bacteria':A('Chlamydia pneumoniae|Mycoplasma pneumoniae|Streptococcus dysgalactiae (group C/G Streptococcus)|Streptococcus pyogenes (group A Streptococcus)')}},
-  {title:'Mini respiratory panel',spotfireMark:'R',spotfireMini:true,complexity:'waived',groups:{'Viruses':A('Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Human rhinovirus|Influenza A virus|Influenza B virus|Respiratory syncytial virus')}},
-  {title:'Mini sore throat panel',spotfireMark:'ST',spotfireMini:true,markets:['ny'],marketNote:'NY clinics',complexity:'waived',groups:{'Viruses':A('Human rhinovirus|Influenza A virus|Influenza B virus|Respiratory syncytial virus'),'Bacteria':A('Streptococcus pyogenes (group A Streptococcus)')}}
+  {title:'Full respiratory panel',specimen:'Nasopharyngeal (NP) swab only',spotfireMark:'R',complexity:'waived',groups:{'Viruses':A('Adenovirus|Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Seasonal coronaviruses|Human metapneumovirus|Human rhinovirus / enterovirus|Influenza A virus (including A/H1-2009 and A/H3 subtyping)|Influenza B virus|Parainfluenza viruses|Respiratory syncytial virus'),'Bacteria':A('Bordetella parapertussis|Bordetella pertussis|Chlamydia pneumoniae|Mycoplasma pneumoniae')}},
+  {title:'Full sore throat panel',specimen:'Throat swab only',spotfireMark:'ST',markets:['ny'],marketNote:'NY clinics',complexity:'waived',countLabel:'14 targets (including influenza A subtypes)',groups:{'Viruses':A('Adenovirus|Seasonal coronaviruses|Human metapneumovirus|Human rhinovirus / enterovirus|Influenza A virus (including A/H1-2009 and A/H3 subtyping)|Influenza B virus|Parainfluenza viruses|Respiratory syncytial virus'),'Bacteria':A('Chlamydia pneumoniae|Mycoplasma pneumoniae|Streptococcus dysgalactiae (group C/G Streptococcus)|Streptococcus pyogenes (group A Streptococcus)')}},
+  {title:'Mini respiratory panel',specimen:'Nasopharyngeal or anterior nasal swab (R/ST Mini)',specimenNote:'Anterior nasal swabs are accepted only with the FDA-cleared R/ST Mini kit (REF 424537); the respiratory-only Mini requires an NP swab.',spotfireMark:'R',spotfireMini:true,complexity:'waived',groups:{'Viruses':A('Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Human rhinovirus|Influenza A virus|Influenza B virus|Respiratory syncytial virus')}},
+  {title:'Mini sore throat panel',specimen:'Throat swab only',spotfireMark:'ST',spotfireMini:true,complexity:'waived',groups:{'Viruses':A('Human rhinovirus|Influenza A virus|Influenza B virus|Respiratory syncytial virus'),'Bacteria':A('Streptococcus pyogenes (group A Streptococcus)')}}
  ],
  torch:[
   {title:'Gastrointestinal Pathogen Panel',complexity:'moderate',groups:{
@@ -191,7 +191,7 @@ const references={
  piccolo:'https://www.abaxis.com/reagent-panels/',
  pathfast:'https://www.pathfast.com/testing-menu',
  triage:'https://www.quidelortho.com/us/en/products/triage-meter-pro',
- spotfire:'https://www.biomerieux.com/corp/en/our-offer/clinical-products/biofire-spotfire-respiratory-panels.html',
+ spotfire:'https://www.biomerieux.com/us/en/our-offer/clinical-products/biofire-spotfire-system.html',
  torch:'https://www.biomerieux.com/us/en/our-offer/clinical-products/biofire-gastrointestinal-panel.html'
 };
 function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -209,8 +209,8 @@ function oneCard(c,idx,withDisc,id){
  const count=Object.values(c.groups).reduce((n,a)=>n+a.length,0);
  return '<article class="ac-card'+(c.boxColor?' ac-kit-coded':'')+'" data-assay-card data-assay-device="'+esc(id)+'" data-assay-index="'+tests[id].indexOf(c)+'" style="'+(c.color?'--ac-strip:'+c.color+';--ac-kit-tint:'+(c.tint||'#eef5f8')+';--ac-kit-deep:'+(c.deep||c.color):'')+'">'+
   '<button type="button" class="ac-card-head" data-assay-open aria-haspopup="dialog" aria-label="Open procedures for '+esc(c.title)+'">'+(withDisc?disc(c):id==='spotfire'&&c.spotfireMark?spotfireMark(c):id==='torch'?'<span class="ac-spotfire-mark ac-gip-mark" role="img" aria-label="GIP panel"><span class="ac-spotfire-mark-face"><b>GIP</b></span></span>':'<span class="ac-card-index">'+(id==='sysmex'?'CBC':String(idx+1).padStart(2,'0'))+'</span>')+
-  '<span class="ac-card-summary"><strong>'+esc(c.title)+'</strong><small>'+(c.countLabel||count+' listed analytes / targets')+(withDisc?' · '+esc(c.short):'')+(c.boxColor?' · '+esc(c.boxColor):'')+'</small>'+(c.marketNote?'<span class="ac-market-note">'+esc(c.marketNote)+'</span>':'')+'</span>'+complexity(c.complexity)+'<span class="ac-action-arrow" aria-hidden="true">›</span></button>'+
-  '<div class="ac-card-body">'+groups+(c.note?'<p class="ac-card-note">'+esc(c.note)+'</p>':'')+(c.source?'<a class="ac-source-link" href="'+esc(c.source)+'" target="_blank" rel="noopener noreferrer">Manufacturer panel details ↗</a>':'')+'</div></article>';
+  '<span class="ac-card-summary"><strong>'+esc(c.title)+'</strong><small>'+(c.countLabel||count+' listed analytes / targets')+(withDisc?' · '+esc(c.short):'')+(c.boxColor?' · '+esc(c.boxColor):'')+'</small>'+(c.specimen?'<span class="ac-specimen-note">'+esc(c.specimen)+'</span>':'')+(c.marketNote?'<span class="ac-market-note">'+esc(c.marketNote)+'</span>':'')+'</span>'+complexity(c.complexity)+'<span class="ac-action-arrow" aria-hidden="true">›</span></button>'+
+  '<div class="ac-card-body">'+(c.specimenNote?'<p class="ac-card-note">'+esc(c.specimenNote)+'</p>':'')+groups+(c.note?'<p class="ac-card-note">'+esc(c.note)+'</p>':'')+(c.source?'<a class="ac-source-link" href="'+esc(c.source)+'" target="_blank" rel="noopener noreferrer">Manufacturer panel details ↗</a>':'')+'</div></article>';
 }
 function availableTests(id){
  const market=window.LAB_MARKET?.get();
@@ -224,7 +224,7 @@ function render(section){
  const heading=isDisc?'Available Piccolo reagent discs':id==='torch'?'Gastrointestinal panel targets':id==='hiv'?'Abbott Determine HIV-1/2 Ag/Ab Combo':id==='mono'?'McKesson Consult Mononucleosis':'Available tests and detected analytes';
  const subtitle=isDisc?'Six approved chemistry discs. Accent colors follow the corresponding reagent pouch labeling. Measured and calculated results are separated.':'Select an assay below to review its full analyte or pathogen menu. Categories and complexity labels are assay-specific.';
  let notes='';
- if(id==='spotfire')notes='Follow the current U.S. pouch IFU for specimen requirements. Sore throat testing is listed for New York clinics.';
+ if(id==='spotfire')notes='Match the swab to the ordered menu. Respiratory and throat specimens are not interchangeable. Anterior nasal swabs require the R/ST Mini kit (REF 424537). Confirm the current U.S. IFU and site SOP. Mini sore throat testing is available in all markets; full sore throat testing is New York only.';
  if(id==='poc'||id==='drug-screen')notes='Rapid antigen and drug-screen assays are kit-dependent. Check the specific product, specimen type, CLIA category, and current lot insert before testing.';
  if(isDisc)notes='CLIA complexity applies to the reagent disc and the approved specimen type, not to an analyte universally. Calculated results are estimates from measured values and required patient information; follow the current manufacturer IFU, instrument settings, and site SOP.';
  return '<section class="assay-catalog" aria-label="'+esc(heading)+'"><header class="ac-title"><div><span class="ac-eyebrow">TEST MENU / ANALYTE REFERENCE</span><h2>'+esc(heading)+'</h2><p>'+esc(subtitle)+'</p></div><span class="ac-count">'+list.length+' '+(list.length===1?'panel':'panels / tests')+'</span></header>'+

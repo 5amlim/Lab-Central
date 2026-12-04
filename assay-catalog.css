@@ -743,3 +743,7 @@
 .ac-drawer-orders p{font-size:12px;color:#536e80;margin:7px 0;padding:9px;background:#f5f8fa;border-radius:7px}
 @media(prefers-reduced-motion:reduce){.ac-workflow-drawer[open]{animation:none}.ac-action-arrow,.assay-catalog .ac-card{transition:none}}
 @media print{.ac-workflow-drawer,.ac-action-arrow{display:none!important}.assay-catalog .ac-card{box-shadow:none}}
+
+/* SPOTFIRE specimen requirements */
+.assay-catalog .ac-specimen-note{display:block;width:fit-content;max-width:100%;margin-top:6px;padding:4px 8px;border:1px solid #c6dcd9;border-radius:6px;background:#edf6f4;color:#275f59;font-size:11px;font-weight:750;line-height:1.4;white-space:normal}
+.ac-drawer-note small{display:block;margin-top:4px;line-height:1.5}
