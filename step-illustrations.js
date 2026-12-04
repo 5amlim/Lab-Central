@@ -241,8 +241,8 @@ function genericScene(sec,title,group){
  return scene(qc?"Quality-control workflow":"Instrument workflow",device,"Verify the current instrument and site SOP.");
 }
 const oldRender=art.render;
-art.render=function(sec){
- let h=oldRender(sec);
+art.render=function(sec,...args){
+ let h=oldRender(sec,...args);
  if(sec&&sec.id==='piccolo')h=h.replace(/<svg class="equipment-svg"[\s\S]*?<\/svg>/,piccoloInstrument().replace('<svg ','<svg class="equipment-svg" '));
  if(sec&&sec.id==='triage')h=h.replace(/<svg class="equipment-svg"[\s\S]*?<\/svg>/,triageMeter('home').replace('<svg ','<svg class="equipment-svg" '));
  return h;

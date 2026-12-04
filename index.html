@@ -207,7 +207,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
   <link rel="stylesheet" href="reference-refresh.css?v=20261104" media="all">
   <link rel="stylesheet" href="pathfast-calibration.css?v=20261112-cardiac-qc-1b-lanes" media="all">
   <link rel="stylesheet" href="pathfast-screen-guide.css?v=20261125-portrait-lcd" media="all">
-  <link rel="stylesheet" href="pathfast-ux.css?v=20261204-clinical-guide-link" media="all">
+  <link rel="stylesheet" href="pathfast-ux.css?v=20261204-equipment-guide-link" media="all">
   <link rel="stylesheet" href="pathfast-maintenance.css?v=20261107-qc-footer" media="all">
   <link rel="stylesheet" href="pathfast-linearity.css?v=20261113-auditor-illustrations" media="all">
   <link rel="stylesheet" href="pathfast-polish.css?v=20261104" media="all">
@@ -733,8 +733,8 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="pathfast-clinical.js?v=20261204-pathway-zoom"></script>
 <script src="sysmex-lcd.js?v=20261125-menu-gallery"></script>
 <script src="clinitek-lcd.js?v=20261125-siemens-screen-reference"></script>
-<script src="equipment-art.js?v=20261203-coagsense-pt2"></script>
-<script src="step-illustrations.js?v=20261107-black-case"></script>
+<script src="equipment-art.js?v=20261204-pathfast-reference-link"></script>
+<script src="step-illustrations.js?v=20261204-render-options"></script>
 <script src="sysmex-maintenance-art.js?v=20261104"></script>
 <script src="pathfast-accurate-details.js?v=20261104"></script>
 <script src="qc-guide.js?v=20261125-biofire-qc-screen-priority"></script>
@@ -750,14 +750,14 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="instrument-focused.js?v=20261203-coagsense-pt2"></script>
 <script src="hemocue-guide.js?v=20261203-hemocue-relaymed"></script>
 <script src="mono-visual.js?v=20261113-5012-accurate-v2"></script>
-<script src="sofia-visual-guide.js?v=20261119-screen-review"></script>
+<script src="sofia-visual-guide.js?v=20261204-render-options"></script>
 <script src="biofire-step-refinement.js?v=20261104"></script>
 <script src="biofire-polished-steps.js?v=20261104"></script>
 <script src="biofire-reference-polish.js?v=20261125-biofire-qc-screen-priority"></script>
 <script src="sendout-market-guide.js?v=20261203-calculator-guidance"></script>
 <script src="assay-catalog.js?v=20261204-panel-drawer"></script>
 <script src="instrument-troubleshooting.js?v=20261202-step-numbers"></script>
-<script src="triage-meterpro-visual.js?v=20261202-step-numbers"></script>
+<script src="triage-meterpro-visual.js?v=20261204-render-options"></script>
 <script src="lab-container-art.js?v=20261104"></script>
 <script src="lab-container-photos.js?v=20261104"></script>
 <script src="lab-container-photo-updates.js?v=20261104"></script>
@@ -3618,7 +3618,7 @@ function videoLibrary(){
   unlinkedNote+'<p class="source-footnote">Custom video links saved here apply to this device only.</p>';
 }
 function sectionOverview(sec,groups){
- if(sec.id==='pathfast')return window.LAB_EQUIPMENT_ART.render(sec)+window.LAB_EQUIPMENT_ART.specimenGuide(sec)+window.LAB_ASSAY_CATALOG.render(sec)+`<section class="pfux-overview">
+ if(sec.id==='pathfast')return window.LAB_EQUIPMENT_ART.render(sec,`<a class="pfux-clinical-guide-link" href="${safeHtml(pathfastClinicalGuide.url)}" target="_blank" rel="noopener noreferrer"><span class="pfux-clinical-guide-icon" aria-hidden="true">${svg('file-text')}</span><span class="pfux-clinical-guide-copy"><strong>${safeHtml(pathfastClinicalGuide.name)}</strong><small>Sollis SharePoint</small></span><span class="pfux-clinical-guide-external" aria-hidden="true">↗</span></a>`)+window.LAB_EQUIPMENT_ART.specimenGuide(sec)+window.LAB_ASSAY_CATALOG.render(sec)+`<section class="pfux-overview">
  <p class="pfux-overview-flow-note"><strong>Clinical workflow:</strong> RN collection → Patient testing → Chest pain pathway. <strong>Calibration + QC</strong> is a separate 28-day maintenance task.</p>
  <p class="pfux-overview-hint"><strong>Analyzer status:</strong> Pink assay indicator means CAL/QC is due. Gray means ready after acceptable QC. Follow the instrument display and approved IFU.</p>
  </section>`;
@@ -4021,7 +4021,6 @@ function sectionRender(sec,tab){
    <span><strong>Verify current requirements.</strong> Test-specific collection, temperature, courier times and account instructions may change. Follow the receiving lab directory and site procedure.</span>
   </div>`;
  if(sec.id==='pathfast'){
-  h+=`<a class="pfux-clinical-guide-link" href="${safeHtml(pathfastClinicalGuide.url)}" target="_blank" rel="noopener noreferrer"><span class="pfux-clinical-guide-icon" aria-hidden="true">${svg('file-text')}</span><span class="pfux-clinical-guide-copy"><strong>${safeHtml(pathfastClinicalGuide.name)}</strong><small>Sollis SharePoint · Clinical reference</small></span><span class="pfux-clinical-guide-action">Open guide <span aria-hidden="true">↗</span></span></a>`;
   const workflows=[
    {id:'overview',title:'Overview',subtitle:'Instrument & test guide',index:'01'},
    {id:'rn-collection',title:'RN collection',subtitle:'Collection & draw timing',index:'02'},

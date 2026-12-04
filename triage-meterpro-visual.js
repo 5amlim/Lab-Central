@@ -446,8 +446,8 @@ function renderStep(title,group){
  return show(title,qc?qcControlsSvg():kitChooser(),"Follow the actual MeterPro screen and the specific assay package insert for this action.");
 }
 const oldRender=A.render.bind(A);
-A.render=function(sec){
- const result=oldRender(sec);
+A.render=function(sec,...args){
+ const result=oldRender(sec,...args);
  if(sec?.id!=="triage")return result;
  return result.replace(/<svg class="equipment-svg"[\s\S]*?<\/svg>/,
   meterSvg("home").replace('class="triage-real-meter"','class="equipment-svg triage-real-meter"'));

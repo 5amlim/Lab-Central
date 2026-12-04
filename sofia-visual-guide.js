@@ -202,8 +202,8 @@ function focused(sec,heading,group){
  return "";
 }
 const oldRender=A.render.bind(A);
-A.render=sec=>{
- const base=oldRender(sec);
+A.render=(sec,...args)=>{
+ const base=oldRender(sec,...args);
  if(sec?.id!=="sofia")return base;
  return base.replace(/<svg class="equipment-svg"[\s\S]*?<\/svg>/,frontArtwork());
 };
