@@ -48,13 +48,12 @@ h1{font-size:clamp(24px,3vw,31px);line-height:1.15;letter-spacing:-.035em;color:
 .cedars-stool-kit{margin:0 0 17px;padding:10px 14px;border:1px solid #dce8ee;border-radius:9px;break-inside:avoid}
 .cedars-stool-kit img{display:block;width:min(100%,400px);height:auto;margin:auto}
 .cedars-stool-kit figcaption{font-size:11.5px;line-height:1.45;color:#466477;text-align:center}
-@media print{.cedars-stool-kit{padding:5px 10px;margin-bottom:8px}.cedars-stool-kit img{max-height:77px;object-fit:contain}.cedars-stool-kit figcaption{font-size:9px}}
 .warning{margin-top:15px;padding:11px 13px;border-radius:9px;background:#fffaef;border:1px solid #eddcba;color:#73531c;font-size:11.5px;line-height:1.5;break-inside:avoid}
 .warning strong{color:#77501a}
 .footer{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;border-top:1px solid #dfe8ee;margin-top:22px;padding-top:11px;font-size:10.5px;line-height:1.5;color:#647a89}
 .footer strong{color:#29495c}
 .footer .footer-meta{text-align:right;font-size:9px}
-@media(max-width:640px){
+@media screen and (max-width:640px){
  .sheet{padding:24px 20px}
  .toolbar{padding:16px}
  .step{grid-template-columns:32px minmax(0,1fr) 70px;gap:10px}
@@ -67,32 +66,7 @@ h1{font-size:clamp(24px,3vw,31px);line-height:1.15;letter-spacing:-.035em;color:
  .footer{align-items:flex-start;flex-direction:column}
  .footer .footer-meta{text-align:left}
 }
-@page{size:letter;margin:.5in}
-@media print{
- html,body{background:#fff!important;color:#1d3046!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
- .toolbar{display:none!important}
- main{width:100%;max-width:none;margin:0;padding:0}
- .sheet{border:0;border-radius:0;box-shadow:none;padding:0}
- .letterhead{padding-bottom:9px}
- .section-kicker{margin-top:13px;font-size:9px}
- h1{font-size:23px;margin:6px 0 5px}
- .intro{font-size:11px;line-height:1.4;margin:0 0 9px}
- .kit{margin-bottom:12px;padding:8px 10px;font-size:10px}
- .steps-title{font-size:11px;margin-bottom:4px}
- .step{grid-template-columns:27px minmax(0,1fr) 70px;gap:9px;padding:8px 4px 8px 0;min-height:74px}
- .step-no{width:26px;height:26px;font-size:10px}
- .step-body h2{font-size:11.7px;line-height:1.25;margin:0 0 2px}
- .step-body p{font-size:9.6px;line-height:1.4}
- .step-picture{width:66px;height:62px}
- .step-picture svg,.step-picture img{width:66px;height:61px}
- .return{margin:12px 0 0;padding:9px 11px;gap:10px}
- .return-picture,.return-picture svg{width:46px;height:46px;flex-basis:46px}
- .return h2{font-size:11px}
- .return p{font-size:9.5px}
- .warning{margin-top:10px;padding:8px 10px;font-size:9.5px}
- .footer{margin-top:14px;padding-top:8px;font-size:9px}
- .footer .footer-meta{font-size:8px}
-}
+
 
 
 /* Cedars patient guide chooser: deliberately separate culture vs UA tubes. */
@@ -111,13 +85,47 @@ h1{font-size:clamp(24px,3vw,31px);line-height:1.15;letter-spacing:-.035em;color:
 .cedars-kit-id svg,.cedars-kit-id img{width:102px;height:91px;flex:0 0 102px;object-fit:contain}
 .cedars-kit-id strong{display:block;font-size:12px;color:#217b75;margin-bottom:4px}
 .cedars-kit-id span{font-size:11px;color:#536e7d;line-height:1.45}
-@media(max-width:720px){.cedars-choice-grid{grid-template-columns:1fr}.cedars-choice-visual{height:124px}.cedars-choice-visual svg,.cedars-choice-visual img{height:120px}}
+@media screen and (max-width:720px){.cedars-choice-grid{grid-template-columns:1fr}.cedars-choice-visual{height:124px}.cedars-choice-visual svg,.cedars-choice-visual img{height:120px}}
 .cedars-tube-pair{display:flex;justify-content:center;gap:10px;width:100%;min-width:0}
 .cedars-choice-visual .cedars-tube-pair img,.step-picture .cedars-tube-pair img{width:42%;min-width:0}
 .cedars-kit-id>.cedars-tube-pair{flex:0 0 102px}
 .cedars-kit-id .cedars-tube-pair img{width:44%;flex:0 1 auto}
-@media print{.cedars-kit-id>.cedars-tube-pair{flex-basis:62px}}
-@media print{.cedars-choice-grid,.cedars-back{display:none!important}.cedars-kit-id{padding:7px 11px;margin:0 0 8px}.cedars-kit-id svg,.cedars-kit-id img{width:62px;height:57px;flex-basis:62px}}
+/* One US Letter sheet per selected patient guide; screen layout is unchanged. */
+@page{size:letter portrait;margin:.4in}
+@media print{
+ html,body{background:#fff!important;color:#1d3046!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .toolbar,.cedars-choice-grid,.cedars-back{display:none!important}
+ main{width:100%;max-width:none;margin:0;padding:0}
+ .sheet{border:0;border-radius:0;box-shadow:none;padding:0}
+ .letterhead{padding-bottom:7px}
+ .section-kicker{margin-top:10px;font-size:10px}
+ h1{font-size:23px;margin:4px 0 5px;line-height:1.15}
+ .intro{font-size:13px;line-height:1.35;margin:0 0 8px}
+ .kit{margin-bottom:9px;padding:7px 10px;font-size:12.5px;line-height:1.35;gap:9px;align-items:center}
+ .kit strong{flex-basis:104px;font-size:10px}
+ .cedars-stool-kit{padding:4px 9px;margin-bottom:8px}
+ .cedars-stool-kit img{max-height:82px;object-fit:contain}
+ .cedars-stool-kit figcaption{font-size:11px;line-height:1.3}
+ .cedars-kit-id{padding:5px 10px;margin:0 0 8px;gap:10px;break-inside:avoid}
+ .cedars-kit-id svg,.cedars-kit-id img{width:66px;height:60px;flex-basis:66px}
+ .cedars-kit-id>.cedars-tube-pair{flex-basis:95px;gap:4px}
+ .cedars-kit-id strong{font-size:12px;margin-bottom:2px}
+ .cedars-kit-id span{font-size:11.5px;line-height:1.3}
+ .steps-title{font-size:13px;margin-bottom:4px}
+ .step{grid-template-columns:29px minmax(0,1fr) 66px;gap:10px;padding:6px 3px 6px 0;min-height:70px}
+ .step-no{width:27px;height:27px;font-size:11px}
+ .step-body h2{font-size:14px;line-height:1.22;margin:0 0 2px}
+ .step-body p{font-size:13px;line-height:1.35}
+ .step-picture{width:64px;height:58px}
+ .step-picture svg,.step-picture img{width:62px;height:56px}
+ .return{margin:9px 0 0;padding:7px 10px;gap:9px}
+ .return-picture,.return-picture svg{width:40px;height:40px;flex-basis:40px}
+ .return h2{font-size:13px;margin-bottom:2px}
+ .return p{font-size:12px;line-height:1.35}
+ .warning{margin-top:8px;padding:7px 10px;font-size:12px;line-height:1.35}
+ .footer{margin-top:9px;padding-top:6px;font-size:11px;line-height:1.3;break-inside:avoid}
+ .footer .footer-meta{font-size:10px}
+}
 
 </style>
 </head>
