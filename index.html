@@ -903,6 +903,7 @@ const sidebarScrollKey='labCentralSidebarScroll';
 let sidebarRenderedRoute=null;
 function sidebarSelection(route){
  if(route.id==='sendout'){
+  if(route.tab==='pathmd')return 'sendout-lab-pathmd';
   const lab=/^labs\/([a-z]+)$/.exec(route.tab);if(lab)return 'sendout-lab-'+lab[1];
   const kit=/^(?:specialty-testing\/)?(galleri|wyndly)$/.exec(route.tab);
   if(kit)return 'sendout-lab-'+kit[1];
@@ -955,7 +956,7 @@ function showNav(){
   if(cat==='Home collection')out+=`<button type="button" class="nav-link ${r.id==='specimen-dropoff'?'active':''}" data-go="specimen-dropoff"><span class="nav-icon">${navIconSvg('specimen-dropoff','clipboard-check')}</span>Specimen drop-off</button>`;
   if(cat==='Send-outs'&&labEntries.length){
    const opened=sendoutLabsExpanded||selected.startsWith('sendout-lab-')||Boolean(search);
-   out+='<details class="sendout-labs-nav"'+(opened?' open':'')+'><summary class="nav-link sendout-labs-summary"><span class="nav-icon">'+navIconSvg('sendout','test-tube-2')+'</span><span>Labs</span><span class="nav-end">'+labEntries.length+'</span><span class="lab-shared-chevron" aria-hidden="true"></span></summary><div class="sendout-labs-children">'+labEntries.map(lab=>'<button type="button" class="nav-link '+(selected==='sendout-lab-'+lab.id?'active':'')+'" data-go="sendout" data-target-tab="'+(['galleri','wyndly'].includes(lab.id)?lab.id:'labs/'+lab.id)+'"><span class="sendout-nav-logo"><img src="assets/lab-logos/'+lab.id+'.png" alt=""></span><span>'+safeHtml(lab.name)+'</span></button>').join('')+'</div></details>';
+   out+='<details class="sendout-labs-nav"'+(opened?' open':'')+'><summary class="nav-link sendout-labs-summary"><span class="nav-icon">'+navIconSvg('sendout','test-tube-2')+'</span><span>Labs</span><span class="nav-end">'+labEntries.length+'</span><span class="lab-shared-chevron" aria-hidden="true"></span></summary><div class="sendout-labs-children">'+labEntries.map(lab=>'<button type="button" class="nav-link '+(selected==='sendout-lab-'+lab.id?'active':'')+'" data-go="sendout" data-target-tab="'+(['pathmd','galleri','wyndly'].includes(lab.id)?lab.id:'labs/'+lab.id)+'"><span class="sendout-nav-logo"><img src="assets/lab-logos/'+lab.id+'.png" alt=""></span><span>'+safeHtml(lab.name)+'</span></button>').join('')+'</div></details>';
   }
   if(cat==='Send-outs')out+=`<button type="button" class="nav-link ${r.id==='lab-container-gallery'?'active':''}" data-go="lab-container-gallery"><span class="nav-icon">${navIconSvg('lab-container-gallery','test-tube-2')}</span>Lab Container Gallery</button>`;
   if(cat==='Send-outs')out+=`<button type="button" class="nav-link ${r.id==='sendout-log'?'active':''}" data-go="sendout-log"><span class="nav-icon">${navIconSvg('sendout-log','file-text')}</span>Lab Sendout Log</button>`;
@@ -3900,7 +3901,19 @@ function renderSendoutLab(id){
  card('truck','Sendout logistics','Review handoff, documentation and pickup instructions.',pickup+btn('orders','overview','Lab Sendout Workflow','Market-specific procedures')+btn('sendout-log','overview','Lab Sendout Log','Specimen tracking and documentation'))+'</div>'+
  '<aside class="lc-lab-page-note"><span class="lc-lab-card-icon">'+svg('info')+'</span><div><h2>Important notes</h2><p>'+safeHtml(details.notes)+'</p></div></aside></div>';
 }
+function renderPathmdGuide(){
+ const market=window.LAB_MARKET?.get(),markets=window.LAB_MARKET.availability.pathmd;
+ el('currentCrumb').textContent='PathMD';
+ if(market&&!markets.includes(market)){
+  el('mainContent').innerHTML=toolHeader('MOLECULAR SENDOUT GUIDE','PathMD unavailable','PathMD is not listed for this market. Select an approved market to view the guide.');return;
+ }
+ const prompt=!market?'<section class="lc-lab-market-gate"><p>Choose a supported market for local transport instructions. The test menu below is a shared reference.</p><div class="lc-common-actions">'+markets.map(id=>'<button type="button" data-common-market="'+safeHtml(id)+'" data-market-direct data-selection-prompt>'+safeHtml(window.LAB_MARKET.markets.find(x=>x.id===id).name)+'</button>').join('')+'</div></section>':'';
+ window.LAB_PATHMD_REFERENCE.setLocation(market,null);
+ el('mainContent').innerHTML='<div class="lc-lab-page" data-lab-hub="pathmd"><header class="lc-lab-page-head">'+labTile('pathmd','package')+'<div><span class="lc-lab-page-kicker">MOLECULAR SENDOUT GUIDE</span><h1 class="page-h1">PathMD</h1><p>Test menus, collection, ordering and clinic-approved transport.</p></div></header>'+prompt+window.LAB_PATHMD_REFERENCE.render()+
+ '<section class="lc-lab-page-card"><h2>Patient handouts &amp; logistics</h2><p>View take-home collection instructions and related sendout references.</p><button type="button" class="lc-lab-page-link" data-go="sendout" data-target-tab="labs/pathmd">Collection handouts &amp; sendout resources <span aria-hidden="true">›</span></button></section></div>';
+}
 function sectionRender(sec,tab){
+ if(sec.id==='sendout'&&tab==='pathmd'){state.tab=tab;renderPathmdGuide();return;}
  if(sec.id==='sendout'&&tab.startsWith('labs/')){state.tab=tab;renderSendoutLab(tab.slice(5));return;}
  if(sec.id==='poc'){
   state.tab=tab;
@@ -4099,7 +4112,7 @@ function renderContainerGallery(tab='overview'){
 }
 const sharedMarketRoutes=new Set(['calculators','orders','order-sets','socal-daily','lab-monthly-checklist','envi-ordering','sendout-log','outside','supplies']);
 function isSharedMarketRoute(route){
- if(route.id==='poc'||route.id==='order-sets'||route.id==='outside')return false;
+ if(route.id==='poc'||route.id==='order-sets'||route.id==='outside'||(route.id==='sendout'&&route.tab==='pathmd'))return false;
  return !window.LAB_MARKET?.get()&&(sharedMarketRoutes.has(route.id)||(route.id==='sendout'&&route.tab==='resources')||(route.id==='hemocue'&&route.tab==='available-locations')||route.tab==='order-sets'||route.tab==='pt-testing'||(route.id==='lab-container-gallery'&&route.tab==='cedars-urine'));
 }
 function apiEventChecklist(){
