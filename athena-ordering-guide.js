@@ -10,7 +10,7 @@ const labs={
 };
 let selectedLab=null;
 function isNY(){return window.LAB_MARKET?.get()==='ny';}
-function availableLabs(){const market=window.LAB_MARKET?.get();return Object.keys(labs).filter(id=>!market||window.LAB_MARKET?.availability?.[id]?.includes(market));}
+function availableLabs(){const market=window.LAB_MARKET?.get();return Object.keys(labs).filter(id=>market?window.LAB_MARKET?.availability?.[id]?.includes(market):['quest','labcorp'].includes(id));}
 function chosen(){return availableLabs().includes(selectedLab)?labs[selectedLab]:null;}
 function selectedName(){return chosen()?chosen().name:'No lab selected';}
 function stepDetail(step,i){
@@ -126,5 +126,5 @@ function onGuideClick(e){
 }
 if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',onGuideClick);
 if(typeof window!=='undefined'&&window.addEventListener)window.addEventListener('afterprint',clearPrint);
-window.LAB_ATHENA_ORDER_GUIDE={render:render};
+window.LAB_ATHENA_ORDER_GUIDE={render:render,availableLabs:()=>availableLabs().map(id=>({id,name:labs[id].name})),selectLab:id=>{selectedLab=availableLabs().includes(id)?id:null;}};
 })();

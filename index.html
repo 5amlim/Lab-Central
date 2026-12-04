@@ -276,8 +276,8 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 <link rel="stylesheet" href="pathfast-visual-refresh.css?v=20261105-inplace-navigation" media="all">
 <link rel="stylesheet" href="home-device-cards.css?v=20261203-sendout-feature" media="all">
 <link rel="stylesheet" href="triage-meterpro-visual.css?v=20261104" media="all">
-<link rel="stylesheet" href="athena-ordering-guide.css?v=20261202-order-catalog-search" media="all">
-<script src="athena-ordering-guide.js?v=20261130-sop-sync"></script>
+<link rel="stylesheet" href="athena-ordering-guide.css?v=20261204-directory-rail" media="all">
+<script src="athena-ordering-guide.js?v=20261204-directory-rail"></script>
 <link rel="stylesheet" href="envi-ordering-guide.css?v=20261104" media="all">
 <link rel="stylesheet" href="tube-reference.css?v=20261104" media="all">
 <link rel="stylesheet" href="lab-container-reference.css?v=20261104" media="all">
@@ -3456,41 +3456,52 @@ function athenaCatalogMarkup(catalog){
 }
 function renderOrderSetDirectory(tab){
  el('currentCrumb').textContent='Athena orders';
- const active=tab==='sendout'?'sendout':'in-house';
- const inst=availableSections().filter(x=>instrumentCategories.includes(x.category)&&!x.archived);
- const catalog=inst.map(section=>({section,orders:orderSetsFor(section)}));
- let h=toolHeader('ATHENA / ORDERING REFERENCE','Athena orders & order sets','In-house order sets and external laboratory ordering workflows.');
- h+='<nav class="ao-directory-tabs" aria-label="Athena ordering sections">'+
- '<button type="button" class="ao-directory-tab '+(active==='in-house'?'active':'')+'" data-go="order-sets" data-target-tab="in-house" '+(active==='in-house'?'aria-current="page"':'')+'><span class="ao-tab-symbol" aria-hidden="true">⌂</span>In-house</button>'+
- '<button type="button" class="ao-directory-tab sendout '+(active==='sendout'?'active':'')+'" data-go="order-sets" data-target-tab="sendout" '+(active==='sendout'?'aria-current="page"':'')+'><span class="ao-tab-symbol" aria-hidden="true">⇥</span>Sendout</button>'+
- '</nav>';
- if(active==='in-house'){
-  h+='<section class="ao-directory-panel" aria-label="In-house order sets">';
-  const total=catalog.reduce((sum,item)=>sum+item.orders.length,0);
-  h+='<div class="ao-directory-panel-title"><div><h2>In-house orders</h2><p>Exact Athena order names, grouped by category and instrument. Open an instrument for more details.</p></div><span class="ao-directory-panel-count">'+total+' VERIFIED ENTRIES</span></div>';
-  h+='<div class="ao-catalog-toolbar"><div class="ao-catalog-search"><span class="ao-catalog-search-icon" aria-hidden="true">'+svg('search')+'</span><input type="search" id="ao-catalog-search" aria-label="Search Athena orders" placeholder="Search orders, instruments, or test names…" autocomplete="off"><button type="button" id="ao-catalog-clear" class="ao-catalog-clear" aria-label="Clear order search" hidden>×</button></div><span id="ao-catalog-result-count" class="ao-catalog-result-count" role="status" aria-live="polite">Showing all '+total+' entries</span></div>';
-  h+='<div id="ao-catalog-results">'+athenaCatalogMarkup(catalog)+'</div>';
-  h+='<p class="source-footnote">Use the current Athena order and approved instrument workflow.</p></section>';
- }else{
-  h+='<section class="ao-directory-panel" aria-label="Sendout laboratory ordering">';
-  h+=window.LAB_ATHENA_ORDER_GUIDE.render();
-  h+='</section>';
- }
+ const market=window.LAB_MARKET?.get();
+ const active=tab==='sendout'||tab.startsWith('sendout/')?'sendout':'in-house';
+ const selectedId=tab.includes('/')?tab.split('/')[1]:null;
+ const inst=availableSections().filter(x=>instrumentCategories.includes(x.category)&&!x.archived&&
+  (market||!window.LAB_MARKET?.availability?.[x.id]||window.LAB_MARKET.availability[x.id].length===window.LAB_MARKET.markets.length));
+ const catalog=inst.map(section=>({section,orders:orderSetsFor(section).filter(o=>section.id!=='poc'||o.kit!=='mono')}));
+ const external=window.LAB_ATHENA_ORDER_GUIDE;
+ const labChoices=external.availableLabs();
+ const currentLab=active==='sendout'&&labChoices.some(l=>l.id===selectedId)?selectedId:null;
+ const selected=active==='in-house'?catalog.find(item=>item.section.id===selectedId):null;
+ const total=catalog.reduce((sum,item)=>sum+item.orders.length,0);
+ const row=(id,title,subtitle,glyph,chosen)=>'<button type="button" class="ao-rail-choice" data-ao-directory-choice="'+safeHtml(id)+'"'+(chosen?' aria-current="page"':'')+'><span class="ao-rail-icon">'+glyph+'</span><span><strong>'+safeHtml(title)+'</strong><small>'+safeHtml(subtitle)+'</small></span><span class="ao-rail-arrow" aria-hidden="true">›</span></button>';
+ const rail=(items,filtering=false)=>instrumentCategories.map(category=>{
+  const group=items.filter(item=>item.section.category===category);
+  return group.length?'<section class="ao-rail-group"><h3>'+safeHtml(category==='Point of care'?'Point-of-care tests':category)+'</h3>'+group.map(({section,orders})=>row('in-house/'+section.id,section.title,orders.length?orders.length+' '+(orders.length===1?'entry':'entries'):'No verified orders',sectionSvg(section),selected?.section.id===section.id)).join('')+'</section>':'';
+ }).join('')+(filtering?'':'<section class="ao-rail-group"><h3>Sendout laboratories</h3>'+labChoices.map(l=>row('sendout/'+l.id,l.name,'External ordering guide',labTile(l.id,'package'),currentLab===l.id)).join('')+'</section>');
+ const empty=(sendout=false)=>'<section class="ao-empty-panel" aria-label="Order reference preview"><header><strong>'+ (sendout?'Sendout ordering guide':'Order reference')+'</strong><span>No selection</span></header><div class="ao-empty-body"><div class="ao-empty-art" aria-hidden="true"><svg viewBox="0 0 136 110" fill="none"><rect x="37" y="9" width="71" height="86" rx="10" fill="#f2edf9" stroke="#d0bce7"/><rect x="24" y="18" width="71" height="83" rx="10" fill="#fff" stroke="#bda4d8" stroke-width="1.5"/><rect x="36" y="31" width="31" height="8" rx="3" fill="#e5d9f3"/><path d="M36 51h46M36 61h36M36 78h46M36 88h28" stroke="#bfb0d4" stroke-width="3" stroke-linecap="round"/><circle cx="102" cy="84" r="18" fill="#eee6f8" stroke="#c9b3e6"/><path d="m94 84 5 5 10-11" stroke="#8059b1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2>'+ (sendout?'Select a receiving laboratory':'Select an instrument or laboratory')+'</h2><p>Choose a reference from the sidebar to view '+(sendout?'the illustrated ordering procedure and printable checklist.':'verified Athena order names, order types and relevant guidance.')+'</p><div class="ao-empty-topics"><span>'+svg('file-text')+' Point of Care Tests</span><span>'+svg('clipboard-check')+' Order Sets</span><span>'+svg('package')+' Sendout ordering</span></div></div><footer>Confirm the selected order in Athena before placing it.</footer></section>';
+ const selectedMarkup=(item)=>{
+  const {section,orders}=item;
+  return '<section class="ao-selected-panel"><header class="ao-selected-head"><span class="ao-catalog-icon">'+sectionSvg(section)+'</span><div><h2>'+safeHtml(section.title)+'</h2><p>'+safeHtml(section.subtitle||'Athena order reference')+'</p></div><button type="button" data-go="'+safeHtml(section.id)+'">Open guide '+svg('chevron-right')+'</button></header><div class="ao-selected-body">'+
+  (!orders.length?'<p class="ao-catalog-empty">No verified Athena order names have been provided for this instrument.</p>':[['poc','Point of Care Tests'],['set','Order Sets']].map(([kind,label])=>{
+   const entries=orders.filter(o=>(o.kind||'set')===kind);return entries.length?'<section class="athena-order-group"><h3 class="athena-order-group-title">'+label+' <span>('+entries.length+')</span></h3><div class="athena-order-rows">'+entries.map(o=>'<div class="athena-order-row"><span class="athena-order-name">'+athenaOrderName(o)+'</span>'+(o.code?'<small>Athena order code: '+safeHtml(o.code)+'</small>':'')+(o.note?'<small>'+safeHtml(o.note)+'</small>':'')+'</div>').join('')+'</div></section>':'';
+  }).join(''))+(section.id==='pathfast'?'<p class="athena-order-protocol-note">Follow the approved troponin pathway. Order names do not authorize alternative timing.</p>':'')+
+  '<p class="source-footnote">Use the current Athena order and approved instrument workflow.</p></div></section>';
+ };
+ let h=toolHeader('ATHENA / ORDERING REFERENCE','Athena orders & order sets','Find in-house orders and external laboratory ordering instructions.');
+ h+='<section class="ao-directory-panel ao-workspace" aria-label="Athena order directory"><aside class="ao-workspace-rail"><div class="ao-rail-head"><h2>Order directory</h2><span>'+total+' orders</span></div>'+
+ '<div class="ao-catalog-search"><span class="ao-catalog-search-icon" aria-hidden="true">'+svg('search')+'</span><input type="search" id="ao-catalog-search" aria-label="Search Athena orders" placeholder="Search orders or tests…" autocomplete="off"><button type="button" id="ao-catalog-clear" class="ao-catalog-clear" aria-label="Clear order search" hidden>×</button></div>'+
+ '<p id="ao-catalog-result-count" class="ao-catalog-result-count" role="status" aria-live="polite">'+(!market?'Shared orders · select a market for local entries':window.LAB_MARKET.label()+' · '+total+' entries')+'</p><nav id="ao-catalog-results" aria-label="Order reference choices"'+(!selected&&!currentLab?' data-ao-unselected':'')+'>'+rail(catalog)+'</nav></aside>'+
+ '<div class="ao-workspace-detail" id="ao-workspace-detail">'+(selected?selectedMarkup(selected):currentLab?(external.selectLab(currentLab),external.render()):empty(active==='sendout'))+'</div></section>';
  el('mainContent').innerHTML=h;
- if(active==='in-house'){
-  const input=el('ao-catalog-search'),clear=el('ao-catalog-clear'),results=el('ao-catalog-results'),status=el('ao-catalog-result-count');
-  const total=catalog.reduce((sum,item)=>sum+item.orders.length,0);
-  const update=()=>{
-   const query=input.value.trim(),filtered=filterAthenaCatalog(catalog,query);
-   const count=filtered.reduce((sum,item)=>sum+item.orders.length,0);
-   clear.hidden=!input.value;
-   status.textContent=query?count+' of '+total+' '+(total===1?'entry':'entries'):'Showing all '+total+' entries';
-   results.innerHTML=filtered.length?athenaCatalogMarkup(filtered):'<div class="ao-catalog-no-results"><strong>No matching Athena orders</strong><p>Try another test name, abbreviation or instrument.</p></div>';
-  };
-  input.addEventListener('input',update);
-  input.addEventListener('keydown',event=>{if(event.key==='Escape'&&input.value){event.stopPropagation();input.value='';update();}});
-  clear.addEventListener('click',()=>{input.value='';update();input.focus();});
- }
+ const input=el('ao-catalog-search'),clear=el('ao-catalog-clear'),results=el('ao-catalog-results'),status=el('ao-catalog-result-count');
+ const initialStatus=status.textContent;
+ const update=()=>{
+  const query=input.value.trim(),filtered=query?filterAthenaCatalog(catalog,query):catalog;
+  const count=filtered.reduce((sum,item)=>sum+item.orders.length,0);
+  clear.hidden=!input.value;status.textContent=query?count+' matching order'+(count===1?'':'s'):initialStatus;
+  const matchingLabs=query?labChoices.filter(l=>l.name.toLowerCase().includes(query.toLowerCase())):[];
+  results.innerHTML=query?(rail(filtered,true)+(matchingLabs.length?'<section class="ao-rail-group"><h3>Sendout laboratories</h3>'+matchingLabs.map(l=>row('sendout/'+l.id,l.name,'External ordering guide',labTile(l.id,'package'),currentLab===l.id)).join('')+'</section>':'')||'<p class="ao-catalog-no-results">No matching orders or laboratories.</p>'):rail(catalog);
+  if(query&&selected){const match=filtered.find(x=>x.section.id===selected.section.id);el('ao-workspace-detail').innerHTML=match?selectedMarkup(match):empty();}
+  else if(!query&&selected)el('ao-workspace-detail').innerHTML=selectedMarkup(selected);
+ };
+ input.addEventListener('input',update);
+ input.addEventListener('keydown',event=>{if(event.key==='Escape'&&input.value){event.stopPropagation();input.value='';update();}});
+ clear.addEventListener('click',()=>{input.value='';update();input.focus();});
+ results.addEventListener('click',event=>{const b=event.target.closest('[data-ao-directory-choice]');if(b)navigate('order-sets',b.dataset.aoDirectoryChoice);});
 }
 function videoURL(slot){
  const saved=typeof localVideos?.[slot.id]==='string'?localVideos[slot.id].trim():'';
@@ -4015,7 +4026,7 @@ function renderContainerGallery(tab='overview'){
 }
 const sharedMarketRoutes=new Set(['calculators','orders','order-sets','socal-daily','lab-monthly-checklist','envi-ordering','sendout-log','outside','supplies']);
 function isSharedMarketRoute(route){
- if(route.id==='poc')return false;
+ if(route.id==='poc'||route.id==='order-sets')return false;
  return !window.LAB_MARKET?.get()&&(sharedMarketRoutes.has(route.id)||(route.id==='sendout'&&route.tab==='resources')||(route.id==='hemocue'&&route.tab==='available-locations')||route.tab==='order-sets'||route.tab==='pt-testing'||(route.id==='lab-container-gallery'&&route.tab==='cedars-urine'));
 }
 function apiEventChecklist(){
