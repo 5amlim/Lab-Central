@@ -2501,11 +2501,12 @@ function pathfastTrainingVideoLink(tab){
  '<a class="pf-training-video-action" href="'+safeHtml(video.url)+'" target="_blank" rel="noopener noreferrer"><svg class="pf-training-video-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"></rect><path d="m16 10 5-3v10l-5-3"></path></svg><span>Watch training video</span><span aria-hidden="true">↗</span></a></aside>';
 }
 window.LAB_PATHFAST_TRAINING_VIDEO=pathfastTrainingVideoLink;
+const pathfastClinicalGuide={name:'PATHFAST Analyzer Clinical Guide',desc:'Sollis SharePoint · Clinical reference',url:'https://ppcny-my.sharepoint.com/:w:/g/personal/scott_braunstein_sollishealth_com/IQDqfabAQh5UTI-dOMcq9YreAXIyvGSKZPgcL7QO0y8YcOc'};
 const sources={
  mono:[{name:'McKesson #5012 full instructions for use (PDF)',desc:'Official Consult mononucleosis cassette IFU: specimen handling, QC and limitations',url:'https://imgcdn.mckesson.com/CumulusWeb/Click_and_learn/MONONUCLEOSIS_TESTS_CASSETTE.pdf'},
  {name:'McKesson #5012 procedure card (PDF)',desc:'Manufacturer illustrated pipette, timing and C/T line interpretation',url:'https://imgcdn.mckesson.com/CumulusWeb/Click_and_learn/Mono_5012_procedure_card_2015_12.pdf'},
  {name:'McKesson Consult Mononucleosis #5012',desc:'Manufacturer product listing and kit contents',url:'https://mms.mckesson.com/product/951314/McKesson-Brand-5012'}],
- pathfast:[{name:'PATHFAST customer resources',desc:'Polymedco customer resource portal',url:'https://info.polymedco.com/customer-portal'},
+ pathfast:[pathfastClinicalGuide,{name:'PATHFAST customer resources',desc:'Polymedco customer resource portal',url:'https://info.polymedco.com/customer-portal'},
 {name:'PATHFAST patient testing video',desc:'Sollis SharePoint · How to run a test',url:pathfastTrainingVideos.patient.url},
 {name:'PATHFAST calibration and QC video',desc:'Sollis SharePoint · How to perform calibration and QC',url:pathfastTrainingVideos['cal-qc'].url}],
  sendout:[{name:'Quest Test Directory',desc:'Verify test codes, tubes and handling before collection',url:'https://testdirectory.questdiagnostics.com/test/home'},
@@ -4032,7 +4033,7 @@ function sectionRender(sec,tab){
   ];
   h+=`<nav class="pfux-primary-nav" aria-label="PATHFAST daily clinical workflow">${workflows.map(x=>`<button type="button" class="pfux-route ${tab===x.id?'active':''} ${x.id==='chest-pain'?'clinical':''} ${x.id==='cal-qc'?'maintenance':''} ${x.id==='six-month-linearity'?'linearity':''}" data-gotab="${tab===x.id?'overview':x.id}" aria-expanded="${tab===x.id}" ${tab===x.id?'aria-current="page"':''} aria-label="${tab===x.id?'Collapse':'Open'} ${x.title}"><span class="pfux-route-index">${x.index}</span><span class="pfux-route-body"><strong>${x.title}</strong><small>${x.subtitle}</small></span><span class="pfux-route-arrow" aria-hidden="true"></span></button>`).join('')}</nav>`;
   const supporting=tabs.filter(x=>x.id!=='overview'&&x.id!=='cal-qc'&&!workflows.some(y=>y.id===x.id));
-  h+=`<div class="pfux-supporting" role="tablist" aria-label="PATHFAST reference pages">${supporting.map(x=>`<button type="button" class="pfux-support-link ${tab===x.id?'active':''}" role="tab" aria-selected="${tab===x.id}" data-gotab="${safeHtml(x.id)}">${safeHtml(x.title)}</button>`).join('')}</div>`;
+  h+=`<div class="pfux-supporting" role="tablist" aria-label="PATHFAST reference pages">${supporting.map(x=>`<button type="button" class="pfux-support-link ${tab===x.id?'active':''}" role="tab" aria-selected="${tab===x.id}" data-gotab="${safeHtml(x.id)}">${safeHtml(x.title)}</button>`).join('')}<a class="pfux-support-link" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none" href="${safeHtml(pathfastClinicalGuide.url)}" target="_blank" rel="noopener noreferrer">${safeHtml(pathfastClinicalGuide.name)} <span aria-hidden="true">↗</span></a></div>`;
  }else if(sec.id==='api'||sec.id==='calver'){
   const apiTabDetails={
    overview:{icon:'book',subtitle:'Program & analyzers'},
