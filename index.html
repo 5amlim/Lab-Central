@@ -953,6 +953,7 @@ function showNav(){
    out+=`<button type="button" class="nav-link ${selected===s.id?'active':''}" data-go="${safeHtml(s.id)}"><span class="nav-icon">${sectionSvg(s)}</span><span>${safeHtml(s.title)}</span>${s.archived?'<span class="nav-end">OLD</span>':''}</button>`;
   }
   if(cat==='Operations'&&list.some(s=>s.id==='supplies'))out+=`<button type="button" class="nav-link ${selected==='envi-ordering'?'active':''}" data-go="supplies" data-target-tab="envi"><span class="nav-icon">${navIconSvg('envi-ordering','package')}</span>Envi Ordering</button>`;
+  if(cat==='Home collection')out+=`<a class="nav-link" href="collection-handouts.html?guide=biofire-stool${window.LAB_MARKET?.get()?'&amp;market='+encodeURIComponent(window.LAB_MARKET.get()):''}&amp;v=20261204-handout-sidebar" target="_blank" rel="noopener noreferrer"><span class="nav-icon">${svg('file-text')}</span><span>Patient handouts</span><span class="nav-end" aria-hidden="true">↗</span></a>`;
   if(cat==='Home collection')out+=`<button type="button" class="nav-link ${r.id==='specimen-dropoff'?'active':''}" data-go="specimen-dropoff"><span class="nav-icon">${navIconSvg('specimen-dropoff','clipboard-check')}</span>Specimen drop-off</button>`;
   if(cat==='Send-outs'&&labEntries.length){
    const opened=sendoutLabsExpanded||selected.startsWith('sendout-lab-')||Boolean(search);

@@ -9,11 +9,20 @@
 :root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#263d54;background:#f3f7f9}
 *{box-sizing:border-box}
 body{margin:0}
-.toolbar{position:relative;z-index:2;background:#fff;border-bottom:1px solid #e2eaf0;padding:18px max(22px,calc((100vw - 900px)/2))}
+.toolbar{position:relative;z-index:2;background:#fff;border-bottom:1px solid #e2eaf0;padding:18px max(22px,calc((100vw - 1180px)/2))}
 .toolbar-main{display:flex;gap:15px;justify-content:space-between;align-items:center;flex-wrap:wrap}
 .toolbar b{display:block;font-size:16px;letter-spacing:-.015em}
 .toolbar small{display:block;color:#6b8092;font-size:12px;margin-top:4px}
-.chooser{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.handout-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;width:min(calc(100% - 40px),1180px);margin:24px auto 45px;align-items:start}
+.handout-sidebar{position:sticky;top:16px;max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;background:#fff;border:1px solid #e2eaf0;border-radius:12px;padding:14px;box-shadow:0 6px 20px #1a385008}
+.sidebar-heading{font-size:12px;color:#263d54;font-weight:800;margin:0 0 4px}
+.sidebar-context{display:block;font-size:11px;color:#637d8e;margin-bottom:12px}
+.chooser{display:flex;flex-direction:column;gap:12px}
+.chooser-group{display:flex;flex-direction:column;gap:4px}
+.chooser-label{font-size:10px;letter-spacing:.07em;text-transform:uppercase;font-weight:800;color:#637d8e;padding:4px 7px}
+.chooser button{text-align:left;width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:38px}
+.chooser button[aria-pressed=true]::after{content:'›';font-size:18px;line-height:1}
+@media screen and (max-width:760px){.handout-layout{width:calc(100% - 24px);margin:12px auto 30px;grid-template-columns:minmax(0,1fr);gap:12px}.handout-sidebar{position:relative;top:auto;max-height:250px}.chooser{gap:8px}.chooser-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.chooser-label{grid-column:1/-1}}
 .chooser button,.print-button{font:inherit;font-size:12px;font-weight:720;cursor:pointer;border-radius:8px;transition:background .15s,border-color .15s}
 .chooser button{background:#f9fbfd;color:#39556e;border:1px solid #d6e1e9;padding:9px 13px}
 .chooser button[aria-pressed=true]{background:#e8f5f2;border-color:#75b7ae;color:#0f7770}
@@ -21,7 +30,7 @@ body{margin:0}
 .chooser button:focus-visible,.print-button:focus-visible{outline:3px solid #81c7c0;outline-offset:2px}
 .print-button{border:1px solid #147e79;background:#147e79;color:#fff;padding:11px 17px}
 .print-button:hover{background:#096d68}
-main{width:min(100% - 32px,800px);margin:24px auto 45px}
+main{width:100%;max-width:800px;margin:0 auto;min-width:0}
 .sheet{background:#fff;padding:36px 46px 31px;border:1px solid #e2eaf0;border-radius:12px;box-shadow:0 12px 32px #1a38500b}
 .letterhead{display:flex;justify-content:space-between;gap:12px;align-items:center;padding-bottom:14px;border-bottom:2px solid #167d78}
 .brand{font-size:11px;font-weight:850;letter-spacing:.15em;color:#147c79}
@@ -94,7 +103,8 @@ h1{font-size:clamp(24px,3vw,31px);line-height:1.15;letter-spacing:-.035em;color:
 @page{size:letter portrait;margin:.4in}
 @media print{
  html,body{background:#fff!important;color:#1d3046!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
- .toolbar,.cedars-choice-grid,.cedars-back{display:none!important}
+ .toolbar,.handout-sidebar,.cedars-choice-grid,.cedars-back{display:none!important}
+ .handout-layout{display:block;width:100%;margin:0;padding:0}
  main{width:100%;max-width:none;margin:0;padding:0}
  .sheet{border:0;border-radius:0;box-shadow:none;padding:0}
  .letterhead{padding-bottom:7px}
@@ -132,9 +142,11 @@ h1{font-size:clamp(24px,3vw,31px);line-height:1.15;letter-spacing:-.035em;color:
 <body>
 <div class="toolbar">
   <div class="toolbar-main"><div><b>Printable patient collection guides</b><small>Choose the exact kit given to the patient.</small></div><button id="print" class="print-button" type="button">Print selected guide</button></div>
-  <nav class="chooser" id="chooser" aria-label="Choose patient handout"></nav>
 </div>
-<main id="content"></main>
+<div class="handout-layout">
+ <aside class="handout-sidebar"><h2 class="sidebar-heading">Patient handouts</h2><span class="sidebar-context" id="sidebar-market"></span><nav class="chooser" id="chooser" aria-label="Choose patient handout"></nav></aside>
+ <main id="content"></main>
+</div>
 <script src="market-context.js?v=20261204-cedars-ua-culture"></script>
 <script src="lab-container-photo-updates.js"></script>
 <script src="collection-handout-art.js?v=20261204-cedars-ua-culture"></script>
@@ -210,13 +222,21 @@ const availableGuides=guides.filter(g=>{
  let chosen=requested?(availableGuides.includes(requested)?requested:null):availableGuides[0];
  function setGuideURL(id){const url=new URL(location.href);url.searchParams.set("guide",id);history.replaceState(null,"",url.pathname+url.search+url.hash);}
 const choice=document.getElementById("chooser"),content=document.getElementById("content");
+const navigationGroups=[['Stool collection',['biofire-stool','pathmd-stool','cedars-stool']],['Urine collection',['pathmd-urine','cedars-urine-culture','cedars-urine-ua','cedars-urine-ua-culture']],['Specimen return',['dropoff']]];
+document.getElementById('sidebar-market').textContent=window.LAB_MARKET.label();
+function drawNavigation(){
+ choice.innerHTML=navigationGroups.map(([label,ids])=>{
+  const items=ids.map(id=>availableGuides.find(g=>g.id===id)).filter(Boolean);
+  return items.length?'<div class="chooser-group"><span class="chooser-label">'+label+'</span>'+items.map(g=>'<button type="button" data-guide="'+g.id+'" aria-pressed="'+(chosen?.id===g.id)+'"'+(chosen?.id===g.id?' aria-current="page"':'')+'>'+g.short+'</button>').join('')+'</div>':'';
+ }).join('');
+}
 function draw(){
+ drawNavigation();
  if(!chosen){
-  choice.innerHTML=availableGuides.filter(g=>!g.subguide).map(g=>'<button type="button" data-guide="'+g.id+'">'+g.short+'</button>').join('');
   const printButton=document.getElementById('print');
   printButton.disabled=true;
   printButton.textContent='Choose a guide to print';
-  content.innerHTML='<article class="sheet"><h1>Choose a collection guide</h1><p class="intro">This handout is unavailable in the selected market. Choose an available guide above or contact the clinic for the correct instructions.</p></article>';
+  content.innerHTML='<article class="sheet"><h1>Choose a collection guide</h1><p class="intro">This handout is unavailable in the selected market. Choose an available guide in the handout menu or contact the clinic for the correct instructions.</p></article>';
   document.title='Sollis Patient Instructions | Choose a guide';
   return;
  }
@@ -225,10 +245,6 @@ function draw(){
  const isCedarsChooser=chosen.id==='cedars-urine';
  const isCedarsType=!!chosen.subguide;
  const combined=chosen.id==='cedars-urine-ua-culture';
- const topChoice=isCedarsChooser||isCedarsType?'cedars-urine':chosen.id;
- choice.innerHTML=availableGuides.filter(g=>!g.subguide).map(g=>
-  '<button type="button" data-guide="'+g.id+'" aria-pressed="'+(g.id===topChoice)+'">'+g.short+'</button>'
- ).join('');
  const printButton=document.getElementById('print');
  printButton.disabled=isCedarsChooser;
  printButton.textContent=isCedarsChooser?'Choose a tube to print':'Print selected guide';
@@ -283,7 +299,7 @@ function draw(){
   '<span class="footer-meta">Follow the instructions for your exact kit.<br>Do not leave specimens unattended.</span></footer></article>';
  document.title='Sollis Patient Instructions | '+chosen.short;
 }
-choice.addEventListener('click',function(e){const button=e.target.closest('[data-guide]');if(!button)return;const selected=availableGuides.find(g=>g.id===button.dataset.guide);if(!selected)return;chosen=selected;setGuideURL(chosen.id);draw();});
+choice.addEventListener('click',function(e){const button=e.target.closest('[data-guide]');if(!button)return;const selected=availableGuides.find(g=>g.id===button.dataset.guide);if(!selected)return;chosen=selected;setGuideURL(chosen.id);draw();choice.querySelector('[aria-current="page"]')?.focus({preventScroll:true});window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
 content.addEventListener('click',function(event){
  const guideChoice=event.target.closest('[data-cedars-choice]');
  const goBack=event.target.closest('[data-cedars-back]');
