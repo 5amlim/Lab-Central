@@ -354,3 +354,17 @@
   padding:14px 12px 18px;
  }
 }
+
+/* Prominent external clinical reference, separate from workflow tabs. */
+.pfux-clinical-guide-link{display:flex;align-items:center;gap:12px;padding:13px 16px;margin:14px 0 10px;border:1px solid #b9dcd7;border-left:4px solid #27887e;border-radius:11px;background:#edf7f5;color:#245c58;text-decoration:none;transition:background .16s,border-color .16s,box-shadow .16s}
+.pfux-clinical-guide-icon{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:9px;background:#d9eeea;color:#24796f}
+.pfux-clinical-guide-icon svg{width:21px;height:21px}
+.pfux-clinical-guide-copy{display:grid;gap:4px;flex:1;min-width:0}
+.pfux-clinical-guide-copy strong{font-size:14px;line-height:1.35;font-weight:800;color:#245c58}
+.pfux-clinical-guide-copy small{font-size:11px;line-height:1.4;color:#607f80}
+.pfux-clinical-guide-action{display:flex;align-items:center;justify-content:center;gap:9px;flex:none;background:#247b72;color:#fff;border-radius:7px;padding:10px 14px;font-size:12px;font-weight:750;white-space:nowrap}
+.pfux-clinical-guide-link:hover{background:#e0f2ee;border-color:#72b8ae;box-shadow:0 2px 9px rgba(36,123,114,.1)}
+.pfux-clinical-guide-link:focus-visible{outline:2px solid #247b72;outline-offset:3px}
+@media(max-width:600px){.pfux-clinical-guide-link{flex-wrap:wrap;gap:9px;padding:11px}.pfux-clinical-guide-action{width:100%;box-sizing:border-box}.pfux-clinical-guide-copy strong{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.pfux-clinical-guide-link{transition:none}}
+@media print{.pfux-clinical-guide-link{display:none!important}}

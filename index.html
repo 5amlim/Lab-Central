@@ -207,7 +207,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
   <link rel="stylesheet" href="reference-refresh.css?v=20261104" media="all">
   <link rel="stylesheet" href="pathfast-calibration.css?v=20261112-cardiac-qc-1b-lanes" media="all">
   <link rel="stylesheet" href="pathfast-screen-guide.css?v=20261125-portrait-lcd" media="all">
-  <link rel="stylesheet" href="pathfast-ux.css?v=20261104-patient-parent" media="all">
+  <link rel="stylesheet" href="pathfast-ux.css?v=20261204-clinical-guide-link" media="all">
   <link rel="stylesheet" href="pathfast-maintenance.css?v=20261107-qc-footer" media="all">
   <link rel="stylesheet" href="pathfast-linearity.css?v=20261113-auditor-illustrations" media="all">
   <link rel="stylesheet" href="pathfast-polish.css?v=20261104" media="all">
@@ -4021,6 +4021,7 @@ function sectionRender(sec,tab){
    <span><strong>Verify current requirements.</strong> Test-specific collection, temperature, courier times and account instructions may change. Follow the receiving lab directory and site procedure.</span>
   </div>`;
  if(sec.id==='pathfast'){
+  h+=`<a class="pfux-clinical-guide-link" href="${safeHtml(pathfastClinicalGuide.url)}" target="_blank" rel="noopener noreferrer"><span class="pfux-clinical-guide-icon" aria-hidden="true">${svg('file-text')}</span><span class="pfux-clinical-guide-copy"><strong>${safeHtml(pathfastClinicalGuide.name)}</strong><small>Sollis SharePoint · Clinical reference</small></span><span class="pfux-clinical-guide-action">Open guide <span aria-hidden="true">↗</span></span></a>`;
   const workflows=[
    {id:'overview',title:'Overview',subtitle:'Instrument and test reference',index:'01'},
    {id:'rn-collection',title:'RN collection',subtitle:'Collect, mix & record draw time',index:'02'},
@@ -4033,7 +4034,7 @@ function sectionRender(sec,tab){
   ];
   h+=`<nav class="pfux-primary-nav" aria-label="PATHFAST daily clinical workflow">${workflows.map(x=>`<button type="button" class="pfux-route ${tab===x.id?'active':''} ${x.id==='chest-pain'?'clinical':''} ${x.id==='cal-qc'?'maintenance':''} ${x.id==='six-month-linearity'?'linearity':''}" data-gotab="${tab===x.id?'overview':x.id}" aria-expanded="${tab===x.id}" ${tab===x.id?'aria-current="page"':''} aria-label="${tab===x.id?'Collapse':'Open'} ${x.title}"><span class="pfux-route-index">${x.index}</span><span class="pfux-route-body"><strong>${x.title}</strong><small>${x.subtitle}</small></span><span class="pfux-route-arrow" aria-hidden="true"></span></button>`).join('')}</nav>`;
   const supporting=tabs.filter(x=>x.id!=='overview'&&x.id!=='cal-qc'&&!workflows.some(y=>y.id===x.id));
-  h+=`<div class="pfux-supporting" role="tablist" aria-label="PATHFAST reference pages">${supporting.map(x=>`<button type="button" class="pfux-support-link ${tab===x.id?'active':''}" role="tab" aria-selected="${tab===x.id}" data-gotab="${safeHtml(x.id)}">${safeHtml(x.title)}</button>`).join('')}<a class="pfux-support-link" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none" href="${safeHtml(pathfastClinicalGuide.url)}" target="_blank" rel="noopener noreferrer">${safeHtml(pathfastClinicalGuide.name)} <span aria-hidden="true">↗</span></a></div>`;
+  h+=`<div class="pfux-supporting" role="tablist" aria-label="PATHFAST reference pages">${supporting.map(x=>`<button type="button" class="pfux-support-link ${tab===x.id?'active':''}" role="tab" aria-selected="${tab===x.id}" data-gotab="${safeHtml(x.id)}">${safeHtml(x.title)}</button>`).join('')}</div>`;
  }else if(sec.id==='api'||sec.id==='calver'){
   const apiTabDetails={
    overview:{icon:'book',subtitle:'Program & analyzers'},
