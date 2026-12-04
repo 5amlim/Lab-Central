@@ -291,7 +291,8 @@
 .relaymed-guide-shortcut{margin-block:18px 22px}
 .relaymed-test-filter{display:grid;gap:6px;width:min(100%,26rem);margin:0 0 18px}
 .relaymed-test-filter label{font-size:13px;font-weight:750;color:var(--poc-ink)}
-.relaymed-test-filter select{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--poc-line);border-radius:9px;background:#fff;color:var(--poc-ink);font:inherit}
+.relaymed-test-filter select{width:100%;min-height:44px;box-sizing:border-box;appearance:none;-webkit-appearance:none;padding:9px 42px 9px 12px;border:1px solid var(--poc-line);border-radius:9px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232d4b57' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;background-size:16px 16px;color:var(--poc-ink);font:inherit;cursor:pointer}
+@media(forced-colors:active){.relaymed-test-filter select{appearance:auto;-webkit-appearance:auto;background-image:none}}
 .relaymed-test-filter select:focus-visible{outline:3px solid #8acbc5;outline-offset:2px}
 @media print{.relaymed-test-filter{display:none}}
 .relaymed-test-note{margin-bottom:18px}
