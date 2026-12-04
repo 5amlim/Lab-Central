@@ -132,7 +132,7 @@ function specialtyTesting(selectedKit,logoTile){
    images:[
     ["galleri-kit.webp","Galleri specimen collection kit box","Galleri standard collection kit","Photo from GRAIL’s clinician guide","https://assets.galleri.com/statics/Downloads/Galleri-Discussion-Guide-for-HCPs_FINAL.pdf#page=4"],
     ["galleri-packing.webp","GRAIL diagrams showing the two blood tubes entering the biohazard bag, the bag and gel pack, and the pouch entering the return box","Packing the standard kit","Illustrations from GRAIL’s kit instructions","https://assets.galleri.com/statics/Downloads/Standard-Galleri-Kit-Sample-Collection-Instructions_V2_pages.pdf#page=5"]
-   ],recommendation:"Monday through Friday, with same-day FedEx shipment confirmed. Avoid routine weekend draws and collections before shipping holidays. On Fridays, verify the clinic’s cutoff and transit arrangements before the draw.",
+   ],recommendation:[["Monday–Friday","Confirm same-day FedEx shipment before drawing."],["Friday draws","Verify the clinic’s pickup cutoff and transit arrangements before collection."],["Avoid","Routine weekend draws and collections before shipping holidays."]],
    steps:[
     ["Before collection","Verify the provider order, patient identifiers, current kit instructions, requisition and tube expiration. Confirm same-day FedEx shipment before drawing."],
     ["Collect and label","Use the supplied two 10 mL Streck cell-free DNA tubes for the standard kit. Fill both completely and gently invert each 10 times. Complete the kit labels and paper or electronic requisition according to the current instructions."],
@@ -144,7 +144,7 @@ function specialtyTesting(selectedKit,logoTile){
    images:[
     ["wyndly-kit.webp","Wyndly Allergy Test Kit box with the collection card, lancets, gauze and supplies","Wyndly Allergy Test Kit","Photo from Wyndly","https://www.wyndly.com/products/at-home-allergy-test"],
     ["wyndly-collection.webp","Wyndly diagram showing lancet placement at the side of the finger and correct blood placement on the collection card","Fingerstick and collection card","Illustration from Wyndly’s kit guide","https://www.wyndly.com/pages/allergy-test-how-to"]
-   ],recommendation:"Confirm the current kit instructions and USPS collection availability before testing. Weekday collection and prompt mailing are preferred operationally; do not apply Galleri’s shipping deadline to Wyndly.",
+   ],recommendation:[["Before testing","Confirm current kit instructions and USPS collection availability."],["Preferred timing","Collect on weekdays and mail promptly."],["Shipping deadline","Galleri’s shipping deadline does not apply to Wyndly."]],
    steps:[
     ["Before collection","Verify the order, patient identity and kit type. Register the kit with Wyndly; registration is required for processing."],
     ["Collect the specimen","For the standard fingerstick kit, follow Wyndly’s instructions and fill the collection card circles with blood drops without smearing. Label the card with the patient name and date of birth. If a different kit is supplied, follow its specific instructions."],
@@ -177,7 +177,7 @@ function specialtyTesting(selectedKit,logoTile){
   '<header class="specialty-kit-heading">'+logoTile(kit.id,'package')+'<div><h2 id="specialty-kit-title">'+esc(g.title)+'</h2><p>'+esc(g.subtitle)+'</p></div>'+
   '<a class="specialty-log-link specialty-jump" href="#specialty-pickup-heading" data-specialty-jump>Pickup &amp; scheduling</a></header>'+
   '<div class="specialty-kit-photos">'+images+'</div>'+
-  '<div class="specialty-recommendation"><strong>Collection recommendation</strong><p>'+esc(g.recommendation)+'</p></div>'+
+  '<div class="specialty-recommendation"><strong>Collection recommendation</strong><ul>'+g.recommendation.map(([label,detail])=>'<li><b>'+esc(label)+':</b> '+esc(detail)+'</li>').join('')+'</ul></div>'+
   '<section class="nc-pickup-panel specialty-section"><header class="nc-pickup-head"><div><h3>Collection &amp; handoff</h3><span class="specialty-owner">Lab Personnel / RN</span></div><button type="button" class="specialty-log-link" data-go="sendout-log">Sendout Log</button></header>'+
   '<ol class="nc-pickup-steps">'+g.steps.map(([t,d],i)=>'<li><span aria-hidden="true">'+(i+1)+'</span><div><strong>'+esc(t)+'</strong><p>'+esc(d)+'</p></div></li>').join('')+'</ol></section>'+
   '<section class="nc-pickup-panel specialty-section" data-specialty-scheduling><header class="nc-pickup-head"><div><h3 id="specialty-pickup-heading" tabindex="-1">Schedule specimen pickup</h3><span class="specialty-owner">FDC</span></div>'+
