@@ -549,26 +549,26 @@
 
 /* Temporary review markers. Remove this review-only rule after approval. */
 @media screen {
- #mainContent.sendout-wide .feedback-revised { outline: 1px solid rgba(190,58,65,.38); outline-offset: -1px; box-shadow: 0 0 11px rgba(190,58,65,.14); }
- #mainContent.sendout-wide:not(.orders-overview) .workflow-summary-inner {background:#fff!important;backdrop-filter:none!important;}
- #mainContent.sendout-wide:not(.orders-overview) .workflow-step-rail {position:static!important;max-height:none!important;overflow:visible!important;}
- #mainContent.sendout-wide:not(.orders-overview) #workflow-rail-body,
- #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-phases {overflow:visible!important;max-height:none!important;flex:none!important;}
- body:has(#mainContent.sendout-wide:not(.orders-overview)) .lc-page-scroll-cue {display:none!important;}
- #mainContent.sendout-wide .workflow-main :is(.req-intake-checklist>li,.reference-do>li,.collection-handoff-list>li,.ny-check-list>li)::before {content:"•"!important;}
- #mainContent.sendout-wide .workflow-main .nc-pickup-steps li>span {font-size:0;}
- #mainContent.sendout-wide .workflow-main .nc-pickup-steps li>span::before {content:"•";font-size:16px;}
- #mainContent.sendout-wide .workflow-main :is(.reference-split .reference-box,.calculator-volume-path) {cursor:default;transform:none;box-shadow:none;}
- #mainContent.sendout-wide .workflow-main .fd-intake-summary {cursor:default;}
- #mainContent.sendout-wide .workflow-main .nc-pickup-layout {min-height:0!important;align-items:start;}
- #mainContent.sendout-wide .workflow-main .nc-pickup-panel {min-height:0!important;}
- #mainContent.sendout-wide .workflow-main .pickup-owner-line {display:block;font-size:12px;color:var(--mute,#657080);margin-top:4px;}
- #mainContent.sendout-wide .workflow-main .pickup-contact-note {font-size:14px;color:var(--mute,#657080);}
- #mainContent.sendout-wide .workflow-main .pickup-phase {margin-top:0;}
- #mainContent.sendout-wide .workflow-main .fd-requisition-intake .fd-intake-details-body {display:block!important;}
+ #mainContent.sendout-wide.norcal-feedback-review .feedback-revised { outline: 1px solid rgba(190,58,65,.38); outline-offset: -1px; box-shadow: 0 0 11px rgba(190,58,65,.14); }
+ #mainContent.sendout-wide.norcal-feedback-review:not(.orders-overview) .workflow-summary-inner {background:#fff!important;backdrop-filter:none!important;}
+ #mainContent.sendout-wide.norcal-feedback-review:not(.orders-overview) .workflow-step-rail {position:static!important;max-height:none!important;overflow:visible!important;}
+ #mainContent.sendout-wide.norcal-feedback-review:not(.orders-overview) #workflow-rail-body,
+ #mainContent.sendout-wide.norcal-feedback-review:not(.orders-overview) .workflow-rail-phases {overflow:visible!important;max-height:none!important;flex:none!important;}
+ body:has(#mainContent.sendout-wide.norcal-feedback-review:not(.orders-overview)) .lc-page-scroll-cue {display:none!important;}
+ #mainContent.sendout-wide.norcal-feedback-review .workflow-main :is(.req-intake-checklist>li,.reference-do>li,.collection-handoff-list>li,.ny-check-list>li)::before {content:"•"!important;}
+ #mainContent.sendout-wide.norcal-feedback-review .workflow-main .nc-pickup-steps li>span {font-size:0;}
+ #mainContent.sendout-wide.norcal-feedback-review .workflow-main .nc-pickup-steps li>span::before {content:"•";font-size:16px;}
+ #mainContent.sendout-wide.norcal-feedback-review .workflow-main :is(.reference-split .reference-box,.calculator-volume-path) {cursor:default;transform:none;box-shadow:none;}
+ #mainContent.sendout-wide.norcal-feedback-review .workflow-main .fd-intake-summary {cursor:default;}
+ #mainContent.sendout-wide.norcal-feedback-review .workflow-main .nc-pickup-layout {min-height:0!important;align-items:start;}
+ #mainContent.sendout-wide.norcal-feedback-review .workflow-main .nc-pickup-panel {min-height:0!important;}
+ #mainContent.sendout-wide.norcal-feedback-review .workflow-main .pickup-owner-line {display:block;font-size:12px;color:var(--mute,#657080);margin-top:4px;}
+ #mainContent.sendout-wide.norcal-feedback-review .workflow-main .pickup-contact-note {font-size:14px;color:var(--mute,#657080);}
+ #mainContent.sendout-wide.norcal-feedback-review .workflow-main .pickup-phase {margin-top:0;}
+ #mainContent.sendout-wide.norcal-feedback-review .workflow-main .fd-requisition-intake .fd-intake-details-body {display:block!important;}
 }
 @media screen {
- #mainContent.sendout-wide .workflow-main .feedback-intake-group {margin-top:20px;padding-top:14px;border-top:1px solid var(--line,#e2e6eb);}
- #mainContent.sendout-wide .workflow-main .pickup-single-mode {display:inline-flex;align-items:center;font-size:12px;font-weight:650;padding:5px 10px;border-radius:20px;background:var(--soft,#edf2f5);color:var(--ink,#263f57);}
- #mainContent.sendout-wide .workflow-main .reference-split .reference-box:hover {cursor:default;transform:none;box-shadow:none;}
+ #mainContent.sendout-wide.norcal-feedback-review .workflow-main .feedback-intake-group {margin-top:20px;padding-top:14px;border-top:1px solid var(--line,#e2e6eb);}
+ #mainContent.sendout-wide.norcal-feedback-review .workflow-main .pickup-single-mode {display:inline-flex;align-items:center;font-size:12px;font-weight:650;padding:5px 10px;border-radius:20px;background:var(--soft,#edf2f5);color:var(--ink,#263f57);}
+ #mainContent.sendout-wide.norcal-feedback-review .workflow-main .reference-split .reference-box:hover {cursor:default;transform:none;box-shadow:none;}
 }
