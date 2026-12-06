@@ -53,7 +53,7 @@
  #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-phase [data-owner-tone="lab"]{--workflow-owner-color:var(--lab)}
  #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-phase [data-owner-tone="rn"]{--workflow-owner-color:var(--rn)}
  #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-phase [data-owner-tone="provider"]{--workflow-owner-color:var(--prov)}
- #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-phase li.workflow-role-muted button{opacity:.5}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-phase li.workflow-role-muted button{opacity:.55}
  #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-copy small{display:none}
  #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-legend{flex:none;display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);font-size:13.5px;color:var(--ink)}
  #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-legend i{width:9px;height:9px;background:var(--lab)}
@@ -154,7 +154,7 @@
  #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-schedules{font-size:15px}
  #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-schedules dt svg{color:var(--mute)}
  #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-steps>li>span:first-child{background:#e7ebf1!important;color:#2a364a!important}
- #mainContent.sendout-wide:not(.orders-overview) .workflow-main .workflow-role-muted:not(.workflow-role-peek){padding:12px 22px;background:#fafbfc;box-shadow:none}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.requisition-intake,.branch-panel,.workflow-step,.collection-handoff-card).workflow-role-muted:not(.workflow-role-peek){padding:12px 22px;background:#fafbfc;box-shadow:none}
  #mainContent.sendout-wide:not(.orders-overview) .workflow-main .workflow-role-muted:not(.workflow-role-peek) :is(.requisition-intake-header,.branch-title,.workflow-step-heading,.handoff-step-header){margin:0;opacity:.7;cursor:pointer}
  #mainContent.sendout-wide:not(.orders-overview) .workflow-main .workflow-role-muted:not(.workflow-role-peek) :is(.requisition-intake-header h3,.branch-title>div>strong,.workflow-step-heading h3,.handoff-step-header h3){font-size:16px;font-weight:600}
  #mainContent.sendout-wide:not(.orders-overview) .workflow-main .workflow-role-muted:not(.workflow-role-peek):is(.requisition-intake,.branch-panel)>:not(.requisition-intake-header,.branch-title),#mainContent.sendout-wide:not(.orders-overview) .workflow-main .workflow-role-muted:not(.workflow-role-peek) .workflow-step-content>:not(.workflow-step-heading),#mainContent.sendout-wide:not(.orders-overview) .workflow-main .workflow-role-muted:not(.workflow-role-peek) .handoff-step-body{display:none!important}
@@ -408,7 +408,7 @@
  #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-panel :is(.nc-pickup-key,.nc-pickup-schedules,.nc-galleri-ready,.nc-galleri-script,.nc-galleri-after,.nc-galleri-timing){padding:12px var(--wf-inner-pad);margin-block:12px;min-width:0;overflow-wrap:anywhere}
  #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-panel .nc-pickup-steps{margin-block:12px}
  #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-placeholder{padding:24px var(--wf-inner-pad)}
- #mainContent.sendout-wide:not(.orders-overview) .workflow-main .workflow-role-muted:not(.workflow-role-peek){padding:12px var(--wf-card-pad)}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.requisition-intake,.branch-panel,.workflow-step,.collection-handoff-card).workflow-role-muted:not(.workflow-role-peek){padding:12px var(--wf-card-pad)}
  #mainContent.sendout-wide:not(.orders-overview) .workflow-main .workflow-role-muted:not(.workflow-role-peek) :is(.requisition-intake-header,.branch-title,.workflow-step-heading,.handoff-step-header){margin:0}
  @container(max-width:760px){
   #mainContent.sendout-wide:not(.orders-overview) .workflow-main{--wf-card-pad:18px;--wf-inner-pad:14px;--wf-body-indent:0px}
