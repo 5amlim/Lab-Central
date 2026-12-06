@@ -55,7 +55,7 @@ function labInfo(l){
 // Keep staged specimens at the required temperature until courier handoff.
 // Standing courier routes are verified, not booked a second time.
 const pickupLead="After processing, packing and completing the Sendout Log, verify the standing pickup or schedule a courier. Record any confirmation or tracking number. Keep staged specimens at the required temperature until handoff.";
-function pickupOwner(region,lab){return region==="norcal"||["galleri","wyndly"].includes(lab)?"FDC":"Lab Personnel / RN";}
+function pickupOwner(region,lab){return lab==="cpmc"?"Lab Personnel / RN":region==="norcal"||["galleri","wyndly"].includes(lab)?"FDC":"Lab Personnel / RN";}
 function pickupSchedulingLead(region){
  return pickupLead+(region==="fl"||region==="ny"?" Follow the clinic’s local pickup schedule.":"");
 }
@@ -272,9 +272,9 @@ function pickupConfirmation(){
  if(market!=="norcal")return "";
  return '<div class="lc-site-note lc-norcal-pickup" data-norcal-pickup="true"><strong>FDC · Pickup confirmation (NorCal only)</strong>'+
  '<p>After the Sendout Log is submitted, update each entry as pickup progresses:</p>'+
- '<ol><li>React with a ⏰ to each corresponding entry in the <strong>NoCal Sendout Log</strong> group chat once pickup has been scheduled.</li>'+
+ '<ol><li>React with a ⏰ to each corresponding entry in the <strong>NorCal Sendout Log</strong> group chat once pickup has been scheduled.</li>'+
  '<li>Reply to the bot with the tracking number or pickup confirmation number, if applicable.</li>'+
- '<li>React with a ✅ to each corresponding entry in the <strong>NoCal Sendout Log</strong> group chat for the specimens that were picked up.</li></ol></div>';
+ '<li>React with a ✅ to each corresponding entry in the <strong>NorCal Sendout Log</strong> group chat for the specimens that were picked up.</li></ol></div>';
 }
 function guide(){
  const l=markets[market].labs;

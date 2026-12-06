@@ -285,7 +285,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 <script src="envi-ordering-guide.js?v=20261202-all-workflow-rails"></script>
 <link rel="stylesheet" href="sop-print.css?v=20261130-indent" media="all">
 <script src="sop-print.js?v=20261203-pathmd-fl"></script>
-<script src="ny-scheduled-workflow.js?v=20261201-reference-cards"></script>
+<script src="ny-scheduled-workflow.js?v=20261205-feedback-review"></script>
 <style id="lab-central-athena-icon-theme">
 /* Athena monogram uses the same tile and glyph dimensions as other sidebar icons. */
 .nav-section .nav-link[data-go="order-sets"] .nav-icon.athena-nav-icon {
@@ -538,7 +538,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 </style>
 <link rel="stylesheet" href="lab-requests-workflow.css?v=reference-motion-20261201">
 <link rel="stylesheet" href="poc-kit-guide.css?v=20261204-order-wrap">
-<link rel="stylesheet" href="sendout-reference-theme.css?v=20261204-quest-clinics">
+<link rel="stylesheet" href="sendout-reference-theme.css?v=20261205-feedback-review">
 <link rel="stylesheet" href="instrument-step-sidebar.css?v=20261202-pickup-rail-lacienega">
 </head>
 <body>
@@ -754,7 +754,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="biofire-step-refinement.js?v=20261104"></script>
 <script src="biofire-polished-steps.js?v=20261104"></script>
 <script src="biofire-reference-polish.js?v=20261204-spotfire-specimen"></script>
-<script src="sendout-market-guide.js?v=20261204-quest-clinics"></script>
+<script src="sendout-market-guide.js?v=20261205-feedback-review"></script>
 <script src="assay-catalog.js?v=20261204-spotfire-all-market-mini"></script>
 <script src="instrument-troubleshooting.js?v=20261202-step-numbers"></script>
 <script src="triage-meterpro-visual.js?v=20261204-render-options"></script>
@@ -826,7 +826,7 @@ if(favs.includes('tubes')){
  favs=[...new Set(favs.map(id=>id==='tubes'?'sendout':id))];
  try{localStorage.setItem('labGuideFavorites',JSON.stringify(favs))}catch(_){}
 }
-const state={search:'',filter:'All',searchVisibleLimit:24,searchVisibleByLab:{},tab:'overview',section:null,editingSlot:null,reqSource:'message',ordersRegion:window.LAB_MARKET?.get()||'socal',ordersRole:'all',reqBranch:null,reqResolution:null,sollisPatientPath:'clinic',guideRoute:'',guideStep:0,guideMode:'all',guideDetailsExpanded:true,clinitekQc:'ua-qc'};
+const state={search:'',filter:'All',searchVisibleLimit:24,searchVisibleByLab:{},tab:'overview',section:null,editingSlot:null,reqSource:'message',ordersRegion:window.LAB_MARKET?.get()||'socal',ordersRole:'all',reqBranch:null,reqResolution:null,sollisPatientPath:null,guideRoute:'',guideStep:0,guideMode:'all',guideDetailsExpanded:true,clinitekQc:'ua-qc'};
 const iconMap={
  'test-tube':'<path d="m14 2 6 6M5 21l8-8M3 21h6l13-13-6-6L3 15v6Z"/>',
  'flask-conical':'<path d="M9 3h6M10 3v7l-6.5 9a2 2 0 0 0 1.6 3h13.8a2 2 0 0 0 1.6-3L14 10V3M7 16h10"/>',
@@ -2587,10 +2587,7 @@ function athenaMock(type,label,file){
  if(type==='save')return '<div class="ad-mock">'+top+'<div class="ad-mock-data"><header>Clinical Document · '+safeHtml(label)+'</header><div class="ad-preview">Document preview</div><strong>Actions</strong><div class="ad-row">◯ Data Entry Completed</div><div class="ad-target ad-row">✓ Save <em>FINAL STEP</em></div><p>Confirm the document label is saved in the correct patient chart.</p></div></div>';
  return '';
 }
-function workflowSubstepRoman(n){
- const numerals=['i','ii','iii','iv','v','vi','vii','viii','ix','x'];
- return numerals[n-1]||String(n);
-}
+function workflowSubstepRoman(n){return '•';}
 function athenaUploadGuide(kind,faxOnly=false,updated=false,buttonStyle=false,classifyOnly=false,uploadOnly=false){
  const requisition=kind==='requisition', label=requisition?'LAB REQUISITION':'LAB FLOWSHEET';
  const file=requisition?'Outside requisition.pdf':'Lab Calculator.pdf';
@@ -2646,43 +2643,35 @@ function requisitionVersionNotice(){
  return `<details class="req-version-details">
   <summary><span class="req-version-icon" aria-hidden="true">!</span><span class="req-version-title">More requisitions arrived, or an updated one?</span><span class="lab-shared-chevron" aria-hidden="true"></span></summary>
   <div class="req-version-body">
-   <p class="req-version-intro">Every <b>LAB REQUISITION</b> gets an <b>Internal Note</b>, including a single requisition <code>(1 of 1)</code>. If several requisitions arrive together, or more arrive later, number each current, unique requisition so the lab team knows exactly how many to send.</p>
    <div class="req-version-update-warning" role="note"><span class="req-version-warning-icon" aria-hidden="true">!</span><div><strong>IMPORTANT: UPDATE ALL EXISTING NOTES WHEN MORE REQUISITIONS ARRIVE</strong><p>If more documents arrive later, revisit <b>every previously saved LAB REQUISITION</b> and update the total in each Internal Note. For example, change <b>(1 of 1)</b> to <b>(1 of 2)</b>, then label the new document <b>(2 of 2)</b>.</p></div></div>
-   <ol class="req-version-steps">
-    <li><span class="req-version-step-num">i</span><div><strong>Confirm how many current requisitions there are</strong><p>Review everything received, including documents already in Athena. Count only the current requisitions that need to be sent to the receiving lab. Do not count exact duplicates or older versions that have been replaced.</p></div></li>
-    <li><span class="req-version-step-num">ii</span><div><strong>Set the Internal Note on the first requisition, even if alone</strong><p>In the patient's Athena chart, select the lab requisition document that was already created. Set its <b>Internal Note</b> to <code>(1 of 1)</code> when alone or <code>(1 of N)</code> when there are multiple, where <b>N</b> is the total number of current requisitions. Select <b>Save</b>. This is required even if there is only one requisition.</p><div class="req-version-inline-guide">${athenaInternalNoteGuide()}</div></div></li>
-    <li><span class="req-version-step-num">iii</span><div><strong>Upload and number each additional requisition</strong><p>Upload each new requisition as its <b>own document</b> in the correct chart. Classify it as <b>Clinical Document</b>, label it <b>LAB REQUISITION</b>, and enter <code>(2 of N)</code>, <code>(3 of N)</code>, and so on in <b>Internal Note</b>. Save each one. If received by fax, open the automatically uploaded document, verify the chart and classification, then update its note instead of uploading a duplicate.</p></div></li>
-    <li><span class="req-version-step-num">iv</span><div><strong>Remove old duplicates and verify the final set</strong><p>Delete duplicate or superseded requisitions from the active Athena workflow using the approved document correction/deletion process. Do not delete records that must be retained. Confirm each current requisition appears once, its numbering is sequential, and the total matches the number of documents to send. Notify the lab team when the set changes.</p></div></li>
-   </ol>
    <div class="req-version-example" role="note"><div class="req-version-example-heading"><strong>Example: 3 requisitions to send</strong><span>INTERNAL NOTE</span></div><div class="req-version-note-set"><span>(1 of 3)</span><span>(2 of 3)</span><span>(3 of 3)</span></div><p>If the third requisition arrives later, change the earlier notes from <b>(1 of 2)</b> and <b>(2 of 2)</b> to <b>(1 of 3)</b> and <b>(2 of 3)</b>, then upload the new document as <b>(3 of 3)</b>.</p></div>
-   <p class="req-version-reminder"><strong>Replacement vs. additional order:</strong> If a newly received requisition replaces an older one rather than adds a new order, remove the superseded copy from the active workflow. Do not increase the count for a replacement.</p>
   </div>
  </details>`;
 }
 function sollisPatientChoices(){
- const inClinic=state.sollisPatientPath!=='schedule';
- return '<div class="sollis-route-choices" role="group" aria-label="Is the patient currently in clinic?">'+
+ const inClinic=state.sollisPatientPath==='clinic', scheduling=state.sollisPatientPath==='schedule';
+ return '<div class="sollis-route-choices" role="group" aria-label="Is the member currently in clinic?">'+
   '<button type="button" class="sollis-route-choice '+(inClinic?'is-selected':'')+'" data-sollis-patient="clinic" aria-pressed="'+inClinic+'">'+
    '<span class="sollis-route-icon" aria-hidden="true">'+svg('test-tubes')+'</span>'+
-   '<span class="sollis-route-text"><strong>Patient in clinic</strong><small>Collect and process now</small></span>'+
+   '<span class="sollis-route-text"><strong>Member in clinic</strong><small>Collect and process now</small></span>'+
    '<span class="sollis-route-check" aria-hidden="true">'+(inClinic?'✓':'')+'</span></button>'+
-  '<button type="button" class="sollis-route-choice '+(!inClinic?'is-selected':'')+'" data-sollis-patient="schedule" aria-pressed="'+!inClinic+'">'+
+  '<button type="button" class="sollis-route-choice '+(scheduling?'is-selected':'')+'" data-sollis-patient="schedule" aria-pressed="'+scheduling+'">'+
    '<span class="sollis-route-icon" aria-hidden="true">'+svg('clipboard-check')+'</span>'+
-   '<span class="sollis-route-text"><strong>Patient not in clinic</strong><small>Ask front desk to schedule as needed</small></span>'+
-   '<span class="sollis-route-check" aria-hidden="true">'+(!inClinic?'✓':'')+'</span></button></div>'+
-  '<div class="sollis-route-result '+(!inClinic?'is-scheduling':'')+'" aria-live="polite">'+
+   '<span class="sollis-route-text"><strong>Member not in clinic</strong><small>Ask front desk to schedule as needed</small></span>'+
+   '<span class="sollis-route-check" aria-hidden="true">'+(scheduling?'✓':'')+'</span></button></div>'+
+  (state.sollisPatientPath?'<div class="sollis-route-result '+(!inClinic?'is-scheduling':'')+'" aria-live="polite">'+
    '<div class="sollis-route-result-head"><strong>'+(inClinic?'Proceed with collection and processing':'Request scheduling as needed')+'</strong>'+
     (inClinic?workflowOwnerTag('RN / Lab Personnel'):'<span class="sollis-route-owners">'+workflowOwnerTag('Lab Personnel / RN')+workflowOwnerTag('FDC')+'</span>')+'</div>'+
    '<p>'+(inClinic
     ?'RN collects specimens according to the Lab Calculator and documents the collection in Athena using the approved .rn workflow. Lab personnel processes, separates transport bags by receiving lab, temperature and priority, and completes the Sendout Log. Follow the detailed handoff steps below.'
-     :'Lab personnel or the RN asks the FDC to schedule a collection appointment as needed and provides the reviewed order and LAB FLOWSHEET. FDC handles scheduling and any outstanding Navigator tasks. When the patient returns, the RN collects using the calculator and documents the collection in Athena.')+
-   '</p></div>';
+     :'Lab personnel or the RN asks the FDC to schedule a collection appointment as needed and provides the reviewed order and LAB FLOWSHEET. FDC handles scheduling and any outstanding Navigator tasks. When the member returns, the RN collects using the calculator and documents the collection in Athena.')+
+   '</p></div>':'');
 }
 function calculatorVolumeRoutingStep(compact=false){
  const prepHandoff='<p><strong>Lab Personnel / RN</strong> informs <strong>FDC and Clinical Triage</strong> of any fasting, dietary, timed-draw, or other preparation restrictions.</p>';
  return `<div class="sollis-upload-handoff calculator-volume-routing" role="note">
   <div class="calculator-volume-head">
-   <span class="sollis-upload-step-num" aria-hidden="true">iv</span>
+   <span class="sollis-upload-step-num" aria-hidden="true">•</span>
    <div class="calculator-volume-heading"><strong>Count the tests to determine the handoff</strong><small>Count every ordered test across all current requisitions, not the number of files.</small></div>
    <span class="calculator-volume-badge">AFTER UPLOAD</span>
   </div>
@@ -2701,10 +2690,10 @@ function calculatorVolumeRoutingStep(compact=false){
     ${compact?"":prepHandoff}
    </div>
   </div>
-  ${compact?'<details class="socal-triage-details"><summary>Clinical Triage handoff and patient wording (16+ tests)</summary>':""}
+  ${compact?'<details class="socal-triage-details"><summary>Clinical Triage handoff and member wording (16+ tests)</summary>':""}
   <div class="calculator-volume-script">
    <div class="calculator-volume-script-head"><span>TRIAGE TEAM · SUGGESTED PATIENT WORDING</span>${workflowOwnerTag('Triage Provider')}</div>
-   <p class="calculator-volume-script-guidance"><strong>Before scheduling:</strong> Triage explains the higher risk of errors to the patient. After that discussion, Triage sends the request and preparation instructions to FDC for scheduling.</p>
+   <p class="calculator-volume-script-guidance"><strong>Before scheduling:</strong> Triage explains the higher risk of errors to the member. After that discussion, Triage sends the request and preparation instructions to FDC for scheduling.</p>
    <p class="calculator-volume-script-quote">“Your order includes more than 15 lab tests, which increases the chance of an error during ordering, collection, or processing. We would like to review this with you before scheduling.”</p>
   </div>
   ${compact?"</details>":""}
@@ -2715,19 +2704,19 @@ function calculatorChartUploadPanel(includeCalculatorLink=false,compactRouting=f
  const classify=athenaUploadGuide('calculator',false,false,false,true).replace('How to upload the Lab Calculator','How to classify and label the PDF');
  const entries=[
   '<strong>Review and save the Lab Calculator.</strong> Confirm the receiving lab, tests, specimen needs, and preparation restrictions. Save it as a PDF.<div class="reference-sub"><a href="#calculators">Open lab calculators ↗</a></div>',
-  '<strong>Upload the PDF</strong> to the patient’s chart.'+upload,
-  '<strong>Classify and label it:</strong> Clinical Document, label <b>LAB FLOWSHEET</b>. Save and confirm it appears in the correct patient chart.'+classify
+  '<strong>Upload the PDF</strong> to the member’s chart.'+upload,
+  '<strong>Classify and label it:</strong> Clinical Document, label <b>LAB FLOWSHEET</b>. Save and confirm it appears in the correct member chart.'+classify
  ];
  if(includeCalculatorLink)entries.push('<strong>Count the tests.</strong> Count every ordered test across all current requisitions, not the number of files. <b>Lab Personnel / RN</b> informs FDC and Clinical Triage of any fasting, dietary, timed-draw, or other preparation restrictions.');
  return '<div class="workflow-step-extra reference-calculator-steps"><ol class="reference-do">'+entries.map(t=>'<li>'+t+'</li>').join('')+'</ol>'+
- (includeCalculatorLink?'<div class="reference-label">Who schedules?</div><div class="reference-split"><div class="reference-box reference-good"><div class="reference-box-head"><span class="reference-icon fdc">'+svg('calendar')+'</span><strong>15 or fewer</strong></div><h4>Send to FDC for scheduling</h4></div><div class="reference-box reference-warn"><div class="reference-box-head"><span class="reference-icon provider">'+svg('heart-pulse')+'</span><strong>16 or more</strong></div><h4>Assign the Navigator task to Clinical Triage</h4></div></div><details class="reference-disclosure"><summary>Clinical Triage handoff and member wording (16+ tests)</summary><div class="reference-disclosure-body"><p><strong>Before scheduling:</strong> Triage explains the higher risk of errors to the patient. After that discussion, Triage sends the request and preparation instructions to FDC for scheduling.</p><div class="reference-quote">“Your order includes more than 15 lab tests, which increases the chance of an error during ordering, collection, or processing. We would like to review this with you before scheduling.”</div></div></details>':'<div class="reference-note reference-note-warn"><span aria-hidden="true">!</span><div><strong>Required for every patient</strong>, including those already in clinic. Complete before specimen collection.</div></div>')+'</div>';
+ (includeCalculatorLink?'<div class="reference-label">Who schedules?</div><div class="reference-split"><div class="reference-box reference-good"><div class="reference-box-head"><span class="reference-icon fdc">'+svg('calendar')+'</span><strong>15 or fewer</strong></div><h4>Send to FDC for scheduling</h4></div><div class="reference-box reference-warn"><div class="reference-box-head"><span class="reference-icon provider">'+svg('heart-pulse')+'</span><strong>16 or more</strong></div><h4>Assign the Navigator task to Clinical Triage</h4></div></div><details class="reference-disclosure"><summary>Clinical Triage handoff and member wording (16+ tests)</summary><div class="reference-disclosure-body"><p><strong>Before scheduling:</strong> Triage explains the higher risk of errors to the member. After that discussion, Triage sends the request and preparation instructions to FDC for scheduling.</p><div class="reference-quote">“Your order includes more than 15 lab tests, which increases the chance of an error during ordering, collection, or processing. We would like to review this with you before scheduling.”</div></div></details>':'<div class="reference-note reference-note-warn"><span aria-hidden="true">!</span><div><strong>Required for every member</strong>, including those already in clinic. Complete before specimen collection.</div></div>')+'</div>';
 }
 function athenaSendoutWorkflowLink(){
  return '<button type="button" class="athena-sendout-workflow-link" data-go="order-sets" data-target-tab="sendout"><span class="athena-sendout-link-symbol" aria-hidden="true">'+navIconSvg('order-sets','file-text')+'</span><span>How to order sendout labs in Athena</span><span class="athena-sendout-link-arrow" aria-hidden="true">→</span></button>';
 }
 function workflowStepExtras(kind){
  if(kind==='scheduled-appointment')return '<div class="reference-note reference-note-info"><span aria-hidden="true">ⓘ</span><div><strong>Schedule only after clinical review.</strong> For 16 or more tests, Clinical Triage finishes its handoff first.</div></div><div class="reference-note reference-note-info" role="note"><span aria-hidden="true">ⓘ</span><div><strong>Scheduling recommendation:</strong> Try to schedule large blood draws (10+) Monday to Friday whenever possible.</div></div>';
- if(kind==='walkin-review')return "<div class=\"walkin-review-checklist\"><strong>Confirm before collection</strong><ul><li><b>Patient identity:</b> Name, date of birth and identifiers match the requisition and Athena chart.</li><li><b>Orders:</b> Test names and <mark class=\"walkin-review-highlight\">test codes</mark> are complete, legible and match the receiving lab.</li><li><b>Ordering details:</b> Ordering provider, laboratory and required <mark class=\"walkin-review-highlight\">account number</mark> are correct.</li><li><b>Collection:</b> Verify specimen type, tubes, volume, fasting or timed requirements and special handling against the current lab directory and calculator.</li><li><b>Ready to proceed:</b> Resolve discrepancies and verify the patient is prepared before collection.</li></ul></div><div class=\"walkin-review-note\" role=\"note\"><strong>Missing or unclear information?</strong> Contact the ordering provider’s office to obtain missing information. <strong>If the test codes or account number cannot be obtained, the Sollis provider on duty must place the orders in Athena before collection.</strong></div>"+athenaSendoutWorkflowLink();
+ if(kind==='walkin-review')return "<div class=\"walkin-review-checklist\"><strong>Confirm before collection</strong><ul><li><b>Member identity:</b> Name, date of birth and identifiers match the requisition and Athena chart.</li><li><b>Orders:</b> Test names and <mark class=\"walkin-review-highlight\">test codes</mark> are complete, legible and match the receiving lab.</li><li><b>Ordering details:</b> Ordering provider, laboratory and required <mark class=\"walkin-review-highlight\">account number</mark> are correct.</li><li><b>Collection:</b> Verify specimen type, tubes, volume, fasting or timed requirements and special handling against the current lab directory and calculator.</li><li><b>Ready to proceed:</b> Resolve discrepancies and verify the member is prepared before collection.</li></ul></div><div class=\"walkin-review-note\" role=\"note\"><strong>Missing or unclear information?</strong> Contact the ordering provider’s office to obtain missing information. <strong>If the test codes or account number cannot be obtained, the Sollis provider on duty must place the orders in Athena before collection.</strong></div>"+athenaSendoutWorkflowLink();
  if(kind==='athena-sendout-order')return athenaSendoutWorkflowLink();
  if(kind==='walkin-upload')return walkinDocumentPanel();
  if(kind==='navigator-routing')return '<div class="navigator-routing-callout" role="note"><span class="navigator-routing-icon" aria-hidden="true">'+svg('clipboard-check')+'</span><div class="navigator-routing-body"><div class="navigator-routing-head"><strong>Assign to the lab team or RN, according to the market workflow</strong><span class="navigator-routing-badge">REQUIRED HANDOFF</span></div><p class="navigator-routing-note">'+(state.reqSource==='message'?'Use the Navigator task created automatically for email or text. Do not create a duplicate.':'Create and route a Navigator task for the faxed requisition, unless a task already exists. Do not create a duplicate.')+'</p></div></div>';
@@ -2743,10 +2732,10 @@ function workflowStepExtras(kind){
         <div class="color-print-mock-toolbar"><span class="color-print-mock-link">small</span><span class="color-print-mock-sep">|</span><span class="color-print-mock-link">large</span><span class="color-print-mock-link">view in new window</span><span class="color-print-mock-correct"><span aria-hidden="true">✓</span> view original image</span><span class="color-print-mock-link">rotate</span><span class="color-print-mock-wrong">print</span></div>
         <div class="color-print-legend"><span><b class="correct">✓</b> View Original Image = color printout</span><span><b class="wrong">×</b> Athena Print = black and white</span></div>
       </div>
-      <ol><li>Open the saved <strong>Lab Calculator</strong> in the patient's chart.</li>
+      <ol><li>Open the saved <strong>Lab Calculator</strong> in the member's chart.</li>
       <li><strong>Do not use the Athena Print button.</strong> That button produces a black-and-white copy of the calculator.</li><li>Select <strong>View Original Image</strong> first (highlighted in green above).</li>
       <li>Print from the <strong>original-image view</strong> and verify that the preview preserves the calculator’s colors.</li>
-      <li>Also print the patient's <strong>original lab requisition</strong>. Have both documents ready for specimen collection.</li></ol>
+      <li>Also print the member's <strong>original lab requisition</strong>. Have both documents ready for specimen collection.</li></ol>
       <p class="color-print-note">If the original-image print preview is still monochrome, select a color printer and enable background graphics in the print settings.</p>
     </div>
   </div>`;
@@ -2755,14 +2744,16 @@ function workflowStepExtras(kind){
  return '';
 }
 function workflowOwnerTag(role){
- if(role!=='FDC'&&role!=='Lab Personnel / RN'&&role!=='RN / Lab Personnel'&&role!=='RN'&&role!=='Provider'&&role!=='Triage Provider')return '';
+ role=canonicalWorkflowOwner(role);
+ if(!role)return '';
  const ownerClass=role==='FDC'?'workflow-owner-tag--front':(role==='Provider'||role==='Triage Provider')?'workflow-owner-tag--provider':'workflow-owner-tag--lab';
  return '<span class="workflow-owner-tag '+ownerClass+'" aria-label="Responsible: '+safeHtml(role)+'">'+safeHtml(role)+'</span>';
 }
-function workflowNumberTone(owner=""){return /^fdc/i.test(owner)?"fdc":/^(?:triage )?provider/i.test(owner)?"provider":/^rn(?:\s|$|\/)/i.test(owner)?"rn":"lab";}
+function canonicalWorkflowOwner(owner=''){const roles=workflowRolesFor(owner);return [['fdc','FDC'],['lab','Lab Personnel / RN'],['provider','Provider']].filter(([id])=>roles.split(' ').includes(id)).map(([,label])=>label).join(' · ');}
+function workflowNumberTone(owner=""){return /^fdc/i.test(owner)?"fdc":/^(?:triage )?provider/i.test(owner)?"provider":"lab";}
 function workflowSteps(steps,start=1){
  const stepIcon=title=>/calculat|upload/i.test(title)?'file-text':/schedule|appointment/i.test(title)?'calendar':/print/i.test(title)?'file-text':'clipboard-check';
- return `<div class="workflow-steps">${steps.map((step,i)=>`<article${step[5]?' id="'+safeHtml(step[5])+'" tabindex="-1"':""} ${workflowRoleAttr(workflowRolesFor(step[4])+(step[5]==='inhouse-route-step'?' fdc':step[5]==='scheduled-calculator'?' provider':''))} class="workflow-step${step[2]==='sollis-patient'?' sollis-patient-branch':''}"><span class="workflow-step-number" data-number-tone="${workflowNumberTone(step[4])}">${String(i+start)}</span><div class="workflow-step-content"><div class="workflow-step-heading"><h3><span class="workflow-title-icon" aria-hidden="true">${svg(stepIcon(step[0]))}</span><span>${safeHtml(step[0])}</span></h3>${workflowOwnerTag(step[4])}</div>${(step[1]||step[3])?`<p>${step[3]?`<strong>${safeHtml(step[3])}</strong> `:""}${safeHtml(step[1])}</p>`:""}${workflowStepExtras(step[2])}</div></article>`).join('')}</div>`;
+ return `<div class="workflow-steps">${steps.map((step,i)=>`<article${step[5]?' id="'+safeHtml(step[5])+'" tabindex="-1"':""} ${workflowRoleAttr(workflowRolesFor(step[4])+(step[5]==='scheduled-calculator'?' provider':''))} class="workflow-step${step[2]==='sollis-patient'?' sollis-patient-branch':''}"><span class="workflow-step-number" data-number-tone="${workflowNumberTone(step[4])}">${String(i+start)}</span><div class="workflow-step-content"><div class="workflow-step-heading"><h3><span class="workflow-title-icon" aria-hidden="true">${svg(stepIcon(step[0]))}</span><span>${safeHtml(step[0])}</span></h3>${workflowOwnerTag(step[4])}</div>${(step[1]||step[3])?`<p>${step[3]?`<strong>${safeHtml(step[3])}</strong> `:""}${safeHtml(step[1])}</p>`:""}${workflowStepExtras(step[2])}</div></article>`).join('')}</div>`;
 }
 const orderMarkets=window.LAB_MARKET.markets;
 const labsWithLogos=new Set(['quest','labcorp','galleri','cedars','pathmd','cpmc','wyndly']);
@@ -2777,7 +2768,7 @@ const orderIntakeEmails={
  ny:'careteamny@sollishealth.com'
 };
 window.LAB_ORDER_INTAKE_EMAILS=orderIntakeEmails;
-const workflowRoles=[['all','All roles'],['fdc','FDC'],['lab','Lab personnel / RN'],['provider','Provider']];
+const workflowRoles=[['all','All roles'],['fdc','FDC'],['lab','Lab Personnel / RN'],['provider','Provider']];
 const workflowTitle=()=>'<h1 class="page-h1">Lab Sendout Workflow</h1>';
 function workflowRolesFor(owner=''){
  const roles=[];
@@ -2834,18 +2825,18 @@ document.addEventListener('click',e=>{const head=e.target.closest?.('.workflow-r
 document.addEventListener('keydown',e=>{if(!['Enter',' '].includes(e.key)||!e.target.matches?.('.workflow-role-peek-trigger'))return;e.preventDefault();toggleWorkflowRolePeek(e.target);});
 function frontDeskRequisitionIntake(){
  return `<section class="requisition-intake fd-requisition-intake" data-workflow-roles="fdc" aria-labelledby="fd-requisition-intake-title">
- <details class="fd-intake-details">
- <summary class="requisition-intake-header fd-intake-summary">
-  <span class="req-intake-number fd-intake-optional-symbol" aria-label="Optional intake">${svg("file-text")}</span>
-  <div class="fd-intake-summary-copy"><div class="fd-intake-title-row"><h3 id="fd-requisition-intake-title">Optional: the member calls before the requisition arrives</h3><span class="fd-intake-conditional-tag">WHEN APPLICABLE</span></div><p>Optional intake for members who call before their outside requisition arrives.</p></div>
+ <div class="fd-intake-details">
+ <header class="requisition-intake-header fd-intake-summary">
+  <span class="req-intake-number fd-intake-optional-symbol" aria-label="Required first question">${svg("file-text")}</span>
+  <div class="fd-intake-summary-copy"><div class="fd-intake-title-row"><h3 id="fd-requisition-intake-title">Required first question: does the member already have lab orders?</h3><span class="fd-intake-conditional-tag">START HERE</span></div><p>Determine how to proceed before scheduling.</p></div>
   <span class="fd-intake-summary-actions">
    ${workflowOwnerTag('FDC')}
-   <span class="fd-intake-summary-control"><span class="fd-intake-expand-label">Show details</span><span class="fd-intake-collapse-label">Hide details</span><span class="fd-intake-toggle-chevron" aria-hidden="true"></span></span>
+
   </span>
- </summary>
+ </header>
  <div class="fd-intake-details-body">
- <div class="fd-intake-skip-notice" role="note"><span class="fd-intake-skip-label">ALREADY RECEIVED THE REQUISITION?</span><p><strong>Skip this optional intake.</strong> If orders arrived by email, text, or fax, begin at <b>Step 01: Receive and upload the requisition.</b></p></div>
- <div class="fd-intake-question"><strong>Does the member already have lab orders from their doctor?</strong></div>
+ <div class="fd-intake-skip-notice" role="note"><span class="fd-intake-skip-label">ALREADY RECEIVED THE REQUISITION?</span><p><strong>If yes, continue to Step 1.</strong> Verify the orders before arranging an appointment.</p></div>
+
  <div class="fd-intake-options">
   <article class="fd-intake-option fd-intake-has">
    <div class="fd-intake-option-top"><strong>They have orders</strong></div>
@@ -2859,7 +2850,7 @@ function frontDeskRequisitionIntake(){
   </article>
  </div>
  </div>
- </details>
+ </div>
  </section>`;
 }
 function pickupStepTitle(region){return 'Schedule specimen pickup'+(['socal','ny'].includes(region)?' (if applicable)':'');}
@@ -2874,7 +2865,7 @@ function sendoutHandoffQuickActions(pickupOnly=false){
   ['sendout-handoff-stage','Place bags for pickup','Lab Personnel']
  ];
  if(pickupPointsFor(state.ordersRegion).length){
-  actions.push(['sendout-handoff-schedule-pickup',pickupStepTitle(state.ordersRegion),state.ordersRegion==='norcal'?'FDC':'Lab Personnel / RN · FDC (kits)']);
+  actions.push(['sendout-handoff-schedule-pickup',pickupStepTitle(state.ordersRegion),state.ordersRegion==='norcal'?'FDC · Lab Personnel / RN':'Lab Personnel / RN · FDC (kits)']);
  }
  if(state.ordersRegion==='norcal')actions.push(['sendout-handoff-pickup','Confirm specimen pickup','FDC']);
  return pickupOnly?actions.slice(5):actions;
@@ -2883,32 +2874,33 @@ function workflowRailPhases(tab){
  const handoff=sendoutHandoffQuickActions();
  if(tab==='walk-in')return [
   ['At arrival',[
-   ['walkin-review-step','Review the requisition','RN / Lab Personnel'],
-   ['walkin-upload-step','Prepare and upload both documents','RN / Lab Personnel']
+   ['walkin-arrival-step','Greet and check in the member','FDC'],
+   ['walkin-review-step','Review the outside requisition','RN / Lab Personnel'],
+   ['walkin-upload-step','Prepare the Lab Calculator and upload both documents','RN / Lab Personnel']
   ]],
-  ['Collection and sendout',handoff]
+  ['Collection and sendout',handoff.slice(0,6)],['Pickup',handoff.slice(6)]
  ];
  if(tab==='in-house')return [
   ['Order and prepare',[
-   ['inhouse-order-step','Place the order','Provider'],
-   ['inhouse-review-step','Review the order','Lab Personnel / RN'],
-   ['inhouse-prepare-step','Prepare collection instructions','Lab Personnel / RN'],
-   ['inhouse-upload-step','Upload the flowsheet','Lab Personnel / RN'],
-   ['inhouse-route-step','Collect now or request scheduling','RN / FDC as needed']
+   ['inhouse-order-step','Provider places the order','Provider'],
+   ['inhouse-review-step','Lab personnel or RN reviews the order','Lab Personnel / RN'],
+   ['inhouse-prepare-step','Prepare the collection instructions','Lab Personnel / RN'],
+   ['inhouse-upload-step','Upload the Lab Calculator','Lab Personnel / RN'],
+   ['inhouse-route-step','Is the member currently in clinic?','Lab Personnel / RN']
   ]],
-  ['Collection and sendout',handoff]
+  ['Collection and sendout',handoff.slice(0,6)],['Pickup',handoff.slice(6)]
  ];
  if(state.ordersRegion==='ny')return [
   ['Before the visit',[
    ['ny-stage-01','Receive the outside lab request','FDC'],
-   ['ny-stage-02','Review and approve','Lab Personnel'],
+   ['ny-stage-02','Lab/Rad Tech reviews and approves','Lab Personnel'],
    ['ny-stage-03','Schedule and confirm the appointment','FDC']
   ]],
   ['Appointment day',[
-   ['ny-stage-04','Document the encounter and collect','RN / Lab Personnel','lab provider'],
-   ['ny-stage-05','Check the requisition and send out','Lab Personnel / RN'],
-   ...sendoutHandoffQuickActions(true)
-  ]]
+   ['ny-stage-04','Document the Athena encounter and collect','RN / Lab Personnel','lab provider'],
+   ['ny-stage-05','Final requisition check and sendout','Lab Personnel / RN'],
+   ...sendoutHandoffQuickActions(true).slice(0,1)
+  ]],['Pickup',sendoutHandoffQuickActions(true).slice(1)]
  ];
  return [
   ['Before the visit',[
@@ -2919,8 +2911,8 @@ function workflowRailPhases(tab){
   ]],
   ['Appointment day',[
    ['scheduled-print','Print both documents','Lab Personnel / RN'],
-   ...handoff
-  ]]
+   ...handoff.slice(0,6)
+  ]],['Pickup',handoff.slice(6)]
  ];
 }
 let workflowRailCollapsed=false;
@@ -2931,8 +2923,8 @@ function requisitionQuickNav(tab){
    actions.map(([id,label,owner,roles=workflowRolesFor(owner)])=>{
     const tone=workflowNumberTone(owner);
     return '<li'+workflowRoleAttr(roles)+'><button type="button" data-scheduled-jump="'+id+'" data-owner-tone="'+tone+'">'+
-     '<span class="workflow-rail-number">'+(++number)+'</span><span class="workflow-rail-copy">'+safeHtml(label)+'<small>'+safeHtml(owner)+'</small></span><i class="workflow-rail-dot" aria-hidden="true"></i></button></li>';
-   }).join('')+'</ol></section>').join('')+'</div><div class="workflow-rail-legend" aria-label="Role color legend"><span><i data-tone="fdc"></i>FDC</span><span><i data-tone="lab"></i>Lab Personnel / RN</span><span><i data-tone="rn"></i>RN / Collector</span><span><i data-tone="provider"></i>Provider</span></div></div></nav>';
+     '<span class="workflow-rail-number">'+(++number)+'</span><span class="workflow-rail-copy">'+safeHtml(label)+'<small>'+safeHtml(canonicalWorkflowOwner(owner))+'</small></span><i class="workflow-rail-dot" aria-hidden="true"></i></button></li>';
+   }).join('')+'</ol></section>').join('')+'</div><div class="workflow-rail-legend" aria-label="Role color legend"><span><i data-tone="fdc"></i>FDC</span><span><i data-tone="lab"></i>Lab Personnel / RN</span><span><i data-tone="provider"></i>Provider</span></div></div></nav>';
 }
 document.addEventListener("click",e=>{
  const button=e.target.closest?.("[data-workflow-rail-toggle]");if(!button)return;
@@ -3013,23 +3005,23 @@ window.addEventListener('scroll',queueWorkflowRailUpdate,{passive:true});
 window.addEventListener('resize',queueWorkflowRailUpdate);
 
 function externalFlow(){
- if(state.ordersRegion==='ny')return window.LAB_NY_SCHEDULED.render(collectionProcessingHandoff(false,6,true),orderIntakeEmails.ny);
+ if(state.ordersRegion==='ny')return window.LAB_NY_SCHEDULED.render(collectionProcessingHandoff(false,6,true,false),orderIntakeEmails.ny,frontDeskRequisitionIntake());
  const compactScheduled=['socal','norcal','fl'].includes(state.ordersRegion);
  const fax=state.reqSource!=='message';
  const missing=state.reqBranch==='missing';const complete=state.reqBranch==='complete';const unresolved=state.reqResolution==='unresolved';
- let h=`<div class="workflow-head orders-selected-head"><div><h2>External sendout requests (scheduled)</h2><div class="workflow-doc-labels" aria-label="Required Athena document labels"><span class="workflow-doc-label">Lab requisition <strong>LAB REQUISITION</strong></span><span class="workflow-doc-label">Lab Calculator <strong>LAB FLOWSHEET</strong></span></div></div></div>`;
+ let h=`<div class="workflow-head orders-selected-head"><div><h2>External requisition (scheduled)</h2></div></div>`;
  h+='<div class="external-workflow-timeline">';
- h+=frontDeskRequisitionIntake();
  h+='<h2 class="workflow-phase-label">'+svg('calendar')+'Before the visit</h2>';
+ h+=frontDeskRequisitionIntake();
  h+=`<section class="requisition-intake req-intake-primary" data-workflow-roles="fdc" aria-labelledby="req-intake-title">
- <header class="requisition-intake-header"><span class="req-intake-number">01</span><span class="req-intake-heading-icon" aria-hidden="true">${svg('file-text')}</span><div><h3 id="req-intake-title" tabindex="-1">Receive and upload the requisition</h3></div>${workflowOwnerTag('FDC')}</header>
+ <header class="requisition-intake-header"><span class="req-intake-number">1</span><span class="req-intake-heading-icon" aria-hidden="true">${svg('file-text')}</span><div><h3 id="req-intake-title" tabindex="-1">Receive and upload the requisition</h3></div>${workflowOwnerTag('FDC')}</header>
  <div class="workflow-choice-caption">How did it arrive?</div>
  <div class="requisition-source-options" role="group" aria-label="How the lab requisition was received">
   <button type="button" class="requisition-source-option ${!fax?'selected':''}" data-reqsource="message" aria-pressed="${!fax}"><span class="requisition-source-icon">${svg('mail')}</span><span class="requisition-source-copy"><strong>Email or text</strong><small>Upload manually in Athena</small></span></button>
   <button type="button" class="requisition-source-option ${fax?'selected':''}" data-reqsource="fax" aria-pressed="${fax}"><span class="requisition-source-icon">${svg('file-text')}</span><span class="requisition-source-copy"><strong>Fax</strong><small>Verify the automatic upload</small></span></button>
  </div>
  <div class="requisition-source-instructions" aria-live="polite">
-  <div class="workflow-steps-caption">Do these in order</div>
+  <div class="workflow-steps-caption">Receive and classify the document</div>
   <ol class="req-intake-checklist">
    ${fax?`
    <li><div><strong>Check the fax.</strong> Confirm the automatic upload is in the correct Athena chart and review its classification.</div></li>
@@ -3039,21 +3031,27 @@ function externalFlow(){
    <li><div><strong>Upload the requisition.</strong> Add it to the correct Athena chart. Email and text requisitions require a manual upload.${athenaUploadGuide('requisition')}</div></li>
    <li><div><strong>Classify and label it.</strong> Choose <b>Clinical Document</b> and <span class="req-intake-inline-badge">LAB REQUISITION</span>. Save and verify.</div></li>
    `}
+  </ol>
+  <div class="workflow-steps-caption feedback-intake-group">Number the requisitions</div>
+  <ol class="req-intake-checklist">
    <li><div><strong>Add the Internal Note to every requisition.</strong> Use the total number of requisitions when numbering each file.
     <div class="req-intake-examples"><div><span>1 requisition</span><b>${svg("file-text")}(1 of 1)</b></div><div><span>3 requisitions</span><b>${svg("file-text")}(1 of 3)</b><b>${svg("file-text")}(2 of 3)</b><b>${svg("file-text")}(3 of 3)</b></div></div>
     ${athenaInternalNoteGuide()}</div></li>
+  </ol>
+  <div class="workflow-steps-caption feedback-intake-group">Route for clinical review</div>
+  <ol class="req-intake-checklist">
    <li><div><strong>Assign the Navigator task.</strong> Route it to <b>lab personnel or the RN</b> for review <span class="req-intake-inline-badge">before scheduling</span>. ${fax?'Use the existing task or create one if needed.':'Use the existing task.'} Avoid a duplicate.</div></li>
   </ol>
  </div>
  ${requisitionVersionNotice()}
  </section>`;
- h+=`<div class="branch-panel" data-workflow-roles="lab provider"><div class="branch-title" id="scheduled-requisition-review" tabindex="-1"><span class="branch-number">02</span><div><strong><span class="branch-title-symbol" aria-hidden="true">${svg('scan')}</span>Review the requisition</strong></div>${workflowOwnerTag('Lab Personnel / RN')}</div>
- <div class="branch-review-question"><p>Confirm the patient\'s identity, test availability, collection requirements and requisition details before proceeding.</p><strong>Are the account number and test codes on the requisition?</strong></div><div class="branch-choice-group"><div class="workflow-choice-caption">CHOOSE ONE</div><div class="branch-options" role="group" aria-label="External requisition status"><button class="branch-choice ${complete?'selected':''}" type="button" data-reqbranch="complete" aria-pressed="${complete}">${svg("clipboard-check")}Yes, it’s complete</button><button class="branch-choice ${missing?'selected':''}" type="button" data-reqbranch="missing" aria-pressed="${missing}">${svg("x")}No, details are missing</button></div></div>`;
+ h+=`<div class="branch-panel" data-workflow-roles="lab provider"><div class="branch-title" id="scheduled-requisition-review" tabindex="-1"><span class="branch-number">2</span><div><strong><span class="branch-title-symbol" aria-hidden="true">${svg('scan')}</span>Review the requisition</strong></div>${workflowOwnerTag('Lab Personnel / RN')}</div>
+ <div class="branch-review-question"><p>Confirm the member\'s identity, test availability, collection requirements and requisition details before proceeding.</p><strong>Are the account number and test codes on the requisition?</strong></div><div class="branch-choice-group"><div class="workflow-choice-caption">CHOOSE ONE</div><div class="branch-options" role="group" aria-label="External requisition status"><button class="branch-choice ${complete?'selected':''}" type="button" data-reqbranch="complete" aria-pressed="${complete}">${svg("check")}Yes, it’s complete</button><button class="branch-choice ${missing?'selected':''}" type="button" data-reqbranch="missing" aria-pressed="${missing}">${svg("x")}No, details are missing</button></div></div>`;
  if(missing){
  h+=`<div class="branch-result"><div class="branch-action branch-action-emphasis" role="note"><span class="branch-action-icon" aria-hidden="true">!</span><div class="branch-action-content"><div class="branch-action-heading"><strong>Contact the ordering provider’s office</strong><span class="branch-action-badge">ACTION REQUIRED</span></div><p><strong>Lab personnel or the RN must call</strong> the ordering provider’s office to obtain the missing account number and/or test codes.</p></div></div><div class="branch-choice-group"><div class="workflow-choice-caption">CHOOSE ONE</div><div class="branch-options branch-followup" role="group" aria-label="Ordering office follow-up"><button type="button" class="branch-choice ${state.reqResolution==='provided'?'selected':''}" data-reqresolution="provided" aria-pressed="${state.reqResolution==='provided'}">Information obtained</button><button type="button" class="branch-choice ${unresolved?'selected':''}" data-reqresolution="unresolved" aria-pressed="${unresolved}">Office unable to provide</button></div></div>`;
  if(unresolved){
  h+=`<div class="escalation-box" role="note"><div class="escalation-box-header"><span class="escalation-icon" aria-hidden="true">${svg('clipboard-check')}</span><div class="escalation-box-heading"><span class="escalation-label">ESCALATION PATH</span><h3>Ask the provider on duty to place the orders</h3></div><span class="escalation-required">ACTION REQUIRED</span></div><p>Lab personnel or the RN asks the <strong>Sollis provider on duty</strong> to place the required orders.</p><div class="escalation-next-step">Once the orders are placed, <strong>move to Step 3 to prepare and upload the Lab Calculator.</strong></div>${athenaSendoutWorkflowLink()}</div>`;
- }else if(state.reqResolution==='provided'){h+=`<div class="resolution-note resolution-note-upload" role="note"><div class="resolution-note-upload-head"><span class="resolution-note-upload-icon" aria-hidden="true">${svg('file-text')}</span><strong class="resolution-note-upload-title">Upload the updated requisition to Athena</strong><span class="resolution-note-upload-required">REQUIRED BEFORE STEP 3</span></div><p>Obtain the corrected requisition with the account number and test codes. Upload it to the correct patient chart as a <strong>Clinical Document</strong> labeled <strong>LAB REQUISITION</strong>.</p><p class="resolution-note-upload-next">Once the updated requisition is uploaded and confirmed as current, <strong>move to Step 3 to prepare and upload the Lab Calculator.</strong></p><div class="updated-req-guide">${athenaUploadGuide("requisition",false,true)}</div></div>`;}
+ }else if(state.reqResolution==='provided'){h+=`<div class="resolution-note resolution-note-upload" role="note"><div class="resolution-note-upload-head"><span class="resolution-note-upload-icon" aria-hidden="true">${svg('file-text')}</span><strong class="resolution-note-upload-title">Upload the updated requisition to Athena</strong><span class="resolution-note-upload-required">REQUIRED BEFORE STEP 3</span></div><p>Obtain the corrected requisition with the account number and test codes. Upload it to the correct member chart as a <strong>Clinical Document</strong> labeled <strong>LAB REQUISITION</strong>.</p><p class="resolution-note-upload-next">Once the updated requisition is uploaded and confirmed as current, <strong>move to Step 3 to prepare and upload the Lab Calculator.</strong></p><div class="updated-req-guide">${athenaUploadGuide("requisition",false,true)}</div></div>`;}
  h+=`</div>`;
  }else if(complete){h+=`<div class="branch-result"><div class="resolution-note">The requisition is complete. <strong>Move to Step 3 to prepare and upload the Lab Calculator.</strong></div></div>`;}
  h+=`</div>`;
@@ -3064,7 +3062,7 @@ function externalFlow(){
  ['Print both documents','Before collection, print the lab requisition and the Lab Calculator from the chart. Open the calculator using View Original Image to preserve color-coded tube and bag instructions.','appointment-print','','Lab Personnel / RN','scheduled-print']
  ],5)}`;
  h+='</div>';
- h+=collectionProcessingHandoff(false,6);
+ h+=collectionProcessingHandoff(false,6,false,false);
  return h;
 }
 
@@ -3076,7 +3074,7 @@ const norcalPickupLabs=[
    'Call 866-697-8378 for routine pickup, or sign in to Quanum using the approved clinic account.',
    'Click Specimen Pickup on the left, then START A NEW REQUEST.',
    'Select Ambient, Refrigerate or Frozen.',
-   'Under Pickup Location, select In Office. Set Office Closure Time to 8:00 PM if appropriate; confirm actual staffed closing time.',
+   'Under Pickup Location, select Lockbox. Next to All specimens ready by, enter 04:00 PM.',
    'Click SUBMIT and confirm the request.']},
   stat:{label:'STAT',method:'Phone call',phone:'866-697-8378',steps:[
    'Call 866-697-8378 and request a STAT pickup.',
@@ -3102,7 +3100,7 @@ const regionalPickupSelections=Object.fromEntries(['socal','norcal','fl','ny'].m
 function pickupLabsFor(region){return region==='norcal'?norcalPickupLabs:window.LAB_SENDOUT_MARKETS?.pickupSchedulingLabs(region)||[];}
 window.LAB_PICKUP_LABS=pickupLabsFor;
 function pickupPointsFor(region){return region==='norcal'?norcalPickupSchedulingPoints():window.LAB_SENDOUT_MARKETS?.pickupSchedulingPoints(region)||[];}
-const norcalPickupLead='Lab personnel notify FDC when specimens are processed, packed and logged. Review the NoCal Sendout Log for the receiving lab, urgency and temperature. Use the approved clinic account, confirm pickup arrangements and notify lab personnel once pickup is confirmed. Keep specimens at the required temperature until handoff; escalate any unconfirmed or missed pickup.';
+const norcalPickupLead='Lab personnel notify FDC when specimens are processed, packed and logged. Review the NorCal Sendout Log for the receiving lab, urgency and temperature. Use the approved clinic account, confirm pickup arrangements and notify lab personnel once pickup is confirmed. Keep specimens at the required temperature until handoff; escalate any unconfirmed or missed pickup.';
 function norcalPickupSchedulingPoints(){
  return [['Schedule the appropriate pickup',norcalPickupLead],...norcalPickupLabs.flatMap(l=>Object.values(l.modes).map(m=>[l.name+(m.label?' · '+m.label:''),'Owner: '+window.LAB_SENDOUT_MARKETS.pickupOwner('norcal',l.id)+'. '+window.LAB_SENDOUT_MARKETS.pickupModeText(m),m.url]))];
 }
@@ -3111,13 +3109,14 @@ function regionalPickupPanel(region,showLogistics=false){
  const selection=regionalPickupSelections[region];
  const labs=pickupLabsFor(region);
  if(!labs.length||!selection)return '';
- const l=labs.find(x=>x.id===selection.lab);
+ const l=labs.find(x=>x.id===selection.lab)||labs[0];
  const picker='<fieldset class="workflow-filter-group nc-pickup-labs"><legend>Receiving lab</legend><div class="workflow-filter-options">'+
   labs.map(lab=>'<button type="button" aria-pressed="'+(lab===l)+'" data-nc-pickup-lab="'+lab.id+'">'+labTile(lab.id,'package')+
    '<span class="pickup-lab-label"><strong>'+safeHtml(lab.name)+'</strong><small>'+safeHtml(lab.method)+'</small></span></button>').join('')+'</div></fieldset>';
  if(!l)return picker+'<div class="nc-pickup-layout nc-pickup-placeholder">'+
   '<div class="nc-pickup-empty-art" aria-hidden="true"><span>'+svg('package')+'</span><span class="nc-pickup-empty-route"></span><span>'+svg('truck')+'</span></div>'+
-  '<h4>Choose a receiving lab</h4><p>View pickup or drop-off instructions, contact details, and clinic schedules for the selected lab.</p></div>';
+  '<h4>Choose a receiving lab</h4><p>View pickup or drop-off instructions and contact details for the selected lab.</p></div>';
+ selection.lab=l.id;
  const keys=Object.keys(l.modes),mid=keys.includes(selection.modes[l.id])?selection.modes[l.id]:keys[0],m=l.modes[mid];
 
  const readyHtml=m.ready?.length?'<div class="nc-galleri-ready"><strong>Have ready</strong><ul>'+m.ready.map(t=>'<li>'+safeHtml(t)+'</li>').join('')+'</ul></div>':'';
@@ -3128,15 +3127,15 @@ function regionalPickupPanel(region,showLogistics=false){
  const siteContext=showLogistics&&!schedule.length&&!['galleri','wyndly','kits'].includes(l.id)?'<div class="nc-pickup-schedules logistics-local-reminder"><strong>Verify your clinic’s pickup arrangements</strong><p>No clinic-specific pickup time is listed here. Confirm the local courier schedule, staffed cutoff and handoff location before booking.</p></div>':'';
  const reference=showLogistics?window.LAB_SENDOUT_MARKETS.receivingLabReference(l.id,region,null):null;
  const referenceHtml=reference?'<details class="logistics-lab-reference"><summary>Collection &amp; packaging requirements</summary><p class="logistics-reference-intro">'+safeHtml(reference.description)+'</p><ul class="logistics-reference-steps">'+reference.steps.map(t=>'<li>'+safeHtml(t)+'</li>').join('')+'</ul>'+logisticsResourceGroup(l.id)+(l.id==='quest'?'<details class="logistics-lockbox"><summary>Quest lockbox guidance (if applicable)</summary>'+tubeReferencePanel('for-lockbox-pickups')+'</details>':'')+'</details>':'';
- const scheduleHtml=schedule.length?'<div class="nc-pickup-schedules"><strong>Pickup by clinic</strong><dl>'+schedule.map(r=>'<div><dt>'+svg('map-pin')+'<span>'+safeHtml(r[1])+'</span></dt>'+(r[3]?.length?'<dd class="quest-clinic-accounts">'+r[3].map(account=>'<span class="quest-account-chip"><small>'+safeHtml(account.label)+'</small><strong>'+safeHtml(account.number)+'</strong><button type="button" data-nc-pickup-copy="'+safeHtml(account.number)+'" aria-label="Copy '+safeHtml(account.label)+' for '+safeHtml(r[1])+'">Copy</button><span class="nc-pickup-status" role="status"></span></span>').join('')+'</dd>':'')+'<dd>'+safeHtml(r[2])+'</dd></div>').join('')+'</dl></div>':'';
+ const scheduleHtml=schedule.length&&!(region==='norcal'&&l.id==='quest')?'<div class="nc-pickup-schedules"><strong>Pickup by clinic</strong><dl>'+schedule.map(r=>'<div><dt>'+svg('map-pin')+'<span>'+safeHtml(r[1])+'</span></dt>'+(r[3]?.length?'<dd class="quest-clinic-accounts">'+r[3].map(account=>'<span class="quest-account-chip"><small>'+safeHtml(account.label)+'</small><strong>'+safeHtml(account.number)+'</strong><button type="button" data-nc-pickup-copy="'+safeHtml(account.number)+'" aria-label="Copy '+safeHtml(account.label)+' for '+safeHtml(r[1])+'">Copy</button><span class="nc-pickup-status" role="status"></span></span>').join('')+'</dd>':'')+'<dd>'+safeHtml(r[2])+'</dd></div>').join('')+'</dl></div>':'';
  const screenshots={galleri:{1:['fedex-todays-pickups.webp','FedEx Today’s pickups and Schedule a pickup'],2:['fedex-pickup-address.png','FedEx pickup address form (prefilled details removed)'],7:['fedex-schedule-pickup.webp','FedEx Schedule pickup button']},wyndly:{1:['usps-quick-tools.webp','USPS Quick Tools: Schedule a Pickup'],6:['usps-package-weight.webp','USPS estimated total weight field']}};
  const cue=(i)=>{const shot=screenshots[l.id]?.[i];if(!shot)return '';const src='assets/pickup-screens/'+shot[0];return '<div class="nc-pickup-cue"><small>ACTUAL PORTAL SCREEN · MAY 2026</small><a href="'+src+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="'+src+'" alt="'+safeHtml(shot[1])+'" style="display:block;max-width:100%;height:auto"></a></div>';};
- return picker+'<div class="nc-pickup-layout"><section class="nc-pickup-panel" aria-label="Pickup instructions"><header class="nc-pickup-head"><div><h4>'+safeHtml(l.name)+'</h4></div>'+
- (keys.length>1?'<div class="nc-pickup-seg" role="group" aria-label="Pickup type">'+keys.map(k=>'<button type="button" aria-pressed="'+(k===mid)+'" data-nc-pickup-mode="'+k+'">'+safeHtml(l.modes[k].label)+'</button>').join('')+'</div>':'')+'</header>'+
+ return picker+'<div class="nc-pickup-layout"><section class="nc-pickup-panel" aria-label="Pickup instructions"><header class="nc-pickup-head"><div><h4>'+safeHtml(l.name)+'</h4><small class="pickup-owner-line">Responsible: '+safeHtml(window.LAB_SENDOUT_MARKETS.pickupOwner(region,l.id))+'</small></div>'+
+ (keys.length>1?'<div class="nc-pickup-seg" role="group" aria-label="Pickup type">'+keys.map(k=>'<button type="button" aria-pressed="'+(k===mid)+'" data-nc-pickup-mode="'+k+'">'+safeHtml(l.modes[k].label||l.modes[k].method||l.method)+'</button>').join('')+'</div>':'<span class="pickup-single-mode">'+safeHtml(m.label||m.method||l.method)+'</span>')+'</header>'+
  (m.phone?'<div class="nc-pickup-key"><small>'+(l.id==='galleri'?'FEDEX PICKUP':'PHONE')+'</small><a href="tel:'+m.phone+'">'+m.phone+'</a> <button type="button" data-nc-pickup-copy="'+m.phone+'">Copy</button><span role="status" class="nc-pickup-status"></span></div>':'')+
  (m.address?'<div class="nc-pickup-key"><small>GO TO</small><b>'+safeHtml(m.address)+'</b></div>':'')+
  (m.url?'<a class="nc-pickup-portal" href="'+safeHtml(m.url)+'" target="_blank" rel="noopener noreferrer">Open '+safeHtml(l.name)+' portal ↗</a>':'')+
- siteContext+timingHtml+(['galleri','wyndly'].includes(l.id)?'<p><button type="button" class="collection-handoff-inline-guide" data-go="sendout" data-target-tab="'+l.id+'">Open '+safeHtml(l.id==='galleri'?'Galleri':'Wyndly')+' testing guide ↗</button></p>':'')+readyHtml+scriptHtml+'<ol class="nc-pickup-steps">'+m.steps.map((t,i)=>'<li><span aria-hidden="true">'+(i+1)+'</span><div>'+safeHtml(t)+(m.cues?.[i]?cue(i):'')+'</div></li>').join('')+'</ol>'+afterHtml+scheduleHtml+referenceHtml+'</section></div>';
+ (l.id==='pathmd'&&!m.phone?'<p class="pickup-contact-note">General physician contact: <a href="tel:4697221906">469-722-1906</a> · <a href="https://www.pathmdlabs.com/contact-us" target="_blank" rel="noopener noreferrer">PathMD contact page</a>. For pickup, confirm the clinic-specific courier contact; direct dispatch number not verified.</p>':'')+siteContext+timingHtml+(['galleri','wyndly'].includes(l.id)?'<p><button type="button" class="collection-handoff-inline-guide" data-go="sendout" data-target-tab="'+l.id+'">Open '+safeHtml(l.id==='galleri'?'Galleri':'Wyndly')+' testing guide ↗</button></p>':'')+readyHtml+scriptHtml+'<ol class="nc-pickup-steps">'+m.steps.map((t,i)=>'<li><span aria-hidden="true">'+(i+1)+'</span><div>'+safeHtml(t)+(m.cues?.[i]?cue(i):'')+'</div></li>').join('')+'</ol>'+afterHtml+scheduleHtml+referenceHtml+'</section></div>';
 }
 window.LAB_LOGISTICS_PICKUP=(region)=>{
  const selection=regionalPickupSelections[region],labs=pickupLabsFor(region);
@@ -3149,7 +3148,9 @@ function placeBagsForPickup(points){
  return '<div class="nc-place-flow"><div class="nc-place-cold"><span aria-hidden="true">'+svg('thermometer-sun')+'</span><div><b>'+safeHtml(points[0][0])+'</b><p>'+safeHtml(points[0][1])+'</p></div></div><p class="nc-place-then">THEN PLACE SEALED BAGS AT THE APPROVED PICKUP LOCATION</p><div class="nc-place-tiles"><div><span aria-hidden="true">'+svg('archive')+'</span><div><b>'+safeHtml(points[1][0])+'</b><p>'+safeHtml(points[1][1])+'</p></div></div><div><span aria-hidden="true">'+svg('package')+'</span><div><b>'+safeHtml(points[2][0])+'</b><p>Place sealed bags in the appropriate receiving-lab collection bin.</p><dl><dt>Refrigerated bags</dt><dd>Refrigerator</dd><dt>Frozen bags</dt><dd>Freezer</dd></dl><p>As needed; maintain the required temperature.</p></div></div></div></div>';
 }
 function refreshNorcalPickup(root,selector){
+ const top=root.getBoundingClientRect().top;
  root.innerHTML=regionalPickupPanel(root.dataset.pickupRegion,root.hasAttribute('data-logistics-pickup'));
+ const delta=root.getBoundingClientRect().top-top;if(Math.abs(delta)>1)window.scrollBy(0,delta);
  root.querySelector(selector)?.focus({preventScroll:true});
 }
 document.addEventListener('click',async e=>{
@@ -3157,15 +3158,15 @@ document.addEventListener('click',async e=>{
  const root=b?.closest('.nc-pickup-body');if(!root)return;
  const labs=pickupLabsFor(root.dataset.pickupRegion),selection=regionalPickupSelections[root.dataset.pickupRegion];if(!selection)return;
  if(b.dataset.ncPickupLab&&labs.some(x=>x.id===b.dataset.ncPickupLab)){selection.lab=selection.lab===b.dataset.ncPickupLab?null:b.dataset.ncPickupLab;refreshNorcalPickup(root,'[data-nc-pickup-lab="'+b.dataset.ncPickupLab+'"]');}
- else if(b.dataset.ncPickupMode){const l=labs.find(x=>x.id===selection.lab);if(l?.modes[b.dataset.ncPickupMode]){selection.modes[l.id]=b.dataset.ncPickupMode;refreshNorcalPickup(root,'[data-nc-pickup-mode="'+b.dataset.ncPickupMode+'"]');}}
+ else if(b.dataset.ncPickupMode){const l=labs.find(x=>x.id===selection.lab)||labs[0];if(l?.modes[b.dataset.ncPickupMode]){selection.modes[l.id]=b.dataset.ncPickupMode;refreshNorcalPickup(root,'[data-nc-pickup-mode="'+b.dataset.ncPickupMode+'"]');}}
  else if(b.dataset.ncPickupCopy){const status=b.parentElement.querySelector('.nc-pickup-status')||root.querySelector('.nc-pickup-status');try{await navigator.clipboard.writeText(b.dataset.ncPickupCopy);if(status)status.textContent='Copied';}catch(_){if(status)status.textContent='Copy unavailable; select the number manually.';}}
 });
-function handoffOwnerBadge(owner){const label=({'RN / COLLECTOR':'RN / Collector','RN':'RN','LAB PERSONNEL':'Lab Personnel'})[owner]||owner;const tone=owner==='FDC'?'front':owner.startsWith('RN')?'rn':'lab';return '<span class="workflow-owner-tag workflow-owner-tag--'+tone+'">'+safeHtml(label)+'</span>';}
-function collectionProcessingHandoff(immediate=false,startNumber=1,pickupOnly=false){
+function handoffOwnerBadge(owner){return workflowOwnerTag(owner);}
+function collectionProcessingHandoff(immediate=false,startNumber=1,pickupOnly=false,showCollectionHeading=true){
  const items=[
   ['RN / COLLECTOR','test-tubes','Collect specimens',[
    ['Follow the Lab Calculator','for tubes, volumes and order of draw.'],
-   ['Label every tube','with patient identifiers, collection date, time, and collector initials.'],
+   ['Label every tube','with member identifiers, collection date, time, and collector initials.'],
    ['Collect','all other ordered specimen types.']
   ]],
   ['RN','clipboard-check','Document and hand off',[
@@ -3196,19 +3197,19 @@ function collectionProcessingHandoff(immediate=false,startNumber=1,pickupOnly=fa
  ];
  const region=window.LAB_MARKET?.get()||state.ordersRegion,norcal=region==='norcal';
  const points=pickupPointsFor(region);
- if(points.length)items.push([norcal?'FDC':'Lab Personnel / RN · FDC (kits)','truck','Schedule specimen pickup',points]);
+ if(points.length)items.push([norcal?'FDC · Lab Personnel / RN':'Lab Personnel / RN · FDC (kits)','truck','Schedule specimen pickup',points]);
  if(norcal)items.push(['FDC','clipboard-check','Confirm specimen pickup',[
-  ['React with ⏰','to each corresponding entry in the NoCal Sendout Log group chat once pickup has been scheduled.'],
+  ['React with ⏰','to each corresponding entry in the NorCal Sendout Log group chat once pickup has been scheduled.'],
   ['Reply to the bot','with the tracking number or pickup confirmation number, if applicable.'],
-  ['React with ✅','to each corresponding entry in the NoCal Sendout Log group chat once those specimens have been picked up.']
+  ['React with ✅','to each corresponding entry in the NorCal Sendout Log group chat once those specimens have been picked up.']
  ]]);
  if(pickupOnly)items.splice(0,5);
  return '<section class="collection-handoff" aria-label="RN collection and lab personnel specimen handoff">'+
- '<div class="collection-handoff-heading"><h2>'+(pickupOnly?'Specimen pickup and handoff':immediate?'Collect and send out':'Appointment day · Collection and sendout')+'</h2></div>'+
- '<div class="collection-handoff-grid">'+items.map((x,i)=>
-  '<article class="collection-handoff-card'+(['Schedule specimen pickup','Place bags for pickup','Confirm specimen pickup'].includes(x[2])?' collection-handoff-card--full':'')+(x[2]==='Schedule specimen pickup'?' nc-pickup-card':'')+(x[2]==='Place bags for pickup'?' nc-place-card':'')+'"'+({'Collect specimens':' id="sendout-handoff-collect" tabindex="-1"','Process specimens':' id="sendout-handoff-process" tabindex="-1"','Document and hand off':' id="sendout-handoff-document" tabindex="-1"','Prepare transport bags':' id="sendout-handoff-bags" tabindex="-1"','Confirm billing paperwork':' id="sendout-handoff-billing" tabindex="-1"','Complete the Sendout Log':' id="sendout-handoff-log" tabindex="-1"','Schedule specimen pickup':' id="sendout-handoff-schedule-pickup" tabindex="-1"','Place bags for pickup':' id="sendout-handoff-stage" tabindex="-1"','Confirm specimen pickup':' id="sendout-handoff-pickup" tabindex="-1"'}[x[2]]||'')+(norcal&&x[2]==='Confirm specimen pickup'?' data-norcal-pickup="true"':'')+workflowRoleAttr(workflowRolesFor(x[0]))+'><div class="collection-handoff-copy"><div class="handoff-step-header"><span class="handoff-step-number" data-number-tone="'+workflowNumberTone(x[0])+'">'+String(i+startNumber).padStart(2,'0')+'</span><span class="collection-handoff-icon">'+svg(x[1])+'</span><h3>'+safeHtml(x[2]==='Schedule specimen pickup'?pickupStepTitle(region):x[2])+'</h3>'+handoffOwnerBadge(x[0])+'</div><div class="handoff-step-body">'+(x[2]==='Place bags for pickup'?placeBagsForPickup(x[3]):x[2]==='Schedule specimen pickup'?('<p class="handoff-pickup-lead">'+(norcal?'Lab personnel notify FDC when specimens are processed, packed and logged. Review the NorCal Sendout Log for the receiving lab, urgency and temperature. Notify lab personnel once pickup is confirmed.':'Verify the standing pickup or arrange a courier when needed. Do not submit a duplicate pickup request.')+'</p><div class="nc-pickup-body" data-pickup-region="'+safeHtml(region)+'">'+regionalPickupPanel(region)+'</div><p class="handoff-pickup-reminder">Record any confirmation or tracking number and maintain the required specimen temperature until handoff.</p>'):'<ul class="collection-handoff-list">'+
-  x[3].map((point,j)=>'<li><strong>'+safeHtml(point[0])+'</strong> '+(x[2]==='Confirm specimen pickup'?safeHtml(point[1]).replace('NoCal Sendout Log','<strong>NoCal Sendout Log</strong>'):safeHtml(point[1]))+(x[2]==='Schedule specimen pickup'&&point[2]?' <a class="collection-handoff-inline-guide" href="'+safeHtml(point[2])+'" target="_blank" rel="noopener noreferrer">Open portal <span aria-hidden="true">↗</span></a>':'')+(x[2]==='Complete the Sendout Log'&&j===1?' <a class="collection-handoff-inline-guide" href="#sendout-log" data-sendout-log-guide>See Sendout Log instructions <span aria-hidden="true">↗</span></a>':'')+'</li>').join('')+
-  '</ul>')+(['Collect specimens','Process specimens','Prepare transport bags'].includes(x[2])?'<span class="collection-handoff-tag collection-handoff-required-badge" role="note" aria-label="Required: use Lab Calculator printout"><span class="collection-handoff-required-kicker">REQUIRED</span><span>Use Lab Calculator printout</span></span>':'')+'</div></div></article>').join('')+'</div>'+
+ (showCollectionHeading?'<div class="collection-handoff-heading"><h2>Collection and sendout</h2></div>':'')+
+ '<div class="collection-handoff-grid">'+items.map((x,i)=>(x[2]==='Place bags for pickup'?'</div></section><h2 class="workflow-phase-label feedback-revised">Pickup</h2><section class="collection-handoff pickup-phase" aria-label="Pickup"><div class="collection-handoff-grid">':'')+
+  '<article class="collection-handoff-card'+(['Schedule specimen pickup','Place bags for pickup','Confirm specimen pickup'].includes(x[2])?' collection-handoff-card--full':'')+(x[2]==='Schedule specimen pickup'?' nc-pickup-card':'')+(x[2]==='Place bags for pickup'?' nc-place-card':'')+'"'+({'Collect specimens':' id="sendout-handoff-collect" tabindex="-1"','Process specimens':' id="sendout-handoff-process" tabindex="-1"','Document and hand off':' id="sendout-handoff-document" tabindex="-1"','Prepare transport bags':' id="sendout-handoff-bags" tabindex="-1"','Confirm billing paperwork':' id="sendout-handoff-billing" tabindex="-1"','Complete the Sendout Log':' id="sendout-handoff-log" tabindex="-1"','Schedule specimen pickup':' id="sendout-handoff-schedule-pickup" tabindex="-1"','Place bags for pickup':' id="sendout-handoff-stage" tabindex="-1"','Confirm specimen pickup':' id="sendout-handoff-pickup" tabindex="-1"'}[x[2]]||'')+(norcal&&x[2]==='Confirm specimen pickup'?' data-norcal-pickup="true"':'')+workflowRoleAttr(workflowRolesFor(x[0]))+'><div class="collection-handoff-copy"><div class="handoff-step-header"><span class="handoff-step-number" data-number-tone="'+workflowNumberTone(x[0])+'">'+String(i+startNumber)+'</span><span class="collection-handoff-icon">'+svg(x[1])+'</span><h3>'+safeHtml(x[2]==='Schedule specimen pickup'?pickupStepTitle(region):x[2])+'</h3>'+handoffOwnerBadge(x[0])+'</div><div class="handoff-step-body">'+(x[2]==='Place bags for pickup'?placeBagsForPickup(x[3]):x[2]==='Schedule specimen pickup'?('<p class="handoff-pickup-lead">'+(norcal?'Lab personnel notify FDC when specimens are processed, packed and logged. Review the NorCal Sendout Log for the receiving lab, urgency and temperature. Notify lab personnel once pickup is confirmed. CPMC drop-off is performed by Lab Personnel / RN, not FDC.':'Verify the standing pickup or arrange a courier when needed. Do not submit a duplicate pickup request.')+'</p><div class="nc-pickup-body" data-pickup-region="'+safeHtml(region)+'">'+regionalPickupPanel(region)+'</div><p class="handoff-pickup-reminder">Record any confirmation or tracking number and maintain the required specimen temperature until handoff.</p>'):'<ul class="collection-handoff-list">'+
+  x[3].map((point,j)=>'<li><strong>'+safeHtml(point[0])+'</strong> '+(x[2]==='Confirm specimen pickup'?safeHtml(point[1]).replace('NorCal Sendout Log','<strong>NorCal Sendout Log</strong>'):safeHtml(point[1]))+(x[2]==='Schedule specimen pickup'&&point[2]?' <a class="collection-handoff-inline-guide" href="'+safeHtml(point[2])+'" target="_blank" rel="noopener noreferrer">Open portal <span aria-hidden="true">↗</span></a>':'')+(x[2]==='Complete the Sendout Log'&&j===1?' <a class="collection-handoff-inline-guide" href="#sendout-log" data-sendout-log-guide>See Sendout Log instructions <span aria-hidden="true">↗</span></a>':'')+'</li>').join('')+
+  '</ul>')+'</div></div></article>').join('')+'</div>'+
  '</section>';
 }
 
@@ -3228,26 +3229,29 @@ function walkinDocumentPanel(){
   '<strong>Add the Internal Note.</strong> Open the saved <b>LAB REQUISITION</b> and enter <b>(1 of 1)</b>, even if there is only one. Save, and number additional requisitions sequentially.'+athenaInternalNoteGuide(),
   '<strong>Upload the calculator PDF</strong> to the same chart as a <b>Clinical Document</b> labeled <b>LAB FLOWSHEET</b>.'+athenaUploadGuide('calculator')
  ];
- return '<div class="walkin-document-panel reference-walkin-steps"><ol class="reference-do">'+actions.map(t=>'<li>'+t+'</li>').join('')+'</ol><div class="reference-note reference-note-ok"><span aria-hidden="true">✓</span><div><strong>Before collecting,</strong> confirm both documents are saved in the correct patient chart. Print the requisition and Lab Calculator for collection and lab handoff as needed.</div></div>'+requisitionVersionNotice()+'</div>';
+ return '<div class="walkin-document-panel reference-walkin-steps"><ol class="reference-do">'+actions.map(t=>'<li>'+t+'</li>').join('')+'</ol><div class="reference-note reference-note-ok"><span aria-hidden="true">✓</span><div><strong>Before collecting,</strong> confirm both documents are saved in the correct member chart. Print the requisition and Lab Calculator for collection and lab handoff as needed.</div></div>'+requisitionVersionNotice()+'</div>';
 }
 function walkinFlow(){
- let h='<div class="workflow-head walkin-workflow-head orders-selected-head"><div><h2>External requisition (walk-in)</h2><p>Encourage members to schedule outside lab draws in advance when possible.</p><div class="workflow-doc-labels" aria-label="Athena document labels"><span class="workflow-doc-label">Lab requisition <strong>LAB REQUISITION</strong></span><span class="workflow-doc-label">Lab Calculator <strong>LAB FLOWSHEET</strong></span></div></div></div>';
+ let h='<div class="workflow-head walkin-workflow-head orders-selected-head"><div><h2>External requisition (walk-in)</h2><p>Encourage members to schedule outside lab draws in advance when possible.</p></div></div>';
+ h+='<h2 class="workflow-phase-label">At arrival</h2>';
  h+=workflowSteps([
-  ['Review the outside requisition','Check patient identifiers against the chart, ordered test codes, receiving lab, account information and any preparation requirements. Confirm the collection can proceed.','walkin-review','','RN / Lab Personnel','walkin-review-step'],
+  ['Greet and check in the member','Greet the member, confirm check-in in Athena, and escort them to a room. Notify RN / lab personnel that the member is ready for requisition review.','','','FDC','walkin-arrival-step'],
+  ['Review the outside requisition','Check member identifiers against the chart, ordered test codes, receiving lab, account information and any preparation requirements. Confirm the collection can proceed.','walkin-review','','RN / Lab Personnel','walkin-review-step'],
   ['Prepare the Lab Calculator and upload both documents','Use the appropriate receiving-lab calculator or collection guide. Upload the requisition and finalized calculator PDF to Athena under the correct document labels.','walkin-upload','','RN / Lab Personnel','walkin-upload-step']
  ],1);
- h+=collectionProcessingHandoff(true,3);
+ h+=collectionProcessingHandoff(true,4);
  h+='<p class="source-footnote">Walk-in requests proceed directly to collection after review and document upload. Follow the current receiving laboratory directory and approved collection, shipping and documentation procedures.</p>';
  return h;
 }
 function inhouseFlow(){
- let h=`<div class="workflow-head orders-selected-head"><div><h2>Sendout orders placed by Sollis</h2></div></div>`;
+ let h=`<div class="workflow-head orders-selected-head"><div><h2>Ordered at Sollis</h2></div></div>`;
+ h+='<h2 class="workflow-phase-label">Order and prepare</h2>';
  h+=workflowSteps([
  ['Provider places the order','The Sollis provider orders the sendout tests in Athena. Confirm the intended receiving laboratory.','athena-sendout-order','','Provider','inhouse-order-step'],
  ['Lab personnel or RN reviews the order','Check the ordered tests and specimen requirements, then select the receiving laboratory in the Lab Calculator.','','','Lab Personnel / RN','inhouse-review-step'],
  ['Prepare the collection instructions','Use the appropriate receiving-lab calculator or collection guide. Verify test codes, tubes, processing, transport temperature and priority against the official test directory as needed.','','','Lab Personnel / RN','inhouse-prepare-step'],
  ['Upload the Lab Calculator','File the finalized Lab Calculator in Athena before specimen collection.','sollis-calculator-upload','','Lab Personnel / RN','inhouse-upload-step'],
- ['Is the patient currently in clinic?','Choose the appropriate route after reviewing the order and uploading the Lab Calculator.','sollis-patient','','RN','inhouse-route-step']
+ ['Is the member currently in clinic?','Choose the appropriate route after reviewing the order and uploading the Lab Calculator.','sollis-patient','','RN','inhouse-route-step']
  ]);
  h+=`<div class="workflow-callouts"><button type="button" class="workflow-resource" data-go="calculators"><span class="home-tool-icon teal calc-logo-holder">${calculatorLogo()}</span><span><strong>Lab calculators</strong><small>Receiving-lab calculators and guides</small></span><span>→</span></button><button type="button" class="workflow-resource" data-go="order-sets" data-target-tab="sendout"><span class="home-tool-icon athena">${navIconSvg('order-sets','file-text')}</span><span><strong>Athena Sendout Orders</strong><small>Illustrated external lab ordering guide</small></span><span>→</span></button></div>`;
  h+=collectionProcessingHandoff(state.sollisPatientPath==='clinic',6);
@@ -3261,6 +3265,7 @@ function renderOrders(tab='external'){
  h+=`<div class="workflow-main"><div class="workflow-step-layout${workflowRailCollapsed?' workflow-rail-collapsed':''}">${requisitionQuickNav(tab)}<div class="workflow-step-details">${details}</div></div></div>`;
  h+='<p class="workflow-role-empty" role="status" hidden>No steps are assigned to this role for this request.</p>';
  el('mainContent').innerHTML=h;
+ el('mainContent').querySelectorAll('.workflow-filters,.workflow-step-rail,.workflow-head,.fd-requisition-intake,.req-intake-primary,.branch-panel,.workflow-step,.collection-handoff-card,.ny-flow-stage,.ny-flow-overview').forEach(node=>node.classList.add('feedback-revised'));
  applyOrdersRole(el('mainContent'));
 }
 function orderSetsFor(sec){
