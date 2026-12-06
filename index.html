@@ -538,7 +538,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 </style>
 <link rel="stylesheet" href="lab-requests-workflow.css?v=reference-motion-20261201">
 <link rel="stylesheet" href="poc-kit-guide.css?v=20261204-order-wrap">
-<link rel="stylesheet" href="sendout-reference-theme.css?v=20261205-role-alignment">
+<link rel="stylesheet" href="sendout-reference-theme.css?v=20261205-sticky-step-follow">
 <link rel="stylesheet" href="instrument-step-sidebar.css?v=20261202-pickup-rail-lacienega">
 </head>
 <body>
@@ -3026,9 +3026,12 @@ function workflowRailPhases(tab){
 let workflowRailCollapsed=false;
 function requisitionQuickNav(tab){
 
+ const phases=workflowRailPhases(tab);
+ let optionNumber=0;
+ const jumpMenu='<div class="workflow-rail-jump"><select aria-label="Jump to any workflow step" data-workflow-rail-jump><option value="">Jump to step…</option>'+phases.map(([phase,actions])=>'<optgroup label="'+safeHtml(phase)+'">'+actions.map(([id,label])=>'<option value="'+safeHtml(id)+'">'+(++optionNumber)+'. '+safeHtml(label)+'</option>').join('')+'</optgroup>').join('')+'</select></div>';
  let number=0;
- return '<nav class="workflow-step-rail" aria-label="Workflow steps"><div class="workflow-rail-heading"><h2>Steps</h2><button type="button" class="workflow-rail-toggle" data-workflow-rail-toggle aria-controls="workflow-rail-body" aria-expanded="'+(!workflowRailCollapsed)+'" aria-label="'+(workflowRailCollapsed?'Expand steps':'Minimize steps')+'" title="'+(workflowRailCollapsed?'Expand steps':'Minimize steps')+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 9l-3 3 3 3"/></svg><span>Show steps</span></button></div><div id="workflow-rail-body"'+(workflowRailCollapsed?' hidden':'')+'><div class="workflow-rail-phases">'+
-  workflowRailPhases(tab).map(([phase,actions])=>'<section class="workflow-rail-phase"><h3>'+phase+'</h3><ol>'+
+ return '<nav class="workflow-step-rail" aria-label="Workflow steps"><div class="workflow-rail-heading"><h2>Steps</h2><button type="button" class="workflow-rail-toggle" data-workflow-rail-toggle aria-controls="workflow-rail-body" aria-expanded="'+(!workflowRailCollapsed)+'" aria-label="'+(workflowRailCollapsed?'Expand steps':'Minimize steps')+'" title="'+(workflowRailCollapsed?'Expand steps':'Minimize steps')+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 9l-3 3 3 3"/></svg><span>Show steps</span></button></div><div id="workflow-rail-body"'+(workflowRailCollapsed?' hidden':'')+'>'+jumpMenu+'<div class="workflow-rail-phases">'+
+  phases.map(([phase,actions])=>'<section class="workflow-rail-phase"><h3>'+phase+'</h3><ol>'+
    actions.map(([id,label,owner,roles=workflowRolesFor(owner)])=>{
     const tone=workflowNumberTone(owner);
     return '<li'+workflowRoleAttr(roles)+'><button type="button" data-scheduled-jump="'+id+'" data-owner-tone="'+tone+'">'+
@@ -3044,6 +3047,11 @@ document.addEventListener("click",e=>{
  const label=workflowRailCollapsed?"Expand steps":"Minimize steps";
  button.setAttribute("aria-expanded",String(!workflowRailCollapsed));button.setAttribute("aria-label",label);button.title=label;
  if(!workflowRailCollapsed)requestAnimationFrame(()=>updateWorkflowRail());
+});
+document.addEventListener('change',event=>{
+ const menu=event.target.closest?.('[data-workflow-rail-jump]');if(!menu||!menu.value)return;
+ const row=[...menu.closest('.workflow-step-rail').querySelectorAll('[data-scheduled-jump]')].find(b=>b.dataset.scheduledJump===menu.value);
+ menu.value='';row?.click();
 });
 function updateWorkflowSummary(){
  const main=el('mainContent'),bar=main?.querySelector('.workflow-summary-bar'),filters=main?.querySelector('.workflow-filters');if(!bar||!filters)return;

@@ -550,9 +550,25 @@
 /* Shared workflow refinements and NorCal-specific layout. */
 @media screen {
  #mainContent.sendout-wide:not(.orders-overview) .workflow-summary-inner {background:#fff!important;backdrop-filter:none!important;}
- #mainContent.sendout-wide:not(.orders-overview) .workflow-step-rail {position:static!important;max-height:none!important;overflow:visible!important;}
- #mainContent.sendout-wide:not(.orders-overview) #workflow-rail-body,
- #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-phases {overflow:visible!important;max-height:none!important;flex:none!important;}
+ /* Keep desktop navigation sticky; the list follows the active step, not the mouse wheel. */
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-phases {flex:1 1 auto;min-height:0;overflow:hidden;scrollbar-width:none;}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-jump {flex:none;display:block;min-width:0;width:100%;margin:0;padding:0 18px 10px;background:var(--card);border:1px solid var(--line);border-block:0;box-sizing:border-box;}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-jump select {width:100%;min-width:0;min-height:32px;padding:5px 8px;border:1px solid var(--line2);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:13px;cursor:pointer;}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-jump select:focus-visible {outline:2px solid var(--navy);outline-offset:2px;}
+ @container (max-width:760px) {
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-step-rail,
+  #mainContent.sendout-wide:not(.orders-overview).workflow-summary-visible .workflow-step-rail {position:static;max-height:none;}
+  #mainContent.sendout-wide:not(.orders-overview) #workflow-rail-body,
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-phases {overflow:visible;max-height:none;flex:none;}
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-jump {display:none;}
+ }
+ @media (max-height:460px) {
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-step-rail,
+  #mainContent.sendout-wide:not(.orders-overview).workflow-summary-visible .workflow-step-rail {position:static;max-height:none;}
+  #mainContent.sendout-wide:not(.orders-overview) #workflow-rail-body,
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-phases {overflow:visible;max-height:none;flex:none;}
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-jump {display:none;}
+ }
  body:has(#mainContent.sendout-wide:not(.orders-overview)) .lc-page-scroll-cue {display:none!important;}
  #mainContent.sendout-wide .workflow-main :is(.req-intake-checklist>li,.reference-do>li,.collection-handoff-list>li,.ny-check-list>li)::before {content:"•"!important;}
  #mainContent.sendout-wide .workflow-main .nc-pickup-steps li>span {font-size:0;}
