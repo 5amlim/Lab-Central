@@ -547,9 +547,8 @@
 .quest-account-chip button:focus-visible{outline:2px solid #1f7a6d;outline-offset:2px}
 .quest-account-chip .nc-pickup-status:empty{display:none}
 
-/* Temporary review markers. Remove this review-only rule after approval. */
+/* Shared workflow refinements and NorCal-specific layout. */
 @media screen {
- #mainContent.sendout-wide.norcal-feedback-review .feedback-revised { outline: 1px solid rgba(190,58,65,.38); outline-offset: -1px; box-shadow: 0 0 11px rgba(190,58,65,.14); }
  #mainContent.sendout-wide:not(.orders-overview) .workflow-summary-inner {background:#fff!important;backdrop-filter:none!important;}
  #mainContent.sendout-wide:not(.orders-overview) .workflow-step-rail {position:static!important;max-height:none!important;overflow:visible!important;}
  #mainContent.sendout-wide:not(.orders-overview) #workflow-rail-body,
