@@ -574,3 +574,29 @@
 }
 
 @media screen{#mainContent.sendout-wide .req-version-step-num{font-size:0}#mainContent.sendout-wide .req-version-step-num::before{content:"•";font-size:16px}}
+
+/* Substep markers: one small accent dot, without the oversized number-badge circle. */
+@media screen {
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main {
+  --workflow-bullet: #64838d;
+ }
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.req-intake-checklist>li,.reference-do>li,.collection-handoff-list li,.ny-check-list li)::before {
+  content:""!important;
+  background:radial-gradient(circle at 7px 11px,var(--workflow-bullet) 0 2.75px,transparent 3.25px)!important;
+  width:14px!important;height:22px!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+ }
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .req-intake-primary .req-intake-checklist>li {
+  grid-template-columns:14px minmax(0,1fr);gap:8px;
+ }
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.reference-do>li,.collection-handoff-list li,.ny-check-list li) {
+  padding-left:22px;
+ }
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.nc-pickup-steps>li>span:first-child,.req-version-step-num,.sollis-upload-step-num,.ad-guide-card-head>b) {
+  background:radial-gradient(circle at 7px 11px,var(--workflow-bullet) 0 2.75px,transparent 3.25px)!important;
+  width:14px!important;min-width:14px!important;height:22px!important;flex:0 0 14px!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;font-size:0!important;color:transparent!important;
+ }
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.nc-pickup-steps>li>span:first-child,.req-version-step-num)::before {
+  content:none!important;
+ }
+}
