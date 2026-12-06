@@ -285,7 +285,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 <script src="envi-ordering-guide.js?v=20261202-all-workflow-rails"></script>
 <link rel="stylesheet" href="sop-print.css?v=20261130-indent" media="all">
 <script src="sop-print.js?v=20261203-pathmd-fl"></script>
-<script src="ny-scheduled-workflow.js?v=20261205-norcal-only"></script>
+<script src="ny-scheduled-workflow.js?v=20261205-shared-steps"></script>
 <style id="lab-central-athena-icon-theme">
 /* Athena monogram uses the same tile and glyph dimensions as other sidebar icons. */
 .nav-section .nav-link[data-go="order-sets"] .nav-icon.athena-nav-icon {
@@ -538,7 +538,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 </style>
 <link rel="stylesheet" href="lab-requests-workflow.css?v=reference-motion-20261201">
 <link rel="stylesheet" href="poc-kit-guide.css?v=20261204-order-wrap">
-<link rel="stylesheet" href="sendout-reference-theme.css?v=20261205-norcal-only">
+<link rel="stylesheet" href="sendout-reference-theme.css?v=20261205-shared-steps">
 <link rel="stylesheet" href="instrument-step-sidebar.css?v=20261202-pickup-rail-lacienega">
 </head>
 <body>
@@ -826,7 +826,7 @@ if(favs.includes('tubes')){
  favs=[...new Set(favs.map(id=>id==='tubes'?'sendout':id))];
  try{localStorage.setItem('labGuideFavorites',JSON.stringify(favs))}catch(_){}
 }
-const state={search:'',filter:'All',searchVisibleLimit:24,searchVisibleByLab:{},tab:'overview',section:null,editingSlot:null,reqSource:'message',ordersRegion:window.LAB_MARKET?.get()||'socal',ordersRole:'all',reqBranch:null,reqResolution:null,sollisPatientPath:window.LAB_MARKET?.get()==='norcal'?null:'clinic',guideRoute:'',guideStep:0,guideMode:'all',guideDetailsExpanded:true,clinitekQc:'ua-qc'};
+const state={search:'',filter:'All',searchVisibleLimit:24,searchVisibleByLab:{},tab:'overview',section:null,editingSlot:null,reqSource:'message',ordersRegion:window.LAB_MARKET?.get()||'socal',ordersRole:'all',reqBranch:null,reqResolution:null,sollisPatientPath:null,guideRoute:'',guideStep:0,guideMode:'all',guideDetailsExpanded:true,clinitekQc:'ua-qc'};
 const iconMap={
  'test-tube':'<path d="m14 2 6 6M5 21l8-8M3 21h6l13-13-6-6L3 15v6Z"/>',
  'flask-conical':'<path d="M9 3h6M10 3v7l-6.5 9a2 2 0 0 0 1.6 3h13.8a2 2 0 0 0 1.6-3L14 10V3M7 16h10"/>',
@@ -2588,11 +2588,6 @@ function athenaMock(type,label,file){
  return '';
 }
 function workflowSubstepRoman(n){
- if(!isNorcalFeedbackReview()){
- const numerals=['i','ii','iii','iv','v','vi','vii','viii','ix','x'];
- return numerals[n-1]||String(n);
-
- }
 return '•';}
 function athenaUploadGuide(kind,faxOnly=false,updated=false,buttonStyle=false,classifyOnly=false,uploadOnly=false){
  const requisition=kind==='requisition', label=requisition?'LAB REQUISITION':'LAB FLOWSHEET';
@@ -2674,43 +2669,24 @@ function requisitionVersionNotice(){
  </details>`;
 }
 function sollisPatientChoices(){
- if(!isNorcalFeedbackReview()){
- const inClinic=state.sollisPatientPath!=='schedule';
- return '<div class="sollis-route-choices" role="group" aria-label="Is the patient currently in clinic?">'+
-  '<button type="button" class="sollis-route-choice '+(inClinic?'is-selected':'')+'" data-sollis-patient="clinic" aria-pressed="'+inClinic+'">'+
-   '<span class="sollis-route-icon" aria-hidden="true">'+svg('test-tubes')+'</span>'+
-   '<span class="sollis-route-text"><strong>Patient in clinic</strong><small>Collect and process now</small></span>'+
-   '<span class="sollis-route-check" aria-hidden="true">'+(inClinic?'✓':'')+'</span></button>'+
-  '<button type="button" class="sollis-route-choice '+(!inClinic?'is-selected':'')+'" data-sollis-patient="schedule" aria-pressed="'+!inClinic+'">'+
-   '<span class="sollis-route-icon" aria-hidden="true">'+svg('clipboard-check')+'</span>'+
-   '<span class="sollis-route-text"><strong>Patient not in clinic</strong><small>Ask front desk to schedule as needed</small></span>'+
-   '<span class="sollis-route-check" aria-hidden="true">'+(!inClinic?'✓':'')+'</span></button></div>'+
-  '<div class="sollis-route-result '+(!inClinic?'is-scheduling':'')+'" aria-live="polite">'+
-   '<div class="sollis-route-result-head"><strong>'+(inClinic?'Proceed with collection and processing':'Request scheduling as needed')+'</strong>'+
-    (inClinic?workflowOwnerTag('RN / Lab Personnel'):'<span class="sollis-route-owners">'+workflowOwnerTag('Lab Personnel / RN')+workflowOwnerTag('FDC')+'</span>')+'</div>'+
-   '<p>'+(inClinic
-    ?'RN collects specimens according to the Lab Calculator and documents the collection in Athena using the approved .rn workflow. Lab personnel processes, separates transport bags by receiving lab, temperature and priority, and completes the Sendout Log. Follow the detailed handoff steps below.'
-     :'Lab personnel or the RN asks the FDC to schedule a collection appointment as needed and provides the reviewed order and LAB FLOWSHEET. FDC handles scheduling and any outstanding Navigator tasks. When the patient returns, the RN collects using the calculator and documents the collection in Athena.')+
-   '</p></div>';
 
- }
-
+ const noun=isNorcalFeedbackReview()?'member':'patient';
  const inClinic=state.sollisPatientPath==='clinic', scheduling=state.sollisPatientPath==='schedule';
- return '<div class="sollis-route-choices" role="group" aria-label="Is the member currently in clinic?">'+
+ return '<div class="sollis-route-choices" role="group" aria-label="Is the '+noun+' currently in clinic?">'+
   '<button type="button" class="sollis-route-choice '+(inClinic?'is-selected':'')+'" data-sollis-patient="clinic" aria-pressed="'+inClinic+'">'+
    '<span class="sollis-route-icon" aria-hidden="true">'+svg('test-tubes')+'</span>'+
-   '<span class="sollis-route-text"><strong>Member in clinic</strong><small>Collect and process now</small></span>'+
+   '<span class="sollis-route-text"><strong>'+(noun[0].toUpperCase()+noun.slice(1))+' in clinic</strong><small>Collect and process now</small></span>'+
    '<span class="sollis-route-check" aria-hidden="true">'+(inClinic?'✓':'')+'</span></button>'+
   '<button type="button" class="sollis-route-choice '+(scheduling?'is-selected':'')+'" data-sollis-patient="schedule" aria-pressed="'+scheduling+'">'+
    '<span class="sollis-route-icon" aria-hidden="true">'+svg('clipboard-check')+'</span>'+
-   '<span class="sollis-route-text"><strong>Member not in clinic</strong><small>Ask front desk to schedule as needed</small></span>'+
+   '<span class="sollis-route-text"><strong>'+(noun[0].toUpperCase()+noun.slice(1))+' not in clinic</strong><small>Ask front desk to schedule as needed</small></span>'+
    '<span class="sollis-route-check" aria-hidden="true">'+(scheduling?'✓':'')+'</span></button></div>'+
   (state.sollisPatientPath?'<div class="sollis-route-result '+(!inClinic?'is-scheduling':'')+'" aria-live="polite">'+
    '<div class="sollis-route-result-head"><strong>'+(inClinic?'Proceed with collection and processing':'Request scheduling as needed')+'</strong>'+
     (inClinic?workflowOwnerTag('RN / Lab Personnel'):'<span class="sollis-route-owners">'+workflowOwnerTag('Lab Personnel / RN')+workflowOwnerTag('FDC')+'</span>')+'</div>'+
    '<p>'+(inClinic
     ?'RN collects specimens according to the Lab Calculator and documents the collection in Athena using the approved .rn workflow. Lab personnel processes, separates transport bags by receiving lab, temperature and priority, and completes the Sendout Log. Follow the detailed handoff steps below.'
-     :'Lab personnel or the RN asks the FDC to schedule a collection appointment as needed and provides the reviewed order and LAB FLOWSHEET. FDC handles scheduling and any outstanding Navigator tasks. When the member returns, the RN collects using the calculator and documents the collection in Athena.')+
+     :'Lab personnel or the RN asks the FDC to schedule a collection appointment as needed and provides the reviewed order and LAB FLOWSHEET. FDC handles scheduling and any outstanding Navigator tasks. When the '+noun+' returns, the RN collects using the calculator and documents the collection in Athena.')+
    '</p></div>':'');
 }
 function calculatorVolumeRoutingStep(compact=false){
@@ -2718,7 +2694,7 @@ function calculatorVolumeRoutingStep(compact=false){
  const prepHandoff='<p><strong>Lab Personnel / RN</strong> informs <strong>FDC and Clinical Triage</strong> of any fasting, dietary, timed-draw, or other preparation restrictions.</p>';
  return `<div class="sollis-upload-handoff calculator-volume-routing" role="note">
   <div class="calculator-volume-head">
-   <span class="sollis-upload-step-num" aria-hidden="true">iv</span>
+   <span class="sollis-upload-step-num" aria-hidden="true">•</span>
    <div class="calculator-volume-heading"><strong>Count the tests to determine the handoff</strong><small>Count every ordered test across all current requisitions, not the number of files.</small></div>
    <span class="calculator-volume-badge">AFTER UPLOAD</span>
   </div>
@@ -2869,12 +2845,6 @@ function workflowStepExtras(kind){
  return '';
 }
 function workflowOwnerTag(role){
- if(!isNorcalFeedbackReview()){
- if(role!=='FDC'&&role!=='Lab Personnel / RN'&&role!=='RN / Lab Personnel'&&role!=='RN'&&role!=='Provider'&&role!=='Triage Provider')return '';
- const ownerClass=role==='FDC'?'workflow-owner-tag--front':(role==='Provider'||role==='Triage Provider')?'workflow-owner-tag--provider':'workflow-owner-tag--lab';
- return '<span class="workflow-owner-tag '+ownerClass+'" aria-label="Responsible: '+safeHtml(role)+'">'+safeHtml(role)+'</span>';
-
- }
 
  role=canonicalWorkflowOwner(role);
  if(!role)return '';
@@ -2883,15 +2853,8 @@ function workflowOwnerTag(role){
 }
 function canonicalWorkflowOwner(owner=''){const roles=workflowRolesFor(owner);return [['fdc','FDC'],['lab','Lab Personnel / RN'],['provider','Provider']].filter(([id])=>roles.split(' ').includes(id)).map(([,label])=>label).join(' · ');}
 function workflowNumberTone(owner=""){
- if(!isNorcalFeedbackReview()){return /^fdc/i.test(owner)?"fdc":/^(?:triage )?provider/i.test(owner)?"provider":/^rn(?:\s|$|\/)/i.test(owner)?"rn":"lab";
- }
 return /^fdc/i.test(owner)?"fdc":/^(?:triage )?provider/i.test(owner)?"provider":"lab";}
 function workflowSteps(steps,start=1){
- if(!isNorcalFeedbackReview()){
- const stepIcon=title=>/calculat|upload/i.test(title)?'file-text':/schedule|appointment/i.test(title)?'calendar':/print/i.test(title)?'file-text':'clipboard-check';
- return `<div class="workflow-steps">${steps.map((step,i)=>`<article${step[5]?' id="'+safeHtml(step[5])+'" tabindex="-1"':""} ${workflowRoleAttr(workflowRolesFor(step[4])+(step[5]==='inhouse-route-step'?' fdc':step[5]==='scheduled-calculator'?' provider':''))} class="workflow-step${step[2]==='sollis-patient'?' sollis-patient-branch':''}"><span class="workflow-step-number" data-number-tone="${workflowNumberTone(step[4])}">${String(i+start)}</span><div class="workflow-step-content"><div class="workflow-step-heading"><h3><span class="workflow-title-icon" aria-hidden="true">${svg(stepIcon(step[0]))}</span><span>${safeHtml(step[0])}</span></h3>${workflowOwnerTag(step[4])}</div>${(step[1]||step[3])?`<p>${step[3]?`<strong>${safeHtml(step[3])}</strong> `:""}${safeHtml(step[1])}</p>`:""}${workflowStepExtras(step[2])}</div></article>`).join('')}</div>`;
-
- }
 
  const stepIcon=title=>/calculat|upload/i.test(title)?'file-text':/schedule|appointment/i.test(title)?'calendar':/print/i.test(title)?'file-text':'clipboard-check';
  return `<div class="workflow-steps">${steps.map((step,i)=>`<article${step[5]?' id="'+safeHtml(step[5])+'" tabindex="-1"':""} ${workflowRoleAttr(workflowRolesFor(step[4])+(step[5]==='scheduled-calculator'?' provider':''))} class="workflow-step${step[2]==='sollis-patient'?' sollis-patient-branch':''}"><span class="workflow-step-number" data-number-tone="${workflowNumberTone(step[4])}">${String(i+start)}</span><div class="workflow-step-content"><div class="workflow-step-heading"><h3><span class="workflow-title-icon" aria-hidden="true">${svg(stepIcon(step[0]))}</span><span>${safeHtml(step[0])}</span></h3>${workflowOwnerTag(step[4])}</div>${(step[1]||step[3])?`<p>${step[3]?`<strong>${safeHtml(step[3])}</strong> `:""}${safeHtml(step[1])}</p>`:""}${workflowStepExtras(step[2])}</div></article>`).join('')}</div>`;
@@ -2910,7 +2873,7 @@ const orderIntakeEmails={
 };
 window.LAB_ORDER_INTAKE_EMAILS=orderIntakeEmails;
 function isNorcalFeedbackReview(){return state.ordersRegion==='norcal';}
-const workflowRoles=[['all','All roles'],['fdc','FDC'],['lab',isNorcalFeedbackReview()?'Lab Personnel / RN':'Lab personnel / RN'],['provider','Provider']];
+const workflowRoles=[['all','All roles'],['fdc','FDC'],['lab','Lab Personnel / RN'],['provider','Provider']];
 const workflowTitle=()=>'<h1 class="page-h1">Lab Sendout Workflow</h1>';
 function workflowRolesFor(owner=''){
  const roles=[];
@@ -3070,7 +3033,7 @@ function workflowRailPhases(tab){
    ['walkin-review-step','Review the requisition','RN / Lab Personnel'],
    ['walkin-upload-step','Prepare and upload both documents','RN / Lab Personnel']
   ]],
-  ['Collection and sendout',handoff]
+  ['Collection and sendout',handoff.slice(0,6)],['Pickup',handoff.slice(6)]
  ];
  if(tab==='in-house')return [
   ['Order and prepare',[
@@ -3078,9 +3041,9 @@ function workflowRailPhases(tab){
    ['inhouse-review-step','Review the order','Lab Personnel / RN'],
    ['inhouse-prepare-step','Prepare collection instructions','Lab Personnel / RN'],
    ['inhouse-upload-step','Upload the flowsheet','Lab Personnel / RN'],
-   ['inhouse-route-step','Collect now or request scheduling','RN / FDC as needed']
+   ['inhouse-route-step','Is the patient currently in clinic?','Lab Personnel / RN']
   ]],
-  ['Collection and sendout',handoff]
+  ['Collection and sendout',handoff.slice(0,6)],['Pickup',handoff.slice(6)]
  ];
  if(state.ordersRegion==='ny')return [
   ['Before the visit',[
@@ -3091,8 +3054,8 @@ function workflowRailPhases(tab){
   ['Appointment day',[
    ['ny-stage-04','Document the encounter and collect','RN / Lab Personnel','lab provider'],
    ['ny-stage-05','Check the requisition and send out','Lab Personnel / RN'],
-   ...sendoutHandoffQuickActions(true)
-  ]]
+   ...sendoutHandoffQuickActions(true).slice(0,1)
+  ]],['Pickup',sendoutHandoffQuickActions(true).slice(1)]
  ];
  return [
   ['Before the visit',[
@@ -3103,8 +3066,8 @@ function workflowRailPhases(tab){
   ]],
   ['Appointment day',[
    ['scheduled-print','Print both documents','Lab Personnel / RN'],
-   ...handoff
-  ]]
+   ...handoff.slice(0,6)
+  ]],['Pickup',handoff.slice(6)]
  ];
 
  }
@@ -3155,17 +3118,6 @@ function workflowRailPhases(tab){
 }
 let workflowRailCollapsed=false;
 function requisitionQuickNav(tab){
- if(!isNorcalFeedbackReview()){
- let number=0;
- return '<nav class="workflow-step-rail" aria-label="Workflow steps"><div class="workflow-rail-heading"><h2>Steps</h2><button type="button" class="workflow-rail-toggle" data-workflow-rail-toggle aria-controls="workflow-rail-body" aria-expanded="'+(!workflowRailCollapsed)+'" aria-label="'+(workflowRailCollapsed?'Expand steps':'Minimize steps')+'" title="'+(workflowRailCollapsed?'Expand steps':'Minimize steps')+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 9l-3 3 3 3"/></svg><span>Show steps</span></button></div><div id="workflow-rail-body"'+(workflowRailCollapsed?' hidden':'')+'><div class="workflow-rail-phases">'+
-  workflowRailPhases(tab).map(([phase,actions])=>'<section class="workflow-rail-phase"><h3>'+phase+'</h3><ol>'+
-   actions.map(([id,label,owner,roles=workflowRolesFor(owner)])=>{
-    const tone=workflowNumberTone(owner);
-    return '<li'+workflowRoleAttr(roles)+'><button type="button" data-scheduled-jump="'+id+'" data-owner-tone="'+tone+'">'+
-     '<span class="workflow-rail-number">'+(++number)+'</span><span class="workflow-rail-copy">'+safeHtml(label)+'<small>'+safeHtml(owner)+'</small></span><i class="workflow-rail-dot" aria-hidden="true"></i></button></li>';
-   }).join('')+'</ol></section>').join('')+'</div><div class="workflow-rail-legend" aria-label="Role color legend"><span><i data-tone="fdc"></i>FDC</span><span><i data-tone="lab"></i>Lab Personnel / RN</span><span><i data-tone="rn"></i>RN / Collector</span><span><i data-tone="provider"></i>Provider</span></div></div></nav>';
-
- }
 
  let number=0;
  return '<nav class="workflow-step-rail" aria-label="Workflow steps"><div class="workflow-rail-heading"><h2>Steps</h2><button type="button" class="workflow-rail-toggle" data-workflow-rail-toggle aria-controls="workflow-rail-body" aria-expanded="'+(!workflowRailCollapsed)+'" aria-label="'+(workflowRailCollapsed?'Expand steps':'Minimize steps')+'" title="'+(workflowRailCollapsed?'Expand steps':'Minimize steps')+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 9l-3 3 3 3"/></svg><span>Show steps</span></button></div><div id="workflow-rail-body"'+(workflowRailCollapsed?' hidden':'')+'><div class="workflow-rail-phases">'+
@@ -3256,7 +3208,7 @@ window.addEventListener('resize',queueWorkflowRailUpdate);
 
 function externalFlow(){
  if(!isNorcalFeedbackReview()){
- if(state.ordersRegion==='ny')return window.LAB_NY_SCHEDULED.render(collectionProcessingHandoff(false,6,true),orderIntakeEmails.ny);
+ if(state.ordersRegion==='ny')return window.LAB_NY_SCHEDULED.render(collectionProcessingHandoff(false,6,true,false),orderIntakeEmails.ny);
  const compactScheduled=['socal','norcal','fl'].includes(state.ordersRegion);
  const fax=state.reqSource!=='message';
  const missing=state.reqBranch==='missing';const complete=state.reqBranch==='complete';const unresolved=state.reqResolution==='unresolved';
@@ -3265,7 +3217,7 @@ function externalFlow(){
  h+=frontDeskRequisitionIntake();
  h+='<h2 class="workflow-phase-label">'+svg('calendar')+'Before the visit</h2>';
  h+=`<section class="requisition-intake req-intake-primary" data-workflow-roles="fdc" aria-labelledby="req-intake-title">
- <header class="requisition-intake-header"><span class="req-intake-number">01</span><span class="req-intake-heading-icon" aria-hidden="true">${svg('file-text')}</span><div><h3 id="req-intake-title" tabindex="-1">Receive and upload the requisition</h3></div>${workflowOwnerTag('FDC')}</header>
+ <header class="requisition-intake-header"><span class="req-intake-number">1</span><span class="req-intake-heading-icon" aria-hidden="true">${svg('file-text')}</span><div><h3 id="req-intake-title" tabindex="-1">Receive and upload the requisition</h3></div>${workflowOwnerTag('FDC')}</header>
  <div class="workflow-choice-caption">How did it arrive?</div>
  <div class="requisition-source-options" role="group" aria-label="How the lab requisition was received">
   <button type="button" class="requisition-source-option ${!fax?'selected':''}" data-reqsource="message" aria-pressed="${!fax}"><span class="requisition-source-icon">${svg('mail')}</span><span class="requisition-source-copy"><strong>Email or text</strong><small>Upload manually in Athena</small></span></button>
@@ -3290,7 +3242,7 @@ function externalFlow(){
  </div>
  ${requisitionVersionNotice()}
  </section>`;
- h+=`<div class="branch-panel" data-workflow-roles="lab provider"><div class="branch-title" id="scheduled-requisition-review" tabindex="-1"><span class="branch-number">02</span><div><strong><span class="branch-title-symbol" aria-hidden="true">${svg('scan')}</span>Review the requisition</strong></div>${workflowOwnerTag('Lab Personnel / RN')}</div>
+ h+=`<div class="branch-panel" data-workflow-roles="lab provider"><div class="branch-title" id="scheduled-requisition-review" tabindex="-1"><span class="branch-number">2</span><div><strong><span class="branch-title-symbol" aria-hidden="true">${svg('scan')}</span>Review the requisition</strong></div>${workflowOwnerTag('Lab Personnel / RN')}</div>
  <div class="branch-review-question"><p>Confirm the patient\'s identity, test availability, collection requirements and requisition details before proceeding.</p><strong>Are the account number and test codes on the requisition?</strong></div><div class="branch-choice-group"><div class="workflow-choice-caption">CHOOSE ONE</div><div class="branch-options" role="group" aria-label="External requisition status"><button class="branch-choice ${complete?'selected':''}" type="button" data-reqbranch="complete" aria-pressed="${complete}">${svg("clipboard-check")}Yes, it’s complete</button><button class="branch-choice ${missing?'selected':''}" type="button" data-reqbranch="missing" aria-pressed="${missing}">${svg("x")}No, details are missing</button></div></div>`;
  if(missing){
  h+=`<div class="branch-result"><div class="branch-action branch-action-emphasis" role="note"><span class="branch-action-icon" aria-hidden="true">!</span><div class="branch-action-content"><div class="branch-action-heading"><strong>Contact the ordering provider’s office</strong><span class="branch-action-badge">ACTION REQUIRED</span></div><p><strong>Lab personnel or the RN must call</strong> the ordering provider’s office to obtain the missing account number and/or test codes.</p></div></div><div class="branch-choice-group"><div class="workflow-choice-caption">CHOOSE ONE</div><div class="branch-options branch-followup" role="group" aria-label="Ordering office follow-up"><button type="button" class="branch-choice ${state.reqResolution==='provided'?'selected':''}" data-reqresolution="provided" aria-pressed="${state.reqResolution==='provided'}">Information obtained</button><button type="button" class="branch-choice ${unresolved?'selected':''}" data-reqresolution="unresolved" aria-pressed="${unresolved}">Office unable to provide</button></div></div>`;
@@ -3307,7 +3259,7 @@ function externalFlow(){
  ['Print both documents','Before collection, print the lab requisition and the Lab Calculator from the chart. Open the calculator using View Original Image to preserve color-coded tube and bag instructions.','appointment-print','','Lab Personnel / RN','scheduled-print']
  ],5)}`;
  h+='</div>';
- h+=collectionProcessingHandoff(false,6);
+ h+=collectionProcessingHandoff(false,6,false,false);
  return h;
 
  }
@@ -3508,8 +3460,6 @@ document.addEventListener('click',async e=>{
  else if(b.dataset.ncPickupCopy){const status=b.parentElement.querySelector('.nc-pickup-status')||root.querySelector('.nc-pickup-status');try{await navigator.clipboard.writeText(b.dataset.ncPickupCopy);if(status)status.textContent='Copied';}catch(_){if(status)status.textContent='Copy unavailable; select the number manually.';}}
 });
 function handoffOwnerBadge(owner){
- if(!isNorcalFeedbackReview()){const label=({'RN / COLLECTOR':'RN / Collector','RN':'RN','LAB PERSONNEL':'Lab Personnel'})[owner]||owner;const tone=owner==='FDC'?'front':owner.startsWith('RN')?'rn':'lab';return '<span class="workflow-owner-tag workflow-owner-tag--'+tone+'">'+safeHtml(label)+'</span>';
- }
 return workflowOwnerTag(owner);}
 function collectionProcessingHandoff(immediate=false,startNumber=1,pickupOnly=false,showCollectionHeading=true){
  if(!isNorcalFeedbackReview()){
@@ -3555,9 +3505,9 @@ function collectionProcessingHandoff(immediate=false,startNumber=1,pickupOnly=fa
  ]]);
  if(pickupOnly)items.splice(0,5);
  return '<section class="collection-handoff" aria-label="RN collection and lab personnel specimen handoff">'+
- '<div class="collection-handoff-heading"><h2>'+(pickupOnly?'Specimen pickup and handoff':immediate?'Collect and send out':'Appointment day · Collection and sendout')+'</h2></div>'+
- '<div class="collection-handoff-grid">'+items.map((x,i)=>
-  '<article class="collection-handoff-card'+(['Schedule specimen pickup','Place bags for pickup','Confirm specimen pickup'].includes(x[2])?' collection-handoff-card--full':'')+(x[2]==='Schedule specimen pickup'?' nc-pickup-card':'')+(x[2]==='Place bags for pickup'?' nc-place-card':'')+'"'+({'Collect specimens':' id="sendout-handoff-collect" tabindex="-1"','Process specimens':' id="sendout-handoff-process" tabindex="-1"','Document and hand off':' id="sendout-handoff-document" tabindex="-1"','Prepare transport bags':' id="sendout-handoff-bags" tabindex="-1"','Confirm billing paperwork':' id="sendout-handoff-billing" tabindex="-1"','Complete the Sendout Log':' id="sendout-handoff-log" tabindex="-1"','Schedule specimen pickup':' id="sendout-handoff-schedule-pickup" tabindex="-1"','Place bags for pickup':' id="sendout-handoff-stage" tabindex="-1"','Confirm specimen pickup':' id="sendout-handoff-pickup" tabindex="-1"'}[x[2]]||'')+(norcal&&x[2]==='Confirm specimen pickup'?' data-norcal-pickup="true"':'')+workflowRoleAttr(workflowRolesFor(x[0]))+'><div class="collection-handoff-copy"><div class="handoff-step-header"><span class="handoff-step-number" data-number-tone="'+workflowNumberTone(x[0])+'">'+String(i+startNumber).padStart(2,'0')+'</span><span class="collection-handoff-icon">'+svg(x[1])+'</span><h3>'+safeHtml(x[2]==='Schedule specimen pickup'?pickupStepTitle(region):x[2])+'</h3>'+handoffOwnerBadge(x[0])+'</div><div class="handoff-step-body">'+(x[2]==='Place bags for pickup'?placeBagsForPickup(x[3]):x[2]==='Schedule specimen pickup'?('<p class="handoff-pickup-lead">'+(norcal?'Lab personnel notify FDC when specimens are processed, packed and logged. Review the NorCal Sendout Log for the receiving lab, urgency and temperature. Notify lab personnel once pickup is confirmed.':'Verify the standing pickup or arrange a courier when needed. Do not submit a duplicate pickup request.')+'</p><div class="nc-pickup-body" data-pickup-region="'+safeHtml(region)+'">'+regionalPickupPanel(region)+'</div><p class="handoff-pickup-reminder">Record any confirmation or tracking number and maintain the required specimen temperature until handoff.</p>'):'<ul class="collection-handoff-list">'+
+ (showCollectionHeading?'<div class="collection-handoff-heading"><h2>Collection and sendout</h2></div>':'')+
+ '<div class="collection-handoff-grid">'+items.map((x,i)=>(x[2]==='Place bags for pickup'?'</div></section><h2 class="workflow-phase-label">Pickup</h2><section class="collection-handoff pickup-phase" aria-label="Pickup"><div class="collection-handoff-grid">':'')+
+  '<article class="collection-handoff-card'+(['Schedule specimen pickup','Place bags for pickup','Confirm specimen pickup'].includes(x[2])?' collection-handoff-card--full':'')+(x[2]==='Schedule specimen pickup'?' nc-pickup-card':'')+(x[2]==='Place bags for pickup'?' nc-place-card':'')+'"'+({'Collect specimens':' id="sendout-handoff-collect" tabindex="-1"','Process specimens':' id="sendout-handoff-process" tabindex="-1"','Document and hand off':' id="sendout-handoff-document" tabindex="-1"','Prepare transport bags':' id="sendout-handoff-bags" tabindex="-1"','Confirm billing paperwork':' id="sendout-handoff-billing" tabindex="-1"','Complete the Sendout Log':' id="sendout-handoff-log" tabindex="-1"','Schedule specimen pickup':' id="sendout-handoff-schedule-pickup" tabindex="-1"','Place bags for pickup':' id="sendout-handoff-stage" tabindex="-1"','Confirm specimen pickup':' id="sendout-handoff-pickup" tabindex="-1"'}[x[2]]||'')+(norcal&&x[2]==='Confirm specimen pickup'?' data-norcal-pickup="true"':'')+workflowRoleAttr(workflowRolesFor(x[0]))+'><div class="collection-handoff-copy"><div class="handoff-step-header"><span class="handoff-step-number" data-number-tone="'+workflowNumberTone(x[0])+'">'+String(i+startNumber)+'</span><span class="collection-handoff-icon">'+svg(x[1])+'</span><h3>'+safeHtml(x[2]==='Schedule specimen pickup'?pickupStepTitle(region):x[2])+'</h3>'+handoffOwnerBadge(x[0])+'</div><div class="handoff-step-body">'+(x[2]==='Place bags for pickup'?placeBagsForPickup(x[3]):x[2]==='Schedule specimen pickup'?('<p class="handoff-pickup-lead">'+(norcal?'Lab personnel notify FDC when specimens are processed, packed and logged. Review the NorCal Sendout Log for the receiving lab, urgency and temperature. Notify lab personnel once pickup is confirmed.':'Verify the standing pickup or arrange a courier when needed. Do not submit a duplicate pickup request.')+'</p><div class="nc-pickup-body" data-pickup-region="'+safeHtml(region)+'">'+regionalPickupPanel(region)+'</div><p class="handoff-pickup-reminder">Record any confirmation or tracking number and maintain the required specimen temperature until handoff.</p>'):'<ul class="collection-handoff-list">'+
   x[3].map((point,j)=>'<li><strong>'+safeHtml(point[0])+'</strong> '+(x[2]==='Confirm specimen pickup'?safeHtml(point[1]).replace('NoCal Sendout Log','<strong>NoCal Sendout Log</strong>'):safeHtml(point[1]))+(x[2]==='Schedule specimen pickup'&&point[2]?' <a class="collection-handoff-inline-guide" href="'+safeHtml(point[2])+'" target="_blank" rel="noopener noreferrer">Open portal <span aria-hidden="true">↗</span></a>':'')+(x[2]==='Complete the Sendout Log'&&j===1?' <a class="collection-handoff-inline-guide" href="#sendout-log" data-sendout-log-guide>See Sendout Log instructions <span aria-hidden="true">↗</span></a>':'')+'</li>').join('')+
   '</ul>')+(['Collect specimens','Process specimens','Prepare transport bags'].includes(x[2])?'<span class="collection-handoff-tag collection-handoff-required-badge" role="note" aria-label="Required: use Lab Calculator printout"><span class="collection-handoff-required-kicker">REQUIRED</span><span>Use Lab Calculator printout</span></span>':'')+'</div></div></article>').join('')+'</div>'+
  '</section>';
@@ -3646,6 +3596,7 @@ function walkinDocumentPanel(){
 function walkinFlow(){
  if(!isNorcalFeedbackReview()){
  let h='<div class="workflow-head walkin-workflow-head orders-selected-head"><div><h2>External requisition (walk-in)</h2><p>Encourage members to schedule outside lab draws in advance when possible.</p><div class="workflow-doc-labels" aria-label="Athena document labels"><span class="workflow-doc-label">Lab requisition <strong>LAB REQUISITION</strong></span><span class="workflow-doc-label">Lab Calculator <strong>LAB FLOWSHEET</strong></span></div></div></div>';
+ h+='<h2 class="workflow-phase-label">At arrival</h2>';
  h+=workflowSteps([
   ['Review the outside requisition','Check patient identifiers against the chart, ordered test codes, receiving lab, account information and any preparation requirements. Confirm the collection can proceed.','walkin-review','','RN / Lab Personnel','walkin-review-step'],
   ['Prepare the Lab Calculator and upload both documents','Use the appropriate receiving-lab calculator or collection guide. Upload the requisition and finalized calculator PDF to Athena under the correct document labels.','walkin-upload','','RN / Lab Personnel','walkin-upload-step']
@@ -3670,6 +3621,7 @@ function walkinFlow(){
 function inhouseFlow(){
  if(!isNorcalFeedbackReview()){
  let h=`<div class="workflow-head orders-selected-head"><div><h2>Sendout orders placed by Sollis</h2></div></div>`;
+ h+='<h2 class="workflow-phase-label">Order and prepare</h2>';
  h+=workflowSteps([
  ['Provider places the order','The Sollis provider orders the sendout tests in Athena. Confirm the intended receiving laboratory.','athena-sendout-order','','Provider','inhouse-order-step'],
  ['Lab personnel or RN reviews the order','Check the ordered tests and specimen requirements, then select the receiving laboratory in the Lab Calculator.','','','Lab Personnel / RN','inhouse-review-step'],
@@ -5031,10 +4983,9 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('labcentral:marketchange',e=>{
  const next=e.detail?.market;
- const wasNorcal=isNorcalFeedbackReview();
+ const previousMarket=state.ordersRegion;
  state.ordersRegion=orderMarkets.some(m=>m.id===next)?next:'socal';
- if(wasNorcal!==isNorcalFeedbackReview())state.sollisPatientPath=isNorcalFeedbackReview()?null:'clinic';
- workflowRoles.find(([id])=>id==='lab')[1]=isNorcalFeedbackReview()?'Lab Personnel / RN':'Lab personnel / RN';
+ if(previousMarket!==state.ordersRegion)state.sollisPatientPath=null;
  if(window.LAB_MARKET?.allowsSection?.(decodeURIComponent(location.hash.replace(/^#/,'' )).split('/')[0])===false){navigate('home');return;}
  render();refreshSearchSuggestions();
 });
