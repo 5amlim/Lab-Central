@@ -94,6 +94,7 @@ const questClinicAccounts={
  fl:[['palm','Palm Beach','39725605'],['boca','Boca Raton','11560194'],['coral','Coral Gables','11560194']]
 };
 function clinicPickupSchedule(region,lab){
+ if(region==='norcal'&&lab==='quest')return [];
  if(lab!=='quest')return region==='socal'?socalPickupSchedule(lab):[];
  return (questClinicAccounts[region]||[]).map(([id,name,current,legacy])=>{
   const schedule=region==='socal'?socalPickupSchedule('quest').find(row=>row[0]===id)?.[2]:null;
