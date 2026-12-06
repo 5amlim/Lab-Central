@@ -601,16 +601,25 @@
  }
 }
 
-/* Shared workflow polish: non-interactive scheduling guidance and compact pickup selector. */
+/* Shared workflow polish: non-interactive scheduling guidance and compact pickup sidebar. */
 @media screen {
  #mainContent.sendout-wide:not(.orders-overview) .workflow-main .feedback-intake-group {border:0!important;padding-top:0!important;margin-top:20px!important;}
  #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.reference-split .reference-box,.calculator-volume-path) {cursor:default!important;transform:none!important;box-shadow:none!important;transition:none!important;}
  #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-split .reference-box {border:0;background:var(--soft,#f2f5f7);border-left:3px solid var(--okline,#87b3a2);border-radius:6px;padding:12px 14px;}
  #mainContent.sendout-wide:not(.orders-overview) .workflow-main .reference-split .reference-box.reference-warn {border-left-color:var(--warnline,#d6b37c);}
- #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-body {grid-template-columns:minmax(0,1fr)!important;align-items:start;overflow-anchor:none;}
- #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-labs .workflow-filter-options {grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))!important;gap:8px;}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-body {grid-template-columns:minmax(145px,min(35%,215px)) minmax(0,1fr)!important;align-items:start;overflow-anchor:none;}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-labs .workflow-filter-options {grid-template-columns:minmax(0,1fr)!important;gap:8px;}
  #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-labs .workflow-filter-options>button {min-height:52px;padding:9px 10px;grid-template-columns:30px minmax(0,1fr);}
  #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-labs .workflow-filter-options>button .workflow-icon-tile {width:30px;height:30px;}
  #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.nc-pickup-layout,.nc-pickup-panel) {min-height:0!important;align-items:start;}
  #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-layout {width:100%;}
+}
+
+@media screen {
+ @container pickup (max-width:27rem) {
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-body {grid-template-columns:minmax(0,1fr)!important;}
+ }
+ @media (max-width:650px) {
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-body {grid-template-columns:minmax(0,1fr)!important;}
+ }
 }
