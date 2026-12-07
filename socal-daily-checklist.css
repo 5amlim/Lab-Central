@@ -482,7 +482,7 @@
 
 @media screen {
  .dqc-page .dqc-reference-layout{display:grid;grid-template-columns:minmax(220px,25%) minmax(0,1fr);align-items:start;gap:24px;margin-top:20px;min-width:0}
- .dqc-page .dqc-reference-layout>.dqc-view-switch{grid-column:1;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr);position:sticky;top:84px;margin:0;padding:10px;gap:8px;max-height:calc(100dvh - 100px);overflow:auto;overscroll-behavior:auto;scroll-snap-type:none;background:#fff;border:1px solid #dde7eb;border-radius:15px}
+ .dqc-page .dqc-reference-layout>.dqc-view-switch{grid-column:1;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr);position:sticky;top:84px;margin:0;padding:10px;gap:8px;max-height:calc(100dvh - 84px - var(--lc-rail-bottom-clearance));overflow:auto;overscroll-behavior:auto;scroll-snap-type:none;background:#fff;border:1px solid #dde7eb;border-radius:15px}
  .dqc-page .dqc-reference-layout>.dqc-workstream{grid-column:2;grid-row:1;min-width:0;margin:0}
  .dqc-page .dqc-reference-layout .dqc-view-button{width:100%;min-height:72px;flex:none;justify-content:flex-start;scroll-snap-align:none;padding:12px 10px}
  .dqc-page .dqc-reference-layout .dqc-view-button:after{content:"›";margin-left:auto;color:#77919b;font-size:22px;line-height:1;transition:translate .16s ease}

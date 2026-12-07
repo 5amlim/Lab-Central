@@ -480,7 +480,7 @@
  .logistics-pickup-heading h3{margin:5px 0;font-size:22px;color:#25465b}
  .logistics-pickup-heading p{margin:0;max-width:86ch;color:#5b7582;line-height:1.6}
  .logistics-pickup-body{display:grid!important;grid-template-columns:clamp(205px,25%,300px) minmax(0,1fr);gap:20px;align-items:start;min-width:0}
- .logistics-pickup-body .nc-pickup-labs{position:sticky;top:84px;min-width:0;border:0;margin:0;padding:0}
+ .logistics-pickup-body .nc-pickup-labs{position:sticky;top:84px;max-height:calc(100dvh - 84px - var(--lc-rail-bottom-clearance));overflow:auto;scrollbar-width:thin;min-width:0;border:0;margin:0;padding:0}
  .logistics-pickup-body .nc-pickup-labs legend{font-size:13px;font-weight:750;color:#30576b;margin-bottom:8px}
  .logistics-pickup-body .workflow-filter-options{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:9px}
  .logistics-pickup-body .workflow-filter-options>button{display:flex;align-items:center;text-align:left;gap:10px;min-height:68px;width:100%;background:#fff;border:1px solid #dbe6e9;border-radius:11px;padding:11px;color:#2e5265;cursor:pointer}
@@ -528,7 +528,7 @@
  @media(max-width:660px){.sendout-reference-layout .logistics-pickup-reference{padding-inline:15px}}
  @container logistics-pickup (max-width:690px){
   .logistics-pickup-body{grid-template-columns:minmax(0,1fr);gap:14px}
-  .logistics-pickup-body .nc-pickup-labs{position:static}
+  .logistics-pickup-body .nc-pickup-labs{position:static;max-height:none;overflow:visible}
   .logistics-pickup-body .workflow-filter-options{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))!important}
  }
 }

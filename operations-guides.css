@@ -613,7 +613,7 @@
 
 /* Patient handout selector inside the Home collection reference. */
 .ops-handout-layout{display:grid;grid-template-columns:minmax(170px,215px) minmax(0,1fr);gap:14px;align-items:start}
-.ops-handout-nav{display:flex;flex-direction:column;gap:12px;padding:10px;background:#fff;border:1px solid #dce8e9;border-radius:10px;position:sticky;top:12px;overflow:visible}
+.ops-handout-nav{display:flex;flex-direction:column;gap:12px;padding:10px;background:#fff;border:1px solid #dce8e9;border-radius:10px;position:sticky;top:calc(var(--topbar-height,69px) + 15px);max-height:calc(100dvh - var(--topbar-height,69px) - 15px - var(--lc-rail-bottom-clearance));overflow:auto;scrollbar-width:thin}
 .ops-handout-group{display:grid;gap:4px}.ops-handout-group>span{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#647e88;padding:5px 8px 2px}
 .ops-handout-group button{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;width:100%;padding:10px 9px;border:1px solid transparent;border-radius:7px;background:#fff;color:#36546a;font-size:12px;font-weight:650;line-height:1.3;transition:background .15s,border-color .15s}
 .ops-handout-group button>span:last-child{color:#829b9f;font-size:17px;line-height:1}
@@ -622,7 +622,7 @@
 .ops-handout-tools{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #dce8e9}.ops-handout-tools>span{font-size:12px;font-weight:750;color:#536b7d}.ops-handout-tools>div{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .ops-handout-open{font-size:11px;font-weight:700;color:#176e69}.ops-handout-open:hover{text-decoration:underline}.ops-handout-print{border:1px solid #147e79;background:#147e79;color:#fff;border-radius:7px;padding:8px 12px;font-size:12px;font-weight:750}.ops-handout-print:hover{background:#096d68}
 .ops-handout-preview iframe{display:block;border:0;width:100%;height:1100px;pointer-events:none;background:#f4f7fa}
-@media(max-width:720px){.ops-handout-layout{grid-template-columns:minmax(0,1fr)}.ops-handout-nav{position:static;max-height:none}.ops-handout-group{grid-template-columns:repeat(2,minmax(0,1fr))}.ops-handout-group>span{grid-column:1/-1}.ops-handout-tools>div{justify-content:flex-end}}
+@media(max-width:720px){.ops-handout-layout{grid-template-columns:minmax(0,1fr)}.ops-handout-nav{position:static;max-height:none;overflow:visible}.ops-handout-group{grid-template-columns:repeat(2,minmax(0,1fr))}.ops-handout-group>span{grid-column:1/-1}.ops-handout-tools>div{justify-content:flex-end}}
 
 /* Compact specimen cues in the handout navigation. */
 .ops-handout-group+.ops-handout-group{border-top:1px solid #edf2f3;padding-top:9px}

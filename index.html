@@ -189,9 +189,9 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
   <link rel="stylesheet" href="flow-navigation.css?v=20261204-order-wrap" media="all">
 <link rel="stylesheet" href="ny-scheduled-workflow.css?v=20261107-timeline" media="all">
   <link rel="stylesheet" href="procedure-guide.css?v=20261119-instrument-steps" media="all">
-  <link rel="stylesheet" href="operations-guides.css?v=20261204-handout-portal-picker" media="all">
+  <link rel="stylesheet" href="operations-guides.css?v=20261207-rail-clearance" media="all">
   <link rel="stylesheet" href="mono-visual.css?v=20261113-stepper-art-v2" media="all">
-<link rel="stylesheet" href="socal-daily-checklist.css?v=20261202-checklist-reminders" media="all">
+<link rel="stylesheet" href="socal-daily-checklist.css?v=20261207-rail-clearance" media="all">
 <link rel="stylesheet" href="training-competency.css?v=20261104" media="all">
 <link rel="stylesheet" href="instrument-qc-overview.css?v=20261104" media="all">
   <link rel="stylesheet" href="quality-reference.css?v=20261104" media="all">
@@ -268,7 +268,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 <link rel="stylesheet" href="step-illustrations.css?v=20261104" media="all">
 <link rel="stylesheet" href="instrument-accuracy.css?v=20261104">
   <link rel="stylesheet" href="lab-guide-polish.css?v=20261104-no-outer">
-  <link rel="stylesheet" href="guide-refinements.css?v=20261204-pouch-centered">
+  <link rel="stylesheet" href="guide-refinements.css?v=20261207-rail-clearance">
 <link rel="stylesheet" href="assay-catalog.css?v=20261204-spotfire-specimen" media="all">
 <link rel="stylesheet" href="result-interpretation-guides.css?v=20261104" media="all">
 <link rel="stylesheet" href="egfr-calculator.css?v=20261104" media="all">
@@ -537,9 +537,9 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 @media print{html.lc-sidebar-collapsed .workspace{margin:0!important}}
 </style>
 <link rel="stylesheet" href="lab-requests-workflow.css?v=reference-motion-20261201">
-<link rel="stylesheet" href="poc-kit-guide.css?v=20261204-order-wrap">
-<link rel="stylesheet" href="sendout-reference-theme.css?v=20261205-sticky-step-follow">
-<link rel="stylesheet" href="instrument-step-sidebar.css?v=20261202-pickup-rail-lacienega">
+<link rel="stylesheet" href="poc-kit-guide.css?v=20261207-rail-clearance">
+<link rel="stylesheet" href="sendout-reference-theme.css?v=20261207-rail-clearance">
+<link rel="stylesheet" href="instrument-step-sidebar.css?v=20261207-rail-clearance">
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -4595,6 +4595,17 @@ function render(){
  else if(route.id==='athena-ehr')renderAthenaEhrGuides(route.tab);
  else renderHome('home');
 }
+function rememberHandoutReturn(event){
+ const link=event.target.closest?.('a[href]');
+ if(!link)return;
+ const url=new URL(link.href,location.href);
+ if(url.origin!==location.origin||!url.pathname.endsWith('/collection-handouts.html'))return;
+ url.searchParams.set('return',location.search+location.hash||'#home');
+ if(link.target==='_blank'||event.metaKey||event.ctrlKey||event.button===1)url.searchParams.set('newtab','1');
+ link.href=url.href;
+}
+document.addEventListener('click',rememberHandoutReturn,true);
+document.addEventListener('auxclick',rememberHandoutReturn,true);
 document.addEventListener('click',event=>{const picker=document.querySelector('.relaymed-test-picker[open]');if(picker&&!picker.contains(event.target))picker.open=false;});
 // Assay cards stay expanded; open the workflow chooser without changing the catalog.
 function openAssayDrawer(card){

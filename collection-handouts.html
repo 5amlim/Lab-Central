@@ -30,6 +30,12 @@ body{margin:0}
 .chooser button:focus-visible,.print-button:focus-visible{outline:3px solid #81c7c0;outline-offset:2px}
 .print-button{border:1px solid #147e79;background:#147e79;color:#fff;padding:11px 17px}
 .print-button:hover{background:#096d68}
+.toolbar-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.close-handout-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:10px 13px;border:1px solid #d6e1e9;border-radius:8px;background:#fff;color:#39556e;font:inherit;font-size:12px;font-weight:720;cursor:pointer;transition:background .15s,border-color .15s}
+.close-handout-button:hover{background:#edf5f7;border-color:#a7c6ce}
+.close-handout-button:focus-visible{outline:3px solid #81c7c0;outline-offset:2px}
+@media screen and (max-width:760px){.close-handout-button{min-height:44px}}
+
 main{width:100%;max-width:800px;margin:0 auto;min-width:0}
 .sheet{background:#fff;padding:36px 46px 31px;border:1px solid #e2eaf0;border-radius:12px;box-shadow:0 12px 32px #1a38500b}
 .letterhead{display:flex;justify-content:space-between;gap:12px;align-items:center;padding-bottom:14px;border-bottom:2px solid #167d78}
@@ -191,7 +197,7 @@ h1{font-size:clamp(24px,3vw,31px);line-height:1.15;letter-spacing:-.035em;color:
 </head>
 <body>
 <div class="toolbar">
-  <div class="toolbar-main"><div><b>Printable patient collection guides</b><small>Choose the exact kit given to the patient.</small></div><button id="print" class="print-button" type="button">Print selected guide</button></div>
+  <div class="toolbar-main"><div><b>Printable patient collection guides</b><small>Choose the exact kit given to the patient.</small></div><div class="toolbar-actions"><button id="print" class="print-button" type="button">Print selected guide</button><button id="close-handout" class="close-handout-button" type="button" aria-label="Close collection guides and return to the previous page"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>Close</button></div></div>
 </div>
 <div class="handout-layout">
  <aside class="handout-sidebar"><h2 class="sidebar-heading">Patient handouts</h2><span class="sidebar-context" id="sidebar-market"></span><nav class="chooser" id="chooser" aria-label="Choose patient handout"></nav><details class="mobile-guide-picker handout-portal-picker" id="mobile-guide-picker"><summary><span data-handout-value>Choose a handout</span><span class="handout-picker-chevron" aria-hidden="true"></span></summary><div class="handout-picker-options" aria-label="Patient handouts by lab"></div></details></aside>
@@ -398,6 +404,20 @@ content.addEventListener('click',function(event){
 });
 
 document.getElementById('print').addEventListener('click',()=>window.print());
+document.getElementById('close-handout').addEventListener('click',()=>{
+ if(params.get('newtab')!=='1'&&history.length>1){history.back();return;}
+ // A handout opened in a separate tab can close without changing the portal.
+ // If the browser disallows closing, return to the recorded portal route.
+ const fallback=new URL('index.html',location.href);
+ const from=params.get('return');
+ if(from&&/^[?#]/.test(from)){
+  const route=new URL('index.html'+from,location.href);
+  fallback.search=route.search;fallback.hash=route.hash;
+ }else if(market)fallback.searchParams.set('market',market);
+ window.close();
+ if(!window.closed)location.replace(fallback.href);
+});
+
 draw();
 })();
 </script>
