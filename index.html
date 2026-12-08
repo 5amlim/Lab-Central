@@ -730,7 +730,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="socal-daily-checklist.js?v=20261202-clinitek-cadence"></script>
 <script src="training-competency.js?v=20261208-qc-cap-ny"></script>
 <script src="instrument-qc-overview.js?v=20261202-clinitek-cadence"></script>
-<script src="pathfast-calibration.js?v=20261208-qc-cap-check"></script>
+<script src="pathfast-calibration.js?v=20261208-lot-setup-route"></script>
 <script src="pathfast-maintenance.js?v=20261202-wordmark"></script>
 <script src="pathfast-linearity.js?v=20261202-step-numbers"></script>
 <script src="pathfast-screen-guide.js?v=20261204-hs-ctni"></script>
@@ -4268,7 +4268,7 @@ function sectionRender(sec,tab){
   {id:'galleri',title:'Galleri'},
   {id:'wyndly',title:'Wyndly'},
   {id:'resources',title:'Resources'}
- ]:[{id:'overview',title:'Overview'},...(sec.id==='drug-screen'?[{id:'interpretation',title:'How to interpret results'}]:[]),...(sec.id==='febridx'?[{id:'result-interpretation',title:'Result interpretation'}]:[]),...(sec.id==='pathfast'?[{id:'rn-collection',title:'RN collection & timing'}]:[]),...groups.map(g=>({id:g.id,title:sec.id==='tubes'?(g.id==='general'?'Collection notes':g.id==='for-lockbox-pickups'?'Lockbox pickups':g.title):instrumentCategories.includes(sec.category)?instrumentTabTitle(g.title):g.title,fullTitle:g.title})),...(sec.id==='pathfast'?[{id:'chest-pain',title:'Chest pain pathway'},{id:'weekly-monthly-maint',title:'Weekly / monthly maintenance'},{id:'six-month-linearity',title:'6-month linearity'}]:[]),...(['piccolo','sysmex','pathfast','clinitek'].includes(sec.id)?[{id:'result-interpretation',title:'Result interpretation'}]:[]),...(sec.id==='piccolo'?[{id:'egfr-calculator',title:'eGFR calculator'}]:[]),...(hasOrderSets&&window.LAB_TROUBLESHOOTING?.ids?.includes(sec.id)?[{id:'troubleshooting',title:'Troubleshooting'}]:[]),...(hasOrderSets?[{id:'order-sets',title:'Order sets'}]:[]),...(hasVideo?[{id:'videos',title:'Training videos'}]:[]),...(hasGallery?[{id:'gallery',title:'Container gallery'}]:[]),...(hasResources?[{id:'resources',title:'Resources'}]:[])];
+ ]:[{id:'overview',title:'Overview'},...(sec.id==='drug-screen'?[{id:'interpretation',title:'How to interpret results'}]:[]),...(sec.id==='febridx'?[{id:'result-interpretation',title:'Result interpretation'}]:[]),...(sec.id==='pathfast'?[{id:'rn-collection',title:'RN collection & timing'}]:[]),...groups.map(g=>({id:g.id,title:sec.id==='tubes'?(g.id==='general'?'Collection notes':g.id==='for-lockbox-pickups'?'Lockbox pickups':g.title):instrumentCategories.includes(sec.category)?instrumentTabTitle(g.title):g.title,fullTitle:g.title})),...(sec.id==='pathfast'?[{id:'chest-pain',title:'Chest pain pathway'},{id:'lot-qc-setup',title:'New Lots & QC Range Setup'},{id:'weekly-monthly-maint',title:'Weekly / monthly maintenance'},{id:'six-month-linearity',title:'6-month linearity'}]:[]),...(['piccolo','sysmex','pathfast','clinitek'].includes(sec.id)?[{id:'result-interpretation',title:'Result interpretation'}]:[]),...(sec.id==='piccolo'?[{id:'egfr-calculator',title:'eGFR calculator'}]:[]),...(hasOrderSets&&window.LAB_TROUBLESHOOTING?.ids?.includes(sec.id)?[{id:'troubleshooting',title:'Troubleshooting'}]:[]),...(hasOrderSets?[{id:'order-sets',title:'Order sets'}]:[]),...(hasVideo?[{id:'videos',title:'Training videos'}]:[]),...(hasGallery?[{id:'gallery',title:'Container gallery'}]:[]),...(hasResources?[{id:'resources',title:'Resources'}]:[])];
  // Patient testing is second for active instruments except PATHFAST, where RN collection comes first.
  // Device-specific tests (e.g. Clinitek UA/hCG) retain their other sub-tabs unchanged.
  if(instrumentCategories.includes(sec.category)&&!sec.archived&&sec.id!=='pathfast'){
@@ -4329,11 +4329,12 @@ function sectionRender(sec,tab){
    {id:'patient',title:'Patient testing',subtitle:'Cartridge prep & testing',index:'03'},
    {id:'chest-pain',title:'Chest pain pathway',subtitle:'hs-Troponin I pathways',index:'04'},
    {id:'cal-qc',title:'Calibration + QC',subtitle:'28 days · per IFU/SOP',index:'28D'},
+   {id:'lot-qc-setup',title:'New Lots & QC Range Setup',subtitle:'MC entry · control ranges',index:'LOT'},
    {id:'weekly-monthly-maint',title:'Weekly / monthly maintenance',subtitle:'Cleaning & log',index:'W/M'},
    {id:'six-month-linearity',title:'6-Month Linearity',subtitle:'Calibration verification',index:'6M'},
    {id:'pt-testing',title:'Proficiency testing',subtitle:'API testing',index:'PT'}
   ];
-  h+=`<nav class="pfux-primary-nav" aria-label="PATHFAST daily clinical workflow">${workflows.map(x=>`<button type="button" class="pfux-route ${tab===x.id?'active':''} ${x.id==='chest-pain'?'clinical':''} ${x.id==='cal-qc'?'maintenance':''} ${x.id==='six-month-linearity'?'linearity':''}" data-gotab="${tab===x.id?'overview':x.id}" aria-expanded="${tab===x.id}" ${tab===x.id?'aria-current="page"':''} aria-label="${tab===x.id?'Collapse':'Open'} ${x.title}"><span class="pfux-route-index">${x.index}</span><span class="pfux-route-body"><strong>${x.title}</strong><small>${x.subtitle}</small></span><span class="pfux-route-arrow" aria-hidden="true"></span></button>`).join('')}</nav>`;
+  h+=`<nav class="pfux-primary-nav" aria-label="PATHFAST daily clinical workflow">${workflows.map(x=>`<button type="button" class="pfux-route ${tab===x.id?'active':''} ${x.id==='chest-pain'?'clinical':''} ${['cal-qc','lot-qc-setup'].includes(x.id)?'maintenance':''} ${x.id==='six-month-linearity'?'linearity':''}" data-gotab="${tab===x.id?'overview':x.id}" aria-expanded="${tab===x.id}" ${tab===x.id?'aria-current="page"':''} aria-label="${tab===x.id?'Collapse':'Open'} ${x.title}"><span class="pfux-route-index">${x.index}</span><span class="pfux-route-body"><strong>${x.title}</strong><small>${x.subtitle}</small></span><span class="pfux-route-arrow" aria-hidden="true"></span></button>`).join('')}</nav>`;
   const supporting=tabs.filter(x=>x.id!=='overview'&&x.id!=='cal-qc'&&!workflows.some(y=>y.id===x.id));
   h+=`<div class="pfux-supporting" role="tablist" aria-label="PATHFAST reference pages">${supporting.map(x=>`<button type="button" class="pfux-support-link ${tab===x.id?'active':''}" role="tab" aria-selected="${tab===x.id}" data-gotab="${safeHtml(x.id)}">${safeHtml(x.title)}</button>`).join('')}</div>`;
  }else if(sec.id==='api'||sec.id==='calver'){
@@ -4390,6 +4391,7 @@ function sectionRender(sec,tab){
  else if(sec.id==='pathfast'&&tab==='weekly-monthly-maint')h+=window.LAB_PATHFAST_MAINT.render();
  else if(sec.id==='pathfast'&&tab==='six-month-linearity')h+=window.LAB_PATHFAST_LINEARITY.render();
  else if(sec.id==='pathfast'&&tab==='cal-qc')h+='<div class="pfux-cal-nested" aria-label="PATHFAST Calibration and QC guide">'+window.LAB_PATHFAST_UI.render()+'</div>';
+ else if(sec.id==='pathfast'&&tab==='lot-qc-setup')h+=window.LAB_PATHFAST_UI.renderLotSetup();
  else if(sec.id==='pathfast'&&tab==='rn-collection')h+=window.LAB_PATHFAST_CLINICAL.collection();
  else if(sec.id==='pathfast'&&tab==='chest-pain')h+=window.LAB_PATHFAST_CLINICAL.pathway();
  else if(sec.id==='piccolo'&&tab==='result-interpretation')h+=window.LAB_PICCOLO_RESULTS.render();
