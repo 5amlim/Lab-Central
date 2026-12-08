@@ -673,20 +673,21 @@ function mediaSvg(kind){
    kind+"-top whole blood collection tube","103 15 114 178");
  }
  if(kind==="finger")return illustratedSvg(
- '<ellipse cx="162" cy="189" rx="100" ry="8" fill="#e4edf1"/>'+
- '<path d="M64 184 L60 138 Q58 120 74 113 L109 96 Q119 91 123 79 L126 49 Q128 33 141 31 Q158 29 161 46 L162 90 Q166 96 171 91 L178 70 Q183 56 196 61 Q210 66 206 82 L198 112 Q195 123 205 125 Q211 122 222 113 L239 101 Q252 92 261 103 Q270 114 256 127 L228 150 Q210 166 214 184Z" fill="#edc1b0" stroke="#bd8c7d" stroke-width="3.4" stroke-linejoin="round"/>'+
- '<path d="M128 55 Q141 52 158 59 M180 81 Q190 74 203 80" fill="none" stroke="#d49c8c" stroke-width="2.4"/>'+
- '<rect x="124" y="34" width="39" height="25" rx="11" fill="#f6d8cc" stroke="#d49a8a" stroke-width="2"/>'+
- '<path d="M151 35 Q163 43 158 56" fill="none" stroke="#fce1d8" stroke-width="3"/>'+
- '<path d="M166 60 L177 40 L190 23" fill="none" stroke="#7c96a2" stroke-width="5" stroke-linecap="round"/>'+
- '<path d="M177 40 L195 26 L209 33 L190 54Z" fill="#cad9df" stroke="#7696a4" stroke-width="2.5"/>'+
- '<path d="M195 31 L211 39" stroke="#6d8c9b" stroke-width="3"/>'+
- '<path d="M125 78 C116 91 119 102 128 105 C140 105 143 94 130 77Z" fill="#bf3f50"/>'+
- '<path d="M119 103 L92 79 H57" stroke="#bf5061" stroke-width="2.5" fill="none"/>'+
- '<text x="53" y="72" font-size="12" font-family="Arial" font-weight="900" fill="#a43e50">CAPILLARY DROP</text>'+
- '<path d="M226 79 L250 57 H302" stroke="#528da0" stroke-width="2.5" fill="none"/>'+
- '<text x="302" y="50" font-size="11" text-anchor="end" font-family="Arial" font-weight="850" fill="#44859a">LANCET</text>',
- "Fingerstick with lancet touching lateral fingertip and capillary blood droplet");
+ '<defs><linearGradient id="finger-pad-skin" x1="0" y1="0" x2="1" y2=".5"><stop stop-color="#e1ad95"/><stop offset=".48" stop-color="#f6d7c4"/><stop offset="1" stop-color="#e9b69d"/></linearGradient><linearGradient id="finger-pad-lancet" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#c9dee5"/><stop offset=".5" stop-color="#f8fcfd"/><stop offset="1" stop-color="#b2cbd5"/></linearGradient></defs>'+
+ '<ellipse cx="113" cy="198" rx="71" ry="5" fill="#e5edf0"/>'+
+ '<path d="M45 193V142C45 128 53 118 66 119L82 121V193Z" fill="#e7b49e" stroke="#bf8d78" stroke-width="1.8"/>'+
+ '<path d="M68 194L69 135C70 120 78 113 91 113L107 117V194Z" fill="#edc1ad" stroke="#bf8d78" stroke-width="1.8"/>'+
+ '<path d="M91 194L93 72C93 42 110 24 134 24C158 24 176 42 176 70L173 144C173 164 167 179 163 194Z" fill="url(#finger-pad-skin)" stroke="#b78472" stroke-width="2.4" stroke-linejoin="round"/>'+
+ '<path d="M105 73C105 49 117 36 134 36C151 36 164 50 164 70" fill="none" stroke="#fce9dd" stroke-width="3.5" stroke-linecap="round"/>'+
+ '<path d="M104 116Q132 124 162 115M108 124Q133 132 159 123" fill="none" stroke="#c99480" stroke-width="1.7" stroke-linecap="round" opacity=".76"/>'+
+ '<path d="M108 151Q132 156 157 149" fill="none" stroke="#ce9c88" stroke-width="1.6" stroke-linecap="round" opacity=".65"/>'+
+ '<path d="M123 49Q135 43 147 49M119 55Q135 47 151 55M117 62Q134 53 153 62" fill="none" stroke="#d7a590" stroke-width="1.1" stroke-linecap="round" opacity=".65"/>'+
+ '<path d="M151 64C148 71 141 78 141 84C141 91 146 95 152 95C159 95 164 90 164 84C164 78 156 71 151 64Z" fill="#b42b42" stroke="#92243a" stroke-width="1.5"/>'+
+ '<path d="M148 79Q145 84 149 87" fill="none" stroke="#f7a0a6" stroke-width="2" stroke-linecap="round"/>'+
+ '<g transform="translate(194 45) rotate(40)"><rect x="-15" y="-31" width="30" height="66" rx="8" fill="url(#finger-pad-lancet)" stroke="#718e9b" stroke-width="2"/><rect x="-15" y="-31" width="30" height="15" rx="7" fill="#438995" stroke="#306b79" stroke-width="1.5"/><path d="M-9 6V20M0 6V20M9 6V20" stroke="#98b2bd" stroke-width="2" stroke-linecap="round"/><rect x="-10" y="30" width="20" height="12" rx="4" fill="#eaf2f5" stroke="#718e9b" stroke-width="1.5"/></g>'+
+ '<path d="M163 92H205L216 105" fill="none" stroke="#a34452" stroke-width="1.6" stroke-linecap="round"/>'+
+ '<text x="216" y="119" text-anchor="middle" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#923a4c">Blood drop</text>',
+ "Close-up of an off-center finger pad with a small capillary blood drop and a separate safety lancet","25 0 250 210");
  if(["urine","stool"].includes(kind)){
   const stool=kind==="stool";
   return illustratedSvg('<ellipse cx="159" cy="182" rx="66" ry="8" fill="#e7eef2"/>'+
