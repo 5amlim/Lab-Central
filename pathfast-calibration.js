@@ -476,6 +476,49 @@ function repaintPanel(keepNavigation=false){
  if(rail&&active)rail.scrollLeft=Math.max(0,active.offsetLeft-rail.offsetLeft-24);
 }
 function calQcTemplateFooter(){return '<div class="pfm-quicklink qc-step-template-footer"><div><strong>PATHFAST CAL + QC Log</strong><span>Complete the 28-day calibration and QC record and attach the required analyzer printouts.</span></div><a class="pfm-log-button" href="assets/lab-templates/PATHFAST%20CAL%20%2B%20QC%20Log.pdf?v=20261202-natural-fonts" target="_blank" rel="noopener noreferrer">Open CAL + QC log (PDF) ↗</a></div>';}
+function lotSetupReference(){
+ const card=(title,subtitle,body)=>'<details class="pf-workflow-step pf-workflow-static" style="margin:8px 0"><summary style="cursor:pointer;padding:13px 15px;line-height:1.5"><strong>'+title+'</strong><br><small style="opacity:.82">'+subtitle+'</small></summary><div class="pf-workflow-detail">'+body+'</div></details>';
+ const items=arr=>'<ol style="padding-left:22px;line-height:1.65">'+arr.map(t=>'<li style="margin:6px 0">'+t+'</li>').join('')+'</ol>';
+ const link=(href,label)=>'<a href="'+href+'" target="_blank" rel="noopener noreferrer">'+label+'</a>';
+ return '<section aria-label="PATHFAST reagent registration and QC range setup" style="margin:16px 0">'+
+ '<h3 class="pf-material-heading">New lots &amp; QC range setup <small>BEFORE CAL/QC</small></h3>'+
+ '<p class="pf-workflow-note">New assay or unregistered reagent lot: MC ENTRY first. New control lot or level: verify and approve the matching limits before use. Routine 28-day CAL/QC with the same registered lots does not require repeating MC ENTRY or changing valid limits.</p>'+
+ card('1. MC ENTRY · register a reagent lot','ASSAY → MC ENTRY · Access Level 3 or 4',
+ '<div class="pf-qc-prep-emphasis"><strong>When to do it</strong><span>First use of an assay or a new reagent lot on this analyzer. A new box with an already registered lot does not need another scan. MC entry is not calibration and does not register a Bio-Rad control lot.</span></div>'+
+ items(['Find the MC ENTRY CARD in the matching PATHFAST reagent kit. Check assay, reagent LOT and expiration against the cartridges.',
+ 'Log in with authorized access. Tap <b>ASSAY → MC ENTRY</b>. Select the assay in ITEM to review registered reagent lots if needed.',
+ 'Scan the barcode on the MC ENTRY CARD with the handheld reader, approximately 10–15 cm from the card.',
+ 'Confirm the displayed assay, lot and expiration. <b>CAPTURED</b> means registration succeeded. <b>MC DATA ALREADY EXIST</b> means it was registered previously; verify the match.',
+ 'Tap <b>OK</b>. Return to ASSAY/HOME, select the assay, and check the lot in CAL/QC STATUS. If the lot is new, complete the required calibration and QC before patient testing.'])+
+ '<p class="pf-workflow-note">If the card is missing, unreadable or mismatched, stop and obtain the correct lot-specific card from the lab supervisor or Polymedco. Never scan a different lot to clear a lockout. '+link('https://www.phchd.com/eu/-/media/biomedical/europe/Marketing_materials/Product_flyers/Pathfast/ivdr_and_doc/english/EnglishPATHFAST_Instruction-for-use_4%2C-d-%2C60EN.pdf#page=100','Operator manual · §8.8 MC ENTRY (screens)')+'</p>')+
+ card('2. Choose the correct QC range','Match the assay, reagent lot when specified, control product, batch and level',
+ '<div class="pf-qc-prep-emphasis"><strong>Do not confuse these identifiers</strong><span>Reagent LOT = PATHFAST cartridge kit. Control batch code / LOT = Bio-Rad control vial. REF/catalog number identifies the product or level, not the batch.</span></div>'+
+ items(['Locate the PATHFAST Control Data Sheet in the corresponding reagent kit if supplied, and the current Bio-Rad lot-specific insert for the actual control. Check the assay and reagent lot if the sheet is reagent-lot-specific.',
+ 'Read the full LOT/batch code from each physical QC vial, not just the carton, cap color or catalog number. Match the exact control product (including LT when applicable), batch code and concentration level to the sheet.',
+ 'Find the matching PATHFAST assay/method and units. For hs-Troponin I, use the exact high-sensitivity assay version, not conventional cTnI or an unrelated instrument. For D-dimer, verify the reported unit and FEU/DDU basis.',
+ 'Use the laboratory-approved lower and upper limits for that row. If the applicable manufacturer sheet lists a mean and range, the two endpoints of the approved range are the limits; the mean is not a limit. Do not substitute a patient reference interval, another lot or a generic method range.',
+ 'Match the actual vial to the programmed QC slot. Under the existing CAL/QC layout: hs-Troponin I QC1 = Level 1B (default) or Level 1 if approved, QC2 = Level 3; NT-proBNP QC1 = Level 1, QC2 = Level 3; D-dimer QC1 = Low, QC2 = Level 1. Confirm against the current SOP and actual screen. QC1/QC2 are instrument slots, not necessarily the manufacturer’s printed level numbers.'])+
+ '<p class="pf-workflow-note"><b>Example only:</b> If the approved range for the matching vial is 80–120 in the analyzer units, enter UPPER 120 and LOWER 80. These are illustrative numbers, not a usable PATHFAST range.</p>'+
+ '<p class="pf-workflow-note">Verify/establish acceptable limits per the current SOP and lab director-approved QC plan before changing them. If the manufacturer sheet and Bio-Rad insert disagree, or the batch is not listed, escalate rather than choosing the wider range.</p>')+
+ card('3. Missing Bio-Rad control sheet?','My eInserts · search by actual control lot',
+ '<div class="pf-bottom-actions" style="margin:8px 0"><a class="pfm-log-button" href="https://myeinserts-app.qcnet.com/" target="_blank" rel="noopener noreferrer">Open Bio-Rad My eInserts ↗</a></div>'+
+ items(['Open My eInserts. Search by the control LOT, or search by the exact product name/catalog number and select the matching lot.',
+ 'Choose the correct product and lot, English, and download the current insert. For cardiac controls use the exact Liquichek Cardiac Markers Plus product (including LT when labeled); for D-dimer use Liquichek D-dimer Control.',
+ 'Find the analyte and exact PATHFAST assay/method row, including any footnotes or instructions to obtain reagent-lot-specific values. Confirm level, units and the published range against the actual vial.',
+ 'If the insert directs you to the reagent kit Control Data Sheet, lacks a PATHFAST-specific range, or cannot be found, request the correct sheet from Polymedco/Bio-Rad through the lab supervisor. Provide assay, reagent REF/LOT, QC product, QC LOT, level and instrument units.',
+ 'Save or print the current insert and applicable Control Data Sheet with the QC lot records. Do not use a different batch or another analyzer’s range just to complete setup.'])+
+ '<p class="pf-workflow-note">'+link('https://info.polymedco.com/customer-portal','Polymedco PATHFAST customer portal')+' · '+link('https://polymedco.com/faqs/','Polymedco support / FAQs')+' · <a href="mailto:info@polymedco.com">info@polymedco.com</a></p>')+
+ card('4. Enter QC limits on PATHFAST','SETUP → QC LOCKOUT · Access Level 4',
+ items(['Sign in as an authorized administrator (Level 4). Tap <b>SETUP → QC LOCKOUT</b>. If the assay is not listed, confirm its MC entry first.',
+ 'Keep LOCKOUT set to ON. Select the correct ITEM. Confirm the approved interval (existing Sollis routine cycle: 28 days; follow the site QC plan for additional requirements). Select days or hours, not both.',
+ 'Select the required QC slots (QC1 and QC2 for the existing two-control procedure). Leave unused QC3 inactive only if permitted by the approved plan.',
+ 'Tap the UPPER and LOWER fields for each selected slot and type the approved endpoints in the analyzer’s displayed units. Confirm upper ≥ lower; use the numeric keypad OK, then screen OK to save.',
+ 'Reopen the settings and independently verify the assay, slot mapping, interval and both limits. Repeat for each applicable assay. The setup is by assay, so coordinate any concurrent reagent/control lots with the supervisor before changing limits.',
+ 'Document the change, retain the matching sheets, and perform required calibration/QC and lot verification. Confirm acceptable results and valid CAL/QC status for the actual reagent lot before releasing patient results.'])+
+ '<div style="border:1px solid #b9cfdf;border-radius:10px;padding:12px;max-width:430px;margin:12px 0;background:#f7fafc;color:#29485d"><div style="background:#0879b9;color:white;text-align:center;padding:7px;border-radius:5px;font-weight:700">QC LOCKOUT</div><p style="margin:8px 0">LOCKOUT: <b>ON</b> · ITEM: selected assay</p><p style="margin:8px 0">DAY(S): approved interval</p><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;text-align:center;font-size:13px"><b>QC LEVEL</b><b>UPPER</b><b>LOWER</b><b>QC1</b><span>Approved max</span><span>Approved min</span><b>QC2</b><span>Approved max</span><span>Approved min</span><span>QC3</span><span>As required</span><span>As required</span></div><p style="text-align:right;margin:10px 0 0"><b>OK</b></p><small>Screen illustration only; no live instrument settings.</small></div>'+
+ '<p class="pf-workflow-note">Do not disable lockout or widen limits to make failing controls pass. A 28-day lockout setting does not eliminate other QC events required by the SOP, IQCP or manufacturer. '+link('https://www.phchd.com/eu/-/media/biomedical/europe/Marketing_materials/Product_flyers/Pathfast/ivdr_and_doc/english/EnglishPATHFAST_Instruction-for-use_4%2C-d-%2C60EN.pdf#page=135','Operator manual · §10.5 QC LOCKOUT (screens)')+'</p>')+
+ '</section>';
+}
 function render(){
  const group=selectedGroup();
  const x=group?esc(group.label):"";
@@ -502,7 +545,7 @@ function render(){
  '<span class="pf-interval">↻ 28 DAYS</span></header>'+
  '<div class="pf-calibration-body">'+
  (window.LAB_PATHFAST_TRAINING_VIDEO?.('cal-qc')||'')+
- panelPicker();
+ lotSetupReference()+panelPicker();
  if(!group){
   h+='<div class="pf-panel-empty" aria-live="polite"><span class="pf-panel-empty-icon">▤</span><strong>Select the assay to start</strong><p>Start with the reagent box, calibrators, matching Bio-Rad quality controls and the six-lane rack. Instrument login comes after physical preparation.</p></div>';
  }else{
@@ -557,7 +600,7 @@ function render(){
   h+=step(9,'Select CAL/QC, then '+x,'Choose the calibration/QC operation first, then select the analyte and verify its reagent lot',
       window.LAB_PATHFAST_SCREEN.menu("cal")+
       window.LAB_PATHFAST_SCREEN.item(group.label)+
-      '<p class="pf-workflow-note">Select CAL/QC with QC Lockout ON, or CAL/QC/SAMPLE with QC Lockout OFF, before selecting the assay. If the reagent lot is not registered, use the approved MC ENTRY procedure; do not bypass lot checks.</p>');
+      '<p class="pf-workflow-note">Select CAL/QC with QC Lockout ON, or CAL/QC/SAMPLE with QC Lockout OFF, before selecting the assay. If the reagent lot is not registered, complete MC ENTRY first. See New lots &amp; QC range setup above for the registration and approved QC limit instructions. Do not bypass lot checks.</p>');
   h+=step(10,'Verify actual CAL/QC lane assignments','Match the instrument’s six-lane screen to each prepared cartridge',
       window.LAB_PATHFAST_SCREEN.lanes("cal",group.label)+laneMap(true,false)+
       '<p class="pf-workflow-note">Instrument-assigned lanes take precedence over an illustrated example. If the displayed configuration differs, confirm the applicable calibration-replicate and QC-lockout procedure before starting.</p>');
