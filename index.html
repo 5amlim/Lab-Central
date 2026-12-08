@@ -205,7 +205,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
   <link rel="stylesheet" href="biofire-visual.css?v=20261125-spotfire-manual-ui" media="all">
   <link rel="stylesheet" href="biofire-polished-steps.css?v=20261104" media="all">
   <link rel="stylesheet" href="reference-refresh.css?v=20261104" media="all">
-  <link rel="stylesheet" href="pathfast-calibration.css?v=20261112-cardiac-qc-1b-lanes" media="all">
+  <link rel="stylesheet" href="pathfast-calibration.css?v=20261208-qc-cap-ny" media="all">
   <link rel="stylesheet" href="pathfast-screen-guide.css?v=20261125-portrait-lcd" media="all">
   <link rel="stylesheet" href="pathfast-ux.css?v=20261204-footer-guide-link" media="all">
   <link rel="stylesheet" href="pathfast-maintenance.css?v=20261107-qc-footer" media="all">
@@ -310,7 +310,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 </style>
 <link rel="stylesheet" href="market-context.css?v=20261204-compact-lab-handouts" media="all">
 <link rel="stylesheet" href="lab-search.css?v=20261203-popup-spacing" media="all">
-<script src="market-context.js?v=20261204-market-glow"></script>
+<script src="market-context.js?v=20261208-qc-cap-ny"></script>
 <link rel="stylesheet" href="athena-ehr-guides.css?v=20261112-dymo-print" media="all">
 <link rel="stylesheet" href="guide-howto-navigation.css?v=20261204-compact-pathfast" media="all">
   <link rel="stylesheet" href="interaction-motion.css?v=20261202-mode-slider" media="screen">
@@ -723,9 +723,9 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="pathmd-reference.js?v=20261204-shared-workspace"></script>
 <script src="operations-guides.js?v=20261204-handout-lab-prefix"></script>
 <script src="socal-daily-checklist.js?v=20261202-clinitek-cadence"></script>
-<script src="training-competency.js?v=20261204-shared-reference"></script>
+<script src="training-competency.js?v=20261208-qc-cap-ny"></script>
 <script src="instrument-qc-overview.js?v=20261202-clinitek-cadence"></script>
-<script src="pathfast-calibration.js?v=20261204-panel-drawer"></script>
+<script src="pathfast-calibration.js?v=20261208-qc-cap-ny"></script>
 <script src="pathfast-maintenance.js?v=20261202-wordmark"></script>
 <script src="pathfast-linearity.js?v=20261202-step-numbers"></script>
 <script src="pathfast-screen-guide.js?v=20261204-hs-ctni"></script>
@@ -766,7 +766,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="analyzer-icons.js?v=20261104"></script>
 <script src="sidebar-icons.js?v=20261104"></script>
 <script src="lab-smart-search.js?v=20261130-pathmd-lockbox"></script>
-<script src="lab-search.js?v=20261204-sendout-labs"></script>
+<script src="lab-search.js?v=20261208-qc-cap-ny"></script>
 <script src="poc-kit-guide.js?v=20261204-sars-reference"></script>
 <script>
 (()=>{
@@ -878,7 +878,8 @@ function sectionFromHash(){
  const hash=decodeURIComponent(location.hash.replace(/^#/,''))||'home';
  const [id,...rest]=hash.split('/');
  const tab=rest.join('/')||'overview';
- if(tab==='relaymed'&&id==='hemocue')return {id:'relaymed',tab:'hemocue'};
+ if(tab==='relaymed'&&id==='hemocue')return {id:'relaymed',tab:window.LAB_MARKET?.allowsSection?.('hemocue')===false?'overview':'hemocue'};
+ if(id==='relaymed'&&window.LAB_MARKET?.allowsSection?.(tab)===false)return {id:'relaymed',tab:'overview'};
  if(tab==='relaymed'&&id==='poc')return {id:'relaymed',tab:'overview'};
  if(window.LAB_MARKET?.allowsSection?.(id)===false)return {id:'home',tab:'overview'};
  // Preserve previous Lab Container Reference bookmarks and direct links.

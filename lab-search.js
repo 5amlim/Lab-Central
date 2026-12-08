@@ -147,7 +147,9 @@ const referenceDocs=[
 let cached=null, cachedRestricted={};
  const allowsHiv=market=>!['ny','fl'].includes(market);
  const isHivReference=item=>/^#(?:relaymed\/)?hiv(?:\/|$)/i.test(item.href||'')||/Abbott_HIV_Combo_Training\.pdf$/i.test(item.href||'');
- const allowsReference=(item,market)=>allowsHiv(market)||!isHivReference(item);
+ const isNyUnavailableReference=item=>/^#(?:relaymed\/)?(?:hemocue|drug-screen)(?:\/|$)/i.test(item.href||'')||/McKesson_Drugs_of_Abuse_Test_Cup_Training\.pdf$/i.test(item.href||'');
+ const allowsSection=(id,market)=>(window.LAB_MARKET?.allowsSection?.(id,market)??((id!=='hiv'||allowsHiv(market))&&!(market==='ny'&&['hemocue','drug-screen'].includes(id))));
+ const allowsReference=(item,market)=>(allowsHiv(market)||!isHivReference(item))&&!(market==='ny'&&isNyUnavailableReference(item));
 let externalCatalog=null, pendingCatalog=null, catalogFailed=false;
 // Public, generated data only. A configurable base permits independent hosting
 // or an organization-owned mirror without embedding either calculator.
@@ -319,7 +321,7 @@ function sharedEntry(item){
  const title=item.title||'',href=item.href||'';
  if(/healthtrackrx|health.track.rx|\bhtrx\b/i.test(title+' '+href))return null;
  let ids=Array.isArray(item.markets)?item.markets:typeof item.markets==='string'?[item.markets]:null;
- const vendor=/pathmd/i.test(title+' '+href)?'pathmd':/cedars/i.test(title+' '+href)?'cedars':isHivReference(item)?'hiv':/hemocue/i.test(title+' '+href)?'hemocue':null;
+ const vendor=/pathmd/i.test(title+' '+href)?'pathmd':/cedars/i.test(title+' '+href)?'cedars':isHivReference(item)?'hiv':/hemocue/i.test(title+' '+href)?'hemocue':isNyUnavailableReference(item)?'drug-screen':null;
  if(vendor)ids=window.LAB_MARKET?.availability?.[vendor]||ids;
  if(item.kind==='sendout-test'&&item.lab==='cedars')return null;
  if(title==='Cedars specimen calculator'){return {...item,href:'#calculators/cedars',marketLabel:window.LAB_MARKET?.marketTag?.('cedars')||'SoCal',description:'Cedars collection reference; select SoCal for local details.'};}
@@ -397,7 +399,7 @@ function directDestination(q,records,ctx){
  }
  const sections=(ctx.sections||[]).concat(ctx.extras||[]);
  for(const sec of sections){
-  if((sec.id==='hiv'&&!allowsHiv(ctx.market))||categoryFor(sec)!=='In-house testing'||sec.archived||sec.category==='Archived')continue;
+  if(!allowsSection(sec.id,ctx.market)||categoryFor(sec)!=='In-house testing'||sec.archived||sec.category==='Archived')continue;
   const aliases=[sec.id,sec.title,...(EQUIPMENT_ALIASES[sec.id]||[])];
   const named=aliases.some(alias=>{
    const name=norm(alias);
@@ -485,7 +487,7 @@ function render(arg){
  const q=arg.query||'',filter=CATEGORIES.includes(arg.filter)?arg.filter:'All';
  ensureExternalCatalog(q);
  const records=find(q,arg);
- const panels=(arg.panelResults||[]).filter(x=>allowsHiv(arg.market)||x.section?.id!=='hiv'),sendouts=(arg.sendoutResults||[]).filter(x=>(arg.market||x.lab!=='pathmd')&&x.lab!=='htrx'&&(arg.market!=='ny'||x.lab!=='pathmd'));
+ const panels=(arg.panelResults||[]).filter(x=>allowsSection(x.section?.id,arg.market)),sendouts=(arg.sendoutResults||[]).filter(x=>(arg.market||x.lab!=='pathmd')&&x.lab!=='htrx'&&(arg.market!=='ny'||x.lab!=='pathmd'));
  const directSendoutTests=records.filter(x=>x.kind==='sendout-test');
  const groups=CATEGORIES.map(category=>{
   const rows=records.filter(x=>x.category===category);
@@ -592,7 +594,7 @@ function suggestions(query,ctx){
  ensureExternalCatalog(query);
  const records=find(query,ctx);
  const featured=directDestination(query,records,ctx);
- const panels=(ctx.panelResults||[]).filter(x=>allowsHiv(ctx.market)||x.section?.id!=='hiv'),sendouts=(ctx.sendoutResults||[]).filter(x=>(ctx.market||x.lab!=='pathmd')&&x.lab!=='htrx'&&(ctx.market!=='ny'||x.lab!=='pathmd'));
+ const panels=(ctx.panelResults||[]).filter(x=>allowsSection(x.section?.id,ctx.market)),sendouts=(ctx.sendoutResults||[]).filter(x=>(ctx.market||x.lab!=='pathmd')&&x.lab!=='htrx'&&(ctx.market!=='ny'||x.lab!=='pathmd'));
  const resourceIntent=/\b(?:template|templates|log|logs|form|forms|document|documents|pdf|checklist|checklists|training|competency|calibration|maintenance|qc|quality|workflow|workflows|calculator|pathway|order|orders|ordering|shipping|courier)\b/.test(q);
  const results=[],seen=new Set();
  const grouped=new Map(['quest','labcorp'].map(lab=>[lab,[]]));

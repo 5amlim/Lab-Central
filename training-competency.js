@@ -122,7 +122,7 @@ function trainingTemplateCards(items){
 }
 function renderTrainingTemplates(){
  const market=window.LAB_MARKET?.get();
- const documents=trainingDocuments.filter(t=>['socal','norcal'].includes(market)||t.file!=='Abbott_HIV_Combo_Training.pdf');
+ const documents=trainingDocuments.filter(t=>(['socal','norcal'].includes(market)||t.file!=='Abbott_HIV_Combo_Training.pdf')&&!(market==='ny'&&t.file==='McKesson_Drugs_of_Abuse_Test_Cup_Training.pdf'));
  const groups=['Analyzer training','Rapid POC training','General lab training'];
  return '<section class="tc-route-panel tc-templates-panel" role="tabpanel" id="tc-panel-templates" aria-labelledby="tc-tab-templates">'+
  '<div class="tc-section-top tc-route-head"><span class="tc-section-icon tc-section-icon-blue">'+ico('file')+'</span><div><h2>Training Templates</h2><p>Use the checklists for the equipment and tests available at your clinic.</p></div><span class="tc-page-count">'+documents.length+' documents</span></div>'+
