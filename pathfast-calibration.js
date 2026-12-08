@@ -290,9 +290,9 @@ function qcVialArt(group,v,index){
  '<text x="96" y="146" font-size="6.8" font-weight="850" text-anchor="middle" fill="#37617a">'+(level1b?'LEVEL 1B':'#'+esc(v[2]))+'</text></svg>';
 }
 function cardiacQcCapArt(second=false){
- const marks=second?'<path d="M37 34l10 10m0-10L37 44M37 66l10 10m0-10L37 76" stroke="#19252c" stroke-width="3" stroke-linecap="round"/><text x="53" y="43" font-size="12" fill="#19252c" font-weight="700">12/01</text><text x="53" y="75" font-size="12" fill="#19252c" font-weight="700">12/08</text>':'<path d="M37 50l10 10m0-10L37 60" stroke="#19252c" stroke-width="3" stroke-linecap="round"/><text x="53" y="59" font-size="12" fill="#19252c" font-weight="700">12/01</text>';
+ const marks=second?'<path d="M30 44L50 76M50 44L30 76M70 44L90 76M90 44L70 76" stroke="#19252c" stroke-width="6" stroke-linecap="round" fill="none"/>':'<path d="M35 35L85 85M85 35L35 85" stroke="#19252c" stroke-width="8" stroke-linecap="round" fill="none"/>';
  const ribs=Array.from({length:32},(_,i)=>'<path d="M60 8v6" transform="rotate('+(i*11.25)+' 60 60)" stroke="#a8b4bd" stroke-width="2" stroke-linecap="round"/>').join('');
- return '<figure class="pf-qc-cap-example"><svg viewBox="0 0 120 120" role="img" aria-label="'+(second?'Top of vial cap with two X marks and example dates December 1 and December 8':'Top of vial cap with one X mark and example date December 1')+'" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="55" fill="#c7d0d6" stroke="#899ba7" stroke-width="1.5"/>'+ribs+'<circle cx="60" cy="60" r="44" fill="#fafbfc" stroke="#a7b5bf" stroke-width="1.5"/><circle cx="60" cy="60" r="40" fill="none" stroke="#e3e9ed"/>'+marks+'</svg><figcaption>Cap top · example</figcaption></figure>';
+ return '<figure class="pf-qc-cap-example"><svg viewBox="0 0 120 120" role="img" aria-label="'+(second?'Top of vial cap with two X marks':'Top of vial cap with one large X mark')+'" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="55" fill="#c7d0d6" stroke="#899ba7" stroke-width="1.5"/>'+ribs+'<circle cx="60" cy="60" r="44" fill="#fafbfc" stroke="#a7b5bf" stroke-width="1.5"/><circle cx="60" cy="60" r="40" fill="none" stroke="#e3e9ed"/>'+marks+'</svg><figcaption>Cap top · example</figcaption></figure>';
 }
 function qcPhotoButton(src,title,caption){
  return '<div class="pf-qc-image-control">'+
