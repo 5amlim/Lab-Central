@@ -545,7 +545,7 @@ function render(){
  '<span class="pf-interval">↻ 28 DAYS</span></header>'+
  '<div class="pf-calibration-body">'+
  (window.LAB_PATHFAST_TRAINING_VIDEO?.('cal-qc')||'')+
- lotSetupReference()+panelPicker();
+ panelPicker();
  if(!group){
   h+='<div class="pf-panel-empty" aria-live="polite"><span class="pf-panel-empty-icon">▤</span><strong>Select the assay to start</strong><p>Start with the reagent box, calibrators, matching Bio-Rad quality controls and the six-lane rack. Instrument login comes after physical preparation.</p></div>';
  }else{
@@ -600,7 +600,7 @@ function render(){
   h+=step(9,'Select CAL/QC, then '+x,'Choose the calibration/QC operation first, then select the analyte and verify its reagent lot',
       window.LAB_PATHFAST_SCREEN.menu("cal")+
       window.LAB_PATHFAST_SCREEN.item(group.label)+
-      '<p class="pf-workflow-note">Select CAL/QC with QC Lockout ON, or CAL/QC/SAMPLE with QC Lockout OFF, before selecting the assay. If the reagent lot is not registered, complete MC ENTRY first. See New lots &amp; QC range setup above for the registration and approved QC limit instructions. Do not bypass lot checks.</p>');
+      '<p class="pf-workflow-note">Select CAL/QC with QC Lockout ON, or CAL/QC/SAMPLE with QC Lockout OFF, before selecting the assay. If the reagent lot is not registered, complete MC ENTRY first. <button type="button" class="pf-procedure-button" data-gotab="lot-qc-setup">Open New Lots &amp; QC Range Setup ↗</button> for the registration and approved QC limit instructions. Do not bypass lot checks.</p>');
   h+=step(10,'Verify actual CAL/QC lane assignments','Match the instrument’s six-lane screen to each prepared cartridge',
       window.LAB_PATHFAST_SCREEN.lanes("cal",group.label)+laneMap(true,false)+
       '<p class="pf-workflow-note">Instrument-assigned lanes take precedence over an illustrated example. If the displayed configuration differs, confirm the applicable calibration-replicate and QC-lockout procedure before starting.</p>');
@@ -671,5 +671,5 @@ function renderAllForPrint(){
  try{showAllSteps=true;return render();}
  finally{showAllSteps=oldAll;currentStep=oldStep;}
 }
-window.LAB_PATHFAST_UI={selectPanel:function(id){if(!groups.some(g=>g.id===id))return false;selectedPanel=id;panelDropdownOpen=false;currentStep=1;stepMenuOpen=false;return true;},render:render,renderAllForPrint:renderAllForPrint,hasSelectedPanel:function(){return !!selectedGroup();},selectedPanelLabel:function(){return selectedGroup()?.label||'';},lanes:lanes,assays:groups.map(x=>x.id)};
+window.LAB_PATHFAST_UI={selectPanel:function(id){if(!groups.some(g=>g.id===id))return false;selectedPanel=id;panelDropdownOpen=false;currentStep=1;stepMenuOpen=false;return true;},render:render,renderLotSetup:function(){return '<section class="pf-calibration-guide" aria-label="New Lots and QC Range Setup"><header class="pf-calibration-heading"><div><span class="pf-eyebrow">PATHFAST · LOT AND CONTROL SETUP</span><h2>New Lots &amp; QC Range Setup</h2><p>Register new reagent lots, locate control data sheets and configure approved QC ranges before testing.</p></div></header><div class="pf-calibration-body">'+lotSetupReference()+'</div></section>';},renderAllForPrint:renderAllForPrint,hasSelectedPanel:function(){return !!selectedGroup();},selectedPanelLabel:function(){return selectedGroup()?.label||'';},lanes:lanes,assays:groups.map(x=>x.id)};
 })();
