@@ -127,8 +127,14 @@
 .poc-pamphlet > summary:hover {background:#edf6f6}
 .poc-pamphlet > summary:focus-visible {outline:2px solid var(--poc-teal);outline-offset:-3px}
 .poc-pamphlet > summary .poc-pamphlet-icon {
-  display:grid;place-items:center;flex:0 0 38px;height:38px;
-  margin:0;border-radius:9px;background:#e3f0ef;color:var(--poc-teal)
+  display:grid;place-items:center;flex:0 0 46px;height:46px;
+  margin:0;border-radius:11px;background:#176e74;color:#fff;
+  box-shadow:0 2px 5px rgba(23,110,116,.20)
+}
+.poc-pamphlet > summary .poc-pamphlet-icon svg {width:26px;height:26px;stroke-width:2}
+@media(max-width:480px){
+ .poc-pamphlet > summary .poc-pamphlet-icon {flex-basis:42px;height:42px}
+ .poc-pamphlet > summary .poc-pamphlet-icon svg {width:24px;height:24px}
 }
 .poc-pamphlet > summary .poc-pamphlet-copy {display:grid;gap:3px;flex:1;min-width:0;margin:0;color:var(--poc-ink)}
 .poc-pamphlet-copy strong {font-size:1rem}
