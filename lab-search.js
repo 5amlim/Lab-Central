@@ -147,8 +147,8 @@ const referenceDocs=[
 let cached=null, cachedRestricted={};
  const allowsHiv=market=>!['ny','fl'].includes(market);
  const isHivReference=item=>/^#(?:relaymed\/)?hiv(?:\/|$)/i.test(item.href||'')||/Abbott_HIV_Combo_Training\.pdf$/i.test(item.href||'');
- const isNyUnavailableReference=item=>/^#(?:relaymed\/)?(?:hemocue|drug-screen)(?:\/|$)/i.test(item.href||'')||/McKesson_Drugs_of_Abuse_Test_Cup_Training\.pdf$/i.test(item.href||'');
- const allowsSection=(id,market)=>(window.LAB_MARKET?.allowsSection?.(id,market)??((id!=='hiv'||allowsHiv(market))&&!(market==='ny'&&['hemocue','drug-screen'].includes(id))));
+ const isNyUnavailableReference=item=>/^#(?:relaymed\/)?(?:hemocue|drug-screen|adeno)(?:\/|$)/i.test(item.href||'')||/^#poc\/adeno(?:\/|$)/i.test(item.href||'')||/McKesson_Drugs_of_Abuse_Test_Cup_Training\.pdf$/i.test(item.href||'');
+ const allowsSection=(id,market)=>(window.LAB_MARKET?.allowsSection?.(id,market)??((id!=='hiv'||allowsHiv(market))&&!(market==='ny'&&['hemocue','drug-screen','adeno'].includes(id))));
  const allowsReference=(item,market)=>(allowsHiv(market)||!isHivReference(item))&&!(market==='ny'&&isNyUnavailableReference(item));
 let externalCatalog=null, pendingCatalog=null, catalogFailed=false;
 // Public, generated data only. A configurable base permits independent hosting
@@ -321,7 +321,7 @@ function sharedEntry(item){
  const title=item.title||'',href=item.href||'';
  if(/healthtrackrx|health.track.rx|\bhtrx\b/i.test(title+' '+href))return null;
  let ids=Array.isArray(item.markets)?item.markets:typeof item.markets==='string'?[item.markets]:null;
- const vendor=/pathmd/i.test(title+' '+href)?'pathmd':/cedars/i.test(title+' '+href)?'cedars':isHivReference(item)?'hiv':/hemocue/i.test(title+' '+href)?'hemocue':isNyUnavailableReference(item)?'drug-screen':null;
+ const vendor=/pathmd/i.test(title+' '+href)?'pathmd':/cedars/i.test(title+' '+href)?'cedars':isHivReference(item)?'hiv':/hemocue/i.test(title+' '+href)?'hemocue':/^#(?:relaymed|poc)\/adeno(?:\/|$)/i.test(href)?'adeno':isNyUnavailableReference(item)?'drug-screen':null;
  if(vendor)ids=window.LAB_MARKET?.availability?.[vendor]||ids;
  if(item.kind==='sendout-test'&&item.lab==='cedars')return null;
  if(title==='Cedars specimen calculator'){return {...item,href:'#calculators/cedars',marketLabel:window.LAB_MARKET?.marketTag?.('cedars')||'SoCal',description:'Cedars collection reference; select SoCal for local details.'};}
@@ -349,7 +349,7 @@ function find(q,ctx){
  const source=['ny','fl'].includes(market)?restrictedIndex(ctx,market):baseIndex(ctx);
  const scoped=(market?source:source.map(sharedEntry).filter(Boolean)).filter(x=>allowsReference(x,market)&&(!x.requireMarket||Boolean(market))&&(!x.markets||!market||x.markets.includes(market))&&
   !(x.kind==='sendout-test'&&term===x.lab))
-  .map(x=>market&&x.href.startsWith('collection-handouts.html?')?{...x,href:x.href+'&market='+encodeURIComponent(market)}:x);
+  .map(x=>market&&x.href.startsWith('collection-handouts.html?')?{...x,href:x.href+'&market='+encodeURIComponent(market)}:market==='ny'&&(/^#coagsense(?:\/|$)/i.test(x.href)||/Coag_Sense_Training\.pdf$/i.test(x.href))?{...x,marketLabel:'NY · Flagship only'}:x);
  const exact=scoped.map((item,i)=>({item,score:relevance(item,term,words,smartQuery,false),i}))
   .filter(x=>x.score>=0)
   .sort((a,b)=>b.score-a.score||a.i-b.i);

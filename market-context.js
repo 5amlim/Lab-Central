@@ -119,12 +119,12 @@
   quest:['socal','norcal','fl','ny'],labcorp:['socal','norcal','fl','ny'],
   cedars:['socal'],pathmd:['socal','norcal','fl'],cpmc:['norcal'],
   torch:markets.map(m=>m.id),galleri:['socal','norcal','fl','ny'],wyndly:['socal','norcal','fl','ny'],
-  hiv:['socal','norcal'],hemocue:['socal'],'drug-screen':['socal','norcal','fl'],mckesson:['socal','norcal','fl','ny']
+  hiv:['socal','norcal'],hemocue:['socal'],adeno:['socal','norcal','fl'],'drug-screen':['socal','norcal','fl'],mckesson:['socal','norcal','fl','ny']
  };
  const availabilityLabel=ids=>Array.isArray(ids)&&ids.length?ids.length===markets.length?'All markets':ids.map(id=>markets.find(m=>m.id===id)?.short||id).join(' · '):'';
- const marketTag=id=>availabilityLabel(availability[id]);
+ const marketTag=id=>id==='coagsense'&&get()==='ny'?'NY · Flagship only':availabilityLabel(availability[id]);
  const allowsHiv=(market=get())=>!['ny','fl'].includes(market);
- const allowsSection=(id,market=get())=> (id!=='hiv'||allowsHiv(market)) && !(market==='ny'&&['hemocue','drug-screen'].includes(id));
+ const allowsSection=(id,market=get())=> (id!=='hiv'||allowsHiv(market)) && !(market==='ny'&&['hemocue','drug-screen','adeno'].includes(id));
  window.LAB_MARKET={get,set,requestChange,label,markets,allowsHiv,allowsSection,availability,availabilityLabel,marketTag};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});
  else mount();

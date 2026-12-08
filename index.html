@@ -310,7 +310,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 </style>
 <link rel="stylesheet" href="market-context.css?v=20261204-compact-lab-handouts" media="all">
 <link rel="stylesheet" href="lab-search.css?v=20261203-popup-spacing" media="all">
-<script src="market-context.js?v=20261208-qc-cap-ny"></script>
+<script src="market-context.js?v=20261208-ny-test-availability"></script>
 <link rel="stylesheet" href="athena-ehr-guides.css?v=20261112-dymo-print" media="all">
 <link rel="stylesheet" href="guide-howto-navigation.css?v=20261204-compact-pathfast" media="all">
   <link rel="stylesheet" href="interaction-motion.css?v=20261202-mode-slider" media="screen">
@@ -755,7 +755,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="biofire-polished-steps.js?v=20261104"></script>
 <script src="biofire-reference-polish.js?v=20261204-spotfire-specimen"></script>
 <script src="sendout-market-guide.js?v=20261205-norcal-required"></script>
-<script src="assay-catalog.js?v=20261204-spotfire-all-market-mini"></script>
+<script src="assay-catalog.js?v=20261208-ny-test-availability"></script>
 <script src="instrument-troubleshooting.js?v=20261202-step-numbers"></script>
 <script src="triage-meterpro-visual.js?v=20261204-render-options"></script>
 <script src="lab-container-art.js?v=20261104"></script>
@@ -766,8 +766,8 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="analyzer-icons.js?v=20261104"></script>
 <script src="sidebar-icons.js?v=20261104"></script>
 <script src="lab-smart-search.js?v=20261130-pathmd-lockbox"></script>
-<script src="lab-search.js?v=20261208-qc-cap-ny"></script>
-<script src="poc-kit-guide.js?v=20261204-sars-reference"></script>
+<script src="lab-search.js?v=20261208-ny-test-availability"></script>
+<script src="poc-kit-guide.js?v=20261208-ny-test-availability"></script>
 <script>
 (()=>{
 'use strict';
@@ -879,7 +879,7 @@ function sectionFromHash(){
  const [id,...rest]=hash.split('/');
  const tab=rest.join('/')||'overview';
  if(tab==='relaymed'&&id==='hemocue')return {id:'relaymed',tab:window.LAB_MARKET?.allowsSection?.('hemocue')===false?'overview':'hemocue'};
- if(id==='relaymed'&&window.LAB_MARKET?.allowsSection?.(tab)===false)return {id:'relaymed',tab:'overview'};
+ if((id==='relaymed'||id==='poc')&&window.LAB_MARKET?.allowsSection?.(tab)===false)return {id,tab:'overview'};
  if(tab==='relaymed'&&id==='poc')return {id:'relaymed',tab:'overview'};
  if(window.LAB_MARKET?.allowsSection?.(id)===false)return {id:'home',tab:'overview'};
  // Preserve previous Lab Container Reference bookmarks and direct links.
@@ -953,7 +953,7 @@ function showNav(){
   out+=isArchive?`<details class="nav-section archive-nav" ${expanded?'open':''}><summary class="nav-label archive-summary"><span>${safeHtml(cat)}</span><span class="archive-summary-end"><em>${list.length}</em><span class="lab-shared-chevron" aria-hidden="true"></span></span></summary><div class="archive-nav-content">`:`<div class="nav-section"><div class="nav-label"><span>${safeHtml(cat)}</span><em>${list.length+(cat==='Quality & compliance'?2:cat==='Send-outs'?(labEntries.length?1:0):0)}</em></div>`;
   if(cat==='Quality & compliance')out+=`<button type="button" class="nav-link ${r.id==='socal-daily'?'active':''}" data-go="socal-daily"><span class="nav-icon">${navIconSvg('socal-daily','clipboard-check')}</span>Lab Daily Checklist</button><button type="button" class="nav-link ${r.id==='lab-monthly-checklist'?'active':''}" data-go="lab-monthly-checklist"><span class="nav-icon">${navIconSvg('lab-monthly-checklist','calendar-check')}</span>Lab Monthly Checklist</button>`;
   for(const s of list){
-   out+=`<button type="button" class="nav-link ${selected===s.id?'active':''}" data-go="${safeHtml(s.id)}"><span class="nav-icon">${sectionSvg(s)}</span><span>${safeHtml(s.title)}</span>${s.archived?'<span class="nav-end">OLD</span>':''}</button>`;
+   out+=`<button type="button" class="nav-link ${selected===s.id?'active':''}" data-go="${safeHtml(s.id)}"><span class="nav-icon">${sectionSvg(s)}</span><span>${safeHtml(s.title)}</span>${s.id==='coagsense'&&window.LAB_MARKET?.get()==='ny'?'<span class="nav-end">Flagship only</span>':''}${s.archived?'<span class="nav-end">OLD</span>':''}</button>`;
   }
   if(cat==='Operations'&&list.some(s=>s.id==='supplies'))out+=`<button type="button" class="nav-link ${selected==='envi-ordering'?'active':''}" data-go="supplies" data-target-tab="envi"><span class="nav-icon">${navIconSvg('envi-ordering','package')}</span>Envi Ordering</button>`;
   if(cat==='Home collection')out+=`<a class="nav-link" href="collection-handouts.html?guide=biofire-stool${window.LAB_MARKET?.get()?'&amp;market='+encodeURIComponent(window.LAB_MARKET.get()):''}&amp;v=20261204-handout-sidebar" target="_blank" rel="noopener noreferrer"><span class="nav-icon">${svg('file-text')}</span><span>Patient handouts</span><span class="nav-end" aria-hidden="true">↗</span></a>`;
@@ -1456,7 +1456,7 @@ function homeSymbolArt(section){
 function card(s){
  const illustration=homepageEquipmentArt(s);
  const symbol=illustration?'':homeSymbolArt(s);
- return '<button type="button" class="item-card'+(illustration?' has-device-art':' has-symbol-art')+'" data-go="'+safeHtml(s.id)+'"><div class="card-head"><span class="card-icon">'+sectionSvg(s)+'</span><span class="card-category">'+safeHtml(s.category)+'</span></div><strong>'+safeHtml(s.title)+'</strong><p>'+safeHtml(s.subtitle)+'</p>'+(!window.LAB_MARKET?.get()&&window.LAB_MARKET.marketTag(s.id)?'<span class="lc-market-tag">'+safeHtml(window.LAB_MARKET.marketTag(s.id))+'</span>':'')+'<span class="card-trailing">Open guide &nbsp;›</span>'+illustration+symbol+'</button>';
+ return '<button type="button" class="item-card'+(illustration?' has-device-art':' has-symbol-art')+'" data-go="'+safeHtml(s.id)+'"><div class="card-head"><span class="card-icon">'+sectionSvg(s)+'</span><span class="card-category">'+safeHtml(s.category)+'</span></div><strong>'+safeHtml(s.title)+'</strong><p>'+safeHtml(s.subtitle)+'</p>'+((!window.LAB_MARKET?.get()||s.id==='coagsense'&&window.LAB_MARKET.get()==='ny')&&window.LAB_MARKET.marketTag(s.id)?'<span class="lc-market-tag">'+safeHtml(window.LAB_MARKET.marketTag(s.id))+'</span>':'')+'<span class="card-trailing">Open guide &nbsp;›</span>'+illustration+symbol+'</button>';
 }
 function noticeText(){return `<div class="notice"><span class="notice-icon">!</span><div><strong>Reference guide, not a substitute for an approved procedure.</strong> Confirm the current approved SOP, manufacturer IFU, specimen requirements and site-specific procedures before testing or sending specimens.</div></div>`}
 function renderHome(mode='home'){
@@ -3565,10 +3565,10 @@ function orderSetsFor(sec){
  const sets=window.LAB_ORDER_SETS?.[sec.id];
  const market=window.LAB_MARKET?.get()||null;
  return Array.isArray(sets)?sets.filter(x=>{
-  if(!x?.name)return false;
+  if(!x?.name||window.LAB_MARKET?.allowsSection?.(x.kit)===false)return false;
   const note=String(x.note||'')+' '+x.name;
   return !/\b(?:NY ONLY|New York only)\b/i.test(note)||market==='ny';
- }):[];
+ }).map(x=>sec.id==='coagsense'&&market==='ny'?{...x,note:[x.note,'NY · Flagship only'].filter(Boolean).join(' · ')}:x):[];
 }
 function marketAllowsVendor(id){
  const market=window.LAB_MARKET?.get()||null;

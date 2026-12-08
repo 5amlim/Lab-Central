@@ -244,9 +244,11 @@ function pocBrand(id,fallback=''){
  return '<span class="poc-brand-image poc-brand-'+id+'"><img src="'+esc(src)+'" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>'+fallback+'</span></span>';
 }
 function render(tab,{orders,icon,favorite}){
+ const allowed=id=>window.LAB_MARKET?.allowsSection?.(id)!==false;
+ if(!allowed(tab))tab='overview';
  const kit=Object.hasOwn(kits,tab)?kits[tab]:null;
- const quickVueKits=Object.entries(kits).filter(([id])=>id!=='mono');
- const quickVueOrders=orders.filter(order=>order.kit!=='mono');
+ const quickVueKits=Object.entries(kits).filter(([id])=>id!=='mono'&&allowed(id));
+ const quickVueOrders=orders.filter(order=>order.kit!=='mono'&&allowed(order.kit));
  const chevron='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
  const utility=(id,label,caption,glyph)=>'<a class="poc-utility" href="'+(id==='relaymed'?'#relaymed':'#poc/'+id)+'"'+(tab===id?' aria-current="page"':'')+'><span class="poc-utility-icon" aria-hidden="true">'+pocBrand(id==='relaymed'?'relaymed':'athena',icon(glyph))+'</span><span><strong>'+esc(label)+'</strong><small>'+esc(caption)+'</small></span>'+chevron+'</a>';
  const nav='<section class="poc-selector-section" aria-labelledby="poc-selector-heading"><div class="poc-section-heading"><h2 id="poc-selector-heading">Select a test</h2><span>'+quickVueKits.length+' tests</span></div><nav class="poc-kit-selector" aria-label="Choose a QuickVue test">'+quickVueKits.map(([id,k])=>
@@ -267,5 +269,5 @@ function render(tab,{orders,icon,favorite}){
   '<button type="button" class="icon-button" data-favorite="poc" aria-label="Favorite QuickVue" aria-pressed="'+favorite+'">'+(favorite?'★':'☆')+'</button></header>'+
   '<nav class="poc-utility-grid" aria-label="Ordering and result entry">'+utility('order-sets','Athena orders','Find the correct order name','file-text')+utility('relaymed','Relaymed manual entry','Enter and verify test results','clipboard-check')+'</nav>'+'<div class="qv-test-layout'+(!kit&&tab!=='order-sets'?' qv-is-empty':'')+'">'+nav+'<div class="qv-test-content" id="qv-test-content">'+content+'</div></div></div>';
 }
-window.LAB_POC_KITS={render,manualEntry,relaymedShortcut,relaymedTests,sidebarKits:Object.entries(kits).filter(([id])=>id!=='mono')};
+window.LAB_POC_KITS={render,manualEntry,relaymedShortcut,relaymedTests,get sidebarKits(){return Object.entries(kits).filter(([id])=>id!=='mono'&&window.LAB_MARKET?.allowsSection?.(id)!==false)}};
 })();
