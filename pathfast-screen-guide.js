@@ -137,32 +137,25 @@ function specimenVerificationArt(){
   '</div>'+
   '<figcaption><strong>Illustrative times only.</strong> The 0 h specimen establishes the baseline. Compare it with the correctly timed 1 h repeat, or the provider-authorized 2 h fallback if the 1 h window was missed. The actual specimen collection time, not analyzer run time, determines the interval.</figcaption>'+
   '</figure>'+
-  '<div class="pf-serial-safety"><strong>Before opening a cartridge</strong><ul>'+
-   '<li><b>Match the patient.</b> Verify two identifiers against the order, the labeled tube and the correct assay.</li>'+
-   '<li><b>Confirm the timepoint.</b> Read the documented collection date/time for 0 h, 1 h or 2 h. Do not use receipt, processing or result time.</li>'+
-   '<li><b>Check the pathway.</b> Default to the approved 0/1 h hs-Troponin I pathway. If that window was missed, confirm the provider-authorized 0/2 h plan. Only the approved window qualifies for that timed delta.</li>'+
-   '<li><b>Hold and clarify discrepancies.</b> If identification, label, collection time or intended serial draw is missing or inconsistent, do not guess or interchange tubes. Contact the collecting RN/provider.</li>'+
-  '</ul><p>Serial delta timing applies to <b>hs-Troponin I</b>. For NT-proBNP and D-dimer, verify the ordered assay and matching specimen without assigning a troponin serial timepoint.</p></div>';
+  '<p class="pfs-note">Serial delta timing applies only to <b>hs-Troponin I</b>, not NT-proBNP or D-dimer. Do not use receipt, processing or result time to calculate the interval. Never interchange serial tubes.</p>';
 }
 
 function physicalStep(i){
  const stages=[
-  ["01","VERIFY THE CORRECT TUBE AND DRAW TIME","Before preparing cartridges, match the labeled lithium-heparin tube to the patient, ordered assay and documented collection time. For serial hs-Troponin I, verify baseline versus the 1-hour repeat or provider-authorized 2-hour fallback.","verify-tube"],
-  ["02","RETRIEVE CARTRIDGES AND PREPARE SPECIMEN","Bring out only the needed assay cartridges when ready; check the assay and expiration. Gently mix the collected lithium-heparin specimen and inspect for clots.","retrieve"],
-  ["03","PREPARE METAL RACK AND LOAD CARTRIDGES","Remove the metal six-slot rack from the idle analyzer, set it securely in the clear loading base, then push each required cartridge into its matching rack lane until fully seated.","setup"],
-  ["04","DISPENSE PATIENT SAMPLE","Use the correct assay volume and transfer pipette. Deliver mixed lithium-heparin whole blood or plasma into the clear front sample well, confirm specimen fills the molded dome at the bottom to the fill mark, and avoid bubbles. Never add specimen to the round detection well.","dispense"],
-  ["05","RETURN RACK AND LOAD DISPOSABLE TIPS","Return the sample-loaded rack to the analyzer. Insert a new tip in each matching active tip holder and confirm the center waste-tip box is seated. Leave the cover open until all consumables have been checked.","tips"],
-  ["06","CLOSE THE ANALYZER HOOD","With the cartridge rack, tip holders and center waste box correctly seated, lower the raised hood completely and verify it is closed. Then continue to the analyzer touchscreen.","hood"]
+  ["verify-tube",""],
+  ["retrieve",""],
+  ["setup",""],
+  ["dispense","Fill the molded dome in the clear front well to its assay-specific mark. Use the approved specimen type and transfer device."],
+  ["tips","Keep the hood open until all consumables have been checked."],
+  ["hood",""]
  ];
- const stage=stages[i]||stages[0];
+ const stage=stages[i]||stages[0],kind=stage[0];
  const art=window.LAB_EQUIPMENT_ART?.pathfastActionVisual;
- const images=stage[3]==="verify-tube"?specimenVerificationArt():stage[3]==="setup"?(art?art("base","patient")+art("rack-empty","patient"):""):
-  stage[3]==="tips"?(art?art("rack","patient")+art("tips","patient")+art("assembled","patient"):""):(art?art(stage[3],"patient"):"");
- return '<section class="pfs-reference pfs-prep-reference pf-prep-focused" aria-label="PATHFAST physical preparation step '+(i+1)+'">'+
- '<div class="pfs-heading"><strong>PATHFAST · PHYSICAL PREPARATION</strong><span>Preparation '+(i+1)+' of 6 · Before screen navigation</span></div>'+
- '<div class="pf-prep-focus-head"><span class="pfs-prep-number">'+stage[0]+'</span><div><strong>'+stage[1]+'</strong><p>'+stage[2]+'</p></div></div>'+
- '<div class="pf-prep-illustrations'+(stage[3]==="tips"?" three":stage[3]==="setup"?" two":"")+'">'+images+'</div>'+
- (stage[3]==="verify-tube"?"":'<p class="pfs-note"><strong>Before continuing:</strong> Verify each cartridge is fully seated in the correct lane, the sample wells match the intended assay, and the required pipette tips are ready.</p>')+'</section>';
+ const images=kind==="verify-tube"?specimenVerificationArt():kind==="setup"?(art?art("base","patient")+art("rack-empty","patient"):""):
+  kind==="tips"?(art?art("rack","patient")+art("tips","patient")+art("assembled","patient"):""):(art?art(kind,"patient"):"");
+ return '<section class="pfs-reference pfs-prep-reference pf-prep-focused lc-visual-only" aria-label="PATHFAST preparation illustration">'+
+ '<div class="pf-prep-illustrations'+(kind==="tips"?" three":kind==="setup"?" two":"")+'">'+images+'</div>'+
+ (stage[1]?'<p class="pfs-note">'+stage[1]+'</p>':'')+'</section>';
 }
 function patientStep(i){
  if(i>=0&&i<=5)return physicalStep(i);

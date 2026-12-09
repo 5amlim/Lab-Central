@@ -510,7 +510,7 @@ function lotSetupReference(mode="qc"){
  };
  const menu=(labels,selected)=>labels.map(x=>'<div class="pflot-menu-row'+(x===selected?' pflot-focus':'')+'"><span class="pflot-menu-icon" aria-hidden="true"><svg viewBox="0 0 30 30" width="25" height="25">'+(window.LAB_PATHFAST_SCREEN?.menuIcon?.(x)||menuIcons[x]||'')+'</svg></span>'+x+'</div>').join('');
  const tabs=(selected,target='')=>'<div class="pflot-tabs">'+['ASSAY','CHECK','SETUP','ADMIN'].map(x=>'<span'+(x===selected||x===target?' class="'+[x===selected?'pflot-tab-active':'',x===target?'pflot-focus':''].filter(Boolean).join(' ')+'"':'')+'>'+x+'</span>').join('')+'</div>';
- const screen=(title,body,caption,action=null)=>'<figure class="pflot-figure">'+(action?'<div class="pflot-action-heading"><span class="pflot-action-number">'+esc(action[0])+'</span><div><strong>'+esc(action[1])+'</strong><small>'+esc(action[2])+'</small></div></div>':'')+'<div class="pflot-device"><div class="pflot-screen"><div class="pflot-screen-title">'+(title==='MC ENTRY'?'ASSAY':title==='QC LOCKOUT'?'SETUP':title.startsWith('QC LOCKOUT · ')?'QC LOCKOUT':title)+'</div><div class="pflot-screen-status">'+(caption.includes('Scan-ready')?'<span>HANDHELD BARCODE READER NOW OPERATABLE</span>':'')+'<small>DATE / TIME</small></div>'+((['MC ENTRY','QC LOCKOUT'].includes(title)||title.startsWith('QC LOCKOUT · '))?'<div class="pflot-screen-sub">'+(title.startsWith('QC LOCKOUT · ')?title.split(' · ')[1]:title)+'</div>':'')+'<div class="pflot-screen-body">'+body+'</div></div></div><figcaption>'+caption+' · Illustrated</figcaption></figure>';
+ const screen=(title,body,caption,action=null)=>'<figure class="pflot-figure">'+(action?'<div class="pflot-action-heading"><span class="pflot-action-number">'+esc(action[0])+'</span><div><strong>'+esc(action[1])+'</strong><small>'+esc(action[2])+'</small></div></div>':'')+'<div class="pflot-device"><div class="pflot-screen"><div class="pflot-screen-title">'+(title==='MC ENTRY'?'ASSAY':title==='QC LOCKOUT'?'SETUP':title.startsWith('QC LOCKOUT · ')?'QC LOCKOUT':title)+'</div><div class="pflot-screen-status">'+(caption.includes('Scan-ready')?'<span>HANDHELD BARCODE READER NOW OPERATABLE</span>':'')+'<small>DATE / TIME</small></div>'+((['MC ENTRY','QC LOCKOUT'].includes(title)||title.startsWith('QC LOCKOUT · '))?'<div class="pflot-screen-sub">'+(title.startsWith('QC LOCKOUT · ')?title.split(' · ')[1]:title)+'</div>':'')+'<div class="pflot-screen-body">'+body+'</div></div></div>'+(action&&caption==='Confirm the selected assay and active QC slots'?'':'<figcaption>'+caption+'</figcaption>')+'</figure>';
  const art=(body,caption)=>'<figure class="pflot-figure pflot-art">'+body+'<figcaption>'+caption+'</figcaption></figure>';
  const pair=(a,b)=>'<div class="pflot-pair">'+a+b+'</div>';
  const card=(title,body)=>'<div class="pflot-paper"><strong>'+title+'</strong>'+body+'</div>';
@@ -639,7 +639,7 @@ function lotSetupReference(mode="qc"){
   }
   function lotSchedule(){if(!lotFrame)lotFrame=requestAnimationFrame(lotRefresh);}
   function lotRelease(){lotTarget=-1;clearTimeout(lotTimeout);lotSchedule();}
-  function lotJump(guide,index){const cards=lotCards(guide);if(!cards.length)return;index=Math.max(0,Math.min(cards.length-1,index));lotTarget=index;lotActive(guide,index);clearTimeout(lotTimeout);cards[index].scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});lotTimeout=setTimeout(lotRelease,1100);}
+  function lotJump(guide,index){const cards=lotCards(guide);if(!cards.length)return;index=Math.max(0,Math.min(cards.length-1,index));lotTarget=index;lotActive(guide,index);clearTimeout(lotTimeout);(cards[index].previousElementSibling?.matches(".lc-phase-divider")?cards[index].previousElementSibling:cards[index]).scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});lotTimeout=setTimeout(lotRelease,1100);}
   document.addEventListener('click',e=>{const b=e.target.closest('[data-pflot-jump],[data-pflot-prev],[data-pflot-next]');const guide=b?.closest('.pflot-guide');if(!guide||b.disabled)return;const index=Number(guide.querySelector('[data-pflot-select]').value);lotJump(guide,b.hasAttribute('data-pflot-jump')?Number(b.dataset.pflotJump):index+(b.hasAttribute('data-pflot-prev')?-1:1));});
   document.addEventListener('change',e=>{const select=e.target.closest('[data-pflot-select]');const guide=select?.closest('.pflot-guide');if(guide)lotJump(guide,Number(select.value));});
   window.addEventListener('scroll',lotSchedule,{passive:true});window.addEventListener('resize',lotSchedule,{passive:true});
@@ -671,7 +671,7 @@ function render(){
      (currentStep===14?'View all steps ↗':'Next step →')+'</button></div>';
  }
  const phaseFor=n=>n<=2?'Gather and prepare':n<=6?'Load the analyzer':n<=12?'Run CAL + QC':'Review and document';
- const action=(text)=>'<p class="pf-cal-action">'+text+'</p>';
+ const action=(text)=>window.LAB_PROCEDURE_ACTIONS?.render(text,"pf-cal-action")||'<p class="pf-cal-action">'+text+'</p>';
  const warning=(text)=>'<p class="pf-cal-warning"><b>Important:</b> '+text+'</p>';
  function step(n,title,desc,inner){
   if(!showAllSteps&&n!==currentStep)return '';
@@ -737,7 +737,7 @@ function render(){
       '');
   h+=step(6,'Close the analyzer hood','',
       action('Confirm the rack, all six tips and waste-tip box are in place. Close the hood fully.')+
-      (window.LAB_EQUIPMENT_ART?.pathfastActionVisual?window.LAB_EQUIPMENT_ART.pathfastActionVisual('hood','cal'):'')+
+      (window.LAB_EQUIPMENT_ART?.pathfastActionVisual?window.LAB_EQUIPMENT_ART.pathfastActionVisual('hood','cal').replace('<figcaption>After loading the rack, tips and waste-tip box, lower the raised hood fully and confirm it is closed before START.</figcaption>',''):'')+
       warning('Do not start with the hood open.'));
   h+=step(7,'Log in and check assay status','',
       action('Sign in with your operator credentials and check the status of the selected assay.')+

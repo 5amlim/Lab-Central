@@ -243,3 +243,84 @@
  }
  @media(prefers-reduced-motion:reduce){#mainContent .lc-float-polished > button,#mainContent .lc-float-progress i{transition:none}}
 }
+
+/* Phase dividers keep long procedures scannable without changing step order. */
+#mainContent .lc-phase-divider{
+ display:flex;align-items:center;flex-wrap:wrap;gap:7px 10px;grid-column:1/-1;
+ min-width:0;padding:10px 13px;margin:5px 0 0;border:1px solid #d4e5e6;
+ border-left:3px solid #488c86;border-radius:9px;background:#f0f7f6;
+ color:#285c61;box-sizing:border-box;
+}
+#mainContent .lc-phase-kicker{font-size:9px;letter-spacing:.09em;font-weight:850;color:#477e7c;white-space:nowrap}
+#mainContent .lc-phase-divider strong{font-size:14px;line-height:1.35;font-weight:800;flex:1;min-width:0;overflow-wrap:anywhere}
+#mainContent .lc-phase-divider small{font-size:10px;font-weight:650;color:#607c85;white-space:nowrap}
+#mainContent .lc-phase-rail-heading{
+ display:block;grid-column:1/-1;color:#51747b;font-size:10px;font-weight:800;
+ letter-spacing:.035em;text-transform:uppercase;padding:9px 7px 3px;margin:5px 0 0;
+ border-top:1px solid #e1ebee;white-space:normal;line-height:1.4;
+}
+#mainContent .lc-phase-rail-heading:first-child{border-top:0;margin-top:0;padding-top:3px}
+#mainContent .lc-static-phase-label{display:block;color:#497d7d;font-size:10px;font-weight:800;line-height:1.4;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+#mainContent .lc-float-phase{display:none;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;font-weight:800;line-height:1.15;color:#387b77}
+#mainContent .lc-float-polished.has-step-phase .lc-float-phase{display:block;flex:1}
+#mainContent .lc-float-polished.has-step-phase .lc-float-progress{display:none}
+#mainContent .lc-float-polished.has-step-phase .lc-float-meta{gap:7px}
+#mainContent .lc-float-polished.has-step-phase .lc-float-count{border-right:1px solid #d8e5e9;padding-right:7px}
+@media screen and (max-width:620px){
+ #mainContent .lc-phase-divider{padding:9px 10px;gap:5px 8px}
+ #mainContent .lc-phase-divider strong{font-size:13px}
+ #mainContent .lc-phase-divider small{font-size:9px}
+}
+@media print{
+ #mainContent .lc-phase-divider{break-after:avoid;background:white;border-color:#a5b9bd}
+ #mainContent .lc-phase-rail-heading{display:none!important}
+}
+#mainContent .lc-phase-divider{scroll-margin-top:96px}
+#mainContent .instrument-step-layout.is-narrow .lc-phase-divider{scroll-margin-top:calc(var(--instrument-mobile-top,76px) + 72px)}
+#mainContent .pflot-guide .lc-phase-divider{scroll-margin-top:calc(var(--pflot-top,84px) + 12px)}
+#mainContent .pflot-guide .pflot-layout.is-compact .lc-phase-divider{scroll-margin-top:calc(var(--pflot-top,76px) + 72px)}
+#mainContent .lc-float-polished.has-step-phase .lc-float-progress{
+ display:block;position:absolute;left:7px;right:25px;bottom:1px;height:2px;max-width:none;min-width:0;
+}
+#mainContent .lc-float-polished.has-step-phase .lc-float-face{padding-bottom:5px}
+
+/* Remove repeated counters and labels from cards that already have a numbered
+   badge and a dedicated procedure navigator. Keep the actual step content. */
+@media screen{
+ #mainContent .instrument-step-layout .guide-card-kicker,
+ #mainContent .instrument-step-layout .ptg-stage-kicker,
+ #mainContent .instrument-step-layout .pf-cal-phase-label{display:none!important}
+ #mainContent .instrument-step-layout .guide-card-head{align-items:center;min-height:0;padding:13px 16px;gap:11px}
+ #mainContent .instrument-step-layout .guide-card-title h3{margin:0;line-height:1.35}
+ #mainContent .instrument-step-layout .ptg-stage-head{align-items:center;min-height:0}
+ #mainContent .instrument-step-layout .ptg-stage-heading h3{margin:0}
+ #mainContent .lc-phase-divider{padding:8px 12px;gap:8px;margin-top:4px}
+ #mainContent .lc-phase-divider .lc-phase-kicker{display:none}
+ #mainContent .pfux-patient-toolbar:has(~ .instrument-step-layout) > span,
+ #mainContent .pfux-cal-toolbar:has(~ .instrument-step-layout) > div:first-child > span{display:none!important}
+ #mainContent .instrument-step-layout.is-narrow .instrument-step-content :is(.guide-progress,.pfux-cal-meter,.ptg-progress){display:none!important}
+ #mainContent .instrument-step-layout.is-narrow .guide-card-head{padding:12px 13px;gap:10px}
+ #mainContent .instrument-step-layout.is-narrow .guide-card-header-actions :is([data-guide-step],[data-pf-next],[data-pf-prev]),
+ #mainContent .instrument-step-layout.is-narrow .pfux-cal-header-nav :is([data-pf-next],[data-pf-prev],.pfux-cal-progress),
+ #mainContent .instrument-step-layout.is-narrow .pf-cal-bottom-nav:not(:has([data-pf-toggle-all])){display:none!important}
+ #mainContent .instrument-step-layout.is-narrow .guide-card-header-actions:not(:has([data-guide-mode="all"])){display:none!important}
+ #mainContent .instrument-step-layout.is-narrow .guide-card-title{flex:1 1 0;min-width:0}
+}
+
+/* Instructions already appear in the step card; illustrations need no second
+   card header or blank caption area. */
+#mainContent .guide-card-art .lc-visual-only{
+ padding:0;border:0;background:transparent;box-shadow:none;margin:0;
+}
+#mainContent .guide-card-art .lc-visual-only .pf-prep-illustrations{margin:0}
+#mainContent .guide-card-art figcaption:empty{display:none}
+#mainContent .guide-card-art .pfs-note:empty{display:none}
+
+/* Keep each discrete action on a separate readable line. */
+#mainContent ul.lc-action-bullets{padding-inline-start:19px;margin-block:0 10px;list-style:disc}
+#mainContent ul.lc-action-bullets>li{padding-inline-start:3px;margin:0 0 6px;line-height:1.55}
+#mainContent ul.lc-action-bullets>li:last-child{margin-bottom:0}
+#mainContent ul.lc-action-bullets>li::marker{color:#4a9291;font-size:.85em}
+#mainContent .pcr-rn-actions{font-size:12.5px;line-height:1.65;color:#547487}
+#mainContent .guide-card-body .guide-line+.guide-line{margin-top:2px}
+@media(max-width:680px){#mainContent .pcr-rn-actions{font-size:12px}}

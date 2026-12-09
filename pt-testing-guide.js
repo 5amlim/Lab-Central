@@ -465,7 +465,7 @@ function workflow(id,sequence){
    '<header class="ptg-stage-head"><span class="ptg-number">'+String(i+1)+'</span>'+
    '<div class="ptg-stage-heading"><span class="ptg-stage-kicker">STEP '+(i+1)+' OF '+sequence.length+'</span><h3>'+e(stepTitle(item,i))+'</h3></div>'+
    (focused?nav:"")+'</header>'+
-   '<div class="ptg-stage-body"><p class="ptg-stage-description">'+e(desc)+'</p>'+
+   '<div class="ptg-stage-body">'+(window.LAB_PROCEDURE_ACTIONS?.render(desc,'ptg-stage-description',e)||'<p class="ptg-stage-description">'+e(desc)+'</p>')+
    (i===0?materialPreview(id,st):"")+
    ptVisual(id,i,sequence.length,item,choice)+
    (i===1&&id==="sysmex"?adapterReference():"")+

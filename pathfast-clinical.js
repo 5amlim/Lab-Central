@@ -31,7 +31,7 @@ const rnSteps=[
 function rnGuide(){
  const count=rnSteps.length,number=rnStep+1;
  const buttons=rnSteps.map((step,i)=>'<button type="button" class="guide-step-pill" data-pcr-rn-step="'+i+'" aria-label="Go to RN collection step '+(i+1)+': '+step.name+'" '+(!rnAllSteps&&i===rnStep?'aria-current="step"':'')+'><span class="guide-pill-number">'+String(i+1)+'</span><span class="guide-pill-label">'+step.name+'</span></button>').join('');
- const articles=rnSteps.map((step,i)=>'<article class="pcr-step pcr-rn-step" '+(!rnAllSteps&&i!==rnStep?'hidden ':'')+'aria-label="RN collection step '+(i+1)+' of '+count+'"><span class="pcr-step-index">'+String(i+1)+'</span><div><h3>'+step.name+'</h3><p>'+step.text+'</p></div></article>').join('');
+ const articles=rnSteps.map((step,i)=>'<article class="pcr-step pcr-rn-step" '+(!rnAllSteps&&i!==rnStep?'hidden ':'')+'aria-label="RN collection step '+(i+1)+' of '+count+'"><span class="pcr-step-index">'+String(i+1)+'</span><div><h3>'+step.name+'</h3>'+(window.LAB_PROCEDURE_ACTIONS?.render(step.text,'pcr-rn-actions')||'<p>'+step.text+'</p>')+'</div></article>').join('');
  let h='<section class="pcr-rn-guide procedure-flow" aria-label="RN collection step-by-step procedure">'+
  '<div class="guide-toolbar"><div class="guide-toolbar-info"><span class="guide-toolbar-dot" aria-hidden="true"></span><span>'+count+' steps · '+(rnAllSteps?'Complete procedure':'Focused step view')+'</span></div>'+
  '<div class="guide-mode-switch" role="group" aria-label="RN workflow display mode"><button type="button" data-pcr-rn-mode="guided" aria-pressed="'+(!rnAllSteps)+'">Step by step</button><button type="button" data-pcr-rn-mode="all" aria-pressed="'+rnAllSteps+'">All steps</button></div></div>'+

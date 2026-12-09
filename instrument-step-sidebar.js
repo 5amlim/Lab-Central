@@ -19,6 +19,127 @@ function makeToggle(){
  b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 9l-3 3 3 3"/></svg><span>Show steps</span>';
  return b;
 }
+/* Contiguous phases reviewed against the rendered step sequence. End indices are
+   inclusive and must match the number of steps; never reorder the procedure. */
+const phasePlans={
+ "pathfast/patient":[[1,"Specimen verification"],[4,"Bench preparation"],[6,"Load the analyzer"],[12,"On the analyzer · setup"],[14,"Run and monitor"],[15,"Review results"]],
+ "pathfast/cal-qc":[[2,"Gather and prepare"],[6,"Load the analyzer"],[12,"Run CAL + QC"],[14,"Review and document"]],
+ "pathfast/rn-collection":[[1,"Confirm pathway"],[2,"Collect specimen"],[4,"Handoff and follow-up"]],
+ "pathfast/lot-qc-setup":[[2,"Verify control data"],[4,"On the analyzer"],[5,"Verify and document"]],
+ "pathfast/lot-reagent-setup":[[1,"Prepare reagent card"],[4,"On the analyzer"],[5,"Verify and run QC"]],
+ "pathfast/weekly-monthly-maint":[[3,"Weekly maintenance"],[6,"Monthly maintenance"],[8,"Additional tasks and documentation"]],
+ "pathfast/six-month-linearity":[[3,"Run verification"],[7,"Set up AUDITOR QC"],[10,"Enter results and save report"]],
+ "sysmex/running-samples-edta-purple-top":[[2,"Specimen preparation"],[5,"On the analyzer"],[6,"Confirm analysis"]],
+ "sysmex/daily-qc":[[1,"Prepare controls"],[4,"Analyzer readiness"],[5,"Run QC"],[7,"QC upkeep and documentation"]],
+ "sysmex/enter-qc-analytes-in-sysmex-insight":[[2,"Open and match QC records"],[4,"Enter and submit QC data"],[5,"Resolve discrepancies"]],
+ "sysmex/register-a-new-qc-lot-and-complete-the-requir":[[1,"Verify materials"],[5,"On the analyzer · QC setup"],[6,"Compare QC lots"]],
+ "sysmex/cleaning-maintenance":[[3,"Analyzer cleaning"],[5,"Waste and reagents"]],
+ "piccolo/running-samples-lithium-heparin-green-top":[[3,"Specimen and disc preparation"],[6,"On the analyzer"]],
+ "piccolo/monthly-qc":[[3,"Prepare QC and disc"],[4,"Run QC"],[5,"Document QC"]],
+ "triage/running-patient-samples-edta-lavender-top-car":[[4,"Specimen and kit preparation"],[8,"On the meter · setup"],[16,"Prepare cartridge and transfer sample"],[19,"Run the test"],[21,"Review and finish"]],
+ "triage/daily-qc":[[2,"Get meter and QC device ready"],[5,"On the meter · setup"],[8,"Inspect and run device"],[10,"Verify and store"]],
+ "triage/liquid-qc-every-30-days":[[5,"Prepare QC materials"],[7,"On the meter · setup"],[14,"Level 1 QC"],[19,"Level 2 QC"],[21,"Verify and store"]],
+ "triage/new-box-qc":[[4,"Register reagent lot"],[6,"Prepare controls"],[8,"On the meter · QC setup"],[13,"Level 1 QC"],[17,"Level 2 QC"],[20,"Verify, document and store"]],
+ "clinitek/ua-strip":[[1,"Verify specimen and strip"],[5,"Set up and load strip"],[8,"On the analyzer"],[9,"Review results"]],
+ "clinitek/hcg-cassette":[[1,"Verify specimen and kit"],[6,"Set up and run cassette"],[7,"Review results"]],
+ "clinitek/combined-qc":[[1,"Prepare controls"],[3,"Run QC"],[5,"Verify and document"]],
+ "clinitek/hcg-qc":[[1,"Prepare controls"],[4,"Set up cassette and analyzer"],[5,"Apply QC material"],[7,"Review and document"]],
+ "torch/patient-testing":[[7,"Bench preparation · pouch"],[13,"On the analyzer · setup"],[14,"Monitor run"],[17,"Review and retrieve report"]],
+ "torch/qc-new-shipment-lot":[[6,"Prepare QC pouch"],[7,"On the analyzer"],[8,"Document QC"]],
+ "spotfire/patient-testing":[[7,"Bench preparation · pouch"],[12,"On the analyzer · setup"],[13,"Monitor run"],[16,"Review and retrieve report"]],
+ "spotfire/qc-new-shipment-lot":[[6,"Prepare QC pouch"],[9,"On the analyzer"],[12,"Review and document QC"]],
+ "febridx/patient-testing":[[4,"Verify and collect specimen"],[6,"Run the test"],[9,"Read, record and dispose"]],
+ "drug-screen/patient-testing":[[1,"Verify order and specimen"],[2,"Collect and test"],[4,"Interpret and document"]],
+ "coagsense/running-samples-fingerstick":[[3,"On the meter · setup"],[6,"Collect specimen"],[7,"Apply specimen"],[9,"Review and document"]],
+ "coagsense/qc-new-shipment":[[1,"Run QC"],[3,"Label and document"]],
+ "hiv/patient-testing":[[3,"Prepare kit and collect specimen"],[5,"Run the test"],[7,"Read and document"]],
+ "hiv/external-qc":[[2,"Prepare controls"],[4,"Run and read QC"],[6,"Resolve and document"]],
+ "mono/patient-testing":[[3,"Specimen and cassette preparation"],[5,"Run the test"],[6,"Read results"]],
+ "mono/external-qc":[[2,"Verify controls"],[3,"Run QC"],[5,"Resolve and document"]],
+ "mono/result-interpretation":[[3,"Result patterns"],[4,"Reading window"]],
+ "sofia/running-tests-ma-rn":[[2,"Verify and collect specimen"],[5,"On the analyzer · setup"],[7,"Prepare specimen"],[8,"Load cassette"],[10,"Review and document"]],
+ "sofia/qc-test-new-shipment-lot-ma":[[2,"Prepare and register QC"],[5,"Run both controls"],[8,"Review and document"]],
+ "sofia/calibration-scan-ma":[[1,"Verify calibration due"],[3,"Run calibration"],[4,"Verify and document"]],
+ "hemocue/patient-testing":[[3,"Verify and prepare"],[6,"Collect and prepare specimen"],[7,"Measure specimen"],[9,"Read and document"]],
+ "hemocue/external-qc-when-required":[[2,"Prepare controls"],[3,"Measure QC"],[6,"Review and document"]],
+ "hemocue/daily-care":[[2,"Routine care"]],
+ "visby/running-samples":[[2,"Test-specific procedures"]],
+ "visby/qc-new-shipment":[[1,"Run QC"],[3,"Document and label"]],
+ "idnow/running-samples":[[2,"Specimen timing and conditions"],[8,"Test procedure"]],
+ "idnow/qc":[[1,"QC requirements"],[5,"On the analyzer"]],
+ "poc/*":[[3,"Specimen preparation and testing"],[4,"Read results"],[7,"Quality control"],[8,"Order reference"]],
+ "*/pt-testing":[[1,"Verify PT event"],[3,"Prepare, test and review"],[5,"Document and submit"]],
+ "hiv/pt-testing":[[1,"Verify PT event"],[3,"Prepare and test"],[4,"Read and capture result"],[6,"Document and submit"]],
+ "relaymed/*":[[2,"Verify and open entry"],[3,"Enter results"],[4,"Send and verify"]],
+ "athena-ehr/overview":[[3,"Open label workflow"],[5,"Select and print label"]],
+ "athena-ehr/labels":[[3,"Open label workflow"],[5,"Select and print label"]],
+ "api/submit-results":[[2,"Verify API event"],[5,"Enter and review results"],[8,"Verify and submit"],[9,"Confirm and archive"]],
+ "calculators/*":[[4,"Build test list"],[7,"Review collection and routing"],[9,"Resolve and finalize"]],
+ "envi-ordering/overview":[[9,"Create order entry"],[20,"Add inventory items"],[24,"Review and correct order"],[28,"Submit purchase order"],[31,"Document and notify"]],
+ "supplies/envi":[[9,"Create order entry"],[20,"Add inventory items"],[24,"Review and correct order"],[28,"Submit purchase order"],[31,"Document and notify"]],
+ "supplies/mckesson":[[2,"Sign in and confirm location"],[4,"Find and add items"],[6,"Review and place order"]]
+};
+function phasesFor(total){
+ let [device,tab="overview"]=decodeURIComponent(location.hash.slice(1)).split("/");
+ if(device==="clinitek"&&["combined-qc","monthly-qc","ua-qc","hcg-qc"].includes(tab))tab=total===7?"hcg-qc":"combined-qc";
+ const plan=phasePlans[device+"/"+tab]||phasePlans[device+"/*"]||phasePlans["*/"+tab];
+ if(!plan||plan.at(-1)[0]!==total)return [];
+ let start=0;
+ return plan.map(([end,label],i)=>{const phase={start,end,label,number:i+1};start=end;return phase;});
+}
+function workflowPhases(nav,total){
+ const sections=[...nav.closest(".workflow-step-rail").querySelectorAll(".workflow-rail-phase")];
+ let start=0;
+ const phases=sections.map((section,i)=>{const end=start+section.querySelectorAll("[data-scheduled-jump]").length;
+  const phase={start,end,label:section.querySelector("h3")?.textContent.trim()||"Workflow",number:i+1};start=end;return phase;});
+ return start===total?phases:[];
+}
+function phaseAt(phases,index){return phases.find(p=>index>=p.start&&index<p.end);}
+function groupOptions(select,phases){
+ if(!phases.length||select.dataset.lcPhasePlan===phases.map(p=>p.end+":"+p.label).join("|"))return;
+ const options=[...select.options],selected=select.value;
+ const groups=phases.map(p=>{const group=el("optgroup");group.label=p.label;group.append(...options.slice(p.start,p.end));return group;});
+ select.replaceChildren(...groups);select.value=selected;
+ select.dataset.lcPhasePlan=phases.map(p=>p.end+":"+p.label).join("|");
+}
+function phaseHeading(p,rail=false){
+ const node=el("div",rail?"lc-phase-rail-heading":"lc-phase-divider");
+ node.dataset.lcPhaseStart=String(p.start);
+ if(rail){node.textContent=p.label;return node;}
+ const label=el("span","lc-phase-kicker"),name=el("strong"),range=el("small");
+ label.textContent="PHASE "+String(p.number).padStart(2,"0");name.textContent=p.label;
+ range.textContent=p.end-p.start===1?"Step "+p.end:"Steps "+(p.start+1)+"–"+p.end;
+ node.append(label,name,range);return node;
+}
+function decorateRail(rows,phases){
+ if(!phases.length||!rows.length)return;
+ for(const p of phases){
+  const row=rows[p.start];if(!row||row.previousElementSibling?.matches(".lc-phase-rail-heading,.pf-cal-rail-phase"))continue;
+  row.before(phaseHeading(p,true));
+ }
+}
+function decorateCards(list,phases,all,index,staticLayout=false){
+ if(!phases.length)return;
+ list.forEach((card,i)=>{
+  const n=all?i:index,p=phaseAt(phases,n);if(!p)return;
+  card.dataset.lcStepPhase=p.label;
+  if(staticLayout){
+   // Nested maintenance/kit list steps already have their own section structure.
+   // Do not insert siblings that would alter existing list or grid selectors.
+   const heading=card.querySelector("h2,h3,h4,h5");
+   if(heading&&p.start===n&&!heading.querySelector(".lc-static-phase-label")){
+    const tag=el("span","lc-static-phase-label");tag.textContent=p.label;heading.prepend(tag);
+   }
+   return;
+  }
+  const existing=card.previousElementSibling?.matches(".lc-phase-divider")?card.previousElementSibling:null;
+  if((all&&p.start!==n)||card.hidden){existing?.remove();return;}
+  if(existing?.dataset.lcPhaseStart===String(p.start)&&existing.querySelector("strong")?.textContent===p.label)return;
+  existing?.remove();
+  card.before(phaseHeading(p));
+ });
+}
+
 /* One visual shell for instrument, lot setup and sendout step pickers.
    The native select stays in place for touch, keyboard and assistive technology. */
 const floatingNavSelector=".instrument-mobile-nav,.pflot-mobile-nav";
@@ -28,7 +149,7 @@ function polishFloatingNav(nav){
  if(!nav.classList.contains("lc-float-polished")){
   const picker=el("div","lc-float-picker");
   const face=el("div","lc-float-face");face.setAttribute("aria-hidden","true");
-  face.innerHTML='<span class="lc-float-meta"><span class="lc-float-count"></span><span class="lc-float-progress"><i></i></span></span><span class="lc-float-title"></span><svg class="lc-float-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg>';
+  face.innerHTML='<span class="lc-float-meta"><span class="lc-float-count"></span><span class="lc-float-phase"></span><span class="lc-float-progress"><i></i></span></span><span class="lc-float-title"></span><svg class="lc-float-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg>';
   select.before(picker);picker.append(face,select);
   const arrows=nav.querySelectorAll("button");
   arrows.forEach((button,i)=>{button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(i===0?'m14.5 6-6 6 6 6':'m9.5 6 6 6-6 6')+'"/></svg>';});
@@ -36,6 +157,16 @@ function polishFloatingNav(nav){
   select.addEventListener("change",()=>polishFloatingNav(nav));
  }
  const index=select.selectedIndex,total=select.options.length;
+ const phases=nav.matches(".workflow-mobile-nav")?workflowPhases(nav,total):phasesFor(total);
+ groupOptions(select,phases);
+ const phase=phaseAt(phases,index),phaseText=nav.querySelector(".lc-float-phase");
+ if(phaseText.textContent!==(phase?.label||""))phaseText.textContent=phase?.label||"";
+ nav.classList.toggle("has-step-phase",!!phase);
+ if(nav.matches(".pflot-mobile-nav")&&phases.length){
+  const guide=nav.closest(".pflot-guide");
+  decorateRail([...guide.querySelectorAll("[data-pflot-jump]")],phases);
+  decorateCards([...guide.querySelectorAll(".pflot-content > .pf-workflow-step")],phases,true,index);
+ }
  const label=select.selectedOptions[0]?.textContent.trim().replace(/^\d+\s*\/\s*\d+\s*·\s*/,"")||"Choose a step";
  const count=nav.querySelector(".lc-float-count"),title=nav.querySelector(".lc-float-title"),progress=nav.querySelector(".lc-float-progress i");
  const countText=index<0?"STEPS":"STEP "+(index+1)+" OF "+total;
@@ -66,11 +197,16 @@ function syncMobile(layout,index){
   return (i+1)+" / "+rows.length+" · "+label;
  });
  if(select.options.length!==rows.length||labels.some((label,i)=>select.options[i]?.text!==label)){
+  delete select.dataset.lcPhasePlan;
   select.replaceChildren(...labels.map((label,i)=>{const option=el("option");option.value=String(i);option.textContent=label;return option;}));
  }
  if(select.value!==String(index))select.value=String(index);
  prev.disabled=index<=0;next.disabled=index>=rows.length-1;
  polishFloatingNav(nav);
+ const phases=phasesFor(rows.length);
+ if(!allMode(layout))layout.querySelectorAll(".lc-phase-divider").forEach(node=>{if(node.nextElementSibling?.hidden)node.remove();});
+ decorateRail(rows,phases);
+ decorateCards(cards(layout),phases,allMode(layout),index,layout.classList.contains("instrument-static-layout"));
 }
 function resizeLayout(layout){
  const narrow=layout.clientWidth<720||window.matchMedia("(pointer: coarse) and (max-width: 1000px) and (max-height: 520px)").matches;
@@ -245,7 +381,7 @@ document.addEventListener("click",event=>{
  const layout=button?.closest(layoutSelector);if(!layout||!allMode(layout))return;
  const index=buttons(layout).indexOf(button),card=cards(layout)[index];if(!card)return;
  event.preventDefault();event.stopPropagation();manualSteps.set(layout,index);setActive(layout,index);
- card.scrollIntoView({behavior:reduce()?"instant":"smooth",block:"start"});
+ (card.previousElementSibling?.matches(".lc-phase-divider")?card.previousElementSibling:card).scrollIntoView({behavior:reduce()?"instant":"smooth",block:"start"});
 },true);
 document.addEventListener("click",event=>{
  const button=event.target.closest?.(".instrument-step-rail .guide-step-pill,.instrument-step-rail .pfux-stage-button,.instrument-step-rail .ptg-step-tab,.instrument-step-content [data-guide-step],.instrument-step-content [data-pcr-rn-step],.instrument-step-content [data-pf-next],.instrument-step-content [data-pf-prev],.instrument-step-content [data-ptg-step]");
@@ -253,7 +389,7 @@ document.addEventListener("click",event=>{
  requestAnimationFrame(()=>requestAnimationFrame(()=>{
   const current=root.querySelector(layoutSelector);if(!current)return;
   const card=cards(current)[0];const header=scrollMarker(current);
-  if(card&&Math.abs(card.getBoundingClientRect().top-header)>12)card.scrollIntoView({behavior:reduce()?"instant":"smooth",block:"start"});
+  if(card&&Math.abs(card.getBoundingClientRect().top-header)>12)(card.previousElementSibling?.matches(".lc-phase-divider")?card.previousElementSibling:card).scrollIntoView({behavior:reduce()?"instant":"smooth",block:"start"});
   updateActive(current);
  }));
 });
