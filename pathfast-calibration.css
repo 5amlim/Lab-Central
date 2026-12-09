@@ -471,3 +471,16 @@
 @container (min-width:720px){.pf-gather-summary{grid-template-columns:repeat(4,minmax(0,1fr))}.pf-gather-materials .pf-material-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @container (max-width:480px){.pf-calibration-guide .pf-gather-materials .pf-cartridge-pack{grid-template-columns:1fr}.pf-calibration-guide .pf-gather-materials .pf-cartridge-pack figcaption{border-left:0;border-top:1px solid #e4edf1}.pf-gather-summary>div{gap:6px;padding:9px 7px}.pf-gather-summary>div>b{font-size:16px;min-width:25px}.pf-gather-summary>div>span{font-size:12px}}
 @media print{.pf-gather-materials{display:block!important}.pf-gather-section{margin-top:12px}.pf-gather-summary{break-inside:avoid}.pf-gather-materials .pf-cartridge-pack>svg{max-height:200px}}
+
+
+/* Gather only: one CAL 1 and two alternative CAL 2 sources. */
+.pf-gather-cal1{margin:0 0 10px}
+.pf-gather-cal1>.pf-material-card{display:grid;grid-template-columns:minmax(100px,145px) minmax(0,1fr);align-items:center}
+.pf-gather-cal-choice{display:grid;grid-template-columns:minmax(0,1.5fr) 34px minmax(0,1fr);gap:8px;align-items:stretch}
+.pf-gather-cal-choice>section{min-width:0;padding:10px;border:1px solid #dce6ed;border-radius:10px;background:#f7fafb;display:flex;flex-direction:column}
+.pf-gather-cal-choice h4{margin:0 0 8px;font-size:13px;color:#29485d;line-height:1.35}
+.pf-gather-cal-choice h4 small{display:block;font-size:11px;font-weight:500;color:#607987;margin-top:3px}
+.pf-gather-new-cal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;flex:1}
+.pf-gather-cal-choice .pf-material-card{display:flex;flex-direction:column;min-height:0;flex:1}
+.pf-gather-or{align-self:center;text-align:center;color:#587788;font-size:11px;font-weight:850}
+@container (max-width:520px){.pf-gather-cal-choice{grid-template-columns:minmax(0,1fr)}.pf-gather-or{padding:3px}}

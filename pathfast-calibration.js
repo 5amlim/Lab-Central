@@ -302,7 +302,7 @@ function qcPhotoButton(src,title,caption){
   '<div class="pf-qc-photo-popover" role="tooltip"><img src="'+esc(src)+'" alt="'+esc(title)+'" loading="lazy" width="210" height="210"/><span>'+esc(caption)+'</span></div>'+
   '</div>';
 }
-function qcGallery(group){
+function qcGallery(group,gatherOnly=false){
  const isDimer=group.id==="ddimer", isTroponin=group.id==="troponin";
  const photos=isDimer?["d-dimer-low.webp","d-dimer-level-1.webp"]:["cardiac-level-1.webp","cardiac-level-3.webp"];
  function regularVial(v,i){
@@ -339,6 +339,7 @@ function qcGallery(group){
  const handling=isDimer
   ?'<div class="pf-qc-policy pf-qc-policy--single" role="note"><span class="pf-qc-policy-kicker">D-DIMER CONTROL HANDLING</span><strong>One use per bottle, then discard</strong><p>Each D-dimer QC bottle, Low (QC1) and Level 1 (QC2), is <b>single-use only</b>. <b>Discard after use.</b> Never refreeze a used D-dimer control bottle.</p></div>'
   :'<section class="pf-qc-policy pf-qc-policy--reuse" aria-label="Cardiac QC vial handling"><span class="pf-qc-policy-kicker">IMPORTANT · CARDIAC QC VIAL TRACKING</span><strong>Check the cap before use.</strong><p>Applies to <b>Cardiac Levels 1, 1B and 3</b> for Troponin and NT-proBNP controls. Yellow Level 1B cap shown.</p><div class="pf-qc-policy-actions"><div><span class="pf-qc-policy-count">01</span><div><b>FIRST USE</b><span><b>No X on cap?</b> Use the vial. Recap and mark a big <b>X on the cap</b> before returning it to the freezer.</span></div>'+cardiacQcCapArt(false,group.id)+'</div><div><span class="pf-qc-policy-count">02</span><div><b>SECOND USE</b><span><b>X already on cap?</b> Use the vial, then <b>discard it</b>. Do not return it to the freezer.</span></div>'+cardiacQcCapArt(true,group.id)+'</div></div></section>';
+ if(gatherOnly)return '<div class="pf-qc-vials">'+cards+'</div>';
  return '<div class="pf-freezer"><span>❄</span><span>Bio-Rad QC controls are kept frozen before use. Thaw and gently mix according to the product-specific preparation instructions.</span></div>'+
   '<div class="pf-qc-vials">'+cards+'</div>'+
   '<div class="pf-qc-note pf-qc-lane-note"><strong>QC lane positions</strong><p>Lane 5 = QC1'+(isTroponin?' (<b>Cardiac Level 1B</b> by default; Level 1 also acceptable)':' ('+esc(group.vials[0][3])+')')+'. Lane 6 = QC2 ('+esc(group.vials[1][3])+'). Check the current control lot-specific QC ranges before running.</p></div>'+
@@ -348,19 +349,18 @@ function panelContent(group){
  const section=(letter,title,sub,body)=>'<section class="pf-gather-section"><div class="pf-gather-heading"><span class="pf-gather-letter">'+letter+'</span><div><h3>'+title+'</h3><small>'+sub+'</small></div></div>'+body+'</section>';
  const qc1=group.id==='troponin'?'Level 1B (Level 1 if approved)':group.id==='ddimer'?'Low':'Level 1';
  const qc2=group.id==='ddimer'?'Level 1':'Level 3';
- const summary='<div class="pf-gather-summary" aria-label="Materials to gather"><div><b>6</b><span>Matching cartridges<small>One small box</small></span></div><div><b>1</b><span>CAL 1 bottle<small>Ready to use</small></span></div><div><b>1 + 1</b><span>CAL 2 + blue diluent<small>Keep backup set unopened</small></span></div><div><b>2</b><span>Bio-Rad controls<small>'+qc1+' + '+qc2+'</small></span></div></div>';
+ const summary='<div class="pf-gather-summary" aria-label="Materials to gather"><div><b>6</b><span>Cartridges<small>Refrigerator</small></span></div><div><b>1</b><span>CAL 1 bottle<small>Refrigerator</small></span></div><div><b>1</b><span>CAL 2 vial<small>New: fridge + diluent · prepared: freezer</small></span></div><div><b>2</b><span>Bio-Rad controls<small>Freezer · '+qc1+' + '+qc2+'</small></span></div></div>';
  const kit=cartridgePack(group).replace('viewBox="0 0 790 360"','viewBox="224 0 550 360"');
- const calibrators='<div class="pf-material-grid">'+
- material('CAL 1','READY-TO-USE LIQUID','Use as supplied for lanes 1 and 2.',svgCal1(),'cal1','LANES 1 + 2')+
- material('CAL 2','USE 1 OF 2 POWDER VIALS','Use one prepared vial for both CAL 2 cartridges.',svgCal2(1),'cal2')+
- material('Blue diluent','USE 1 OF 2 DILUENT VIALS','Use the matching diluent. Keep the backup set unopened.',svgDiluent(1),'diluent')+
- '</div>'+cal2MixIllustration();
+ const calibrators='<div class="pf-gather-cal1">'+material('CAL 1','REFRIGERATOR · 2–8°C','One liquid bottle from the matching reagent kit.',svgCal1(),'cal1')+'</div>'+
+ '<div class="pf-gather-cal-choice"><section><h4>New CAL 2 <small>Refrigerator · 2–8°C</small></h4><div class="pf-gather-new-cal">'+
+ material('CAL 2 powder','1 VIAL','From the matching reagent kit.',svgCal2(1),'cal2')+
+ material('Blue diluent','1 VIAL','From the same kit.',svgDiluent(1),'diluent')+'</div></section>'+
+ '<span class="pf-gather-or">OR</span><section><h4>Already prepared CAL 2 <small>Freezer</small></h4>'+
+ material('Mixed CAL 2','1 VIAL','Retrieve the labeled vial for the matching kit and reagent lot, if still valid under the assay IFU.',svgReconstitutedCal2(),'cal2')+'</section></div>';
  return '<div class="pf-assay-content pf-panel-content pf-gather-materials" aria-label="'+esc(group.label)+' calibration and QC materials">'+summary+
- section('A','Get the reagent cartridges','Refrigerator · 2–8°C',kit)+
- section('B','Get the calibrators','Inside the refrigerated reagent kit',calibrators+
- '<div class="pf-freezer pf-gather-storage"><span>◷</span><span>Keep unopened kits and CAL 1 at <b>2–8°C</b>. Freeze permitted remaining reconstituted CAL 2 after use (typically −20°C or colder), following the assay IFU.</span></div>')+
- section('C','Get the Bio-Rad controls','Freezer · match QC1 and QC2 to '+esc(group.label),qcGallery(group))+
- '<div class="pf-gather-status">'+status(group)+'</div></div>';
+ section('A','Reagent cartridges','Refrigerator · 2–8°C',kit)+
+ section('B','Calibrators','Get CAL 1 and choose one CAL 2 option',calibrators)+
+ section('C','Bio-Rad controls','Freezer · match QC1 and QC2 to '+esc(group.label),qcGallery(group,true))+'</div>';
 }
 const workflow=[
  ['Check the analyte status','Verify assay readiness on the actual analyzer and do not test patients if calibration or QC is due or rejected.'],
@@ -688,15 +688,14 @@ function render(){
    '<p class="pfux-cal-scroll-hint">Scroll horizontally to view all 14 steps →</p>'+
    '<div class="pfux-cal-meter" role="progressbar" aria-label="Calibration procedure progress" aria-valuemin="1" aria-valuemax="'+total+'" aria-valuenow="'+currentStep+'"><span style="width:'+(currentStep/total*100)+'%"></span></div>';
   h+=step(1,'Gather cartridges, calibrators and controls','Before logging in · '+x,
-      panelContent(group)+
-      '<p class="pf-workflow-note">Follow the current lot-specific Bio-Rad insert for storage, thawing, mixing, open-vial stability and QC ranges. For BNP/NT-proBNP, check the latest revised insert.</p>');
-  h+=step(2,'Prepare CAL 1, one CAL 2 vial and the two QC controls','Use one CAL 2 powder vial and one matching diluent; reserve the unopened set',
+      panelContent(group));
+  h+=step(2,'Prepare CAL 1, CAL 2 and the two QC controls','Prepare the materials gathered in Step 1',
       '<div class="pf-cal-prep-row">'+
       material('CAL 1 · ready-to-use','REFRIGERATED KIT','Use CAL 1 as supplied; assign to lanes 1 and 2.',svgCal1(),'cal1','LANES 1 + 2')+
       material('One CAL 2 powder vial','REFRIGERATED KIT · USE 1 OF 2','Reconstitute one powder vial only. Use this same preparation for the two CAL 2 cartridge wells in lanes 3 and 4.',svgCal2(1),'cal2')+
       material('One blue diluent','REFRIGERATED KIT · USE 1 OF 2','Use one matching diluent bottle with one CAL 2 powder vial. Keep the other diluent and powder vial unopened.',svgDiluent(1),'diluent')+
-      '</div>'+cal2MixIllustration()+'<h3 class="pf-material-heading">Bio-Rad QC vials · '+esc(group.qc)+'</h3>'+qcGallery(group)+
-      '<div class="pf-qc-prep-emphasis"><strong>Prepare before loading cartridges.</strong><span>Thaw and gently mix each control as its lot-specific insert specifies; check for unsuitable material. Keep CAL 1, the one reconstituted CAL 2 vial, QC 1 and QC 2 separately identified. Do not reconstitute the backup CAL 2 vial.</span></div>');
+      '</div><div class="pf-qc-prep-emphasis"><strong>Already prepared CAL 2?</strong><span>If the frozen vial is still valid for the matching reagent lot, thaw and prepare it according to the assay IFU. Skip reconstitution below.</span></div><h3 class="pf-material-heading">If using new CAL 2: reconstitute one vial</h3>'+cal2MixIllustration()+'<h3 class="pf-material-heading">Bio-Rad QC vials · '+esc(group.qc)+'</h3>'+qcGallery(group)+
+      '<div class="pf-qc-prep-emphasis"><strong>Prepare before loading cartridges.</strong><span>Thaw and gently mix each control as its lot-specific insert specifies; check for unsuitable material. Keep CAL 1, the one reconstituted CAL 2 vial, QC 1 and QC 2 separately identified. Do not reconstitute the backup CAL 2 vial. Follow the current lot-specific Bio-Rad insert for storage, thawing, mixing, open-vial stability and QC ranges. For BNP/NT-proBNP, check the latest revised insert.</span></div>');
   h+=step(3,'Seat the cartridges in the upright six-lane rack','Place metal rack in clear loading base and insert six assay cartridges',
       laneMap(false,false)+
       '<p class="pf-workflow-note">Confirm every cartridge matches the selected assay and is fully seated in its assigned vertical channel. At this stage, the clear front sample wells are still empty. Do not put liquids in the round detection wells.</p>');
