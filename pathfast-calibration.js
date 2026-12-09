@@ -333,9 +333,9 @@ function panelContent(group){
  const section=(letter,title,sub,body)=>'<section class="pf-gather-section"><div class="pf-gather-heading"><span class="pf-gather-letter">'+letter+'</span><div><h3>'+title+'</h3><small>'+sub+'</small></div></div>'+body+'</section>';
  const qc1=group.id==='troponin'?'Level 1B (Level 1 if approved)':group.id==='ddimer'?'Low':'Level 1';
  const qc2=group.id==='ddimer'?'Level 1':'Level 3';
- const summary='<div class="pf-gather-summary" aria-label="Materials to gather"><div><b>6</b><span>Cartridges<small>Refrigerator</small></span></div><div><b>1</b><span>CAL 1 bottle<small>Refrigerator</small></span></div><div><b>1</b><span>CAL 2 vial<small>New: fridge + diluent · prepared: freezer</small></span></div><div><b>2</b><span>Bio-Rad controls<small>Freezer · '+qc1+' + '+qc2+'</small></span></div></div>';
+ const summary='<div class="pf-gather-summary" aria-label="Materials to gather"><div><b>6</b><span>Cartridges<small>Refrigerator</small></span></div><div><b>1</b><span>CAL 1 bottle<small>New: fridge · opened: freezer bag</small></span></div><div><b>1</b><span>CAL 2 vial<small>New: fridge + diluent · prepared: freezer</small></span></div><div><b>2</b><span>Bio-Rad controls<small>Freezer · '+qc1+' + '+qc2+'</small></span></div></div>';
  const kit=cartridgePack(group).replace('viewBox="0 0 790 360"','viewBox="224 0 550 360"');
- const calibrators='<div class="pf-gather-cal1">'+material('CAL 1','REFRIGERATOR · 2–8°C','One liquid bottle from the matching reagent kit.',svgCal1(group),'cal1')+'</div>'+
+ const calibrators='<div class="pf-gather-cal1">'+material('CAL 1','NEW: FRIDGE · OPENED: FREEZER','Retrieve the matching CAL 1 bottle from the new reagent kit or labeled freezer bag.',svgCal1(group),'cal1')+'</div>'+
  '<div class="pf-gather-cal-choice"><section><h4>New CAL 2 <small>Refrigerator · 2–8°C</small></h4><div class="pf-gather-new-cal">'+
  material('CAL 2 powder','1 VIAL','From the matching reagent kit.',svgCal2(1,group),'cal2')+
  material('Blue diluent','1 VIAL','From the same kit.',svgDiluent(1),'diluent')+'</div></section>'+
@@ -358,7 +358,7 @@ const workflow=[
 function storageSymbol(type){
  const freezer=type==="qc"||type==="cal2";
  const color=freezer?"#785e9d":"#258c8c";
- return '<svg class="pf-storage-svg" viewBox="0 0 220 170" role="img" aria-label="'+(type==='cal2'?'Freezer holding the reconstituted CAL 2 vial':type==='qc'?'Freezer holding Bio-Rad quality control vials':'Refrigerator holding CAL 1 and unopened PATHFAST materials')+'">'+
+ return '<svg class="pf-storage-svg" viewBox="0 0 220 170" role="img" aria-label="'+(type==='cal2'?'Freezer holding the reconstituted CAL 2 vial':type==='qc'?'Freezer holding Bio-Rad quality control vials':'Refrigerator holding unopened PATHFAST materials')+'">'+
  '<rect x="30" y="13" width="158" height="145" rx="16" fill="#e7f2f6" stroke="#91b1bf" stroke-width="4"/>'+
  '<path d="M176 19L198 35V148L176 157Z" fill="#bfd6df" stroke="#91b1bf" stroke-width="3"/>'+
  '<rect x="42" y="25" width="124" height="119" rx="8" fill="#f9fdff" stroke="#bfd5df" stroke-width="2"/>'+
@@ -374,14 +374,14 @@ function returnMaterials(group){
  const qcPic=(file,label)=>'<div class="pf-storage-item"><img src="assets/pathfast-qc/'+file+'" alt="'+esc(label)+'" loading="lazy"><b>'+label+'</b></div>';
  const calPic=(art,label)=>'<div class="pf-storage-item">'+art+'<b>'+label+'</b></div>';
  const controls=qcPic(dimer?'d-dimer-low.webp':trop?'cardiac-level-1b.webp':'cardiac-level-1.webp',dimer?'QC1 · Low':trop?'QC1 · Level 1B':'QC1 · Level 1')+qcPic(dimer?'d-dimer-level-1.webp':'cardiac-level-3.webp',dimer?'QC2 · Level 1':'QC2 · Level 3');
- const bag='<div class="pf-freezer-bag"><div class="pf-bag-zip" aria-hidden="true"></div><div class="pf-bag-label">'+esc(group.label)+' · reagent LOT / date</div><div class="pf-bag-contents">'+calPic(svgReconstitutedCal2(group),'CAL 2 · mixed')+(dimer?'':controls)+'</div></div>';
+ const bag='<div class="pf-freezer-bag"><div class="pf-bag-zip" aria-hidden="true"></div><div class="pf-bag-label">'+esc(group.label)+' · reagent LOT / date</div><div class="pf-bag-contents">'+calPic(svgCal1(group),'CAL 1')+calPic(svgReconstitutedCal2(group),'CAL 2 · mixed')+(dimer?'':controls)+'</div></div>';
  return '<section class="pf-return-storage pf-storage-routes" aria-label="Return calibration and QC materials to storage">'+
  '<div class="pf-storage-intro"><strong>Return materials to storage</strong><p>Recap and label each eligible vial. Keep materials organized by assay and reagent lot.</p></div>'+
- '<article class="pf-storage-route"><div class="pf-storage-route-head"><b>Refrigerator · 2–8°C</b><span>CAL 1 and unopened kit</span></div><div class="pf-storage-route-visual">'+calPic(svgCal1(group),'CAL 1')+'<span class="pf-storage-arrow" aria-hidden="true">→</span>'+storageSymbol('cal')+'</div><p>Return CAL 1 and unopened CAL 2 powder and diluent to the refrigerator.</p></article>'+
- '<article class="pf-storage-route"><div class="pf-storage-route-head"><b>Freezer</b><span>Only materials approved for freezing and reuse</span></div><div class="pf-storage-route-visual">'+bag+'<span class="pf-storage-arrow" aria-hidden="true">→</span>'+storageSymbol('cal2')+'</div><p>Place the capped, labeled mixed CAL 2 in the assay-specific freezer bag when permitted by the kit IFU (typically −20°C or colder). Record preparation date, expiration and freeze/thaw history.</p>'+
+ '<article class="pf-storage-route"><div class="pf-storage-route-head"><b>Refrigerator · 2–8°C</b><span>Unopened kit and backup materials</span></div><div class="pf-storage-route-visual">'+calPic(svgCal2(1,group),'Unopened CAL 2')+calPic(svgDiluent(1),'Unopened diluent')+'<span class="pf-storage-arrow" aria-hidden="true">→</span>'+storageSymbol('cal')+'</div><p>Return the unopened reagent kit and unused CAL 2 powder and diluent to the refrigerator.</p></article>'+
+ '<article class="pf-storage-route"><div class="pf-storage-route-head"><b>Freezer</b><span>Only materials approved for freezing and reuse</span></div><div class="pf-storage-route-visual">'+bag+'<span class="pf-storage-arrow" aria-hidden="true">→</span>'+storageSymbol('cal2')+'</div><p>Return the capped CAL 1 and mixed CAL 2 to the labeled freezer bag. Follow the approved assay-specific storage, stability and freeze/thaw limits. Record preparation date and expiration.</p>'+
  (dimer?'':'<p>Cardiac QC: mark an X on the cap before returning a first-use vial to the bag, if reuse is permitted. Discard after second use. Do not return expired or ineligible controls. '+(trop?'Use the actual approved QC1 level (1B or 1).':'')+'</p>')+'</article>'+
  (dimer?'<article class="pf-storage-route pf-storage-discard"><div class="pf-storage-route-head"><b>Discard after use</b><span>D-dimer QC1 and QC2</span></div><div class="pf-bag-contents">'+controls+'</div><p>Both D-dimer controls are single-use. Do not return either used vial to the freezer.</p></article>':'')+
- '<p class="pf-workflow-note">Follow the current assay IFU, control insert and approved SOP for storage and stability. Do not freeze CAL 1 or store any used single-use control for reuse. <a href="https://www.phchd.com/eu/ivd/pathfast/ifu/english" target="_blank" rel="noopener noreferrer">Manufacturer IFUs ↗</a></p></section>';
+ '<p class="pf-workflow-note">Follow the current assay IFU, control insert and approved SOP for storage and stability. Never store used single-use controls for reuse. <a href="https://www.phchd.com/eu/ivd/pathfast/ifu/english" target="_blank" rel="noopener noreferrer">Manufacturer IFUs ↗</a></p></section>';
 }
 
 let selectedPanel=null;
@@ -696,7 +696,7 @@ function render(){
       panelContent(group));
   h+=step(2,'Prepare calibrators and controls','',
       '<div class="pf-cal-prep-flow"><h3 class="pf-cal-subheading">A · CAL 1</h3><div class="pf-cal-one-material">'+
-      material('CAL 1 · ready-to-use','REFRIGERATED KIT','Use CAL 1 as supplied; assign to lanes 1 and 2.',svgCal1(group),'cal1','LANES 1 + 2')+
+      material('CAL 1 · ready-to-use','LIQUID CALIBRATOR','If frozen, thaw and prepare according to the approved procedure. Use CAL 1 as supplied for lanes 1 and 2.',svgCal1(group),'cal1','LANES 1 + 2')+
       '</div><h3 class="pf-cal-subheading">B · CAL 2: choose one option</h3><div class="pf-cal-option"><h4>Previously prepared CAL 2</h4>'+action('If the frozen vial is valid for the matching reagent lot, thaw and prepare it according to the assay IFU. Skip the new-vial instructions.')+'</div><div class="pf-cal-option"><h4>New CAL 2</h4><div class="pf-cal-prep-row pf-cal-prep-pair">'+
       material('CAL 2 powder','1 VIAL','Use one of the two vials.',svgCal2(1,group),'cal2')+
       material('Blue diluent','1 VIAL','Use one matching diluent. Keep the backup set unopened.',svgDiluent(1),'diluent')+
