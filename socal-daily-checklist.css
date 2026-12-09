@@ -742,6 +742,9 @@
 .dqc-template-nav-group[open]>summary .dqc-category-chevron{transform:rotate(180deg)}
 .dqc-template-nav-group>div{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;min-width:0}
 .dqc-template-choice{display:flex;align-items:center;gap:7px;width:100%;min-width:0;padding:9px 7px;border:1px solid transparent;border-radius:7px;background:transparent;color:#365767;text-align:left;font-size:11px;font-weight:650;line-height:1.45;white-space:normal;box-sizing:border-box;cursor:pointer}
+/* Hairline separators between unselected template rows; selected borders stay clear. */
+.dqc-template-choice{position:relative}
+.dqc-template-nav-group>div>.dqc-template-choice:not(.is-selected)+.dqc-template-choice:not(.is-selected)::before{content:"";position:absolute;top:-3px;left:9px;right:9px;height:1px;background:#e0e8eb;pointer-events:none}
 .dqc-template-choice>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere;white-space:normal}
 .dqc-template-choice-icon{color:#7595a0;flex:none}
 .dqc-template-choice-icon svg{width:16px;height:16px;display:block}
