@@ -486,7 +486,7 @@ function lotSetupReference(mode="qc"){
  'QC LOCKOUT':'<rect x="2" y="4" width="23" height="19" rx="3" fill="#f1b6d0"/><rect x="3" y="7" width="21" height="10" fill="#46b955"/><path d="M4 14l4-3 4 4 4-6 4 4" stroke="#fff" fill="none"/><path d="M18 19v-4a4 4 0 0 1 8 0v4" stroke="#978745" stroke-width="2" fill="none"/><rect x="16" y="18" width="12" height="10" rx="2" fill="#c3ae70" stroke="#968049"/><path d="M22 21v4" stroke="#655b36" stroke-width="2"/>',
  'LIS SETTINGS':'<rect x="3" y="2" width="7" height="19" rx="2" fill="#b4d2c7"/><path d="M6 7v17h13" stroke="#35a991" stroke-width="2" fill="none"/><rect x="16" y="12" width="12" height="15" rx="3" fill="#c9d9ea" stroke="#829db6"/><rect x="18" y="15" width="8" height="6" fill="#438dde"/>'
  };
- const menu=(labels,selected)=>labels.map(x=>'<div class="pflot-menu-row'+(x===selected?' pflot-focus':'')+'"><span class="pflot-menu-icon" aria-hidden="true"><svg viewBox="0 0 30 30" width="25" height="25">'+(menuIcons[x]||'')+'</svg></span>'+x+'</div>').join('');
+ const menu=(labels,selected)=>labels.map(x=>'<div class="pflot-menu-row'+(x===selected?' pflot-focus':'')+'"><span class="pflot-menu-icon" aria-hidden="true"><svg viewBox="0 0 30 30" width="25" height="25">'+(window.LAB_PATHFAST_SCREEN?.menuIcon?.(x)||menuIcons[x]||'')+'</svg></span>'+x+'</div>').join('');
  const tabs=(selected,target='')=>'<div class="pflot-tabs">'+['ASSAY','CHECK','SETUP','ADMIN'].map(x=>'<span'+(x===selected||x===target?' class="'+[x===selected?'pflot-tab-active':'',x===target?'pflot-focus':''].filter(Boolean).join(' ')+'"':'')+'>'+x+'</span>').join('')+'</div>';
  const screen=(title,body,caption,action=null)=>'<figure class="pflot-figure">'+(action?'<div class="pflot-action-heading"><span class="pflot-action-number">'+esc(action[0])+'</span><div><strong>'+esc(action[1])+'</strong><small>'+esc(action[2])+'</small></div></div>':'')+'<div class="pflot-device"><div class="pflot-screen"><div class="pflot-screen-title">'+(title==='MC ENTRY'?'ASSAY':title==='QC LOCKOUT'?'SETUP':title.startsWith('QC LOCKOUT · ')?'QC LOCKOUT':title)+'</div><div class="pflot-screen-status">'+(caption.includes('Scan-ready')?'<span>HANDHELD BARCODE READER NOW OPERATABLE</span>':'')+'<small>DATE / TIME</small></div>'+((['MC ENTRY','QC LOCKOUT'].includes(title)||title.startsWith('QC LOCKOUT · '))?'<div class="pflot-screen-sub">'+(title.startsWith('QC LOCKOUT · ')?title.split(' · ')[1]:title)+'</div>':'')+'<div class="pflot-screen-body">'+body+'</div></div></div><figcaption>'+caption+' · Illustrated</figcaption></figure>';
  const art=(body,caption)=>'<figure class="pflot-figure pflot-art">'+body+'<figcaption>'+caption+'</figcaption></figure>';
@@ -720,6 +720,7 @@ function render(){
       action('Sign in with your operator credentials and check the status of the selected assay.')+
       window.LAB_PATHFAST_SCREEN.login()+
       window.LAB_PATHFAST_SCREEN.home(group.label,"cal")+
+      window.LAB_PATHFAST_SCREEN.status(group.label)+
       warning('Do not test patients on a locked or unavailable assay until required calibration and QC are accepted.'));
   h+=step(8,'Return to the ASSAY menu','',
       action('Tap <b>BACK</b> to return to the assay operation choices.')+
