@@ -638,3 +638,23 @@
   #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-body {grid-template-columns:minmax(0,1fr)!important;}
  }
 }
+
+/* A compact mobile step control replaces the long workflow rail. */
+@media screen {
+ @container (max-width:820px) {
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-step-layout,
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-step-layout.workflow-rail-collapsed{grid-template-columns:minmax(0,1fr);gap:12px}
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-summary-bar{display:none}
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-step-rail,
+  #mainContent.sendout-wide:not(.orders-overview).workflow-summary-visible .workflow-step-rail,
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-collapsed .workflow-step-rail {
+   display:block;position:sticky;top:78px;z-index:5;align-self:start;max-height:none;overflow:visible;
+   padding:8px;margin:0;border:1px solid #dce5ea;border-radius:10px;background:#fff;box-shadow:0 2px 7px #233f5310;
+  }
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-step-rail .workflow-rail-heading,
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-step-rail #workflow-rail-body{display:none!important}
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-mobile-nav{display:flex;align-items:center;gap:8px;min-width:0}
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-step-details :is([id^="sendout-handoff-"],[id^="ny-stage-"],[id^="walkin-"],[id^="inhouse-"],[id^="scheduled-"],#req-intake-title),
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.requisition-intake,.branch-panel,.workflow-step,.collection-handoff-card){scroll-margin-top:150px}
+ }
+}

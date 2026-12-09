@@ -329,11 +329,33 @@ function qcGallery(group,gatherOnly=false){
   '<div class="pf-qc-note pf-qc-lane-note"><strong>QC lane positions</strong><p>Lane 5 = QC1'+(isTroponin?' (<b>Cardiac Level 1B</b> by default; Level 1 also acceptable)':' ('+esc(group.vials[0][3])+')')+'. Lane 6 = QC2 ('+esc(group.vials[1][3])+'). Check the current control lot-specific QC ranges before running.</p></div>'+
   handling;
 }
+// Temporary preparation checklist, scoped to the selected assay and page session.
+const gatherChecks=new Map();
+function gatherChecklist(group,qc1,qc2){
+ const items=[
+  ['cartridges',6,'Cartridges','Refrigerator'],
+  ['cal1',1,'CAL 1 bottle','New: fridge · opened: freezer bag'],
+  ['cal2',1,'CAL 2 vial','New: fridge + diluent · prepared: freezer'],
+  ['controls',2,'Bio-Rad controls','Freezer · '+qc1+' + '+qc2]
+ ];
+ const checked=gatherChecks.get(group.id)||new Set(),count=checked.size;
+ return '<section class="pf-gather-checklist" data-pf-gather-assay="'+esc(group.id)+'" aria-label="Materials to gather"><header class="pf-gather-check-head"><div><h3>Gather your materials</h3><p>Check off each item as you collect it.</p></div><span class="pf-gather-check-count" aria-live="polite">'+count+' of 4</span></header><div class="pf-gather-check-progress" aria-hidden="true"><i style="width:'+count*25+'%"></i></div><div class="pf-gather-check-items">'+items.map(([id,qty,label,storage])=>'<label class="pf-gather-check-row"><input type="checkbox" data-pf-gather-item="'+id+'" '+(checked.has(id)?'checked':'')+'><span class="pf-gather-check-box" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg></span><span class="pf-gather-check-copy"><strong>'+esc(label)+'</strong><small>'+esc(storage)+'</small></span><b class="pf-gather-check-qty" aria-label="Quantity '+qty+'">'+qty+'<small>QTY</small></b></label>').join('')+'</div><footer class="pf-gather-check-footer"><span data-pf-gather-status>'+ (count===4?'All materials gathered':'Preparation checklist only')+'</span><button type="button" data-pf-gather-reset '+(!count?'disabled':'')+'>Reset</button></footer></section>';
+}
+function refreshGatherChecklist(list){
+ const checked=new Set([...list.querySelectorAll('[data-pf-gather-item]:checked')].map(input=>input.dataset.pfGatherItem));
+ gatherChecks.set(list.dataset.pfGatherAssay,checked);
+ const count=checked.size;
+ list.querySelector('.pf-gather-check-count').textContent=count+' of 4';
+ list.querySelector('.pf-gather-check-progress i').style.width=count*25+'%';
+ list.querySelector('[data-pf-gather-status]').textContent=count===4?'All materials gathered':'Preparation checklist only';
+ list.querySelector('[data-pf-gather-reset]').disabled=count===0;
+ list.classList.toggle('is-complete',count===4);
+}
 function panelContent(group){
  const section=(letter,title,sub,body)=>'<section class="pf-gather-section"><div class="pf-gather-heading"><span class="pf-gather-letter">'+letter+'</span><div><h3>'+title+'</h3><small>'+sub+'</small></div></div>'+body+'</section>';
  const qc1=group.id==='troponin'?'Level 1B (Level 1 if approved)':group.id==='ddimer'?'Low':'Level 1';
  const qc2=group.id==='ddimer'?'Level 1':'Level 3';
- const summary='<div class="pf-gather-summary" aria-label="Materials to gather"><div><b>6</b><span>Cartridges<small>Refrigerator</small></span></div><div><b>1</b><span>CAL 1 bottle<small>New: fridge · opened: freezer bag</small></span></div><div><b>1</b><span>CAL 2 vial<small>New: fridge + diluent · prepared: freezer</small></span></div><div><b>2</b><span>Bio-Rad controls<small>Freezer · '+qc1+' + '+qc2+'</small></span></div></div>';
+ const summary=gatherChecklist(group,qc1,qc2);
  const kit=cartridgePack(group).replace('viewBox="0 0 790 360"','viewBox="224 0 550 360"');
  const gatherItem=(label,art)=>'<div class="pf-cal-source-item">'+art+'<strong>'+esc(label)+'</strong></div>';
  const calibrators='<div class="pf-cal-source-stack">'+
@@ -596,6 +618,7 @@ function lotSetupReference(mode="qc"){
    if(select&&select.value!==String(index))select.value=String(index);
    if(count&&count.textContent!==(index+1)+' of '+total)count.textContent=(index+1)+' of '+total;
    if(prev)prev.disabled=index===0;if(next)next.disabled=index===total-1;
+   window.LAB_STEP_FLOAT?.sync(guide.querySelector(".pflot-mobile-nav"));
   }
   function lotRefresh(){
    lotFrame=0;const guide=lotRoot();if(!guide)return;
@@ -606,7 +629,7 @@ function lotSetupReference(mode="qc"){
    }
    const header=document.querySelector('.topbar'),top=Math.max(0,header?header.getBoundingClientRect().bottom:69)+8;
    const topValue=Math.round(top)+'px';if(guide.style.getPropertyValue('--pflot-top')!==topValue)guide.style.setProperty('--pflot-top',topValue);
-   const compact=layout.clientWidth<720;layout.classList.toggle('is-compact',compact);
+   const compact=layout.clientWidth<720||window.matchMedia("(pointer: coarse) and (max-width: 1000px) and (max-height: 520px)").matches;layout.classList.toggle('is-compact',compact);
    if(lotTarget>=0){lotActive(guide,lotTarget);return;}
    const cards=lotCards(guide);if(!cards.length)return;
    const marker=top+(compact?82:35);let index=0;
@@ -760,7 +783,12 @@ function render(){
  return h+'</div></section>';
 }
 if(typeof document!=='undefined' && typeof document.addEventListener==='function'){
+ document.addEventListener('change',function(e){
+  const input=e.target.closest('[data-pf-gather-item]');if(input)refreshGatherChecklist(input.closest('.pf-gather-checklist'));
+ });
  document.addEventListener('click',function(e){
+  const reset=e.target.closest('[data-pf-gather-reset]');
+  if(reset){const list=reset.closest('.pf-gather-checklist');list.querySelectorAll('[data-pf-gather-item]').forEach(input=>input.checked=false);refreshGatherChecklist(list);return;}
   const next=e.target.closest('[data-pf-next]');
   const prev=e.target.closest('[data-pf-prev]');
   const jump=e.target.closest('[data-pf-jump]');

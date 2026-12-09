@@ -19,6 +19,69 @@ function makeToggle(){
  b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 9l-3 3 3 3"/></svg><span>Show steps</span>';
  return b;
 }
+/* One visual shell for instrument, lot setup and sendout step pickers.
+   The native select stays in place for touch, keyboard and assistive technology. */
+const floatingNavSelector=".instrument-mobile-nav,.pflot-mobile-nav";
+function polishFloatingNav(nav){
+ if(!nav)return;
+ const select=nav.querySelector("select");if(!select)return;
+ if(!nav.classList.contains("lc-float-polished")){
+  const picker=el("div","lc-float-picker");
+  const face=el("div","lc-float-face");face.setAttribute("aria-hidden","true");
+  face.innerHTML='<span class="lc-float-meta"><span class="lc-float-count"></span><span class="lc-float-progress"><i></i></span></span><span class="lc-float-title"></span><svg class="lc-float-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg>';
+  select.before(picker);picker.append(face,select);
+  const arrows=nav.querySelectorAll("button");
+  arrows.forEach((button,i)=>{button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(i===0?'m14.5 6-6 6 6 6':'m9.5 6 6 6-6 6')+'"/></svg>';});
+  nav.classList.add("lc-float-polished");
+  select.addEventListener("change",()=>polishFloatingNav(nav));
+ }
+ const index=select.selectedIndex,total=select.options.length;
+ const label=select.selectedOptions[0]?.textContent.trim().replace(/^\d+\s*\/\s*\d+\s*·\s*/,"")||"Choose a step";
+ const count=nav.querySelector(".lc-float-count"),title=nav.querySelector(".lc-float-title"),progress=nav.querySelector(".lc-float-progress i");
+ const countText=index<0?"STEPS":"STEP "+(index+1)+" OF "+total;
+ if(count.textContent!==countText)count.textContent=countText;
+ if(title.textContent!==label)title.textContent=label;
+ const width=(total&&index>=0?100*(index+1)/total:0)+"%";
+ if(progress.style.width!==width)progress.style.width=width;
+}
+window.LAB_STEP_FLOAT={sync:polishFloatingNav};
+/* Compact controls mirror the authoritative desktop step buttons. */
+function mobileControls(layout,rail){
+ const nav=el("div","instrument-mobile-nav");nav.setAttribute("role","group");nav.setAttribute("aria-label","Procedure step navigation");
+ const prev=el("button"),next=el("button"),select=el("select");
+ prev.type=next.type="button";prev.textContent="‹";next.textContent="›";
+ prev.setAttribute("aria-label","Previous step");next.setAttribute("aria-label","Next step");select.setAttribute("aria-label","Jump to step");
+ nav.append(prev,select,next);rail.append(nav);
+ const jump=index=>{const row=buttons(layout)[index];if(row&&!row.disabled)row.click();};
+ prev.addEventListener("click",()=>jump(Number(select.value)-1));
+ next.addEventListener("click",()=>jump(Number(select.value)+1));
+ select.addEventListener("change",()=>jump(Number(select.value)));
+ syncMobile(layout,Math.max(0,buttons(layout).findIndex(b=>b.getAttribute("aria-current")==="step")));
+}
+function syncMobile(layout,index){
+ const nav=layout.querySelector(".instrument-mobile-nav");if(!nav)return;
+ const rows=buttons(layout),select=nav.querySelector("select"),[prev,next]=nav.querySelectorAll("button");
+ const labels=rows.map((row,i)=>{
+  const label=row.querySelector(".guide-pill-label,.pfux-stage-name,.ptg-step-name")?.textContent.trim()||row.getAttribute("aria-label")||row.textContent.trim();
+  return (i+1)+" / "+rows.length+" · "+label;
+ });
+ if(select.options.length!==rows.length||labels.some((label,i)=>select.options[i]?.text!==label)){
+  select.replaceChildren(...labels.map((label,i)=>{const option=el("option");option.value=String(i);option.textContent=label;return option;}));
+ }
+ if(select.value!==String(index))select.value=String(index);
+ prev.disabled=index<=0;next.disabled=index>=rows.length-1;
+ polishFloatingNav(nav);
+}
+function resizeLayout(layout){
+ const narrow=layout.clientWidth<720||window.matchMedia("(pointer: coarse) and (max-width: 1000px) and (max-height: 520px)").matches;
+ layout.classList.toggle("is-narrow",narrow);
+ const header=document.querySelector(".topbar")?.getBoundingClientRect().bottom||69;
+ layout.style.setProperty("--instrument-mobile-top",Math.max(0,Math.round(header))+8+"px");
+}
+function scrollMarker(layout){
+ const header=document.querySelector(".topbar")?.getBoundingClientRect().bottom||69;
+ return header+(layout.classList.contains("is-narrow")?100:110);
+}
 function setCollapsed(layout,value){
  layout.classList.toggle("is-collapsed",value);
  const track=layout.querySelector(".instrument-step-rail-body");
@@ -50,8 +113,9 @@ function setActive(layout,index){
  });
  const count=layout.querySelector(".instrument-step-count");
  if(count&&count.textContent!==(index+1)+" of "+rows.length)count.textContent=(index+1)+" of "+rows.length;
+ syncMobile(layout,index);
  const rail=layout.querySelector(".instrument-step-rail"),item=rows[index];
- if(rail&&item&&!layout.classList.contains("is-collapsed")){
+ if(rail&&item&&!layout.classList.contains("is-collapsed")&&!layout.classList.contains("is-narrow")){
   const box=rail.getBoundingClientRect(),r=item.getBoundingClientRect();
   if(r.bottom>box.bottom)rail.scrollTop+=r.bottom-box.bottom+8;
   else if(r.top<box.top)rail.scrollTop-=box.top-r.top+8;
@@ -61,7 +125,7 @@ function updateActive(layout){
  if(allMode(layout)){
   const list=cards(layout);if(!list.length)return;
   const header=document.querySelector(".topbar")?.getBoundingClientRect().bottom||69;
-  const marker=header+110,viewport=window.innerHeight;
+  const marker=scrollMarker(layout),viewport=window.innerHeight;
   const manual=manualSteps.get(layout);
   if(Number.isInteger(manual)&&manual>=0&&manual<list.length){setActive(layout,manual);return;}
   let index=0;list.forEach((card,i)=>{if(card.getBoundingClientRect().top<=marker)index=i;});
@@ -73,10 +137,11 @@ function updateActive(layout){
  }else{
   const rows=buttons(layout),index=rows.findIndex(b=>b.getAttribute("aria-current")==="step");
   if(index>=0){
+   syncMobile(layout,index);
    const count=layout.querySelector(".instrument-step-count");
    if(count&&count.textContent!==(index+1)+" of "+rows.length)count.textContent=(index+1)+" of "+rows.length;
    const rail=layout.querySelector(".instrument-step-rail"),item=rows[index];
-   if(rail&&item&&!layout.classList.contains("is-collapsed")){
+   if(rail&&item&&!layout.classList.contains("is-collapsed")&&!layout.classList.contains("is-narrow")){
     const b=rail.getBoundingClientRect(),r=item.getBoundingClientRect();
     if(r.bottom>b.bottom)rail.scrollTop+=r.bottom-b.bottom+8;
     else if(r.top<b.top)rail.scrollTop-=b.top-r.top+8;
@@ -107,7 +172,8 @@ function enhance(guide){
  toggle.addEventListener("click",()=>{
   const next=!layout.classList.contains("is-collapsed");collapseState.set(key,next);setCollapsed(layout,next);if(!next)requestAnimationFrame(()=>updateActive(layout));
  });
- function resize(){layout.classList.toggle("is-narrow",layout.clientWidth<720);}
+ mobileControls(layout,rail);
+ function resize(){resizeLayout(layout);}
  resize();if(typeof ResizeObserver!=="undefined"){const ro=new ResizeObserver(()=>{if(!layout.isConnected){ro.disconnect();return;}resize();});ro.observe(layout);}
  requestAnimationFrame(()=>updateActive(layout));
 }
@@ -160,7 +226,8 @@ function enhanceStatic(guide,config){
  guide.insertBefore(layout,anchor);layout.append(rail,content);nodes.forEach(node=>content.append(node));
  const key=routeKey(guide)+"|"+(config.key||"static");setCollapsed(layout,collapseState.get(key)===true);
  toggle.addEventListener("click",()=>{const next=!layout.classList.contains("is-collapsed");collapseState.set(key,next);setCollapsed(layout,next);if(!next)requestAnimationFrame(()=>updateActive(layout));});
- function resize(){layout.classList.toggle("is-narrow",layout.clientWidth<720);}
+ mobileControls(layout,rail);
+ function resize(){resizeLayout(layout);}
  resize();if(typeof ResizeObserver!=="undefined"){const observer=new ResizeObserver(()=>{if(!layout.isConnected){observer.disconnect();return;}resize();});observer.observe(layout);}
  requestAnimationFrame(()=>updateActive(layout));
 }
@@ -168,6 +235,7 @@ function scan(){
  queued=false;root.querySelectorAll(selectors).forEach(enhance);
  staticGuides.forEach(config=>root.querySelectorAll(config.root).forEach(guide=>enhanceStatic(guide,config)));
  root.querySelectorAll(layoutSelector).forEach(updateActive);
+ root.querySelectorAll(floatingNavSelector).forEach(polishFloatingNav);
 }
 function schedule(){if(!queued){queued=true;requestAnimationFrame(scan);}}
 /* In complete procedure mode, the rail jumps to the corresponding rendered card
@@ -184,11 +252,12 @@ document.addEventListener("click",event=>{
  const layout=button?.closest(layoutSelector);if(!layout||button.disabled||allMode(layout))return;
  requestAnimationFrame(()=>requestAnimationFrame(()=>{
   const current=root.querySelector(layoutSelector);if(!current)return;
-  const card=cards(current)[0];const header=document.querySelector(".topbar")?.getBoundingClientRect().bottom||69;
-  if(card&&Math.abs(card.getBoundingClientRect().top-(header+19))>12)card.scrollIntoView({behavior:reduce()?"instant":"smooth",block:"start"});
+  const card=cards(current)[0];const header=scrollMarker(current);
+  if(card&&Math.abs(card.getBoundingClientRect().top-header)>12)card.scrollIntoView({behavior:reduce()?"instant":"smooth",block:"start"});
   updateActive(current);
  }));
 });
+window.addEventListener("resize",()=>root.querySelectorAll(layoutSelector).forEach(resizeLayout),{passive:true});
 window.addEventListener("scroll",()=>{if(scrollQueued)return;scrollQueued=true;requestAnimationFrame(()=>{scrollQueued=false;root.querySelectorAll(layoutSelector).forEach(l=>{if(allMode(l)&&l.getClientRects().length)updateActive(l);});});},{passive:true});
 if(typeof MutationObserver!=="undefined")new MutationObserver(schedule).observe(root,{childList:true,subtree:true});
 scan();

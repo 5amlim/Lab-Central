@@ -135,3 +135,111 @@
   position:relative;top:auto;max-height:none;overflow:visible;
  }
 }
+
+/* Compact sticky procedure navigation: same treatment as PATHFAST lot setup. */
+.instrument-mobile-nav{display:none}
+@media screen {
+ .instrument-step-layout.is-narrow .instrument-step-rail{
+  position:sticky;top:var(--instrument-mobile-top,76px);z-index:5;align-self:start;
+  max-height:none;overflow:visible;padding:8px;border:1px solid #dce5ea;
+  border-radius:10px;background:#fff;box-shadow:0 2px 7px #233f5310;
+ }
+ .instrument-step-layout.is-narrow .instrument-step-rail-head,
+ .instrument-step-layout.is-narrow .instrument-step-rail-body{display:none!important}
+ .instrument-step-layout.is-narrow .instrument-mobile-nav{
+  display:flex;align-items:center;gap:8px;min-width:0;
+ }
+ .instrument-mobile-nav select{
+  min-width:0;flex:1;width:100%;font:inherit;font-size:13px;font-weight:650;
+  border:1px solid #bed2e0;border-radius:6px;background:#fff;color:#23495f;
+  padding:8px 6px;min-height:38px;
+ }
+ .instrument-mobile-nav button{
+  flex:0 0 36px;height:38px;border:1px solid #c7d9e4;border-radius:7px;
+  background:#fff;color:#2f729a;font-size:19px;cursor:pointer;
+ }
+ .instrument-mobile-nav button:disabled{opacity:.35;cursor:default}
+ .instrument-mobile-nav :is(button,select):focus-visible{outline:2px solid var(--step-ink);outline-offset:2px}
+ #mainContent .instrument-step-layout.is-narrow .instrument-step-content :is([data-instrument-static-step],.guide-card,.pf-workflow-step,.pcr-rn-step,.ptg-stage){
+  scroll-margin-top:calc(var(--instrument-mobile-top,76px) + 72px);
+ }
+ body:has(.instrument-step-layout.is-narrow) .lc-page-scroll-cue{display:none!important}
+}
+
+/* Floating navigator: a single calm surface with native step selection. */
+@media screen {
+ #mainContent .instrument-step-layout.is-narrow .instrument-step-rail:has(.lc-float-polished),
+ #mainContent .pflot-guide .pflot-layout.is-compact .pflot-mobile-nav.lc-float-polished{
+  border-radius:16px;
+ }
+ #mainContent .instrument-step-layout.is-narrow .instrument-step-rail:has(.lc-float-polished),
+ #mainContent .pflot-guide .pflot-layout.is-compact .pflot-mobile-nav.lc-float-polished{
+  padding:5px 6px;border:1px solid #cfdee6;
+  background:#fff;box-shadow:0 5px 18px #24485e14,0 1px 3px #24485e0d;
+ }
+ @container (max-width:820px){
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-step-rail:has(.lc-float-polished){
+   padding:5px 6px;border:1px solid #cfdee6;border-radius:16px;background:#fff;
+   box-shadow:0 5px 18px #24485e14,0 1px 3px #24485e0d;
+  }
+ }
+ #mainContent .lc-float-polished{
+  --float-ink:#24566e;--float-accent:#387b91;--float-line:#dbe7ed;
+  gap:5px;align-items:center;min-width:0;
+ }
+ #mainContent .lc-float-polished > button{
+  display:grid;place-items:center;flex:0 0 42px;width:42px;height:44px;min-height:44px;
+  padding:0;border:1px solid transparent;border-radius:11px;
+  background:#eef5f7;color:var(--float-ink);box-shadow:none;
+  transition:background .15s,border-color .15s,color .15s;
+ }
+ #mainContent .lc-float-polished > button:last-child:not(:disabled){
+  background:#e1eff3;border-color:#d4e5ec;color:#24566e;
+ }
+ #mainContent .lc-float-polished > button:disabled{
+  opacity:1;background:#f7f9fa;color:#a8b9c3;border-color:transparent;cursor:default;
+ }
+ #mainContent .lc-float-polished > button svg{width:19px;height:19px;pointer-events:none}
+ #mainContent .lc-float-picker{
+  position:relative;flex:1 1 0;min-width:0;height:52px;
+  border-radius:10px;box-sizing:border-box;background:#fff;
+ }
+ #mainContent .lc-float-face{
+  position:absolute;inset:0;display:grid;grid-template-rows:10px minmax(0,1fr);
+  align-content:center;gap:3px;padding:4px 25px 3px 7px;pointer-events:none;min-width:0;
+ }
+ #mainContent .lc-float-meta{
+  display:flex;align-items:center;gap:8px;min-width:0;
+ }
+ #mainContent .lc-float-count{
+  flex:none;color:#52788b;font-size:9px;line-height:1;font-weight:800;
+  letter-spacing:.075em;white-space:nowrap;
+ }
+ #mainContent .lc-float-progress{
+  height:3px;flex:1 1 42px;max-width:64px;min-width:8px;
+  border-radius:4px;background:#e4edf1;overflow:hidden;
+ }
+ #mainContent .lc-float-progress i{
+  display:block;height:100%;border-radius:4px;background:#5595a6;transition:width .18s ease;
+ }
+ #mainContent .lc-float-title{
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;min-width:0;overflow:hidden;overflow-wrap:anywhere;
+  color:#23495f;font-size:13px;font-weight:700;line-height:1.25;
+ }
+ #mainContent .lc-float-caret{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#6e8d9d}
+ #mainContent .lc-float-picker > select{
+  position:absolute;inset:0;display:block;width:100%;height:100%;min-width:0;min-height:0;
+  margin:0;padding:0;border:0;opacity:0;cursor:pointer;font-size:16px;appearance:auto;
+ }
+ #mainContent .lc-float-picker:focus-within,
+ #mainContent .lc-float-polished > button:focus-visible{outline:2px solid #397d98;outline-offset:1px}
+ @media(max-height:520px){
+  #mainContent .lc-float-picker{height:44px}
+  #mainContent .lc-float-title{-webkit-line-clamp:1;white-space:nowrap;text-overflow:ellipsis}
+ }
+ @media(hover:hover){
+  #mainContent .lc-float-polished > button:not(:disabled):hover{background:#d9eaf0;border-color:#c9dfe7}
+  #mainContent .lc-float-picker:hover{background:#f5f9fb}
+ }
+ @media(prefers-reduced-motion:reduce){#mainContent .lc-float-polished > button,#mainContent .lc-float-progress i{transition:none}}
+}
