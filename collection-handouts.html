@@ -154,6 +154,10 @@ h1{font-size:clamp(24px,3vw,31px);line-height:1.15;letter-spacing:-.035em;color:
 @media(prefers-reduced-motion:reduce){.handout-picker-chevron{transition:none}}
 
 /* One US Letter sheet per selected patient guide; screen layout is unchanged. */
+@media screen{
+ .handout-print-mode .handout-sidebar,.handout-print-mode .cedars-back{display:none!important}
+ .handout-print-mode .handout-layout{display:block;max-width:800px;margin-inline:auto}
+}
 @page{size:letter portrait;margin:.4in}
 @media print{
  html,body{background:#fff!important;color:#1d3046!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
@@ -419,6 +423,19 @@ document.getElementById('close-handout').addEventListener('click',()=>{
 });
 
 draw();
+// Print only the top-level document, never the embedded portal preview.
+if(params.get('print')==='1'&&params.get('embed')!=='1'&&window.self===window.top&&chosen&&chosen.id===params.get('guide')&&chosen.id!=='cedars-urine'){
+ document.body.classList.add('handout-print-mode');
+ const printButton=document.getElementById('print');
+ printButton.textContent='Print handout';
+ const startPrint=async()=>{
+  try{await document.fonts?.ready;}catch(_){}
+  if(chosen?.id!==params.get('guide')||!content.querySelector('.steps'))return;
+  // Some mobile browsers suppress automatic printing; the visible print button remains available.
+  try{window.print();}catch(_){}
+ };
+ if(document.readyState==='complete')startPrint();else window.addEventListener('load',startPrint,{once:true});
+}
 })();
 </script>
 </body>
