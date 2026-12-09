@@ -72,8 +72,8 @@ function laneSourceVial(item,i,group){
 }
 function rack(filled=false,group=null,showVials=false){
  const vials=showVials?lanes.map((item,i)=>laneSourceVial(item,i,group)).join(''):'';
- const height=showVials?624:441;
- const label=showVials?'SOURCE VIALS BELOW · DROPLETS / ARROWS INDICATE TRANSFER INTO SAMPLE WELLS':filled?'FRONT · MATERIALS ADDED TO SAMPLE WELLS':'FRONT · SAMPLE WELLS EMPTY BEFORE DISPENSING';
+ const height=showVials?610:441;
+ const label=filled?'FRONT · MATERIALS ADDED TO SAMPLE WELLS':'FRONT · SAMPLE WELLS EMPTY BEFORE DISPENSING';
  return '<div class="pf-rack-scroll" role="region" tabindex="0" aria-label="Six cartridge loading positions, horizontally scrollable">'+
  '<svg class="pf-rack-svg'+(showVials?' pf-rack-with-vials':'')+'" viewBox="0 0 940 '+height+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(filled?'PATHFAST six-lane rack after adding matching calibrators and QC materials':'PATHFAST six-lane rack with all six transparent sample wells empty')+(showVials?'; a matching source vial and upward droplet under each lane':'')+'">'+
  defs()+
@@ -81,7 +81,7 @@ function rack(filled=false,group=null,showVials=false){
  '<rect x="25" y="92" width="876" height="311" rx="13" fill="#cfdae2" stroke="#f9fcfd" stroke-width="2"/>'+
  lanes.map((item,i)=>laneSvg(item,i,filled)).join('')+
  vials+
- '<text x="469" y="'+(showVials?621:434)+'" text-anchor="middle" fill="#698091" font-size="'+(showVials?11:11)+'" letter-spacing="'+(showVials?.7:1.5)+'" font-weight="850">'+label+'</text></svg></div>'+
+ (showVials?'':'<text x="469" y="434" text-anchor="middle" fill="#698091" font-size="11" letter-spacing="1.5" font-weight="850">'+label+'</text>')+'</svg></div>'+
  (showVials?'<p class="pf-rack-transfer-note"><strong>CAL 2 lanes 3 and 4:</strong> Both transfers use the <strong>same single reconstituted vial</strong>, not two separately mixed vials. The two vial icons represent the shared source for each cartridge well.</p>':'');
 }
 // Bottle artwork based on the user's physical PATHFAST D-Dimer kit photograph.
