@@ -290,13 +290,42 @@ function nyDailySections(market){
 function dailyViews(){
  return selectedMarket==='ny'?['daily','shutdown','inventory','binder','templates']:['daily','daily-qc','inventory','binder','templates'];
 }
+// Concise at-a-glance checks; full existing instructions remain available.
+const scanSummaries={
+ bins:['Check Quest, Labcorp, Cedars and other sendout bins.','Check labels and specimen conditions before moving.'],
+ 'quest-lockbox':['Check the lockbox or designated pickup area for leftover specimens.','Verify secure storage; escalate missed pickups.'],
+ pathmd:['If active, check PathMD staging and courier handoff.','Flag missed pickups or overnight specimens; verify storage requirements.'],
+ pending:['Check sendout bins, applicable lockboxes and staging areas.','Verify labels, storage and missed pickups.'],
+ couriers:['Check pickup points, shipping bags and schedules.','Escalate missed pickups per market procedure.'],
+ clean:['Verify bench and station disinfection is documented.','Address outstanding cleaning issues.'],
+ fridge:['Record and assess current/min/max temperatures, as applicable.','Escalate excursions and document corrective action.'],
+ freezer:['Check freezer readings and alarms.','Review affected reagents and controls before use.'],
+ room:['Record room temperature and humidity.','Compare with applicable ranges; report excursions.'],
+ clinitek:['Inspect and clean the test table and correct insert.','Verify monthly and event-triggered QC is current.'],
+ sysmex:['Run or verify all 3 EIGHTCHECK levels and blank check.','Verify acceptance; complete the log and file all 4 printouts.'],
+ triage:['Run electronic QC daily when testing is performed.','Check liquid-QC due dates and new-lot/shipment requirements.'],
+ rapid:['Check kit supplies, expiration and required new-lot/shipment QC.','Document failed controls or unavailable kits.'],
+ navigator:['Review lab Navigator tasks, rejected tests and specimen follow-ups.','Resolve completed items and hand off outstanding issues.'],
+ handoff:['Review specimen issues, rejected tests and lab follow-ups.','Resolve or hand off before end of shift.']
+};
+function scanLines(t){
+ const lines=[...(scanSummaries[t.id]||dailyTaskLines(t))];
+ if(t.id==='clean'&&t.desc.includes('product/contact time'))lines[0]='Verify bench and station disinfection log, including product/contact time.';
+ if(t.id==='fridge'&&t.desc.includes('quarantine'))lines[1]='Escalate excursions, quarantine as directed and document corrective action.';
+ if(t.id==='sysmex'&&t.desc.startsWith('If installed'))lines[0]='If installed, run or verify 3 EIGHTCHECK levels and blank check.';
+ if(t.id==='triage'&&t.desc.startsWith('If installed')){lines[0]='If installed, run electronic QC daily when testing is performed.';lines.push('Print and file the daily QC record.');}
+ if(t.id==='rapid'&&t.desc.includes('QuickVue'))lines[0]='Check QuickVue, Sofia, FebriDx and other active kits: stock, expiry and required lot/shipment QC.';
+ if(t.id==='navigator')lines[0]='Review Navigator tasks: specimen follow-ups, rejected tests and provider communications.';
+ return lines;
+}
 function scanTask(t){
  const actions=taskItem(t).match(/<div class="dqc-task-actions">[\s\S]*<\/div><\/article>$/)?.[0].replace(/<\/article>$/,'')||'';
- return '<article class="dqc-scan-task" data-dqc-task="'+safe(t.id)+'"><div class="dqc-scan-task-heading"><h4>'+safe(t.title)+'</h4><span class="dqc-scan-role">'+safe(t.role)+'</span></div><ul>'+dailyTaskLines(t).map(line=>'<li><span class="dqc-ny-mark" aria-hidden="true"></span><span>'+safe(line)+'</span></li>').join('')+'</ul>'+(t.note?'<p class="dqc-task-note">'+safe(t.note)+'</p>':'')+actions+'</article>';
+ const trained=t.role.startsWith('Trained');
+ return '<article class="dqc-scan-task" data-dqc-task="'+safe(t.id)+'"><div class="dqc-scan-task-heading"><h4>'+safe(t.title)+'</h4>'+(trained?'<span class="dqc-scan-role">Trained personnel</span>':'')+'</div><div class="dqc-scan-task-body"><ul>'+scanLines(t).map(line=>'<li><span class="dqc-ny-mark" aria-hidden="true"></span><span>'+safe(line)+'</span></li>').join('')+'</ul>'+(t.note?'<p class="dqc-task-note">'+safe(t.note)+'</p>':'')+actions+'<details class="dqc-scan-details"><summary>Full instructions</summary><p>'+safe(t.desc)+'</p><small>'+safe(t.role)+'</small></details></div></article>';
 }
 function scanGroup(title,items){
  if(!items.length)return '';
- return '<section class="dqc-scan-group"><header><h3>'+safe(title)+'</h3><span>'+items.length+' checks</span></header><div class="dqc-scan-items">'+items.map(scanTask).join('')+'</div></section>';
+ return '<section class="dqc-scan-group"><header><h3>'+safe(title)+'</h3><span>'+items.length+' '+(items.length===1?'check':'checks')+'</span></header><div class="dqc-scan-items">'+items.map(scanTask).join('')+'</div></section>';
 }
 function inventoryPanel(){
  return '<section id="dqc-panel-inventory" role="tabpanel" class="dqc-workstream dqc-ny-workstream dqc-ny-inventory" aria-labelledby="dqc-tab-inventory"'+(selectedView==='inventory'?'':' hidden')+'><header class="dqc-workstream-header"><div><span class="dqc-workstream-index">'+dqcSectionIcon('inventory')+'</span><div><h2>Inventory minimums</h2><p>Supply readiness</p></div></div><span class="dqc-check-count">'+otherInventory.length+' categories</span></header>'+inventoryMinimumBanner()+'<div class="dqc-ny-grid"><article class="dqc-ny-card"><h3>Minimum stock</h3><ul>'+otherInventory.map(x=>'<li><span class="dqc-ny-mark" aria-hidden="true"></span><span>'+safe(x)+'</span></li>').join('')+'</ul></article></div></section>';
@@ -310,7 +339,7 @@ function renderDailySections(market,dailyQcTasks){
  '<button type="button" id="dqc-tab-binder" class="dqc-view-button'+(selectedView==='binder'?' is-selected':'')+'" role="tab" data-dqc-view="binder" aria-controls="dqc-panel-binder" aria-selected="'+(selectedView==='binder')+'" tabindex="'+(selectedView==='binder'?'0':'-1')+'"><span class="dqc-view-icon">'+dqcSectionIcon('binder')+'</span><span class="dqc-view-label"><strong>Binder Documentation</strong><small>'+market.binder.length+' record groups</small></span></button>'+
  '<button type="button" id="dqc-tab-templates" class="dqc-view-button'+(selectedView==='templates'?' is-selected':'')+'" role="tab" data-dqc-view="templates" aria-controls="dqc-panel-templates" aria-selected="'+(selectedView==='templates')+'" tabindex="'+(selectedView==='templates'?'0':'-1')+'"><span class="dqc-view-icon">'+dqcSectionIcon('templates')+'</span><span class="dqc-view-label"><strong>Lab Templates</strong><small>'+templatesForMarket(market,'daily').length+' templates</small></span></button></nav>'+
  '<section id="dqc-panel-daily" role="tabpanel" class="dqc-workstream dqc-scan-workstream" aria-labelledby="dqc-tab-daily"'+(selectedView==='daily'?'':' hidden')+'><header class="dqc-workstream-header"><div><span class="dqc-workstream-index">'+dqcSectionIcon('checklist')+'</span><div><h2 id="dqc-daily-title">Daily Task Checklist</h2><p>Opening checks, QC readiness and unresolved lab handoffs</p></div></div><span class="dqc-check-count">'+market.tasks.length+' checks</span></header>'+
- '<div class="dqc-scan-grid">'+groupOrder.map(group=>scanGroup(group,market.tasks.filter(t=>t.group===group))).join('')+'</div></section>'+
+ '<p class="dqc-scan-scope">Lab personnel / RN · Instrument-specific checks require trained personnel. Follow the approved clinic procedure.</p><div class="dqc-scan-grid">'+groupOrder.map(group=>scanGroup(group,market.tasks.filter(t=>t.group===group))).join('')+'</div></section>'+
  '<section id="dqc-panel-daily-qc" role="tabpanel" class="dqc-workstream dqc-daily-qc-workstream dqc-scan-workstream" aria-labelledby="dqc-tab-daily-qc"'+(selectedView==='daily-qc'?'':' hidden')+'><header class="dqc-workstream-header"><div><span class="dqc-workstream-index">'+dqcSectionIcon('qc')+'</span><div><h2>Daily QC</h2><p>Instrument QC and readiness tasks, based on the approved market schedule</p></div></div><span class="dqc-check-count">'+dailyQcTasks.length+' checks</span></header>'+
  '<div class="dqc-cadence-note dqc-checklist-reminder" role="note"><div class="dqc-reminder-title">Before you begin</div>'+
  '<dl><div><dt>Applicability</dt><dd>Only perform checks for instruments and tests available at your clinic.</dd></div>'+
