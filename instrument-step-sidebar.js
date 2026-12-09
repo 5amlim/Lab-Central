@@ -143,6 +143,46 @@ function decorateCards(list,phases,all,index,staticLayout=false){
 /* One visual shell for instrument, lot setup and sendout step pickers.
    The native select stays in place for touch, keyboard and assistive technology. */
 const floatingNavSelector=".instrument-mobile-nav,.pflot-mobile-nav";
+// This is navigation position, not evidence that clinical steps were completed.
+function syncRailProgress(nav,index,total,phases){
+ const rail=nav.closest(".instrument-step-rail,.workflow-step-rail")||nav.closest(".pflot-layout")?.querySelector(".pflot-desktop-nav");
+ const header=rail?.querySelector(".instrument-step-rail-head,.workflow-rail-heading,.pflot-nav-heading");
+ if(!header||!total)return;
+ let meter=header.querySelector(".lc-rail-progress");
+ if(!meter){
+  meter=el("div","lc-rail-progress");
+  meter.setAttribute("role","progressbar");
+  meter.setAttribute("aria-label","Current procedure position");
+  meter.setAttribute("aria-valuemin","0");
+  meter.innerHTML='<div class="lc-rail-progress-caption"><span>Step position</span><b></b></div><div class="lc-rail-progress-track"></div>';
+  header.append(meter);
+  header.classList.add("lc-rail-progress-head");
+ }
+ const current=Math.max(0,index+1);
+ const valueText="Step "+current+" of "+total;
+ if(meter.getAttribute("aria-valuemax")!==String(total))meter.setAttribute("aria-valuemax",String(total));
+ if(meter.getAttribute("aria-valuenow")!==String(current))meter.setAttribute("aria-valuenow",String(current));
+ if(meter.getAttribute("aria-valuetext")!==valueText)meter.setAttribute("aria-valuetext",valueText);
+ const caption=meter.querySelector("b"),track=meter.querySelector(".lc-rail-progress-track");
+ const percent=Math.round(current/total*100)+"%";
+ if(caption.textContent!==percent)caption.textContent=percent;
+ const groups=phases.length?phases:[{start:0,end:total}];
+ const key=groups.map(p=>p.start+":"+p.end).join("|");
+ if(track.dataset.segments!==key){
+  track.replaceChildren(...groups.map(p=>{
+   const segment=el("span","lc-rail-progress-segment");
+   segment.style.flex=String(p.end-p.start)+" 1 0";
+   segment.append(el("i"));
+   return segment;
+  }));
+  track.dataset.segments=key;
+ }
+ groups.forEach((p,i)=>{
+  const fill=100*Math.max(0,Math.min(p.end-p.start,current-p.start))/(p.end-p.start)+"%";
+  const bar=track.children[i].firstElementChild;
+  if(bar.style.width!==fill)bar.style.width=fill;
+ });
+}
 function polishFloatingNav(nav){
  if(!nav)return;
  const select=nav.querySelector("select");if(!select)return;
@@ -174,6 +214,7 @@ function polishFloatingNav(nav){
  if(title.textContent!==label)title.textContent=label;
  const width=(total&&index>=0?100*(index+1)/total:0)+"%";
  if(progress.style.width!==width)progress.style.width=width;
+ syncRailProgress(nav,index,total,phases);
 }
 window.LAB_STEP_FLOAT={sync:polishFloatingNav};
 /* Compact controls mirror the authoritative desktop step buttons. */
@@ -254,7 +295,7 @@ function setActive(layout,index){
  if(rail&&item&&!layout.classList.contains("is-collapsed")&&!layout.classList.contains("is-narrow")){
   const box=rail.getBoundingClientRect(),r=item.getBoundingClientRect();
   if(r.bottom>box.bottom)rail.scrollTop+=r.bottom-box.bottom+8;
-  else if(r.top<box.top)rail.scrollTop-=box.top-r.top+8;
+  else {const top=Math.max(box.top,rail.querySelector(".lc-rail-progress-head")?.getBoundingClientRect().bottom||0);if(r.top<top)rail.scrollTop-=top-r.top+8;}
  }
 }
 function updateActive(layout){
@@ -280,7 +321,7 @@ function updateActive(layout){
    if(rail&&item&&!layout.classList.contains("is-collapsed")&&!layout.classList.contains("is-narrow")){
     const b=rail.getBoundingClientRect(),r=item.getBoundingClientRect();
     if(r.bottom>b.bottom)rail.scrollTop+=r.bottom-b.bottom+8;
-    else if(r.top<b.top)rail.scrollTop-=b.top-r.top+8;
+    else {const top=Math.max(b.top,rail.querySelector(".lc-rail-progress-head")?.getBoundingClientRect().bottom||0);if(r.top<top)rail.scrollTop-=top-r.top+8;}
    }
   }
  }

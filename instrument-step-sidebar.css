@@ -324,3 +324,30 @@
 #mainContent .pcr-rn-actions{font-size:12.5px;line-height:1.65;color:#547487}
 #mainContent .guide-card-body .guide-line+.guide-line{margin-top:2px}
 @media(max-width:680px){#mainContent .pcr-rn-actions{font-size:12px}}
+
+/* Sidebar progress follows the current step, with a segment for each phase. */
+@media screen {
+ #mainContent .lc-rail-progress-head{flex-wrap:wrap}
+ #mainContent .lc-rail-progress{
+  flex:1 0 100%;min-width:0;width:100%;padding:2px 0 5px;
+  --rail-progress-ink:var(--step-ink,#387b91);
+ }
+ #mainContent .lc-rail-progress-caption{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  color:#627b86;font-size:10px;font-weight:650;line-height:1.4;margin-bottom:6px;
+ }
+ #mainContent .lc-rail-progress-caption b{color:var(--rail-progress-ink);font-weight:800;font-variant-numeric:tabular-nums}
+ #mainContent .lc-rail-progress-track{display:flex;gap:3px;height:5px;width:100%;min-width:0}
+ #mainContent .lc-rail-progress-segment{display:block;min-width:0;overflow:hidden;border-radius:4px;background:var(--step-soft,#e6eef2)}
+ #mainContent .lc-rail-progress-segment i{display:block;height:100%;border-radius:4px;background:var(--rail-progress-ink);transition:width .16s ease}
+ #mainContent .instrument-step-layout:not(.is-narrow):not(.is-collapsed) .lc-rail-progress-head{
+  position:sticky;top:-13px;z-index:3;background:white;padding:11px 4px 8px;margin:-11px 0 4px;border-bottom:1px solid #e6edf0;
+ }
+ #mainContent .pflot-desktop-nav .lc-rail-progress-head{
+  position:sticky;top:-10px;z-index:3;background:white;margin:-6px 0 4px;border-bottom:1px solid #e6edf0;
+ }
+ #mainContent .instrument-step-layout.is-collapsed:not(.is-narrow) .lc-rail-progress,
+ #mainContent .workflow-rail-collapsed .lc-rail-progress{display:none}
+ @media(prefers-reduced-motion:reduce){#mainContent .lc-rail-progress-segment i{transition:none}}
+}
+@media print{.lc-rail-progress{display:none!important}}
