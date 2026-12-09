@@ -318,14 +318,16 @@ function scanLines(t){
  if(t.id==='navigator')lines[0]='Review Navigator tasks: specimen follow-ups, rejected tests and provider communications.';
  return lines;
 }
-function scanTask(t){
+function scanTask(t,scope){
  const actions=taskItem(t).match(/<div class="dqc-task-actions">[\s\S]*<\/div><\/article>$/)?.[0].replace(/<\/article>$/,'')||'';
  const trained=t.role.startsWith('Trained');
- return '<article class="dqc-scan-task" data-dqc-task="'+safe(t.id)+'"><div class="dqc-scan-task-heading"><h4>'+safe(t.title)+'</h4>'+(trained?'<span class="dqc-scan-role">Trained personnel</span>':'')+'</div><div class="dqc-scan-task-body"><ul>'+scanLines(t).map(line=>'<li><span class="dqc-ny-mark" aria-hidden="true"></span><span>'+safe(line)+'</span></li>').join('')+'</ul>'+(t.note?'<p class="dqc-task-note">'+safe(t.note)+'</p>':'')+actions+'<details class="dqc-scan-details"><summary aria-label="Full instructions for '+safe(t.title)+'"><span>Details</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></summary><p>'+safe(t.desc)+'</p><small>'+safe(t.role)+'</small></details></div></article>';
+ const panelId='dqc-details-'+scope+'-'+t.id;
+ const toggle='<button type="button" class="dqc-scan-detail-toggle" data-dqc-detail-toggle aria-expanded="false" aria-controls="'+safe(panelId)+'" aria-label="Full instructions for '+safe(t.title)+'"><span>Details</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></button>';
+ return '<article class="dqc-scan-task" data-dqc-task="'+safe(t.id)+'"><div class="dqc-scan-task-heading"><h4>'+safe(t.title)+'</h4>'+(trained?'<span class="dqc-scan-role">Trained personnel</span>':'')+toggle+'</div><div class="dqc-scan-task-body"><ul>'+scanLines(t).map(line=>'<li><span class="dqc-ny-mark" aria-hidden="true"></span><span>'+safe(line)+'</span></li>').join('')+'</ul>'+(t.note?'<p class="dqc-task-note">'+safe(t.note)+'</p>':'')+actions+'<div id="'+safe(panelId)+'" class="dqc-scan-details" hidden><p>'+safe(t.desc)+'</p><small>'+safe(t.role)+'</small></div></div></article>';
 }
 function scanGroup(title,items){
  if(!items.length)return '';
- return '<section class="dqc-scan-group"><header><h3>'+safe(title)+'</h3><span>'+items.length+' '+(items.length===1?'check':'checks')+'</span></header><div class="dqc-scan-items">'+items.map(scanTask).join('')+'</div></section>';
+ return '<section class="dqc-scan-group"><header><h3>'+safe(title)+'</h3><span>'+items.length+' '+(items.length===1?'check':'checks')+'</span></header><div class="dqc-scan-items">'+items.map(t=>scanTask(t,title==='Daily instrument controls'?'qc':'daily')).join('')+'</div></section>';
 }
 function inventoryPanel(){
  return '<section id="dqc-panel-inventory" role="tabpanel" class="dqc-workstream dqc-ny-workstream dqc-ny-inventory" aria-labelledby="dqc-tab-inventory"'+(selectedView==='inventory'?'':' hidden')+'><header class="dqc-workstream-header"><div><span class="dqc-workstream-index">'+dqcSectionIcon('inventory')+'</span><div><h2>Inventory minimums</h2><p>Supply readiness</p></div></div><span class="dqc-check-count">'+otherInventory.length+' categories</span></header>'+inventoryMinimumBanner()+'<div class="dqc-ny-grid"><article class="dqc-ny-card"><h3>Minimum stock</h3><ul>'+otherInventory.map(x=>'<li><span class="dqc-ny-mark" aria-hidden="true"></span><span>'+safe(x)+'</span></li>').join('')+'</ul></article></div></section>';
@@ -427,6 +429,16 @@ function switchView(next,returnFocus=false){
  if(returnFocus)document.querySelector('.dqc-page [data-dqc-view="'+next+'"]')?.focus();
 }
 document.addEventListener('click',function(e){
+ const detailToggle=e.target.closest('.dqc-page [data-dqc-detail-toggle]');
+ if(detailToggle){
+  const panel=document.getElementById(detailToggle.getAttribute('aria-controls'));
+  if(panel&&detailToggle.closest('.dqc-scan-task')?.contains(panel)){
+   const open=detailToggle.getAttribute('aria-expanded')!=='true';
+   detailToggle.setAttribute('aria-expanded',String(open));
+   panel.hidden=!open;
+  }
+  return;
+ }
  const marketButton=e.target.closest('.dqc-page [data-dqc-market]');
  if(marketButton){
   const next=marketButton.getAttribute('data-dqc-market');
