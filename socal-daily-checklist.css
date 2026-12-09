@@ -610,3 +610,15 @@
 .dqc-scan-task .dqc-binder-template-link{white-space:normal;overflow-wrap:anywhere}
 @media(max-width:650px){.dqc-scan-grid{grid-template-columns:minmax(0,1fr)}}
 @media print{.dqc-scan-grid{display:block}.dqc-scan-group{margin:0 0 10px}.dqc-scan-task{break-inside:avoid}}
+
+
+/* Make the inventory threshold prominent in every market. */
+.dqc-stock-rule{display:flex;align-items:center;gap:13px;margin:16px 0 0;padding:15px 17px;border:1px solid #b8d7d1;border-left:4px solid #3b8a80;border-radius:10px;background:#edf7f4;color:#254e52}
+.dqc-stock-rule-icon{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:9px;background:#dceee9;color:#387b73}
+.dqc-stock-rule-icon svg{width:22px;height:22px}
+.dqc-stock-rule-label{display:block;font-size:10px;letter-spacing:.1em;font-weight:800;color:#467a72;margin-bottom:4px}
+.dqc-stock-rule strong{display:block;font-size:16px;line-height:1.45;font-weight:750}
+.dqc-stock-rule strong span{color:#146b60;font-weight:850}
+.dqc-stock-rule small{display:block;font-size:11px;color:#52746f;line-height:1.5;margin-top:4px}
+@media(max-width:540px){.dqc-stock-rule{padding:12px;gap:10px}.dqc-stock-rule strong{font-size:14px}}
+@media print{.dqc-stock-rule{break-inside:avoid;border-color:#839e98;background:white}}
