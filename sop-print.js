@@ -266,7 +266,7 @@ function scheduled(){
  return h+finish();
 }
 function nyScheduled(){
- let h=header('External requisition · Scheduled · New York','NY-only process for outside-physician lab draw requests, from intake and approval through collection and results routing.','New York scheduled non-Sollis provider requests','FDC · NY Lab/Rad Tech · RN · Provider');
+ let h=header('External requisition · Scheduled · New York','NY-only process for outside-physician lab draw requests, from intake and approval through collection and results routing.','New York scheduled non-Sollis provider requests','FDC · NY Lab Personnel · RN · Provider');
  h+=note('Three important New York distinctions','<b>Outside orders are not entered as Athena laboratory orders.</b> An <b>Athena encounter is still required</b>, including for urine or stool drop-offs. <b>Results go directly to the outside ordering provider</b>, not Sollis Aftercare.',true);
  h+=section('FDC · Intake');
  h+=step('Receive the request and outside Rx',bullet(
@@ -275,7 +275,7 @@ function nyScheduled(){
   'Upload the Rx in the correct Athena chart under <b>Clinical Documents</b> with the label <b>Outside Lab Rx: [Date]</b>.',
   '<b>Do not schedule</b> until lab review is complete.'
  ),'FDC',1);
- h+=section('NY Lab/Rad Tech · Approval');
+ h+=section('NY Lab Personnel · Approval');
  h+=step('Confirm collection eligibility and required information',bullet(
   'Review whether Sollis can collect and handle the ordered tests and verify specimen and transport requirements.',
   'Confirm ordering physician <b>name, address, fax and NPI</b>.',
@@ -283,7 +283,7 @@ function nyScheduled(){
   'Confirm <b>insurance card or facesheet</b> and <b>ordering physician lab account number</b>.',
   'Contact the ordering physician\'s office for missing information. For unavailable Quest provider accounts, use the approved <b>NY Sollis Quest fallback account</b> from the internal directory, not an unverified number.',
   '<b>All required information must be obtained before approval.</b>'
- ),'NY Lab/Rad Tech',2);
+ ),'NY Lab Personnel',2);
  h+=fork('Is the lab draw approved?',[
   ['Approved',bullet('Reassign the Navigator task to FDC for scheduling.')],
   ['Not approved',bullet('Reassign the task to the Lab Supervisor with the reason for denial.')]
@@ -496,7 +496,7 @@ function checklist(route){
  const data=window.LAB_DAILY_CHECKLIST?.compactPrintData?.(monthly?'monthly':'daily');
  if(!data||!data.groups.length)return null;
  if(!monthly&&data.marketId==='ny'){
-  let h=header('New York · Daily Lab Checklist','Daily lab tasks, shutdown and inventory minimums',data.market+' · '+data.clinic,'Techs / Nursing');
+  let h=header('New York · Daily Lab Checklist','Daily lab tasks, shutdown and inventory minimums',data.market+' · '+data.clinic,'Lab Personnel / Nursing');
   h+=note('Reference only','Perform applicable checks for installed equipment and document completion in the approved clinic records.');
   const nyPaperSection=g=>'<section class="lc-ny-paper-section">'+section(g.title,g.description)+g.items.map(item=>'<article class="lc-ny-paper-group"><h3>'+E(item.title)+'</h3>'+(item.badges?.length?'<p class="lc-daily-paper-role">'+item.badges.map(E).join(' · ')+'</p>':'')+'<ul>'+item.items.map(text=>'<li><span class="lc-ny-paper-box" aria-hidden="true"></span>'+E(text)+'</li>').join('')+'</ul>'+(item.note?'<p class="lc-ny-paper-note">'+E(item.note)+'</p>':'')+'</article>').join('')+'</section>';
   h+='<div class="lc-ny-paper"><div>'+nyPaperSection(data.groups[0])+'</div><div>'+data.groups.slice(1).map(nyPaperSection).join('')+'</div></div>';

@@ -56,11 +56,11 @@ function kit(){
 var h=notice('<strong>Before discharge:</strong> Give the patient the instruction handout with the appropriate collection highlighted. Select the correct medium, and place patient labels and specimen type on every container.');
 h+='<h2 class="ops-section-heading">Prepare the take-home kit</h2>';
 h+=steps([
-['Tech / RN','Verify the requested test','Identify stool versus urine, the receiving lab and the exact ordered test. Do not substitute collection media.'],
-['Tech / RN','Select the proper devices','Match the kit to the ordered in-house GI BioFire test or approved receiving laboratory. Never substitute collection media or a different laboratory kit.'],
-['Tech / RN','Pack and label the kit','Label all containers with the specimen type. Pack the collection tools, a biohazard bag, and the external bag provided.'],
-['Tech / RN','Explain and highlight instructions','Print the illustrated handout for the exact lab and collection kit. Explain how to collect, label and return the specimen.'],
-['Tech / RN','Explain specimen return','Advise prompt return per the specific test; patient returns will follow the new Athena specimen drop-off appointment workflow.']
+['Lab Personnel / RN','Verify the requested test','Identify stool versus urine, the receiving lab and the exact ordered test. Do not substitute collection media.'],
+['Lab Personnel / RN','Select the proper devices','Match the kit to the ordered in-house GI BioFire test or approved receiving laboratory. Never substitute collection media or a different laboratory kit.'],
+['Lab Personnel / RN','Pack and label the kit','Label all containers with the specimen type. Pack the collection tools, a biohazard bag, and the external bag provided.'],
+['Lab Personnel / RN','Explain and highlight instructions','Print the illustrated handout for the exact lab and collection kit. Explain how to collect, label and return the specimen.'],
+['Lab Personnel / RN','Explain specimen return','Advise prompt return per the specific test; patient returns will follow the new Athena specimen drop-off appointment workflow.']
 ]);
 h+='<h2 class="ops-section-heading">Supplies for all tests</h2>';
 h+=card('Include with every kit',list(['Patient instructions, with applicable collection section highlighted','Collection hat for stool and urine as needed','Standard urine cup when applicable','Patient labels, including specimen type, on every container','Gloves and tongue depressor','Biohazard bag and the external bag provided']),"blue","KIT CHECKLIST");
@@ -135,14 +135,14 @@ h+='<div class="ops-print-panel"><strong>Patient specimen return handout</strong
 h+=notice('<strong>Required before processing:</strong> FDC creates an Athena appointment for the drop-off; the provider places a <strong>new order</strong> for the returned specimen. Do not rely only on the previous encounter.','amber');
 h+=steps([
 ['FDC','Create a drop-off appointment in Athena','Set up the specimen drop-off appointment so the return can be documented in a chart encounter.'],
-['Tech / RN','Check the returned specimen','Review patient identifiers, label, medium, collection date/time and test-specific stability. Escalate labeling, timing or container concerns before testing.'],
+['Lab Personnel / RN','Check the returned specimen','Review patient identifiers, label, medium, collection date/time and test-specific stability. Escalate labeling, timing or container concerns before testing.'],
 ['Provider','Place a new order','The provider must enter a new order in Athena for the drop-off encounter, regardless of the prior visit.'],
 ['Clinical team','Document the drop-off in the chart','Document collection details and drop-off handling in the encounter. RN documentation uses the approved .rn phrase when applicable.'],
-['Tech / RN','Direct to in-house testing or send-out','Use the corresponding instrument procedure for in-house specimens. For send-outs, use the receiving lab calculator and sendout documentation process.']
+['Lab Personnel / RN','Direct to in-house testing or send-out','Use the corresponding instrument procedure for in-house specimens. For send-outs, use the receiving lab calculator and sendout documentation process.']
 ]);
 h+='<h2 class="ops-section-heading">Choose the next route</h2><div class="ops-specimen-route">';
 h+='<div class="ops-route"><strong>In-house test</strong><p>Verify the new order and follow the instrument-specific SOP.</p>'+action('home','Instrument guides')+'</div>';
-h+='<div class="ops-route"><strong>Send-out test</strong><p>Verify the new order, prepare the Lab Calculator, and follow the tech sendout steps.</p>'+action('sendout-log','Sendout Log workflow')+'</div></div>';
+h+='<div class="ops-route"><strong>Send-out test</strong><p>Verify the new order, prepare the Lab Calculator, and follow the lab personnel sendout steps.</p>'+action('sendout-log','Sendout Log workflow')+'</div></div>';
 h+=notice('Follow current Athena documentation requirements and approved procedures for specimen acceptance.');
 return h+'</section>';
 }

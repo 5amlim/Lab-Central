@@ -354,7 +354,7 @@
 .flow-step{position:relative}
 @media(max-width:700px){.workflow-steps::before{background:#d2d9df!important}}
 
-/* Appointment-day RN to lab tech handoff, with process-linked visual symbols. */
+/* Appointment-day RN to lab personnel handoff, with process-linked visual symbols. */
 .collection-handoff{margin:25px 0 20px;padding:22px;border-radius:17px;background:#fff;border:1px solid #dbe8ed;min-width:0}
 .collection-handoff-heading>span{display:block;font-size:10px;letter-spacing:.12em;font-weight:900;color:#268a87}
 .collection-handoff-heading h2{font-size:20px;color:#294c65;letter-spacing:-.02em;margin:8px 0 5px}

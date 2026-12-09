@@ -351,3 +351,34 @@
  @media(prefers-reduced-motion:reduce){#mainContent .lc-rail-progress-segment i{transition:none}}
 }
 @media print{.lc-rail-progress{display:none!important}}
+
+/* Number badges in heading rows align with the title, not the top padding.
+   Keep top alignment for cards where the badge sits alongside the entire body. */
+@media screen{
+ #mainContent :is(.guide-card-head,.pf-workflow-head,.ptg-stage-head,.ev-card-top) > :is(.guide-card-index,.pf-workflow-no,.ptg-number,.ev-step-number){
+  align-self:center!important;margin-block:0!important;
+ }
+ #mainContent :is(.guide-card-head,.pf-workflow-head,.ptg-stage-head){
+  align-items:center!important;
+ }
+ #mainContent :is(.guide-card-head,.pf-workflow-head,.ptg-stage-head) > :is(.guide-card-title,.pf-workflow-label,.ptg-stage-heading){
+  align-self:center;min-width:0;margin-block:0;
+ }
+ #mainContent .pf-calibration-guide .pf-workflow-static > .pf-workflow-head{
+  min-height:0;padding:13px 16px;
+ }
+ @media(max-width:620px){
+  #mainContent .pf-calibration-guide .pf-workflow-static > .pf-workflow-head{padding:12px 13px;gap:10px}
+  #mainContent .instrument-step-layout.is-narrow .pfux-cal-header-nav:not(:has([data-pf-toggle-all])){display:none!important}
+ }
+}
+@media screen{
+ #mainContent .instrument-step-layout.is-narrow :is(.guide-card-head,.pf-workflow-head,.ptg-stage-head),
+ #mainContent .pflot-layout.is-compact .pf-workflow-head{
+  display:grid!important;grid-template-columns:auto minmax(0,1fr);align-items:center!important;gap:10px;
+ }
+ #mainContent .instrument-step-layout.is-narrow :is(.guide-card-head,.pf-workflow-head,.ptg-stage-head)>:is(.guide-card-header-actions,.pfux-cal-header-nav,.ptg-transport),
+ #mainContent .pflot-layout.is-compact .pf-workflow-head>.pfux-cal-header-nav{
+  grid-column:1/-1;margin:0!important;min-width:0;max-width:100%;
+ }
+}
