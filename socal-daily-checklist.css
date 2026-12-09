@@ -692,13 +692,17 @@
 .dqc-scan-group>summary::marker,.dqc-doc-category>summary::marker{content:""}
 .dqc-scan-group:not([open])>summary{border-bottom:0}
 .dqc-scan-group>summary:focus-visible,.dqc-doc-category>summary:focus-visible{outline:2px solid #87c7bd;outline-offset:-2px}
-.dqc-inline-docs{margin-top:24px;border:1px solid #dce8eb;border-radius:10px;background:#fff;overflow:hidden}
-.dqc-inline-docs>header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 16px;background:#f5f9fa;border-bottom:1px solid #e2ebed}
-.dqc-inline-docs>header h3{margin:0;font-size:15px;color:#315e65}
-.dqc-inline-docs>header p{font-size:12px;color:#617d8b;margin:4px 0 0;line-height:1.5}
-.dqc-inline-docs>header>span{font-size:10px;color:#638287;white-space:nowrap}
-.dqc-inline-doc-groups{padding:0 14px 12px}
 .dqc-page .dqc-doc-category>summary.dqc-preview-group-heading{cursor:pointer;list-style:none}
 .dqc-doc-category>summary h3{flex:1}
 .dqc-doc-category .dqc-binder-main>.dqc-binder-template-link{display:flex;width:fit-content;margin-left:auto}
 @media print{.dqc-category-chevron{display:none}}
+
+
+/* One binder-style header for a whole documentation category. */
+.dqc-scan-binder-group{border-color:#d9ded1;box-shadow:inset 3px 0 #b8aa83}
+.dqc-scan-binder-group>summary{background:#f1f4ec;border-bottom-color:#e1e6da}
+.dqc-scan-binder-group>summary h3{color:#3c5c52}
+.dqc-scan-group>summary>.dqc-binder-group-label{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;border:1px solid #dcd3b9;border-radius:5px;background:#faf7ee;padding:4px 7px;color:#79612e;font-size:10px;font-weight:700;line-height:1.2}
+.dqc-binder-group-label svg{width:13px;height:13px;flex:none}
+@media(max-width:540px){.dqc-scan-binder-group>summary{flex-wrap:wrap;column-gap:7px;row-gap:6px}.dqc-scan-binder-group>summary h3{flex:1 1 calc(100% - 25px)}.dqc-scan-group>summary>.dqc-binder-group-label{margin-right:auto}.dqc-scan-binder-group>summary>.dqc-category-chevron{order:-1}}
+@media print{.dqc-scan-binder-group{box-shadow:none}.dqc-scan-binder-group>summary{background:white}}

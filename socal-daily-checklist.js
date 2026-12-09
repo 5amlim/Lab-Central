@@ -286,7 +286,6 @@ function nyDailySections(market){
   (section.id==='inventory'?inventoryMinimumBanner(true):'')+
   (section.id==='daily'?'<p class="dqc-ny-scope">Techs / Nursing · Perform the checks applicable to your clinic’s installed equipment and approved procedures.</p>':'')+
   '<div class="dqc-ny-grid">'+section.groups.map(g=>'<article class="dqc-ny-card"><div class="dqc-ny-card-head"><h3>'+safe(g.title)+'</h3>'+dailyRequirementTags(g.badges)+'</div><ul>'+g.items.map(text=>'<li><span class="dqc-ny-mark" aria-hidden="true"></span><span>'+safe(text)+'</span></li>').join('')+'</ul>'+(g.note?'<p class="dqc-ny-qc-note"><strong>QC:</strong> '+safe(g.note.replace(/^QC /,''))+'</p>':'')+'</article>').join('')+'</div>'+
-  (section.id==='daily'?inlineDailyDocumentation(market):'')+
   (section.id==='shutdown'?'<p class="dqc-ny-scope">Complete shutdown according to the applicable instrument procedure. SPOTFIRE restart is weekly, not a daily power-off instruction.</p>':'')+'</section>').join('');
  const binder='<section id="dqc-panel-binder" role="tabpanel" class="dqc-workstream dqc-binder-workstream" aria-labelledby="dqc-tab-binder"'+(selectedView==='binder'?'':' hidden')+'><header class="dqc-workstream-header"><div><span class="dqc-workstream-index">'+dqcSectionIcon('binder')+'</span><div><h2>Binder Documentation</h2><p>Supplementary Lab Central log references</p></div></div><span class="dqc-check-count">'+documentationRecords(market).length+' record groups</span></header><div class="dqc-binder-grid">'+dailyDocumentationGroups(market)+'</div><p class="dqc-binder-note">Use only the forms and records approved for your New York clinic.</p></section>';
  return nav+panels+binder+renderTemplatePanel(market,'daily');
@@ -366,12 +365,9 @@ function dailyDocumentationGroups(market){
   return '<details class="dqc-doc-category dqc-preview-group"><summary class="dqc-preview-group-heading"><h3>'+safe(g)+'</h3><span>'+rows.length+' '+(rows.length===1?'record':'records')+'</span>'+categoryChevron()+'</summary><div class="dqc-preview-rows">'+rows.map(r=>binderCard(r,market,'daily')).join('')+'</div></details>';
  }).join('');
 }
-function inlineDailyDocumentation(market){
- return '<section class="dqc-inline-docs" aria-label="Daily documentation"><header><div><h3>Documentation & logs</h3><p>File completed daily records. Use event-triggered forms only when applicable.</p></div><span>'+documentationRecords(market).length+' records</span></header><div class="dqc-inline-doc-groups">'+dailyDocumentationGroups(market)+'</div></section>';
-}
-function scanTask(t,scope){
+function scanTask(t,scope,sharedLog=false){
  const actions=dailyTaskResources(t);
- const tags=dailyRequirementTags(t.badges);
+ const tags=dailyRequirementTags(sharedLog?t.badges?.filter(b=>b!=='Log Required'):t.badges);
  const trained=t.role.startsWith('Trained');
  const panelId='dqc-details-'+scope+'-'+t.id;
  const toggle='<button type="button" class="dqc-scan-detail-toggle" data-dqc-detail-toggle aria-expanded="false" aria-controls="'+safe(panelId)+'" aria-label="Full instructions for '+safe(t.title)+'"><span>Details</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></button>';
@@ -379,7 +375,10 @@ function scanTask(t,scope){
 }
 function scanGroup(title,items){
  if(!items.length)return '';
- return '<details class="dqc-scan-group" open><summary><h3>'+safe(title)+'</h3><span>'+items.length+' '+(items.length===1?'check':'checks')+'</span>'+categoryChevron()+'</summary><div class="dqc-scan-items">'+items.map(t=>scanTask(t,title==='Daily instrument controls'?'qc':'daily')).join('')+'</div></details>';
+ const sharedLog=items.every(t=>t.badges?.some(b=>b==='Log Required'||b==='Log as needed'))&&items.some(t=>t.badges?.includes('Log Required'));
+ const mixed=sharedLog&&items.some(t=>t.badges?.includes('Log as needed'));
+ const binder=sharedLog?'<span class="dqc-binder-group-label">'+dqcSectionIcon('binder')+'<span>'+(mixed?'Complete applicable logs':'Log required')+'</span></span>':'';
+ return '<details class="dqc-scan-group'+(sharedLog?' dqc-scan-binder-group':'')+'" open><summary><h3>'+safe(title)+'</h3>'+binder+'<span>'+items.length+' '+(items.length===1?'check':'checks')+'</span>'+categoryChevron()+'</summary><div class="dqc-scan-items">'+items.map(t=>scanTask(t,title==='Daily instrument controls'?'qc':'daily',sharedLog)).join('')+'</div></details>';
 }
 function inventoryPanel(){
  return '<section id="dqc-panel-inventory" role="tabpanel" class="dqc-workstream dqc-ny-workstream dqc-ny-inventory" aria-labelledby="dqc-tab-inventory"'+(selectedView==='inventory'?'':' hidden')+'><header class="dqc-workstream-header"><div><span class="dqc-workstream-index">'+dqcSectionIcon('inventory')+'</span><div><h2>Inventory minimums</h2><p>Supply readiness</p></div></div><span class="dqc-check-count">'+otherInventory.length+' categories</span></header>'+inventoryMinimumBanner()+'<div class="dqc-ny-grid"><article class="dqc-ny-card"><h3>Minimum stock</h3><ul>'+otherInventory.map(x=>'<li><span class="dqc-ny-mark" aria-hidden="true"></span><span>'+safe(x)+'</span></li>').join('')+'</ul></article></div></section>';
@@ -393,7 +392,7 @@ function renderDailySections(market,dailyQcTasks){
  '<button type="button" id="dqc-tab-binder" class="dqc-view-button'+(selectedView==='binder'?' is-selected':'')+'" role="tab" data-dqc-view="binder" aria-controls="dqc-panel-binder" aria-selected="'+(selectedView==='binder')+'" tabindex="'+(selectedView==='binder'?'0':'-1')+'"><span class="dqc-view-icon">'+dqcSectionIcon('binder')+'</span><span class="dqc-view-label"><strong>Binder Documentation</strong><small>'+documentationRecords(market).length+' record groups</small></span></button>'+
  '<button type="button" id="dqc-tab-templates" class="dqc-view-button'+(selectedView==='templates'?' is-selected':'')+'" role="tab" data-dqc-view="templates" aria-controls="dqc-panel-templates" aria-selected="'+(selectedView==='templates')+'" tabindex="'+(selectedView==='templates'?'0':'-1')+'"><span class="dqc-view-icon">'+dqcSectionIcon('templates')+'</span><span class="dqc-view-label"><strong>Lab Templates</strong><small>'+templatesForMarket(market,'daily').length+' templates</small></span></button></nav>'+
  '<section id="dqc-panel-daily" role="tabpanel" class="dqc-workstream dqc-scan-workstream" aria-labelledby="dqc-tab-daily"'+(selectedView==='daily'?'':' hidden')+'><header class="dqc-workstream-header"><div><span class="dqc-workstream-index">'+dqcSectionIcon('checklist')+'</span><div><h2 id="dqc-daily-title">Daily Task Checklist</h2><p>Opening checks, QC readiness and unresolved lab handoffs</p></div></div><span class="dqc-check-count">'+market.tasks.length+' checks</span></header>'+
- '<p class="dqc-scan-scope">Lab personnel / RN · Instrument-specific checks require trained personnel. Follow the approved clinic procedure.</p><div class="dqc-scan-grid">'+groupOrder.map(group=>scanGroup(group,market.tasks.filter(t=>t.group===group))).join('')+'</div>'+inlineDailyDocumentation(market)+'</section>'+
+ '<p class="dqc-scan-scope">Lab personnel / RN · Instrument-specific checks require trained personnel. Follow the approved clinic procedure.</p><div class="dqc-scan-grid">'+groupOrder.map(group=>scanGroup(group,market.tasks.filter(t=>t.group===group))).join('')+'</div></section>'+
  '<section id="dqc-panel-daily-qc" role="tabpanel" class="dqc-workstream dqc-daily-qc-workstream dqc-scan-workstream" aria-labelledby="dqc-tab-daily-qc"'+(selectedView==='daily-qc'?'':' hidden')+'><header class="dqc-workstream-header"><div><span class="dqc-workstream-index">'+dqcSectionIcon('qc')+'</span><div><h2>Daily QC</h2><p>Instrument QC and readiness tasks, based on the approved market schedule</p></div></div><span class="dqc-check-count">'+dailyQcTasks.length+' checks</span></header>'+
  '<div class="dqc-cadence-note dqc-checklist-reminder" role="note"><div class="dqc-reminder-title">Before you begin</div>'+
  '<dl><div><dt>Applicability</dt><dd>Only perform checks for instruments and tests available at your clinic.</dd></div>'+
