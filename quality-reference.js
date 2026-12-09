@@ -118,25 +118,36 @@ function groups(sec){
 /* Two compact, independent columns prevent shorter PT categories from stretching
    to the height of their neighbors. Each event retains its direct analyzer links. */
 /* Overview and selected category use identical PT sample content. */
+const apiCategoryInfo={
+ "chemistry-core":{subtitle:"Chemistry and cardiac marker programs",path:'<path d="M9 3h6m-5 0v6l-6 9a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-9V3M7 15h10"/>'},
+ hematology:{subtitle:"CBC and differential program",path:'<path d="M12 3C9 8 5 11 5 15a7 7 0 0 0 14 0c0-4-4-7-7-12Z M9 16c0 2 1 3 3 3"/>'},
+ microbiology:{subtitle:"Gastrointestinal pathogen program",path:'<circle cx="12" cy="12" r="8"/><path d="M8 9h.01M15 8h.01M11 13h.01M16 15h.01M8 16h.01" stroke-width="3"/>'},
+ immunology:{subtitle:"Enrolled immunology programs",path:'<path d="M12 3 4 7v5c0 5 3 8 8 10 5-2 8-5 8-10V7l-8-4Z M9 12l2 2 4-4"/>'}
+};
+function apiCategoryIcon(id){
+ return '<span class="quality-api-discipline-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+apiCategoryInfo[id].path+'</svg></span>';
+}
 function apiAssessmentCard(it){
  const catalog=it.catalogNumber?
-  '<small class="quality-api-catalog quality-api-assessment-catalog" title="'+esc(it.catalogNote||"API proficiency testing program catalog number")+'">API catalog · '+esc(it.catalogNumber)+(it.samplesPerShipment?' · '+esc(it.samplesPerShipment)+' samples per event':'')+'</small>':"";
+  '<div class="quality-api-assessment-meta"><span title="'+esc(it.catalogNote||"API proficiency testing program catalog number")+'"><small>API catalog</small> <b>'+esc(it.catalogNumber)+'</b></span>'+(it.samplesPerShipment?'<span><small>Samples per event</small> <b>'+esc(it.samplesPerShipment)+'</b></span>':'')+'</div>':"";
  return '<li><div class="quality-api-assessment-head"><div class="quality-api-assessment-name">'+
  '<span class="quality-api-code">'+esc(it.code)+'</span><b>'+esc(it.title)+'</b></div>'+catalog+
  '</div>'+
  '<p class="quality-api-assessment-desc">'+esc(it.description)+'</p>'+
  '<div class="quality-api-tests-wrap" aria-label="Tests or panels for '+esc(it.code)+'">'+apiTestGroups(it)+'</div></li>';
 }
-function apiOverviewCard(x, index){
- return '<article class="quality-map-card" data-pt-order="'+index+'" data-pt-category="'+esc(x.id)+'">'+
- '<div class="quality-map-top"><div class="quality-api-heading"><strong>'+esc(x.title)+'</strong></div>'+apiProgramBadges(x)+'</div>'+
+function apiOverviewCard(x,index){
+ return '<article class="quality-map-card" data-pt-order="'+index+'" data-pt-category="'+esc(x.id)+'" tabindex="-1">'+
+ '<header class="quality-map-top">'+apiCategoryIcon(x.id)+'<div class="quality-api-heading"><strong>'+esc(x.title)+'</strong><p>'+esc(apiCategoryInfo[x.id].subtitle)+'</p></div><span class="quality-api-program-count">'+x.items.length+' '+(x.items.length===1?'program':'programs')+'</span></header>'+
  '<ul class="quality-api-assessments">'+x.items.map(apiAssessmentCard).join('')+'</ul></article>';
 }
 function apiOverview(){
+ const scoped=activeMap();
  return '<section class="quality-summary quality-api-overview"><div class="quality-kicker">API · PROFICIENCY TESTING</div>'+
  '<h2>Assessment types and assigned analyzers</h2>'+
- '<p>Match the current API shipment sheet to the enrolled program. Test and panel badges below identify the expected assay menu, not a substitute for the event-specific instructions.</p>'+
- '<div class="quality-map-grid">'+activeMap().map((x,index)=>apiOverviewCard(x,index)).join('')+'</div>'+
+ '<div class="quality-api-intro" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v1"/></svg><div><strong>Match the current API shipment sheet to the enrolled program.</strong><p>Test and panel badges identify the expected assay menu, not a substitute for the event-specific instructions. Report only the assigned analytes.</p></div></div>'+
+ '<nav class="quality-api-jumps" aria-label="Jump to PT discipline">'+scoped.map(x=>'<button type="button" data-api-overview-jump="'+esc(x.id)+'">'+apiCategoryIcon(x.id)+'<span>'+esc(x.title)+'<small>'+x.items.map(t=>esc(t.code)).join(' · ')+'</small></span><span aria-hidden="true">↓</span></button>').join('')+'</nav>'+
+ '<div class="quality-map-grid">'+scoped.map((x,index)=>apiOverviewCard(x,index)).join('')+'</div>'+
  '</section>';
 }
 function levelsVisual(){
@@ -193,6 +204,13 @@ function ptCategoriesReference(){
  '</section>';
 }
 document.addEventListener('click',function(event){
+ const jump=event.target.closest('[data-api-overview-jump]');
+ if(jump){
+  const overview=jump.closest('.quality-api-overview');
+  const card=Array.from(overview?.querySelectorAll('.quality-map-card')||[]).find(x=>x.dataset.ptCategory===jump.dataset.apiOverviewJump);
+  if(card){card.focus({preventScroll:true});card.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
+  return;
+ }
  const button=event.target.closest('[data-api-pt-category]');
  if(!button)return;
  const section=button.closest('.quality-pt-categories');

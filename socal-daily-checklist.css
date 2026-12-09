@@ -768,3 +768,14 @@
 .dqc-templates-workstream{container-type:inline-size}
 @container(max-width:560px){.dqc-template-browser{grid-template-columns:minmax(0,1fr);gap:10px}.dqc-template-preview-frame{height:60dvh;min-height:360px}}
 @media print{.dqc-template-sidebar,.dqc-template-preview-frame,.dqc-template-preview-help{display:none!important}.dqc-template-browser{display:block}.dqc-template-open{color:#234a5a;background:white}}
+
+
+/* Compact, aligned reference footer on both checklists. */
+.dqc-page .dqc-footer{display:flex;align-items:flex-start;gap:11px;border:1px solid #d7e6e7;border-radius:9px;background:#f4f9f9;padding:12px 14px;margin-top:16px;font-size:11px;line-height:1.55}
+.dqc-footer-icon{display:grid;place-items:center;flex:0 0 32px;height:32px;background:#e5f1ee;border-radius:7px;color:#377d74}
+.dqc-footer-icon svg{width:19px;height:19px}
+.dqc-footer-copy{min-width:0;flex:1}
+.dqc-footer-copy>strong{display:block;color:#315e66;white-space:normal;font-size:12px;margin:0 0 3px}
+.dqc-footer-copy p{margin:0;color:#567280}
+.dqc-footer-copy .dqc-contact-note{margin-top:5px;font-size:11px}
+.dqc-footer-copy .dqc-contact-note strong{display:inline;white-space:normal}

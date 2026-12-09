@@ -467,7 +467,7 @@ function render(page='daily'){
  '</div></div><span class="dqc-location-hint">Choose a clinic to view its reference</span></div>'+
  '<div class="dqc-market-heading"><div><span class="dqc-market-overline">'+(currentPage==='monthly'?'RECURRING QC':'DAILY LAB TASKS')+' / '+safe(market.short).toUpperCase()+'</span><h2>'+safe(clinic.name)+'</h2><p>'+safe(market.name)+' · Follow site-approved SOPs for installed equipment and required documentation.</p></div></div>'+
  '<div class="dqc-reference-layout'+((currentPage==='monthly'?selectedMonthlyView==='monthly-templates':selectedView==='templates')?' dqc-template-mode':'')+'">'+(currentPage==='monthly'?renderMonthlySections(market,monthlyTasks):renderDailySections(market,dailyQcTasks))+'</div>'+
- '<footer class="dqc-footer"><strong>Official records remain separate.</strong><span>This page is a read-only reference, not a signed checklist or QC log. Record results, exceptions and operator initials in the approved system.<span class="dqc-contact-note">Need an item added or updated? <strong>Contact Sam.</strong></span></span></footer>'+
+ '<footer class="dqc-footer"><span class="dqc-footer-icon">'+dqcSectionIcon('checklist')+'</span><div class="dqc-footer-copy"><strong>Official records remain separate.</strong><p>This page is a read-only reference, not a signed checklist or QC log. Record results, exceptions and operator initials in the approved system.</p><span class="dqc-contact-note">Need an item added or updated? <strong>Contact Sam.</strong></span></div></footer>'+
  '</section>';
 }
 function rerender(){

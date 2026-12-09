@@ -578,3 +578,45 @@
  text-align:right;font-size:10px;font-weight:550;letter-spacing:0;line-height:1.45;
  color:#8697a4;white-space:normal;overflow-wrap:anywhere;max-width:100%
 }
+
+
+/* PT program reference: compact hierarchy, clear metadata, actual instrument links. */
+.quality-api-overview{container-type:inline-size}
+.quality-api-overview .quality-api-intro{display:flex;align-items:flex-start;gap:12px;padding:13px 15px;margin:14px 0 16px;border:1px solid #cfe5e0;border-radius:10px;background:#f0f8f5;color:#376961}
+.quality-api-intro>svg{width:22px;height:22px;flex:none;color:#268579;margin-top:1px}
+.quality-api-intro strong{font-size:13px;line-height:1.5;color:#255b54}
+.quality-api-intro p{font-size:12px;line-height:1.6;color:#52716d;margin:4px 0 0}
+.quality-api-jumps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 17px}
+.quality-api-jumps button{display:flex;align-items:center;gap:8px;border:1px solid #dce7ec;border-radius:9px;background:#fff;padding:10px 9px;text-align:left;min-width:0;color:#335b6c;font-size:12px;font-weight:750;cursor:pointer;white-space:normal}
+.quality-api-jumps button>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
+.quality-api-jumps button small{display:block;font-size:10px;line-height:1.5;color:#6c8793;font-weight:600;margin-top:2px}
+.quality-api-jumps button:hover{background:#f1f8f6;border-color:#8dc6bb}
+.quality-api-jumps button:focus-visible{outline:2px solid #3c9185;outline-offset:2px}
+.quality-api-discipline-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;background:var(--pt-chip,#e8f3f2);border:1px solid var(--pt-border,#d5e8e4);color:var(--pt-accent,#337d76);border-radius:9px}
+.quality-api-discipline-icon svg{width:22px;height:22px}
+.quality-api-jumps .quality-api-discipline-icon{flex-basis:30px;width:30px;height:30px;border-radius:7px}
+.quality-api-jumps .quality-api-discipline-icon svg{width:17px;height:17px}
+.quality-api-overview .quality-map-card{padding:14px;scroll-margin-top:95px;box-shadow:none;background:var(--pt-tint)}
+.quality-api-overview .quality-map-top{justify-content:flex-start;gap:11px;padding:0;margin:0 0 12px;border:0}
+.quality-api-overview .quality-map-top .quality-api-heading{display:block;flex:1;min-width:0}
+.quality-api-overview .quality-map-top strong{font-size:18px;color:#24495d;font-weight:850}
+.quality-api-overview .quality-api-heading p{font-size:11.5px;color:#5d7988;margin:3px 0 0;line-height:1.5}
+.quality-api-overview .quality-map-top .quality-api-discipline-icon{display:grid;padding:0;white-space:normal}
+.quality-api-overview .quality-map-top .quality-api-program-count{background:var(--pt-chip);color:var(--pt-accent);font-size:10px;font-weight:700;padding:5px 8px}
+:is(.quality-api-overview,.quality-pt-categories) .quality-api-assessment-head{align-items:center;gap:7px 13px}
+:is(.quality-api-overview,.quality-pt-categories) .quality-api-assessment-name{flex:1 1 230px;min-width:0}
+:is(.quality-api-overview,.quality-pt-categories) .quality-api-assessment-name>b{font-size:14px;line-height:1.4}
+.quality-api-assessment-meta{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;min-width:0;font-size:10px;color:#567485}
+.quality-api-assessment-meta>span{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+.quality-api-assessment-meta>span+span{border-left:1px solid #d9e5eb;padding-left:12px}
+.quality-api-assessment-meta small{font-size:10px;color:#627c89;font-weight:500}
+.quality-api-assessment-meta b{font-size:11px;color:#35586b;font-weight:800;flex:none}
+:is(.quality-api-overview,.quality-pt-categories) .quality-api-assessment-desc{font-size:12px;line-height:1.65;color:#506d7e;margin:8px 0 0}
+:is(.quality-api-overview,.quality-pt-categories) .quality-pt-analyzer-group{display:flex;align-items:center;flex-wrap:wrap;gap:7px 13px;min-width:0;padding:10px 12px}
+:is(.quality-api-overview,.quality-pt-categories) .quality-pt-analyzer-title{margin:0;flex:0 1 auto;min-width:0;font-size:12px}
+:is(.quality-api-overview,.quality-pt-categories) .quality-pt-analyzer-title .quality-api-instrument-link{font-size:12px;white-space:normal;text-align:left;justify-content:flex-start;line-height:1.4}
+:is(.quality-api-overview,.quality-pt-categories) .quality-pt-analyzer-group .quality-api-badge-group{margin:0;padding:0;flex:1 1 150px;min-width:0}
+:is(.quality-api-overview,.quality-pt-categories) .quality-api-test-badge{font-size:10.5px;white-space:normal;overflow-wrap:anywhere}
+@container(max-width:760px){.quality-api-jumps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(max-width:430px){.quality-api-jumps{grid-template-columns:1fr 1fr}.quality-api-jumps button{padding:8px 6px;font-size:11px}.quality-api-jumps button>span:last-child{display:none}.quality-api-overview .quality-map-top strong{font-size:16px}.quality-api-overview .quality-map-card{padding:10px}.quality-api-overview .quality-map-top .quality-api-program-count{display:none}.quality-api-assessment-meta>span+span{padding-left:0;border:0}}
+@media print{.quality-api-jumps{display:none}.quality-api-overview .quality-map-card{break-inside:auto}.quality-api-overview .quality-map-card li{break-inside:avoid}}
