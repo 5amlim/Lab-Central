@@ -526,3 +526,23 @@
 .pf-cal-flow .pf-cal-bottom-nav .pfux-cal-header-nav{width:100%;justify-content:space-between}
 @media(max-width:600px){.pf-cal-flow .pf-workflow-head,.pf-cal-flow .pf-workflow-detail{padding:12px}.pf-cal-flow .pf-cal-prep-pair{grid-template-columns:1fr}.pf-cal-flow .pf-cal-action{font-size:13px}}
 @media print{.pf-cal-flow .pf-cal-bottom-nav,.pf-cal-flow .pf-cal-rail-phase{display:none!important}.pf-cal-flow .pf-cal-option{break-inside:auto}}
+
+
+/* Manufacturer-format thermal printout examples, CAL/QC step 13 only. */
+.pf-cal-flow .pf-cal-printout{margin:14px 0;border:1px solid #dbe6eb;border-radius:12px;background:#f5f8fa;overflow:hidden}
+.pf-cal-flow .pf-cal-printout>header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:12px 14px;border-bottom:1px solid #dbe6eb;background:#edf5f7;color:#29485d}
+.pf-cal-printout>header strong{font-size:14px}.pf-cal-printout>header small{font-size:11px;color:#607987}
+.pf-receipt-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;padding:14px;align-items:stretch}
+.pf-receipt-item{flex:1 1 205px;min-width:0;max-width:295px;display:flex;flex-direction:column}
+.pf-receipt-item h4{font-size:13px;text-align:center;color:#29485d;margin:0 0 9px}
+.pf-receipt-paper{background:#fffefa;color:#252525;border:1px solid #deded8;border-bottom:0;padding:12px 10px 17px;position:relative;box-shadow:0 3px 7px #243b4a12;font:11px/1.55 Arial,Helvetica,sans-serif;overflow-wrap:anywhere;flex:1}
+.pf-receipt-paper:after{content:"";position:absolute;bottom:-5px;left:-1px;right:-1px;height:6px;background:linear-gradient(135deg,#fffefa 50%,transparent 51%) 0 0/10px 6px repeat-x,linear-gradient(225deg,#fffefa 50%,transparent 51%) 0 0/10px 6px repeat-x}
+.pf-receipt-rule{border-top:1px dashed #444;margin:0 0 7px}
+.pf-receipt-gap{height:12px}
+.pf-receipt-assay,.pf-receipt-value{display:block;font-size:14px;font-weight:800}
+.pf-receipt-value{text-align:center;margin:2px 0}
+.pf-receipt-highlight{display:block;font-weight:750}
+.pf-receipt-item>p{font-size:12px;line-height:1.45;color:#365a6d;margin:12px 2px 0;min-height:3em}
+.pf-cal-printout figcaption{padding:11px 14px;border-top:1px solid #dbe6eb;font-size:11px;line-height:1.6;color:#526e7c}
+.pf-cal-printout figcaption a{color:#246d83;font-weight:700;text-decoration:underline}
+@media print{.pf-cal-printout{break-inside:avoid}.pf-receipt-paper{box-shadow:none}}

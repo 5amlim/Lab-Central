@@ -639,6 +639,18 @@ function lotSetupReference(mode="qc"){
   lotSchedule();
  }
 
+// Report layout follows PATHFAST Operator's Manual 4.70EN, sections 7.6.2 and 8.7.2.
+function calQcPrintout(group){
+ const manual='https://www.phchd.com/eu/-/media/biomedical/europe/Marketing_materials/Product_flyers/Pathfast/ivdr_and_doc/english/EnglishPATHFAST_Instruction-for-use_4%2C-d-%2C60EN.pdf?rev=949b82829612441f8be34bfc6d7fdcfc';
+ const assay=group.id==='troponin'?'hs-cTnI':group.id==='ntprobnp'?'NTproBNP':'D-dimer';
+ const meta='INSTRUMENT SERIAL: [serial]<br>PROGRAM VERSION: [version]<br>OPERATOR ID: [operator]';
+ const line='<div class="pf-receipt-rule" aria-hidden="true"></div>';
+ const lot='REAGENT LOT: [lot]';
+ const receipt=(title,body,check)=>'<section class="pf-receipt-item"><h4>'+title+'</h4><div class="pf-receipt-paper">'+line+body+'</div><p>'+check+'</p></section>';
+ const cal=receipt('Calibration report','DATE: [date / time]<br>'+meta+'<div class="pf-receipt-gap"></div>'+assay+'<div class="pf-receipt-gap"></div>'+lot+'<div class="pf-receipt-gap"></div><strong class="pf-receipt-highlight">CALIBRATION PASSED</strong><div class="pf-receipt-gap"></div>CAL F: a( — ) b( — )<br>ERROR CODE:<br>TYPE: &nbsp; COUNT :REMARK<br>CAL1: &nbsp; [count]:<br>CAL1: &nbsp; [count]:<br>CAL2: &nbsp; [count]:<br>CAL2: &nbsp; [count]:','Look for CALIBRATION PASSED and review any error codes.');
+ const qc=(n)=>receipt('QC'+n+' report','DATE: [date / time]<br>SAMPLE ID:<br>LANE: '+(n+4)+'<div class="pf-receipt-gap"></div><strong class="pf-receipt-assay">'+assay+'</strong><strong class="pf-receipt-value">[result] [unit]</strong><div class="pf-receipt-gap"></div>REMARK:<br><strong>SAMPLE: QC'+n+'</strong><div class="pf-receipt-gap"></div>'+meta+'<br>'+lot+'<br>CALIBRATED ON: [date]','Confirm QC'+n+' is within its approved range and review any remarks.');
+ return '<figure class="pf-cal-printout"><header><strong>What the printed results look like</strong><small>Built-in PATHFAST printer</small></header><div class="pf-receipt-grid">'+cal+qc(1)+qc(2)+'</div><figcaption>Example layout based on the manufacturer’s manual; bracketed fields are placeholders. The actual printout may vary by assay and software version. Check both QC results against the approved lot-specific ranges; a passed calibration alone is not enough. <a href="'+manual+'#page=98" target="_blank" rel="noopener noreferrer">Manufacturer calibration printout ↗</a> · <a href="'+manual+'#page=86" target="_blank" rel="noopener noreferrer">Manufacturer QC printout ↗</a></figcaption></figure>';
+}
 function render(){
  const group=selectedGroup();
  const x=group?esc(group.label):"";
@@ -739,7 +751,7 @@ function render(){
       '');
   h+=step(13,'Review CAL + QC results','',
       action('Check CAL 1, CAL 2, QC1 and QC2 against the applicable acceptance criteria.')+
-      window.LAB_PATHFAST_SCREEN.results('cal',group.label)+(window.LAB_EQUIPMENT_ART?.pathfastActionVisual?window.LAB_EQUIPMENT_ART.pathfastActionVisual('results','cal'):'')+
+      window.LAB_PATHFAST_SCREEN.results('cal',group.label)+calQcPrintout(group)+
       status(group)+
       warning('Do not test patients until calibration and both controls are acceptable. Resolve failed QC first.'));
   h+=step(14,'Document results and store materials','',
