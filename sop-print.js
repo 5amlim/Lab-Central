@@ -498,7 +498,7 @@ function checklist(route){
  if(!monthly&&data.marketId==='ny'){
   let h=header('New York · Daily Lab Checklist','Daily lab tasks, shutdown and inventory minimums',data.market+' · '+data.clinic,'Techs / Nursing');
   h+=note('Reference only','Perform applicable checks for installed equipment and document completion in the approved clinic records.');
-  const nyPaperSection=g=>'<section class="lc-ny-paper-section">'+section(g.title,g.description)+g.items.map(item=>'<article class="lc-ny-paper-group"><h3>'+E(item.title)+'</h3><ul>'+item.items.map(text=>'<li><span class="lc-ny-paper-box" aria-hidden="true"></span>'+E(text)+'</li>').join('')+'</ul>'+(item.note?'<p class="lc-ny-paper-note">'+E(item.note)+'</p>':'')+'</article>').join('')+'</section>';
+  const nyPaperSection=g=>'<section class="lc-ny-paper-section">'+section(g.title,g.description)+g.items.map(item=>'<article class="lc-ny-paper-group"><h3>'+E(item.title)+'</h3>'+(item.badges?.length?'<p class="lc-daily-paper-role">'+item.badges.map(E).join(' · ')+'</p>':'')+'<ul>'+item.items.map(text=>'<li><span class="lc-ny-paper-box" aria-hidden="true"></span>'+E(text)+'</li>').join('')+'</ul>'+(item.note?'<p class="lc-ny-paper-note">'+E(item.note)+'</p>':'')+'</article>').join('')+'</section>';
   h+='<div class="lc-ny-paper"><div>'+nyPaperSection(data.groups[0])+'</div><div>'+data.groups.slice(1).map(nyPaperSection).join('')+'</div></div>';
   return h+finish();
  }

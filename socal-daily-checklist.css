@@ -660,3 +660,17 @@
 .dqc-scan-top-tags svg{width:11px;height:11px;flex:none}
 @container(max-width:460px){.dqc-scan-top.has-tags{grid-template-columns:minmax(0,1fr);gap:5px}.dqc-scan-top-tags{grid-row:1;justify-content:flex-start}}
 @media print{.dqc-scan-task-body{container-type:normal}.dqc-scan-top.has-tags{display:block}.dqc-scan-top-tags{justify-content:flex-start;margin:4px 0}}
+
+
+/* Daily log obligations are separate from QC and printout requirements. */
+.dqc-task-badge.is-log{color:#79612e;background:#fbf6e9;border-color:#e5d8b5}
+.dqc-scan-top.has-tags{grid-template-columns:minmax(0,1fr) fit-content(44%)}
+.dqc-scan-top-tags{min-width:0}
+@container(max-width:460px){.dqc-scan-top.has-tags{grid-template-columns:minmax(0,1fr)}}
+.dqc-ny-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:5px 8px;flex-wrap:wrap;background:#edf5f4;border-bottom:1px solid #dde9e8;padding:11px 14px}
+.dqc-ny-card-head h3{flex:1 1 110px;padding:0;background:none;border:0}
+.dqc-ny-card-head .dqc-scan-top-tags{flex:0 0 auto}
+.dqc-ny-shutdown .dqc-ny-card-head{background:#eef3f8;border-color:#dfe8ee}
+.dqc-ny-inventory .dqc-ny-card-head{background:#f3f6f8}
+.dqc-ny-card-head h3,.dqc-ny-shutdown .dqc-ny-card-head h3,.dqc-ny-inventory .dqc-ny-card-head h3{background:none;border:0}
+@media print{.dqc-scan-top.has-tags{display:block}}
