@@ -674,3 +674,9 @@
 .dqc-ny-inventory .dqc-ny-card-head{background:#f3f6f8}
 .dqc-ny-card-head h3,.dqc-ny-shutdown .dqc-ny-card-head h3,.dqc-ny-inventory .dqc-ny-card-head h3{background:none;border:0}
 @media print{.dqc-scan-top.has-tags{display:block}}
+
+
+/* Daily checklist links stay together at the bottom-right of their task. */
+.dqc-scan-task-body{display:flex;flex-direction:column;align-self:stretch}
+.dqc-scan-task .dqc-task-actions{justify-content:flex-end;align-items:center;margin-top:auto;padding-top:8px;gap:6px 12px}
+.dqc-scan-task .dqc-task-actions>:is(.dqc-qc-guide-link,.dqc-binder-template-link){margin:0;padding:3px 0;line-height:1.4;text-align:right;min-width:0;max-width:100%}
