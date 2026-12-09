@@ -283,7 +283,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 <link rel="stylesheet" href="lab-container-reference.css?v=20261104" media="all">
 <link rel="stylesheet" href="supply-vendor-reference.css?v=20261104" media="all">
 <script src="envi-ordering-guide.js?v=20261202-all-workflow-rails"></script>
-<link rel="stylesheet" href="sop-print.css?v=20261130-indent" media="all">
+<link rel="stylesheet" href="sop-print.css?v=20261208-pathfast-paper" media="all">
 <script src="sop-print.js?v=20261203-pathmd-fl"></script>
 <script src="ny-scheduled-workflow.js?v=20261205-shared-polish"></script>
 <style id="lab-central-athena-icon-theme">
@@ -5206,6 +5206,7 @@ function procedurePrintGroup(){
  const route=sectionFromHash();
  const sec=all.find(x=>x.id===route.id);
  if(!sec||sec.id==='poc'||sec.archived||!instrumentCategories.includes(sec.category))return null;
+ if(sec.id==='pathfast'&&['lot-qc-setup','lot-reagent-setup','weekly-monthly-maint','six-month-linearity'].includes(route.tab))return {sec,group:{title:route.tab},custom:route.tab};
  if(sec.id==='pathfast'&&route.tab==='rn-collection')return {sec,group:{title:'RN collection & timing'},custom:'rn'};
  if(sec.id==='pathfast'&&route.tab==='cal-qc'){
   return window.LAB_PATHFAST_UI?.hasSelectedPanel?.()?{sec,group:{title:'Calibration + QC'},custom:'cal'}:null;
@@ -5259,30 +5260,132 @@ function textFromCompactElement(element){
  clone.innerHTML=clone.innerHTML.replace(/<\/(?:p|div|li|section|h[1-6]|span|strong|small|aside|article)>/gi,' $&');
  return (clone.textContent||'').replace(/\s+/g,' ').trim();
 }
+// Preserve written instructions, not the labels inside training illustrations.
+function pathfastPaper(title,subtitle,meta,body){
+ return '<div class="lc-compact-head"><span class="lc-compact-kicker">LAB CENTRAL · PATHFAST</span><h1>'+safeHtml(title)+'</h1><p>'+safeHtml(subtitle)+'</p></div>'+
+ (meta.length?'<div class="lc-compact-meta">'+meta.map(x=>'<span>'+safeHtml(x)+'</span>').join('')+'</div>':'')+
+ body+'<div class="lc-compact-footer">Procedure reference. Follow the current approved site SOP, assay IFU and applicable control insert. Use Current view for illustrated instructions.</div>';
+}
+function pathfastPaperStep(n,title,body){
+ return '<article class="lc-compact-step"><div class="lc-compact-step-head"><span class="lc-compact-step-number">'+String(n)+'</span><h2>'+safeHtml(title)+'</h2></div>'+body+'</article>';
+}
+function pathfastPaperPhase(label){
+ return '<div class="lc-sop-section lc-pf-paper-phase"><h2>'+safeHtml(label)+'</h2></div>';
+}
+function pathfastPaperList(items){
+ return items.length?'<ul>'+items.map(x=>'<li>'+safeHtml(x)+'</li>').join('')+'</ul>':'';
+}
+function pathfastPaperText(node){return textFromCompactElement(node);}
+function pathfastPaperNodes(root,selector){
+ return Array.from(root.querySelectorAll(selector)).map(pathfastPaperText).filter(Boolean);
+}
+function pathfastPaperNote(text){return text?'<aside class="lc-compact-note urgent">'+safeHtml(text)+'</aside>':'';}
+function pathfastPaperGroup(title,items){
+ return items.length?'<div class="lc-pf-paper-group"><h3>'+safeHtml(title)+'</h3>'+pathfastPaperList(items)+'</div>':'';
+}
 function compactPathfastCalibration(sec){
  const api=window.LAB_PATHFAST_UI;
  if(!api?.hasSelectedPanel?.())return null;
  const display=document.createElement('div');
  display.innerHTML=api.renderAllForPrint();
  const cards=Array.from(display.querySelectorAll('.pf-workflow-step'));
- if(cards.length!==14)return null; // Never silently omit calibration stages.
+ if(cards.length!==14)return null;
  const assay=api.selectedPanelLabel();
- const head='<div class="lc-compact-head"><span class="lc-compact-kicker">LAB CENTRAL · CALIBRATION + QC</span><h1>PATHFAST · '+safeHtml(assay)+'</h1><p>14-step calibration and quality control sequence. Current SOP and assay IFU govern acceptance criteria.</p></div>';
- const lanes=api.lanes.map((lane,i)=>(i+1)+': '+lane.name).join(' · ');
- let out='<div class="lc-compact-meta"><span>Every 28 days, and whenever calibration or QC is required</span><span>Rack sequence: '+safeHtml(lanes)+'</span></div>';
- cards.forEach(function(card,i){
-  const title=card.querySelector('.pf-workflow-label strong');
-  const desc=card.querySelector('.pf-workflow-label small');
-  const detail=card.querySelector('.pf-workflow-detail');
-  out+='<article class="lc-compact-step"><div class="lc-compact-step-head"><span class="lc-compact-step-number">'+String(i+1)+'</span><h2>'+safeHtml(title?.textContent||'Calibration/QC step')+'</h2></div>';
-  if(desc?.textContent?.trim())out+='<p>'+safeHtml(desc.textContent.trim())+'</p>';
-  const content=textFromCompactElement(detail);
-  if(content)out+='<p>'+safeHtml(content)+'</p>';
-  out+='</article>';
+ let out='';
+ cards.forEach((card,i)=>{
+  const n=i+1,d=card.querySelector('.pf-workflow-detail'),title=card.querySelector('.pf-workflow-label strong')?.textContent||'Calibration/QC step';
+  const collect=selector=>pathfastPaperNodes(d,selector);
+  const warnings=collect('.pf-cal-warning');
+  let body='';
+  if(n===1){
+   body+=pathfastPaperGroup('Materials to gather',Array.from(d.querySelectorAll('.pf-gather-summary > div')).map(x=>Array.from(x.querySelectorAll(':scope > b,:scope > span')).map(pathfastPaperText).join(' · ')));
+   for(const x of d.querySelectorAll('.pf-cal-source-heading'))body+=pathfastPaperGroup(x.querySelector('strong')?.textContent||'Calibrators',pathfastPaperNodes(x,'small,p'));
+  }else if(n===2){
+   body+=pathfastPaperGroup('CAL 1',collect('.pf-cal-one-material .pf-material-detail p'));
+   body+=pathfastPaperGroup('Previously prepared CAL 2',collect('.pf-cal-option .pf-cal-action'));
+   body+=pathfastPaperGroup('New CAL 2',collect('.pf-cal-prep-pair .pf-material-detail p,.pf-cal2-mix-diagram figcaption'));
+   body+=pathfastPaperGroup('Bio-Rad controls',collect('.pf-cal-prep-flow > .pf-cal-action,.pf-qc-lane-note p,.pf-qc-policy > p,.pf-qc-policy-actions > div > div,.pf-freezer'));
+  }else{
+   body+=pathfastPaperList(collect('.pf-cal-action'));
+   if(n===4)body+=pathfastPaperGroup('Cartridge assignments',Array.from(d.querySelectorAll('.pf-cal-lane-card')).map(x=>Array.from(x.children).map(pathfastPaperText).join(' · ')));
+   if([3,4,10].includes(n))body+=pathfastPaperList(collect('.pf-workflow-note'));
+   if(n===9)body+=pathfastPaperList(collect('.pf-cal-lot-links p,.pf-workflow-note'));
+   if(n===12){const duration=card.querySelector('.pf-workflow-label small')?.textContent;if(duration)body+=pathfastPaperList([duration]);}
+   if(n===13)body+=pathfastPaperGroup('Review printouts',collect('.pf-receipt-item p'));
+   if(n===14){
+    for(const x of d.querySelectorAll('.pf-storage-route'))body+=pathfastPaperGroup(x.querySelector('.pf-storage-route-head b')?.textContent||'Storage',pathfastPaperNodes(x,'p'));
+    body+=pathfastPaperList(collect('.pf-storage-intro p,.pf-return-storage > .pf-workflow-note'));
+   }
+  }
+  if(!body)body=pathfastPaperList(collect('.pf-cal-action,.pf-workflow-note'));
+  body+=warnings.map(pathfastPaperNote).join('');
+  if([1,3,7,13].includes(n))out+=pathfastPaperPhase(card.querySelector('.pf-cal-phase-label')?.textContent||'Procedure');
+  out+=pathfastPaperStep(n,title,body);
  });
- const warning=display.querySelector('.pf-tip');
- if(warning)out+='<aside class="lc-compact-note urgent">'+safeHtml(textFromCompactElement(warning))+'</aside>';
- return head+out+'<div class="lc-compact-footer">Training reference only. Do not use expired reagents or controls. Check current approved assay SOP, IFU, acceptable ranges and exact on-screen assignments. Use Current view to print the selected calibration details and illustrations.</div>';
+ const warning=display.querySelector('.pf-tip > div');
+ if(warning)out+=pathfastPaperNote(pathfastPaperText(warning));
+ return pathfastPaper('PATHFAST · '+assay+' CAL + QC','Calibration and quality control', ['Frequency: every 28 days and when otherwise required'],out);
+}
+function compactPathfastLot(kind){
+ const reagent=kind==='lot-reagent-setup';
+ const display=document.createElement('div');display.innerHTML=window.LAB_PATHFAST_UI.renderLotSetup(reagent?'reagent':'qc');
+ const cards=Array.from(display.querySelectorAll('.pflot-content .pf-workflow-step'));
+ if(cards.length!==5)return null;
+ let out='';
+ cards.forEach((card,i)=>{
+  const n=i+1,d=card.querySelector('.pf-workflow-detail');
+  const collect=selector=>pathfastPaperNodes(d,selector);
+  let body=pathfastPaperList(collect('.pflot-instructions > li,.pflot-single-action'));
+  if(!reagent&&n===1){
+   body+=pathfastPaperGroup('Where to find it',collect('.pflot-sheet-location p,.pflot-sheet-location small'));
+   body+=pathfastPaperGroup('A · Control lot is on the sheet',collect('.pflot-sheet-path-head small,.pflot-sheet-next'));
+   for(const x of d.querySelectorAll('details.pflot-optional')){
+    body+=pathfastPaperGroup(x.querySelector('summary')?.textContent||'Alternative',pathfastPaperNodes(x,'.pflot-optional-body > p,.pflot-optional-body > .pf-workflow-note'));
+   }
+   body+=pathfastPaperList(['Bio-Rad My eInserts: https://myeinserts-app.qcnet.com/']);
+  }
+  if(reagent&&n===4)body+=pathfastPaperList(collect('figure figcaption'));
+  if(!reagent&&n===4){
+   body+=pathfastPaperGroup('Control levels by assay',Array.from(d.querySelectorAll('.pflot-assay-example')).map(x=>[x.querySelector('h4')?.textContent,...pathfastPaperNodes(x,'.pflot-assay-vials > *')].filter(Boolean).join(' · ')));
+   body+=pathfastPaperGroup('Save and verify',Array.from(d.querySelectorAll('.pflot-save-flow .pflot-action-heading')).map(pathfastPaperText).concat(collect('.pflot-save-flow > p')));
+  }
+  body+=pathfastPaperList(collect('.pflot-verify-items > li,.pflot-verify-note'));
+  body+=collect(':scope > .pf-workflow-note').map(pathfastPaperNote).join('');
+  const desc=card.querySelector('.pf-workflow-label small')?.textContent;
+  if(desc)body='<p>'+safeHtml(desc)+'</p>'+body;
+  out+=pathfastPaperStep(n,card.querySelector('.pf-workflow-label strong')?.textContent||'Setup step',body);
+ });
+ return pathfastPaper(reagent?'PATHFAST · New reagent lot':'PATHFAST · New QC lot',reagent?'Master calibration registration':'Control ranges and QC lockout',pathfastPaperNodes(display,'.pflot-intro > .pf-workflow-note'),out);
+}
+function compactPathfastLinearity(){
+ const display=document.createElement('div');display.innerHTML=window.LAB_PATHFAST_LINEARITY.render();
+ let out=pathfastPaperPhase('Verification materials');
+ for(const item of display.querySelectorAll('.pfl-material'))out+=pathfastPaperGroup(item.querySelector('h4').textContent,pathfastPaperNodes(item,'.pfl-code,.pfl-chips,p'));
+ out+=pathfastPaperList(pathfastPaperNodes(display,'.pfl-explainer-footnote,.pfl-review-note p'));
+ out+=pathfastPaperPhase('Verification procedure');
+ let n=0;
+ for(const item of display.querySelectorAll('.pfl-steps > li'))out+=pathfastPaperStep(++n,item.querySelector('h4').textContent,pathfastPaperList(pathfastPaperNodes(item,'p')));
+ out+=pathfastPaperPhase('AUDITOR QC · https://www.auditorqc.com/');
+ for(const item of display.querySelectorAll('.pfl-audit-step-text')){
+  if(n===7)out+=pathfastPaperPhase('Each linearity study');
+  out+=pathfastPaperStep(++n,item.querySelector('h4').textContent,pathfastPaperList(pathfastPaperNodes(item,'p:not(.pfl-audit-step-tip)')).concat(pathfastPaperNodes(item,'.pfl-audit-step-tip').filter(t=>!t.startsWith('What to look for:')).map(pathfastPaperNote).join('')));
+ }
+ out+=pathfastPaperGroup('Documentation to retain',pathfastPaperNodes(display,'.pfl-checks li,.pfl-retention-note'));
+ out+=pathfastPaperGroup('When to repeat verification',pathfastPaperNodes(display,'.pfl-trigger-main,.pfl-panel-triggers li'));
+ out+=pathfastPaperGroup('Support and policy',pathfastPaperNodes(display,'.pfl-auditor-help,.pfl-resources p'));
+ return pathfastPaper('PATHFAST · 6-month linearity & calibration verification','Verify the reportable range',pathfastPaperNodes(display,'.pfl-hero-tags > span'),out);
+}
+function compactPathfastMaintenance(){
+ const display=document.createElement('div');display.innerHTML=window.LAB_PATHFAST_MAINT.render();
+ let out=pathfastPaperGroup('Before you start',pathfastPaperNodes(display,'.pfm-supply strong,.pfm-supply-note'));
+ let n=0;
+ for(const group of display.querySelectorAll('.pfm-card')){
+  out+=pathfastPaperPhase(group.querySelector('h3').textContent);
+  for(const li of group.querySelectorAll('.pfm-list > li'))out+=pathfastPaperStep(++n,li.lastElementChild.textContent,'');
+ }
+ out+=pathfastPaperStep(++n,'Additional items, when applicable',pathfastPaperList(pathfastPaperNodes(display,'.pfm-misc li')));
+ out+=pathfastPaperStep(++n,'Document completion',pathfastPaperList(pathfastPaperNodes(display,'.pfm-document p')));
+ return pathfastPaper('PATHFAST · Weekly & monthly maintenance','Routine cleaning and maintenance',[],out);
 }
 function compactPathfastRN(sec){
  const api=window.LAB_PATHFAST_CLINICAL;
@@ -5318,6 +5421,9 @@ function buildCompactPrint(){
  const {sec,group}=selected;
  if(selected.custom==='rn')return compactPathfastRN(sec);
  if(selected.custom==='cal')return compactPathfastCalibration(sec);
+ if(['lot-qc-setup','lot-reagent-setup'].includes(selected.custom))return compactPathfastLot(selected.custom);
+ if(selected.custom==='weekly-monthly-maint')return compactPathfastMaintenance();
+ if(selected.custom==='six-month-linearity')return compactPathfastLinearity();
  const steps=guideStepData(makeTree(group.blocks||[]));
  const title=instrumentTabTitle(group.title);
  const head='<div class="lc-compact-head"><span class="lc-compact-kicker">LAB CENTRAL · PROCEDURE STEPS</span><h1>'+safeHtml(sec.title)+' · '+safeHtml(title)+'</h1><p>'+safeHtml(sec.subtitle||'')+'</p></div>';
