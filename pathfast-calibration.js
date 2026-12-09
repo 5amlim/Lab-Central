@@ -53,29 +53,15 @@ function laneSvg(item,i,filled=false){
    Two CAL 2 lane illustrations represent repeat transfers from ONE mixed vial. */
 function laneSourceVial(item,i,group){
  const x=31+i*145,cx=x+62;
- const isCal1=i<2,isCal2=i>=2&&i<4,isQc=i>=4;
- const level=isQc?group?.vials?.[i-4]:null;
- const code=isQc?(group?.id==='troponin'&&i===4?'Level 1B':level?.[2]||''):null;
- const dimer=group?.id==='ddimer';
- const cap=isQc?(i===4?(dimer?'#09a8ad':group?.id==='troponin'?'#e9bd20':'#fafbfc'):(dimer?'#fafbfc':'#292d34')):(isCal2?'#ccdbe7':'#e8f0f3');
- const short=isCal1?'CAL 1':isCal2?'CAL 2':'QC'+(i-3);
- const lower=isCal1?'LIQUID':isCal2?'MIXED':code==='Level 1B'?code:'Bio-Rad #'+code;
- const fill=isCal1?'#cce6f0':isCal2?'#59bee9':'#8a5035';
- const labelTone=isCal1?'#257296':isCal2?'#6e589c':i===4?'#ad7924':'#16775c';
+ const isCal1=i<2,isCal2=i>=2&&i<4;
+ const dimer=group?.id==='ddimer',trop=group?.id==='troponin';
+ const qcLevel=i===4?(dimer?'Low':trop?'Level 1B':'Level 1'):(dimer?'Level 1':'Level 3');
+ const qcFile=i===4?(dimer?'d-dimer-low.webp':trop?'cardiac-level-1b.webp':'cardiac-level-1.webp'):(dimer?'d-dimer-level-1.webp':'cardiac-level-3.webp');
+ const lower=isCal1?'LIQUID':isCal2?'MIXED':'QC'+(i-3)+' · '+qcLevel;
  const vial=(isCal1||isCal2)?'<svg x="'+(cx-43)+'" y="402" width="86" height="112" viewBox="0 0 100 146" aria-hidden="true">'+calBottleArt(isCal1?'cal1':'mixed',group)+'</svg>':
-  '<g>'+
-   '<rect x="'+(cx-20)+'" y="424" width="40" height="86" rx="8" fill="'+(isCal2?'#e9f0f7':'#975e44')+'" stroke="'+(isCal2?'#92adb9':'#86523b')+'" stroke-width="2.2"/>'+
-   (isCal2?'<path d="M'+(cx-16)+' 468H'+(cx+16)+'V503H'+(cx-16)+'Z" fill="'+fill+'" opacity=".9"/>':
-   '<path d="M'+(cx-15)+' 482H'+(cx+15)+'V501Q'+cx+' 507 '+(cx-15)+' 501Z" fill="#673b2d" opacity=".85"/>')+
-   '<path d="M'+(cx-13)+' 433V478" stroke="#fff" opacity=".5" stroke-width="2.2"/>'+
-   '<rect x="'+(cx-22)+'" y="410" width="44" height="19" rx="5" fill="'+cap+'" stroke="#93a7b1" stroke-width="2"/>'+
-   Array.from({length:6},(_,j)=>'<path d="M'+(cx-15+j*6)+' 413v13" stroke="'+(isQc&&i===5?'#62646c':'#c6d2d8')+'" stroke-width="1"/>').join('')+
-   '<rect x="'+(cx-20)+'" y="449" width="40" height="33" rx="3" fill="#fafdff" stroke="#d8e4e9" stroke-width=".8"/>'+
-   (isQc?'<rect x="'+(cx-20)+'" y="449" width="40" height="7" fill="'+labelTone+'"/>':'')+
-   '<text x="'+cx+'" y="'+(isQc?468:464)+'" text-anchor="middle" font-size="'+(isQc?11:10.5)+'" font-weight="900" fill="'+labelTone+'">'+short+'</text>'+
-   '<text x="'+cx+'" y="478" text-anchor="middle" font-size="7.4" font-weight="850" fill="#486c81">'+(isQc?(code==='Level 1B'?'1B':'#'+esc(code)):'MIXED')+'</text>'+
-  '</g>';
- return '<g transform="translate(0 76)" role="group" aria-label="Lane '+(i+1)+' source: '+(isCal1?'CAL 1 liquid':isCal2?'Same single reconstituted CAL 2 vial as the other CAL 2 lane':('Bio-Rad '+esc(level?.[1]||'QC')+' catalog '+esc(code)))+'">'+
+ '<image class="pf-rack-qc-photo" href="assets/pathfast-qc/'+qcFile+'" x="'+(cx-52)+'" y="405" width="104" height="109" preserveAspectRatio="xMidYMid meet" aria-hidden="true"/>';
+
+ return '<g transform="translate(0 76)" role="group" aria-label="Lane '+(i+1)+' source: '+(isCal1?'CAL 1 liquid':isCal2?'Same single reconstituted CAL 2 vial as the other CAL 2 lane':('Bio-Rad QC'+(i-3)+' '+esc(qcLevel)))+'">'+
   '<path d="M'+cx+' 400 V348" stroke="'+item.ink+'" stroke-width="2.4" stroke-dasharray="5 5" fill="none" opacity=".78"/>'+
   '<path d="M'+(cx-7)+' 357 L'+cx+' 348 L'+(cx+7)+' 357" stroke="'+item.ink+'" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+
   '<path d="M'+cx+' 367 C'+(cx-8)+' 377 '+(cx-9)+' 382 '+(cx-8)+' 387 Q'+cx+' 402 '+(cx+8)+' 387 C'+(cx+10)+' 381 '+(cx+6)+' 373 '+cx+' 367Z" fill="'+item.well+'" stroke="'+item.ink+'" stroke-width="2"/>'+
