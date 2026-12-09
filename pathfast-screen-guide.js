@@ -13,6 +13,7 @@ function lcd(mode,options={}){
  const rect=(x,y,w,h,fill,stroke="none",r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+stroke+'"/>';
  const t=(x,y,v,size=12,color="#555",weight=400,anchor="start")=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" font-family="Arial,sans-serif" font-size="'+size+'" font-weight="'+weight+'" text-anchor="'+anchor+'">'+e(v)+'</text>';
  const focus=options.focus||"";
+ const focused=v=>Array.isArray(focus)?focus.includes(v):focus===v;
  const mark=(x,y,w,h)=>'<rect x="'+(x+1)+'" y="'+(y+1)+'" width="'+(w-2)+'" height="'+(h-2)+'" rx="3" fill="none" stroke="#d17a20" stroke-width="2"/>';
  const key=(x,y,w,h,label,fill=blue,color="#fff",selected=false)=>rect(x,y,w,h,fill,"#b5e8ff",5)+t(x+w/2,y+h/2+4,label,11,color,700,"middle")+(selected?mark(x,y,w,h):"");
  // Shared cancellation control for all running patient, QC and CAL/QC screens.
@@ -25,16 +26,16 @@ function lcd(mode,options={}){
  const title=(label,msg="")=>rect(0,0,240,20,dark)+t(120,14,label,14,"#fff",700,"middle")+rect(0,20,240,50,"#dcdadc")+t(9,31,msg,7.8,"#444")+t(236,67,"[ date / time ]",9,"#008aff",700,"end");
  const nav=(kind="menu",active="ASSAY")=>rect(0,70,240,25,blue)+(kind==="running"?
  key(3,73,54,22,"ASSAY",gray,"#007bff")+key(60,73,55,22,"CHECK")+stopKey(121,73,116,22):
- [kind==="ready"?"▶": "ASSAY","CHECK","SETUP","ADMIN"].map((v,i)=>key(3+i*59,73,55,22,v,v===active||v==="▶"?gray:blue,v===active||v==="▶"?"#008bf2":"#fff",focus===v||focus==="START"&&v==="▶")).join(""));
+ [kind==="ready"?"▶": "ASSAY","CHECK","SETUP","ADMIN"].map((v,i)=>key(3+i*59,73,55,22,v,v===active||v==="▶"?gray:blue,v===active||v==="▶"?"#008bf2":"#fff",focused(v)||focused("START")&&v==="▶")).join(""));
  const tabs=(selected="SAMPLE INFO.")=>["REAGENT STATUS","SAMPLE INFO."].map((v,i)=>key(1+i*120,96,118,24,v,v===selected?"#fff":"#e1e1e1","#007bff",false)).join("");
- const footer=(labels)=>rect(0,290,240,30,footbg)+labels.map((v,i)=>key(v==="BACK"||v==="HOME"?5:240-75*(labels.length-i),294,70,22,v,v==="OK"?"#35cc25":v==="CANCEL"?"#ff7836":"#505050","#fff",focus===v)).join("");
+ const footer=(labels)=>rect(0,290,240,30,footbg)+labels.map((v,i)=>key(v==="BACK"||v==="HOME"?5:240-75*(labels.length-i),294,70,22,v,v==="OK"?"#35cc25":v==="CANCEL"?"#ff7836":"#505050","#fff",focused(v))).join("");
  const sub=(label)=>rect(0,70,240,25,blue)+t(120,86,label,13,"#fff",700,"middle");
- const field=(x,y,w,value,label="")=>rect(x,y,w,20,gray,"#999",5)+t(x+4,y+14,value,11,"#444",600)+(focus===label?mark(x,y,w,20):"");
- const rowList=(values,icons=false)=>values.map((v,i)=>{let y=98+i*38;return (icons?rect(10,y+4,28,28,blue,"#aad9e8",4)+t(24,y+22,["▤","QC","∿","▣","▥"][i%5],12,"#fff",700,"middle"):"")+t(icons?48:12,y+22,v,13,"#505653",700)+ '<path d="M'+(icons?48:8)+' '+(y+35)+'H226" stroke="#b6b6b6"/>'+(focus===v?mark(icons?43:3,y,icons?190:234,35):"");}).join("");
+ const field=(x,y,w,value,label="")=>rect(x,y,w,20,gray,"#999",5)+t(x+4,y+14,value,11,"#444",600)+(label&&focused(label)?mark(x,y,w,20):"");
+ const rowList=(values,icons=false)=>values.map((v,i)=>{let y=98+i*38;return (icons?rect(10,y+4,28,28,blue,"#aad9e8",4)+t(24,y+22,["▤","QC","∿","▣","▥"][i%5],12,"#fff",700,"middle"):"")+t(icons?48:12,y+22,v,13,"#505653",700)+ '<path d="M'+(icons?48:8)+' '+(y+35)+'H226" stroke="#b6b6b6"/>'+(focused(v)?mark(icons?43:3,y,icons?190:234,35):"");}).join("");
  const cal=options.cal===true, qc=options.qc===true, name=cal?"CAL/QC":qc?"QC":"ASSAY/HOME";
  const laneRows=(running=false)=>Array.from({length:6},(_,i)=>{const y=120+i*33.2, role=cal?["CAL1","CAL1","CAL2","CAL2","QC1","QC2"][i]:qc?["QC1","QC2","QC3","QC1","QC2","QC3"][i]:"";
  const assay=cal?(i<4||running?short(options.analyte):""):qc?"":i===0?short(options.analyte):"";
- return rect(0,y,240,33.2,"#fff","#b7b7b7")+rect(1,y+2,28,29,blue)+t(15,y+10,"LANE",7,"#fff",700,"middle")+t(15,y+25,i+1,15,"#fff",700,"middle")+t(35,y+15,assay,11,"#555",600)+t(108,y+15,role,11,"#555")+(!cal&&!qc&&i===0&&options.sid?t(35,y+28,"SID: [MRN]",10):"")+(focus==="LANE"&&i===0?mark(1,y+1,28,31):"");}).join("");
+ return rect(0,y,240,33.2,"#fff","#b7b7b7")+rect(1,y+2,28,29,blue)+t(15,y+10,"LANE",7,"#fff",700,"middle")+t(15,y+25,i+1,15,"#fff",700,"middle")+t(35,y+15,assay,11,"#555",600)+t(108,y+15,role,11,"#555")+(!cal&&!qc&&i===0&&options.sid?t(35,y+28,"SID: [MRN]",10):"")+(focused("LANE")&&i===0?mark(1,y+1,28,31):"");}).join("");
  const ready=(running=false)=>title(name,running?"ASSAYING...": "PUSH START BUTTON TO ASSAY.")+nav(running?"running":"ready")+tabs()+laneRows(running);
  let body="";
  if(mode==="menu")body=title("ASSAY")+nav("menu")+rowList(["SAMPLE","QC","CAL/QC","MC ENTRY"],true)+footer(["HOME"]);
@@ -52,7 +53,7 @@ function lcd(mode,options={}){
   const kind=options.resultTitle||"RESULT CHECK",isQC=kind==="QC CHECK",isCal=kind==="CAL CHECK";
   const rows=isQC?[["ITEM",short(options.analyte)],["SAMPLE",options.sample||"QC1"],["RANGE","LAST 10 TESTS"]]:isCal?[["ITEM",short(options.analyte)],["LOT","[ lot ]"],["RANGE","[ select range ]"]]:[["ITEM",short(options.analyte)],["LOT","[ lot ]"],["SAMPLE",options.sample||"PATIENT"],["RANGE","LAST 10 TESTS"]];
   const y=97+rows.length*26;
-  body=title(kind)+rect(0,70,240,25,blue)+rows.map(([v,value],i)=>t(8,111+i*26,v,12)+field(83,97+i*26,153,value)).join("")+t(8,y+12,"LIST",11)+rect(83,y,153,284-y,"#fff","#aaa",4)+[0,1].map(i=>(isQC?rect(84,y+1+i*15,151,15,"#222"):"")+t(89,y+12+i*15,"[ run date / time ]",9,isQC?"#fff":"#444")).join("")+rect(0,290,240,30,footbg)+key(5,294,68,22,"BACK","#505050")+(isQC?key(84,294,68,22,"GRAPH","#fff","#28c427"):"")+key(165,294,70,22,"DATA","#35cc25");
+  body=title(kind)+rect(0,70,240,25,blue)+rows.map(([v,value],i)=>t(8,111+i*26,v,12)+field(83,97+i*26,153,value,v)).join("")+t(8,y+12,"LIST",11)+rect(83,y,153,284-y,"#fff","#aaa",4)+(focused("LIST")?mark(83,y,153,284-y):"")+[0,1].map(i=>(isQC?rect(84,y+1+i*15,151,15,"#222"):"")+t(89,y+12+i*15,"[ run date / time ]",9,isQC?"#fff":"#444")).join("")+rect(0,290,240,30,footbg)+key(5,294,68,22,"BACK","#505050")+(isQC?key(84,294,68,22,"GRAPH","#fff","#28c427"):"")+key(165,294,70,22,"DATA","#35cc25","#fff",focused("DATA"));
  }
  else if(mode==="record")body=title(options.resultTitle||"RESULT CHECK")+rect(0,70,240,25,blue)+["REPRINT DATE: [ date / time ]","------------------------------","DATE: [ run date ]","SAMPLE ID: [ sample ID ]","LANE: [ lane ]","",short(options.analyte),"     —","", "REMARK: —","SAMPLE: "+(options.sample||"PATIENT")].map((v,i)=>t(3,108+i*15,v,10,"#222",700)).join("")+rect(205,96,34,192,gray,"#aaa")+["≪","⌃","⌄","≫"].map((v,i)=>t(222,126+i*45,v,17,"#61a6df",700,"middle")).join("")+rect(0,290,240,30,footbg)+key(5,294,68,22,"BACK","#505050")+key(165,294,70,22,"PRINT","#fff","#28c427",true);
  else if(mode==="shutdown")body=title("ADMIN")+sub("SHUT DOWN")+t(120,154,"SHUT DOWN?",14,"#444",700,"middle")+footer(["OK","CANCEL"]);
@@ -62,21 +63,21 @@ function lcd(mode,options={}){
 function frame(label,mode,options={},note=""){
  return '<section class="pfs-reference pfs-lcd-reference" aria-label="'+e(label)+'"><div class="pfs-heading"><strong>PATHFAST · SCREEN REFERENCE</strong><span>'+e(label)+'</span></div><div class="pfs-lcd-portrait">'+lcd(mode,options)+'</div><p class="pfs-note">'+e(note||"Training reconstruction. Confirm actual instrument display and approved SOP.")+'</p></section>';
 }
-function login(){return frame("Operator access","login",{focus:"USER"},"Select user ID, enter the assigned password, and confirm OK. Credentials are never shown.");}
+function login(){return frame("Operator access","login",{focus:["USER","PASSWORD"]},"Select user ID, enter the assigned password, and confirm OK. Credentials are never shown.");}
 function home(analyte,mode,focus){return frame(focus==="back"?"Select BACK":"Check assay status","home",{analyte,locked:mode==="patient",focus:focus==="back"?"BACK":""},mode==="patient"?"Pink assay status is an illustrative lockout example, not the current instrument status. Verify calibration and QC before testing.":"Check the selected assay and reagent status on the instrument.");}
 function menu(mode){return frame(mode==="patient"?"Select SAMPLE":"Select CAL/QC","menu",{focus:mode==="patient"?"SAMPLE":mode==="qc"?"QC":"CAL/QC"},"QC lockout ON. Actual options depend on permissions and configuration.");}
-function item(analyte){return frame("Select assay","item",{analyte},"Select the intended assay and follow the on-screen confirmation. Assay names may vary with the installed master data.");}
+function item(analyte){return frame("Select assay","item",{analyte,focus:"OK"},"Select the intended assay and follow the on-screen confirmation. Assay names may vary with the installed master data.");}
 function lanes(mode,analyte){return frame(mode==="patient"?"Select occupied lane":"Review lane assignments","lanes",{cal:mode==="cal",qc:mode==="qc",analyte,focus:mode==="patient"?"LANE":""},mode==="patient"?"Tap the occupied lane number, then verify SID. Unoccupied lanes are blank.":"Verify the assigned lanes against the loaded cartridges and control levels.");}
-function sid(){return frame("Enter patient SID","sid",{focus:"SID"},"Scan or enter the MRN, verify the lane and confirm. Follow configured Hct% workflow.");}
+function sid(){return frame("Enter patient SID","sid",{focus:["SID","OK"]},"Scan or enter the MRN, verify the lane and confirm. Follow configured Hct% workflow.");}
 function start(mode,analyte){return frame("Start assay","start",{cal:mode==="cal",qc:mode==="qc",analyte,sid:mode==="patient",focus:"START"},"Check lane assignments and consumables before pressing the triangular start control.");}
 function running(mode,analyte){return frame("Assay in progress","running",{cal:mode==="cal",qc:mode==="qc",analyte,sid:mode==="patient"},"Red/pink stop button is for cancellation only. Allow the assay to finish and review results.");}
-function results(mode,analyte){return frame("Review stored results","results",{analyte,resultTitle:mode==="cal"?"CAL CHECK":mode==="qc"?"QC CHECK":"RESULT CHECK",sample:mode==="patient"?"PATIENT":"QC1"},"Select the actual assay, lot and run. Review the printed report and any flags; blank fields are training placeholders.");}
+function results(mode,analyte){return frame("Review stored results","results",{analyte,resultTitle:mode==="cal"?"CAL CHECK":mode==="qc"?"QC CHECK":"RESULT CHECK",sample:mode==="patient"?"PATIENT":"QC1",focus:["ITEM","LOT","SAMPLE","RANGE","LIST","DATA"]},"Select the actual assay, lot and run. Review the printed report and any flags; blank fields are training placeholders.");}
 function fromItem(item){
  const s=String(item.screen||"").toUpperCase(),h=String(item.heading||"").toLowerCase();
  if(s==="CHECK")return lcd("check",{focus:item.focus||"QC CHECK"});
  if(/RECORD/.test(s))return lcd("record",{resultTitle:"QC CHECK",sample:"QC1",focus:"PRINT"});
  if(/ASSAY.*HOME/.test(s))return lcd("home",{focus:item.focus==="CHECK"?"CHECK":""});
- if(/SHUT DOWN/.test(s))return lcd("shutdown");
+ if(/SHUT DOWN/.test(s))return lcd("shutdown",{focus:"OK"});
  return "";
 }
 
