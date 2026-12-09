@@ -259,20 +259,32 @@ function templatesForMarket(market,page){
  const base=(page==='monthly'?monthlyTemplateCatalog:dailyTemplateCatalog);
  return page==='monthly'?[...base,...clinitekMonthlyTemplateCatalog]:base;
 }
+const selectedTemplateByPage={daily:null,monthly:null};
+function templateHref(t,market,page){
+ const view=page==='monthly'?'monthly':'daily';
+ const clinic=market.clinics.find(c=>c.id===siteByMarket[market.id])||market.clinics[0];
+ return t.id==='sysmex-control'?'assets/lab-templates/Pochi_Daily_Blank_Check_and_Control_Log.pdf?v=20261202-natural-fonts':t.id==='sysmex-maint'?'assets/lab-templates/pocH-100i-Maintenance-Log.pdf?v=20261202-wordmark':t.id==='pathfast-qc'?'assets/lab-templates/PATHFAST%20CAL%20%2B%20QC%20Log.pdf?v=20261202-natural-fonts':t.id==='pathfast-maint'?'assets/lab-templates/PATHFAST-Operational-and-Maintenance-Schedule.pdf?v=20261202-wordmark':t.id==='piccolo-qc'?'assets/lab-templates/Piccolo_Monthly_QC_Log.pdf?v=20261202-natural-fonts':t.id==='triage-daily'?'assets/lab-templates/Triage-MeterPro-Daily-QC-Log.pdf?v=20261202-natural-fonts':t.id==='triage-liquid'?'assets/lab-templates/Triage-MeterPro-Control-Log.pdf?v=20261202-natural-fonts':t.id==='clinitek-combined'?'assets/lab-templates/CLINITEK-UA-hCG-Control-Log.pdf?v=20261202-wordmark':(GENERATED_PRINTABLE_PDFS[t.id]||('lab-templates.html?view='+encodeURIComponent(view)+'&template='+encodeURIComponent(t.id)+'&market='+encodeURIComponent(market.short)+'&clinic='+encodeURIComponent(clinic.name)));
+}
+function templateCategory(t){return t.id==='eyewash'?'Safety & Facilities':t.group==='Clinitek'?'Instrument QC':t.group;}
+function templatePreview(t,market,page,active){
+ const href=templateHref(t,market,page);
+ const pdf=/\.pdf(?:\?|$)/i.test(href);
+ return '<div class="dqc-template-preview-header"><div class="dqc-template-preview-copy"><span class="dqc-template-preview-kicker">'+safe(templateCategory(t))+' · '+(pdf?'PDF':'Template')+'</span><h3>'+safe(t.title)+'</h3><p>'+safe(t.detail)+'</p></div><a class="dqc-template-open" href="'+safe(href)+'" target="_blank" rel="noopener noreferrer">'+dqcSectionIcon('templates')+'<span>'+(pdf?'Open PDF':'Open template')+'</span><span aria-hidden="true">↗</span></a></div>'+
+ '<div class="dqc-template-preview-frame">'+(active?'<iframe title="'+safe(t.title)+' preview" src="'+safe(href+(pdf?'#view=FitH':''))+'" loading="lazy"></iframe>':'')+'</div><p class="dqc-template-preview-help">If the preview does not display, use Open '+(pdf?'PDF':'template')+' to view or print the original file.</p>';
+}
 function renderTemplatePanel(market,page){
  const records=templatesForMarket(market,page);
- const clinic=market.clinics.find(c=>c.id===siteByMarket[market.id])||market.clinics[0];
- const view=page==='monthly'?'monthly':'daily';
  const active=page==='monthly'?selectedMonthlyView==='monthly-templates':selectedView==='templates';
  const panelId=page==='monthly'?'dqc-panel-monthly-templates':'dqc-panel-templates';
  const tabId=page==='monthly'?'dqc-tab-monthly-templates':'dqc-tab-templates';
- const renderTemplate=function(t){
-  const href=t.id==='sysmex-control'?'assets/lab-templates/Pochi_Daily_Blank_Check_and_Control_Log.pdf?v=20261202-natural-fonts':t.id==='sysmex-maint'?'assets/lab-templates/pocH-100i-Maintenance-Log.pdf?v=20261202-wordmark':t.id==='pathfast-qc'?'assets/lab-templates/PATHFAST%20CAL%20%2B%20QC%20Log.pdf?v=20261202-natural-fonts':t.id==='pathfast-maint'?'assets/lab-templates/PATHFAST-Operational-and-Maintenance-Schedule.pdf?v=20261202-wordmark':t.id==='piccolo-qc'?'assets/lab-templates/Piccolo_Monthly_QC_Log.pdf?v=20261202-natural-fonts':t.id==='triage-daily'?'assets/lab-templates/Triage-MeterPro-Daily-QC-Log.pdf?v=20261202-natural-fonts':t.id==='triage-liquid'?'assets/lab-templates/Triage-MeterPro-Control-Log.pdf?v=20261202-natural-fonts':t.id==='clinitek-combined'?'assets/lab-templates/CLINITEK-UA-hCG-Control-Log.pdf?v=20261202-wordmark':(GENERATED_PRINTABLE_PDFS[t.id]||('lab-templates.html?view='+encodeURIComponent(view)+'&template='+encodeURIComponent(t.id)+'&market='+encodeURIComponent(market.short)+'&clinic='+encodeURIComponent(clinic.name)));
-  return '<article class="dqc-template-card"><h3>'+safe(t.title)+'</h3><p>'+safe(t.detail)+'</p><div class="dqc-template-footer"><a class="dqc-template-action" href="'+safe(href)+'" target="_blank" rel="noopener noreferrer">'+(t.id==='sysmex-maint'||t.id==='pathfast-maint'?'Open original PDF':t.id==='pathfast-qc'?'Open PDF template':t.id==='piccolo-qc'?'Open original PDF':t.id==='fire-extinguisher'?'Open optional template':'Open printable template')+' <span aria-hidden="true">↗</span></a></div></article>';
- };
- const category=t=>t.id==='eyewash'?'Safety & Facilities':t.group==='Clinitek'?'Instrument QC':t.group;
- const cards=['Environment','Instrument QC','Maintenance','Safety & Facilities','As needed'].map(g=>previewGroup(g,records.filter(t=>category(t)===g),renderTemplate)).join('');
- return '<section id="'+panelId+'" class="dqc-workstream dqc-templates-workstream" role="tabpanel" aria-labelledby="'+tabId+'"'+(active?'':' hidden')+'><header class="dqc-workstream-header"><div><span class="dqc-workstream-index">'+dqcSectionIcon('templates')+'</span><div><h2>Lab Templates</h2><p>Blank log sheets for '+(page==='monthly'?'recurring QC, maintenance and as-needed documentation':'daily checks, controls and lab documentation')+'</p></div></div><span class="dqc-check-count">'+records.length+' templates</span></header><p class="dqc-template-intro">Open a print-ready log and fill in the header if needed, then print or save it as a PDF. These are adapted from the supplied lab logs. Verify the current controlled form and site SOP before clinical use.</p><div class="dqc-template-grid">'+cards+'</div></section>';
+ const selected=records.find(t=>t.id===selectedTemplateByPage[page])||records[0];
+ const categories=['Environment','Instrument QC','Maintenance','Safety & Facilities','As needed'];
+ const renderChoice=t=>'<button type="button" class="dqc-template-choice'+(t.id===selected.id?' is-selected':'')+'" data-dqc-template="'+safe(t.id)+'" aria-pressed="'+(t.id===selected.id)+'" aria-controls="'+panelId+'-preview"><span class="dqc-template-choice-icon">'+dqcSectionIcon('templates')+'</span><span>'+safe(t.title)+'</span><span class="dqc-template-choice-arrow" aria-hidden="true">›</span></button>';
+ const sidebar=categories.map(g=>{
+  const rows=records.filter(t=>templateCategory(t)===g);
+  return rows.length?'<details class="dqc-template-category" open><summary><span>'+safe(g)+'</span><small>'+rows.length+'</small>'+categoryChevron()+'</summary><div>'+rows.map(renderChoice).join('')+'</div></details>':'';
+ }).join('');
+ return '<section id="'+panelId+'" class="dqc-workstream dqc-templates-workstream" data-dqc-template-page="'+page+'" role="tabpanel" aria-labelledby="'+tabId+'"'+(active?'':' hidden')+'><header class="dqc-workstream-header"><div><span class="dqc-workstream-index">'+dqcSectionIcon('templates')+'</span><div><h2>Lab Templates</h2><p>Blank log sheets for '+(page==='monthly'?'recurring QC, maintenance and as-needed documentation':'daily checks, controls and lab documentation')+'</p></div></div><span class="dqc-check-count">'+records.length+' templates</span></header><p class="dqc-template-intro">Select a template to preview. Open the original to print or save it. Verify the current controlled form and site SOP before clinical use.</p><div class="dqc-template-browser"><nav class="dqc-template-sidebar" aria-label="Select lab template">'+sidebar+'</nav><section id="'+panelId+'-preview" class="dqc-template-preview" aria-label="Selected template preview">'+templatePreview(selected,market,page,active)+'</section></div></section>';
 }
 
 function inventoryMinimumBanner(isNY=false){
@@ -454,7 +466,7 @@ function render(page='daily'){
  market.clinics.map(c=>'<button type="button" role="option" data-dqc-clinic-option="'+safe(c.id)+'" class="dqc-location-option'+(c.id===clinic.id?' is-selected':'')+'" aria-selected="'+(c.id===clinic.id)+'" tabindex="-1">'+safe(c.name)+(c.id===clinic.id?'<span class="dqc-location-check" aria-hidden="true">✓</span>':'')+'</button>').join('')+
  '</div></div><span class="dqc-location-hint">Choose a clinic to view its reference</span></div>'+
  '<div class="dqc-market-heading"><div><span class="dqc-market-overline">'+(currentPage==='monthly'?'RECURRING QC':'DAILY LAB TASKS')+' / '+safe(market.short).toUpperCase()+'</span><h2>'+safe(clinic.name)+'</h2><p>'+safe(market.name)+' · Follow site-approved SOPs for installed equipment and required documentation.</p></div></div>'+
- '<div class="dqc-reference-layout">'+(currentPage==='monthly'?renderMonthlySections(market,monthlyTasks):renderDailySections(market,dailyQcTasks))+'</div>'+
+ '<div class="dqc-reference-layout'+((currentPage==='monthly'?selectedMonthlyView==='monthly-templates':selectedView==='templates')?' dqc-template-mode':'')+'">'+(currentPage==='monthly'?renderMonthlySections(market,monthlyTasks):renderDailySections(market,dailyQcTasks))+'</div>'+
  '<footer class="dqc-footer"><strong>Official records remain separate.</strong><span>This page is a read-only reference, not a signed checklist or QC log. Record results, exceptions and operator initials in the approved system.<span class="dqc-contact-note">Need an item added or updated? <strong>Contact Sam.</strong></span></span></footer>'+
  '</section>';
 }
@@ -487,6 +499,22 @@ function switchView(next,returnFocus=false){
  if(returnFocus)document.querySelector('.dqc-page [data-dqc-view="'+next+'"]')?.focus();
 }
 document.addEventListener('click',function(e){
+ const templateChoice=e.target.closest('.dqc-page [data-dqc-template]');
+ if(templateChoice){
+  const panel=templateChoice.closest('[data-dqc-template-page]');
+  const page=panel?.dataset.dqcTemplatePage;
+  const market=markets.find(m=>m.id===selectedMarket)||markets[0];
+  const t=templatesForMarket(market,page).find(x=>x.id===templateChoice.dataset.dqcTemplate);
+  if(!t||!panel||panel.hidden)return;
+  selectedTemplateByPage[page]=t.id;
+  panel.querySelectorAll('[data-dqc-template]').forEach(b=>{
+   const selected=b===templateChoice;
+   b.classList.toggle('is-selected',selected);
+   b.setAttribute('aria-pressed',String(selected));
+  });
+  panel.querySelector('.dqc-template-preview').innerHTML=templatePreview(t,market,page,true);
+  return;
+ }
  const detailToggle=e.target.closest('.dqc-page [data-dqc-detail-toggle]');
  if(detailToggle){
   const panel=document.getElementById(detailToggle.getAttribute('aria-controls'));
