@@ -321,7 +321,7 @@ function scanLines(t){
 function scanTask(t){
  const actions=taskItem(t).match(/<div class="dqc-task-actions">[\s\S]*<\/div><\/article>$/)?.[0].replace(/<\/article>$/,'')||'';
  const trained=t.role.startsWith('Trained');
- return '<article class="dqc-scan-task" data-dqc-task="'+safe(t.id)+'"><div class="dqc-scan-task-heading"><h4>'+safe(t.title)+'</h4>'+(trained?'<span class="dqc-scan-role">Trained personnel</span>':'')+'</div><div class="dqc-scan-task-body"><ul>'+scanLines(t).map(line=>'<li><span class="dqc-ny-mark" aria-hidden="true"></span><span>'+safe(line)+'</span></li>').join('')+'</ul>'+(t.note?'<p class="dqc-task-note">'+safe(t.note)+'</p>':'')+actions+'<details class="dqc-scan-details"><summary>Full instructions</summary><p>'+safe(t.desc)+'</p><small>'+safe(t.role)+'</small></details></div></article>';
+ return '<article class="dqc-scan-task" data-dqc-task="'+safe(t.id)+'"><div class="dqc-scan-task-heading"><h4>'+safe(t.title)+'</h4>'+(trained?'<span class="dqc-scan-role">Trained personnel</span>':'')+'</div><div class="dqc-scan-task-body"><ul>'+scanLines(t).map(line=>'<li><span class="dqc-ny-mark" aria-hidden="true"></span><span>'+safe(line)+'</span></li>').join('')+'</ul>'+(t.note?'<p class="dqc-task-note">'+safe(t.note)+'</p>':'')+actions+'<details class="dqc-scan-details"><summary aria-label="Full instructions for '+safe(t.title)+'"><span>Details</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></summary><p>'+safe(t.desc)+'</p><small>'+safe(t.role)+'</small></details></div></article>';
 }
 function scanGroup(title,items){
  if(!items.length)return '';

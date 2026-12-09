@@ -639,7 +639,13 @@
 .dqc-scan-task ul{margin:0}
 .dqc-scan-task li{padding:1px 0;line-height:1.55;gap:8px}
 .dqc-scan-details{margin-top:5px;color:#657f8f;font-size:11px;line-height:1.6}
-.dqc-scan-details summary{cursor:pointer;display:list-item;width:fit-content;color:#47798a;font-weight:650;list-style-position:inside}
+.dqc-scan-details summary{cursor:pointer;display:inline-flex;align-items:center;gap:4px;width:fit-content;min-height:24px;color:#6b808d;font-size:10.5px;font-weight:500;list-style:none;line-height:1.4;border-radius:3px}
+.dqc-scan-details summary::-webkit-details-marker{display:none}
+.dqc-scan-details summary::marker{content:""}
+.dqc-scan-details summary svg{width:11px;height:11px;transition:transform .15s ease}
+.dqc-scan-details[open] summary svg{transform:rotate(180deg)}
+.dqc-scan-details summary:hover{color:#315e65;text-decoration:underline;text-underline-offset:2px}
+.dqc-scan-details summary:focus-visible{outline:2px solid #87c7bd;outline-offset:3px}
 .dqc-scan-details[open]{background:#f5f9fa;border-radius:6px;padding:7px 9px;margin-top:8px}
 .dqc-scan-details p{margin:6px 0 4px;line-height:1.55}
 .dqc-scan-details small{display:block}
