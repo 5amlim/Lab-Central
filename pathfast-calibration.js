@@ -104,24 +104,24 @@ function calBottleArt(kind,group){
  const one=kind==='cal1',mixed=kind==='mixed',dimer=group?.id==='ddimer';
  const title=dimer?'D-Dimer':group?.id==='troponin'?'hs-cTnI':group?.id==='ntprobnp'?'NT-proBNP':'Calibrator';
  const ref=dimer?(one?'PF1051-2US':'PF1051-3US'):'';
- const top=one?7:25, capBottom=one?73:78, shoulder=capBottom+4;
+ const top=one?4:18, capBottom=one?67:71, shoulder=capBottom+4;
  const body=one?'#98542b':'#d6e1e3',edge=one?'#73431f':'#99adb0';
  const cap=one?'#eeece0':'#e74418',rib=one?'#c9c7ba':'#ad2d13',shine=one?'#fffdf2':'#ff7842';
- return '<g data-cal-bottle="'+kind+'">'+
+ return '<g data-cal-bottle="'+kind+'" transform="translate(3 0) scale(.94 1)">'+
  '<ellipse cx="50" cy="139" rx="29" ry="4" fill="#81949b" opacity=".19"/>'+
  '<path d="M25 '+(shoulder-3)+' Q19 '+shoulder+' 19 '+(shoulder+10)+' L19 126 Q20 136 29 138 H71 Q81 135 81 126 V'+(shoulder+10)+' Q81 '+shoulder+' 75 '+(shoulder-3)+'Z" fill="'+body+'" stroke="'+edge+'" stroke-width="1.3"/>'+
  (one?'<path d="M23 86V126Q24 132 31 133H69Q76 132 77 126V86Z" fill="#a45b30"/><path d="M24 82V122" stroke="#d5a179" stroke-width="3" opacity=".65"/>':
- '<path d="M23 87V126Q24 133 31 134H69Q76 132 77 126V87" fill="#f4f9f9" opacity=".76"/>'+
- (mixed?'<path d="M23 117Q50 115 77 117V126Q76 133 69 134H31Q24 133 23 126Z" fill="#46a9b9" stroke="#238a9e" stroke-width=".6"/>':'<path d="M25 127Q37 123 49 127T75 127V131Q50 136 25 131Z" fill="#e7e2d8" stroke="#c9c4b9" stroke-width=".6"/>')+
- '<path d="M23 87V122" stroke="#fff" stroke-width="3" opacity=".8"/>')+
- '<path d="M20 86Q50 91 80 86V124Q50 130 20 124Z" fill="#faf8f0" stroke="#d6d2c8" stroke-width=".7"/>'+
+ '<path d="M23 80V126Q24 133 31 134H69Q76 132 77 126V80" fill="#f4f9f9" opacity=".76"/>'+
+ (mixed?'<path d="M23 109Q50 107 77 109V126Q76 133 69 134H31Q24 133 23 126Z" fill="#46a9b9" stroke="#238a9e" stroke-width=".6"/><path d="M25 121V126Q26 130 32 131" fill="none" stroke="#b8e9ed" stroke-width="2" opacity=".85"/>':'<path d="M25 127Q37 123 49 127T75 127V131Q50 136 25 131Z" fill="#e7e2d8" stroke="#c9c4b9" stroke-width=".6"/>')+
+ '<path d="M23 80V122" stroke="#fff" stroke-width="3" opacity=".8"/>')+
+ '<g transform="translate(0 -8)"><path d="M20 86Q50 91 80 86V124Q50 130 20 124Z" fill="#faf8f0" stroke="#d6d2c8" stroke-width=".7"/>'+
  '<text x="24" y="96" font-family="Arial,sans-serif" font-size="6.8" font-weight="800" fill="#282b29">PATHFAST '+esc(title)+'</text>'+
  (ref?'<text x="24" y="103" font-family="Arial,sans-serif" font-size="5.6" fill="#42443f">'+ref+'</text>':'')+
  '<g stroke="#333" stroke-width=".85" fill="none"><rect x="24" y="106" width="32" height="10"/><path d="M44 106v10"/></g>'+
  '<text x="34" y="113.2" font-family="Arial,sans-serif" font-size="6.5" text-anchor="middle" fill="#292c28">CAL</text>'+
  '<text x="50" y="113.2" font-family="Arial,sans-serif" font-size="7.2" font-weight="800" text-anchor="middle" fill="#292c28">'+(one?'1':'2')+'</text>'+
  (dimer?'<text x="59" y="113" font-size="5.7" fill="#444">'+(one?'2 mL':'For 1 mL')+'</text>':'')+
- '<text x="24" y="122" font-family="Arial,sans-serif" font-size="6.3" font-weight="750" fill="#333">PHC Corporation</text>'+
+ '<text x="24" y="122" font-family="Arial,sans-serif" font-size="6.3" font-weight="750" fill="#333">PHC Corporation</text></g>'+
  '<rect x="18" y="'+(top+4)+'" width="64" height="'+(capBottom-top-4)+'" rx="7" fill="'+cap+'" stroke="'+rib+'" stroke-width="1.2"/>'+
  Array.from({length:19},(_,i)=>'<path d="M'+(21+i*3.2)+' '+(top+10)+'v'+(capBottom-top-17)+'" stroke="'+rib+'" stroke-width="1" opacity="'+(i%2?.65:.9)+'"/>').join('')+
  '<path d="M20 '+(capBottom-7)+'Q50 '+(capBottom-1)+' 80 '+(capBottom-7)+'" stroke="'+shine+'" stroke-width="2.1" fill="none" opacity=".8"/>'+
