@@ -649,25 +649,28 @@ function render(){
    '<button type="button" class="primary" '+(currentStep===14?'data-pf-toggle-all':'data-pf-next')+'>'+
      (currentStep===14?'View all steps ↗':'Next step →')+'</button></div>';
  }
+ const phaseFor=n=>n<=2?'Gather and prepare':n<=6?'Load the analyzer':n<=12?'Run CAL + QC':'Review and document';
+ const action=(text)=>'<p class="pf-cal-action">'+text+'</p>';
+ const warning=(text)=>'<p class="pf-cal-warning"><b>Important:</b> '+text+'</p>';
  function step(n,title,desc,inner){
   if(!showAllSteps&&n!==currentStep)return '';
   const guided=!showAllSteps&&n===currentStep;
   // Main step cards are static. Only explicit step navigation buttons change stages.
-  return '<article class="pf-workflow-step pf-workflow-static'+(guided?' pf-workflow-has-nav':'')+'">'+
+  return '<article data-cal-step="'+n+'" class="pf-workflow-step pf-workflow-static'+(guided?' pf-workflow-has-nav':'')+'">'+
     '<header class="pf-workflow-head"><span class="pf-workflow-no">'+String(n)+'</span>'+
-    '<span class="pf-workflow-label"><strong>'+title+'</strong><small>'+desc+'</small></span>'+
+    '<span class="pf-workflow-label"><span class="pf-cal-phase-label">'+phaseFor(n)+'</span><strong>'+title+'</strong>'+(desc?'<small>'+desc+'</small>':'')+'</span>'+
     (guided?calHeaderNavigation():'')+'</header>'+
-    '<div class="pf-workflow-detail">'+(inner||"")+'</div></article>';
+    '<div class="pf-workflow-detail">'+(inner||"")+(guided?'<div class="pf-cal-bottom-nav">'+calHeaderNavigation()+'</div>':'')+'</div></article>';
  }
- let h='<section class="pf-calibration-guide" aria-label="PATHFAST 28-day calibration and QC guide">'+
+ let h='<section class="pf-calibration-guide pf-cal-flow" aria-label="PATHFAST 28-day calibration and QC guide">'+
  '<header class="pf-calibration-heading"><div><span class="pf-eyebrow">PATHFAST · CALIBRATION AND QC</span>'+
- '<h2>28-day calibration + QC</h2><p>Review the screen sequence, dispense calibrators and controls into their assigned cartridges, and load the six-lane rack.</p></div>'+
+ '<h2>28-day calibration + QC</h2><p>Select an assay, gather materials, run calibration and QC, then document the results.</p></div>'+
  '<span class="pf-interval">↻ 28 DAYS</span></header>'+
  '<div class="pf-calibration-body">'+
  (window.LAB_PATHFAST_TRAINING_VIDEO?.('cal-qc')||'')+
  panelPicker();
  if(!group){
-  h+='<div class="pf-panel-empty" aria-live="polite"><span class="pf-panel-empty-icon">▤</span><strong>Select the assay to start</strong><p>Start with the reagent box, calibrators, matching Bio-Rad quality controls and the six-lane rack. Instrument login comes after physical preparation.</p></div>';
+  h+='<div class="pf-panel-empty" aria-live="polite"><span class="pf-panel-empty-icon">▤</span><strong>Select the assay to start</strong><p>Choose the test you are calibrating to view its materials and instructions.</p></div>';
  }else{
   const total=14;
   const laneNames=['CAL 1','CAL 1','CAL 2','CAL 2','QC 1','QC 2'];
@@ -677,64 +680,72 @@ function render(){
     ).join('')+'</div>';
   const laneMap=(filled=false,withVials=false)=>'<div class="pf-rack-header"><div><span class="pf-eyebrow">SIX-LANE RACK · TOP TO BOTTOM</span><h3>'+(withVials?'Transfer the matching vial into each sample well':'Which material goes in each cartridge?')+'</h3></div></div>'+
    '<div class="pf-qc-vertical-layout"><div class="pf-rack-box">'+rack(filled,group,withVials)+'</div>'+laneList+'</div>'+
-   '<p class="pf-workflow-note"><strong>Important:</strong> Both CAL 2 cartridges use the same single reconstituted CAL 2 vial. This is a training layout for two CAL 1, two CAL 2 and two QC levels. Confirm each actual lane assignment on PATHFAST before dispensing. Calibration replicate and QC-lockout settings can change the analyzer-assigned order.</p>';
-  h+='<div class="pf-selected-panel"><span class="pf-selected-dot"></span><strong>'+x+'</strong><span>CAL + QC · REVIEW 6 LANES</span></div>'+
-   '<div class="pfux-cal-toolbar"><div><strong>Step '+currentStep+' of '+total+'</strong><span>Select a step in the sidebar to jump to its instructions</span></div><div class="pfux-cal-toolbar-actions"><div class="pfux-cal-mode-switch" role="group" aria-label="Calibration procedure display mode"><button type="button" data-pf-view="guided" aria-pressed="'+(!showAllSteps)+'">Step by step</button><button type="button" data-pf-view="all" aria-pressed="'+showAllSteps+'">All steps</button></div></div></div>'+
+   '<p class="pf-workflow-note">Example layout: 2 CAL 1, 2 CAL 2, QC1 and QC2. Confirm actual analyzer lane assignments; replicate and lockout settings may change the order.</p>';
+  h+='<div class="pf-selected-panel"><span class="pf-selected-dot"></span><strong>'+x+'</strong><span>CAL + QC</span></div>'+
+   '<div class="pfux-cal-toolbar"><div><strong>'+(showAllSteps?'All 14 steps':'Step '+currentStep+' of '+total)+'</strong><span>Use the sidebar to jump to any step.</span></div><div class="pfux-cal-toolbar-actions"><div class="pfux-cal-mode-switch" role="group" aria-label="Calibration procedure display mode"><button type="button" data-pf-view="guided" aria-pressed="'+(!showAllSteps)+'">Step by step</button><button type="button" data-pf-view="all" aria-pressed="'+showAllSteps+'">All steps</button></div></div></div>'+
    '<nav class="pfux-stage-nav pfux-cal-stage-nav" aria-label="PATHFAST calibration and quality control steps"><div class="pfux-stage-track" role="group" aria-label="Select a calibration step">'+[
     'Gather kits and QC','Prepare CAL and QC','Load six cartridges','Dispense CAL and QC','Load rack and tips',
     'Close analyzer hood','Check assay status','Return to ASSAY menu','Select CAL/QC and assay','Verify six lanes',
     'Start CAL and QC','Monitor run','Review CAL and QC','File and store materials'
-   ].map((label,i)=>'<button type="button" data-pf-jump="'+(i+1)+'" class="pfux-stage-button'+(currentStep===i+1?' is-current':i+1<currentStep?' is-previous':'')+'" aria-label="Step '+(i+1)+' of '+total+': '+esc(label)+'" '+(currentStep===i+1?'aria-current="step"':'')+'><span class="pfux-stage-number">'+String(i+1)+'</span><span class="pfux-stage-name">'+esc(label)+'</span></button>').join('')+'</div></nav>'+
+   ].map((label,i)=>([0,2,6,12].includes(i)?'<span class="pf-cal-rail-phase">'+phaseFor(i+1)+'</span>':'')+'<button type="button" data-pf-jump="'+(i+1)+'" class="pfux-stage-button'+(currentStep===i+1?' is-current':i+1<currentStep?' is-previous':'')+'" aria-label="Step '+(i+1)+' of '+total+': '+esc(label)+'" '+(currentStep===i+1?'aria-current="step"':'')+'><span class="pfux-stage-number">'+String(i+1)+'</span><span class="pfux-stage-name">'+esc(label)+'</span></button>').join('')+'</div></nav>'+
    '<p class="pfux-cal-scroll-hint">Scroll horizontally to view all 14 steps →</p>'+
    '<div class="pfux-cal-meter" role="progressbar" aria-label="Calibration procedure progress" aria-valuemin="1" aria-valuemax="'+total+'" aria-valuenow="'+currentStep+'"><span style="width:'+(currentStep/total*100)+'%"></span></div>';
   h+=step(1,'Gather cartridges, calibrators and controls','Before logging in · '+x,
       panelContent(group));
-  h+=step(2,'Prepare CAL 1, CAL 2 and the two QC controls','Prepare the materials gathered in Step 1',
-      '<div class="pf-cal-prep-row">'+
+  h+=step(2,'Prepare calibrators and controls','',
+      '<div class="pf-cal-prep-flow"><h3 class="pf-cal-subheading">A · CAL 1</h3><div class="pf-cal-one-material">'+
       material('CAL 1 · ready-to-use','REFRIGERATED KIT','Use CAL 1 as supplied; assign to lanes 1 and 2.',svgCal1(),'cal1','LANES 1 + 2')+
-      material('One CAL 2 powder vial','REFRIGERATED KIT · USE 1 OF 2','Reconstitute one powder vial only. Use this same preparation for the two CAL 2 cartridge wells in lanes 3 and 4.',svgCal2(1),'cal2')+
-      material('One blue diluent','REFRIGERATED KIT · USE 1 OF 2','Use one matching diluent bottle with one CAL 2 powder vial. Keep the other diluent and powder vial unopened.',svgDiluent(1),'diluent')+
-      '</div><div class="pf-qc-prep-emphasis"><strong>Already prepared CAL 2?</strong><span>If the frozen vial is still valid for the matching reagent lot, thaw and prepare it according to the assay IFU. Skip reconstitution below.</span></div><h3 class="pf-material-heading">If using new CAL 2: reconstitute one vial</h3>'+cal2MixIllustration()+'<h3 class="pf-material-heading">Bio-Rad QC vials · '+esc(group.qc)+'</h3>'+qcGallery(group)+
-      '<div class="pf-qc-prep-emphasis"><strong>Prepare before loading cartridges.</strong><span>Thaw and gently mix each control as its lot-specific insert specifies; check for unsuitable material. Keep CAL 1, the one reconstituted CAL 2 vial, QC 1 and QC 2 separately identified. Do not reconstitute the backup CAL 2 vial. Follow the current lot-specific Bio-Rad insert for storage, thawing, mixing, open-vial stability and QC ranges. For BNP/NT-proBNP, check the latest revised insert.</span></div>');
-  h+=step(3,'Seat the cartridges in the upright six-lane rack','Place metal rack in clear loading base and insert six assay cartridges',
-      laneMap(false,false)+
-      '<p class="pf-workflow-note">Confirm every cartridge matches the selected assay and is fully seated in its assigned vertical channel. At this stage, the clear front sample wells are still empty. Do not put liquids in the round detection wells.</p>');
-  h+=step(4,'Dispense each calibrator and Bio-Rad control into its assigned sample well','Check the material by lane before using the transfer pipette',
-      laneMap(true,true)+
-      '<p class="pf-workflow-note">Dispense from the same reconstituted CAL 2 vial into BOTH CAL 2 cartridges, lanes 3 and 4. Gently mix each material according to the corresponding insert. Fill only each cartridge’s clear front sample well to its assay-specific mark without bubbles or cross-contamination. Use a fresh tip for each transfer; never pipette into the separate round detection well.</p>');
-  h+=step(5,'Return the loaded rack, add tips and check the waste-tip box','Confirm all six active lanes and center waste-tip box before closing cover',
+      '</div><h3 class="pf-cal-subheading">B · CAL 2: choose one option</h3><div class="pf-cal-option"><h4>Previously prepared CAL 2</h4>'+action('If the frozen vial is valid for the matching reagent lot, thaw and prepare it according to the assay IFU. Skip the new-vial instructions.')+'</div><div class="pf-cal-option"><h4>New CAL 2</h4><div class="pf-cal-prep-row pf-cal-prep-pair">'+
+      material('CAL 2 powder','1 VIAL','Use one of the two vials.',svgCal2(1),'cal2')+
+      material('Blue diluent','1 VIAL','Use one matching diluent. Keep the backup set unopened.',svgDiluent(1),'diluent')+
+      '</div>'+cal2MixIllustration()+'</div><h3 class="pf-cal-subheading">C · Bio-Rad controls</h3>'+action('Thaw and gently mix QC1 and QC2 as directed by the current lot-specific insert. Check for unsuitable material and keep all four prepared materials separately identified. For BNP/NT-proBNP, check the latest revised insert.')+qcGallery(group)+'</div>');
+  h+=step(3,'Load six cartridges into the rack','',
+      action('Place the metal rack in the clear loading base. Insert six matching cartridges until fully seated. Leave the front sample wells empty.')+laneMap(false,false));
+  h+=step(4,'Dispense CAL 1, CAL 2 and QC','',
+      action('Gently mix as directed by the insert. Use a fresh tip for each transfer. Fill each clear front sample well to its assay-specific mark without bubbles or cross-contamination.')+warning('Do not dispense into the round detection wells. Use the same prepared CAL 2 vial for both CAL 2 cartridges.')+laneMap(true,true));
+  h+=step(5,'Load the rack and tips','',
+      action('Seat the rack, install one new tip per active lane and check that the center waste-tip box is seated and not full.')+
       (window.LAB_EQUIPMENT_ART?.pathfastActionVisual?window.LAB_EQUIPMENT_ART.pathfastActionVisual('assembled','cal'):'')+
-      '<div class="pf-qc-prep-emphasis"><strong>Before closing:</strong><span>Confirm the rack is fully seated, a new disposable tip is installed in each active position, and the central waste-tip box is correctly seated and not full. Compare lane IDs to the instrument screen later.</span></div>');
-  h+=step(6,'Close the analyzer hood over the loaded rack','Lower the raised hood and confirm it is secured before touchscreen steps',
+      '');
+  h+=step(6,'Close the analyzer hood','',
+      action('Confirm the rack, all six tips and waste-tip box are in place. Close the hood fully.')+
       (window.LAB_EQUIPMENT_ART?.pathfastActionVisual?window.LAB_EQUIPMENT_ART.pathfastActionVisual('hood','cal'):'')+
-      '<p class="pf-workflow-note">Check the rack and all six pipette tips and center waste-tip box, then lower and close the hood fully. Do not start with the cover raised.</p>');
-  h+=step(7,'Log in and check assay status','Select operator credentials, then inspect the assay pill colors',
+      warning('Do not start with the hood open.'));
+  h+=step(7,'Log in and check assay status','',
+      action('Sign in with your operator credentials and check the status of the selected assay.')+
       window.LAB_PATHFAST_SCREEN.login()+
       window.LAB_PATHFAST_SCREEN.home(group.label,"cal")+
-      '<p class="pf-workflow-note">Verify the actual assay readiness on the analyzer. A locked or unavailable assay must not be used for patient testing until required calibration and QC are accepted.</p>');
-  h+=step(8,'Tap BACK to leave reagent status','Return from the reagent / calibration / QC status screen to the assay operations',
+      warning('Do not test patients on a locked or unavailable assay until required calibration and QC are accepted.'));
+  h+=step(8,'Return to the ASSAY menu','',
+      action('Tap <b>BACK</b> to return to the assay operation choices.')+
       window.LAB_PATHFAST_SCREEN.home(group.label,"cal","back")+
-      '<p class="pf-workflow-note">Tap BACK to return to the ASSAY operation choices. The next step shows the CAL/QC selection with QC Lockout ON.</p>');
-  h+=step(9,'Select CAL/QC, then '+x,'Choose the calibration/QC operation first, then select the analyte and verify its reagent lot',
+      '');
+  h+=step(9,'Select CAL/QC and '+x,'',
+      action('With QC Lockout ON, tap <b>CAL/QC</b>, select the assay and verify the reagent LOT.')+
       window.LAB_PATHFAST_SCREEN.menu("cal")+
       window.LAB_PATHFAST_SCREEN.item(group.label)+
-      '<p class="pf-workflow-note">Select CAL/QC with QC Lockout ON, or CAL/QC/SAMPLE with QC Lockout OFF, before selecting the assay. If the reagent lot is not registered, complete MC ENTRY first. <button type="button" class="pf-procedure-button" data-gotab="lot-reagent-setup">New Reagent Lot ↗</button> for registration, or <button type="button" class="pf-procedure-button" data-gotab="lot-qc-setup">New QC Lot ↗</button> for approved QC limits. Do not bypass lot checks.</p>');
-  h+=step(10,'Verify actual CAL/QC lane assignments','Match the instrument’s six-lane screen to each prepared cartridge',
+      '<div class="pf-cal-lot-links"><strong>New lot or missing QC limits?</strong><p>Complete the applicable setup before proceeding. Do not bypass lot checks.</p><div><button type="button" class="pf-cal-secondary" data-gotab="lot-reagent-setup">New Reagent Lot ↗</button><button type="button" class="pf-cal-secondary" data-gotab="lot-qc-setup">New QC Lot ↗</button></div></div>'+ '<p class="pf-workflow-note">If your approved configuration uses QC Lockout OFF, the menu reads CAL/QC/SAMPLE. Do not change lockout to bypass QC.</p>');
+  h+=step(10,'Verify all six lanes','',
+      action('Compare the analyzer screen with the six prepared cartridges before starting.')+
       window.LAB_PATHFAST_SCREEN.lanes("cal",group.label)+laneMap(true,false)+
-      '<p class="pf-workflow-note">Instrument-assigned lanes take precedence over an illustrated example. If the displayed configuration differs, confirm the applicable calibration-replicate and QC-lockout procedure before starting.</p>');
-  h+=step(11,'Press START to begin calibration and QC','Verify prepared lanes and confirm the analyzer START prompt',
+      warning('If the analyzer assignments differ from this example, stop and confirm the correct procedure before starting.'));
+  h+=step(11,'Press START','',
+      action('Confirm the assay, all six lanes and closed hood. Tap <b>START</b>.')+
       window.LAB_PATHFAST_SCREEN.start("cal",group.label)+
-      '<p class="pf-workflow-note">Confirm that all six prepared lanes match the displayed assay and that the hood is fully closed before pressing START.</p>');
-  h+=step(12,'Confirm the analyzer is running · approx. 17 minutes','Do not open the hood during processing',
+      '');
+  h+=step(12,'Monitor the run','Approximately 17 minutes',
+      warning('Keep the hood closed. Do not interrupt the run.')+
       window.LAB_PATHFAST_SCREEN.running('cal',group.label)+(window.LAB_EQUIPMENT_ART?.pathfastActionVisual?window.LAB_EQUIPMENT_ART.pathfastActionVisual('running','cal'):'')+
-      '<p class="pf-workflow-note">After START is accepted, allow the analyzer to finish the approximately 17-minute assay. Keep the hood closed and do not interrupt processing.</p>');
-  h+=step(13,'Review calibration and QC results','Only accept the run after reviewing all calibrators and control levels',
+      '');
+  h+=step(13,'Review CAL + QC results','',
+      action('Check CAL 1, CAL 2, QC1 and QC2 against the applicable acceptance criteria.')+
       window.LAB_PATHFAST_SCREEN.results('cal',group.label)+(window.LAB_EQUIPMENT_ART?.pathfastActionVisual?window.LAB_EQUIPMENT_ART.pathfastActionVisual('results','cal'):'')+
       status(group)+
-      '<p class="pf-workflow-note">Review CAL 1, CAL 2 and both Bio-Rad controls against lot-specific criteria; confirm results are acceptable before patient testing. Failed controls require resolution.</p>');
-  h+=step(14,'Print, file and return CAL/QC materials to storage','Document both control levels and return each material to the correct temperature',
+      warning('Do not test patients until calibration and both controls are acceptable. Resolve failed QC first.'));
+  h+=step(14,'Document results and store materials','',
+      action('Print and file accepted results. Record the assay, reagent lot, control lots, levels, date and operator in the QC log.')+
       (window.LAB_QC_GUIDE?.printStep?window.LAB_QC_GUIDE.printStep('pathfast'):'<p class="pf-workflow-note">Print and retain the accepted calibration and QC results in the approved binder.</p>')+
-      '<p class="pf-workflow-note">Confirm the assay, reagent lot, control lots, levels, date and operator are recorded in the approved QC log. Mark an X on each cardiac control cap before refreezing after first use. If the cap already has an X, discard the vial after use. Discard D-dimer control vials after first use.</p>'+calQcTemplateFooter()+returnMaterials(group));
+      calQcTemplateFooter()+returnMaterials(group));
 
   h+='<div class="pf-tip"><span class="pf-tip-icon">!</span><div>Current manufacturer IFU and SOP govern dilution volumes, incubation, stability, QC ranges and any additional QC required outside the 28-day calibration cycle.</div></div>'+
       '<div class="pf-bottom-actions"><button type="button" class="pf-video-button" data-pf-play-video aria-haspopup="dialog">▶ Play combined CAL + QC training video</button>'+

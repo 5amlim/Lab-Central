@@ -484,3 +484,45 @@
 .pf-gather-cal-choice .pf-material-card{display:flex;flex-direction:column;min-height:0;flex:1}
 .pf-gather-or{align-self:center;text-align:center;color:#587788;font-size:11px;font-weight:850}
 @container (max-width:520px){.pf-gather-cal-choice{grid-template-columns:minmax(0,1fr)}.pf-gather-or{padding:3px}}
+
+
+/* CAL + QC: action-first sequence, scoped to the main calibration procedure. */
+.pf-cal-flow .pf-cal-rail-phase{display:none}
+.pf-cal-flow .instrument-step-rail .pf-cal-rail-phase{display:block;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#637f8c;margin:10px 6px 3px}
+.pf-cal-flow .instrument-step-rail .pf-cal-rail-phase:first-child{margin-top:0}
+.pf-cal-flow .instrument-step-layout.is-collapsed .pf-cal-rail-phase{display:none}
+.pf-cal-flow .pf-workflow-step{margin:0 0 15px;box-shadow:none;border-radius:12px;overflow:visible}
+.pf-cal-flow .pf-workflow-head{padding:13px 16px;min-height:0;gap:10px;align-items:center;border-radius:11px 11px 0 0}
+.pf-cal-flow .pf-workflow-label{gap:3px}
+.pf-cal-flow .pf-workflow-label strong{line-height:1.35}
+.pf-cal-flow .pf-cal-phase-label{font-size:10px;font-weight:750;color:#577c88;letter-spacing:.04em;text-transform:uppercase}
+.pf-cal-flow .pf-workflow-detail{padding:15px 16px;min-width:0}
+.pf-cal-flow .pf-cal-action{font-size:14px;line-height:1.55;color:#29485d;margin:0 0 12px}
+.pf-cal-flow .pf-cal-warning{border-left:3px solid #bd873e;background:#fff9ef;color:#765329;border-radius:5px;padding:9px 11px;font-size:12px;line-height:1.55;margin:0 0 12px}
+.pf-cal-flow .pf-cal-subheading{font-size:15px;color:#29485d;margin:16px 0 9px}
+.pf-cal-flow .pf-cal-subheading:first-child{margin-top:0}
+.pf-cal-flow .pf-cal-option{border:1px solid #d9e6eb;border-radius:10px;padding:12px;margin:8px 0;background:#f9fbfc}
+.pf-cal-flow .pf-cal-option h4{font-size:13px;color:#28566d;margin:0 0 8px}
+.pf-cal-flow .pf-cal-option .pf-cal-action:last-child{margin-bottom:0}
+.pf-cal-flow .pf-cal-one-material>.pf-material-card{display:grid;grid-template-columns:minmax(100px,145px) minmax(0,1fr);align-items:center}
+.pf-cal-flow .pf-cal-prep-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pf-cal-flow .pf-cal-prep-flow .pf-material-figure{min-height:118px;padding:4px}
+.pf-cal-flow .pf-cal-prep-flow .pf-material-svg{height:115px;max-height:115px}
+.pf-cal-flow .pf-cal-prep-flow .pf-material-detail{padding:9px 11px}
+.pf-cal-flow .pf-cal-prep-flow .pf-cal2-mix-diagram{margin:10px 0 0}
+.pf-cal-flow .pf-cal-prep-flow .pf-cal2-mix-diagram>svg{min-width:0;max-width:540px;height:auto;margin:auto}
+.pf-cal-flow .pf-cal-prep-flow .pf-qc-vial{padding:12px}
+.pf-cal-flow .pf-cal-prep-flow .pf-qc-bottle-wrap{height:140px;min-height:140px}
+.pf-cal-flow .pf-cal-prep-flow .pf-qc-vial .pf-qc-bottle-art{height:136px}
+.pf-cal-flow .pf-cal-lot-links{border:1px solid #d4e4e8;background:#f5fafb;padding:12px;border-radius:10px;margin:12px 0}
+.pf-cal-flow .pf-cal-lot-links strong{font-size:13px;color:#29485d}
+.pf-cal-flow .pf-cal-lot-links p{margin:5px 0 9px;font-size:12px;color:#526e7c}
+.pf-cal-flow .pf-cal-lot-links>div{display:flex;flex-wrap:wrap;gap:8px}
+.pf-cal-flow .pf-cal-secondary{appearance:none;border:1px solid #b6d4d7;border-radius:8px;background:white;color:#216c72;font:inherit;font-size:13px;font-weight:750;padding:9px 12px;cursor:pointer}
+.pf-cal-flow .pf-cal-secondary:hover{background:#e9f5f4}
+.pf-cal-flow .pf-cal-secondary:focus-visible{outline:2px solid #277e9c;outline-offset:2px}
+.pf-cal-flow .pf-cal-bottom-nav{border-top:1px solid #e0e9ec;margin-top:16px;padding-top:10px}
+.pf-cal-flow .pf-cal-bottom-nav .pfux-cal-navigation{margin:0}
+.pf-cal-flow .pf-cal-bottom-nav .pfux-cal-header-nav{width:100%;justify-content:space-between}
+@media(max-width:600px){.pf-cal-flow .pf-workflow-head,.pf-cal-flow .pf-workflow-detail{padding:12px}.pf-cal-flow .pf-cal-prep-pair{grid-template-columns:1fr}.pf-cal-flow .pf-cal-action{font-size:13px}}
+@media print{.pf-cal-flow .pf-cal-bottom-nav,.pf-cal-flow .pf-cal-rail-phase{display:none!important}.pf-cal-flow .pf-cal-option{break-inside:auto}}
