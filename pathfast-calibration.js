@@ -55,20 +55,20 @@ function laneSourceVial(item,i,group){
  const x=31+i*145,cx=x+62;
  const isCal1=i<2,isCal2=i>=2&&i<4,isQc=i>=4;
  const level=isQc?group?.vials?.[i-4]:null;
- const code=isQc?(level?.[2]||''):null;
+ const code=isQc?(group?.id==='troponin'&&i===4?'Level 1B':level?.[2]||''):null;
  const dimer=group?.id==='ddimer';
- const cap=isQc?(i===4?(dimer?'#09a8ad':'#fafbfc'):'#292d34'):(isCal2?'#ccdbe7':'#e8f0f3');
+ const cap=isQc?(i===4?(dimer?'#09a8ad':group?.id==='troponin'?'#e9bd20':'#fafbfc'):(dimer?'#fafbfc':'#292d34')):(isCal2?'#ccdbe7':'#e8f0f3');
  const short=isCal1?'CAL 1':isCal2?'CAL 2':'QC'+(i-3);
- const lower=isCal1?'LIQUID':isCal2?'MIXED':'Bio-Rad #'+code;
- const fill=isCal1?'#cce6f0':isCal2?'#b5a8df':'#8a5035';
+ const lower=isCal1?'LIQUID':isCal2?'MIXED':code==='Level 1B'?code:'Bio-Rad #'+code;
+ const fill=isCal1?'#cce6f0':isCal2?'#59bee9':'#8a5035';
  const labelTone=isCal1?'#257296':isCal2?'#6e589c':i===4?'#ad7924':'#16775c';
  const vial=isCal1?
   '<g>'+
    '<rect x="'+(cx-21)+'" y="425" width="42" height="86" rx="10" fill="#e2eef3" stroke="#91abb9" stroke-width="2.2"/>'+
    '<path d="M'+(cx-18)+' 474H'+(cx+18)+'V501Q'+cx+' 510 '+(cx-18)+' 501Z" fill="'+fill+'"/>'+
    '<path d="M'+(cx-13)+' 436V481" stroke="#fff" stroke-width="3" opacity=".8"/>'+
-   '<rect x="'+(cx-15)+'" y="414" width="30" height="15" rx="4" fill="'+cap+'" stroke="#8ba5b6" stroke-width="2"/>'+
-   '<path d="M'+(cx+8)+' 416L'+(cx+26)+' 407L'+(cx+34)+' 408" fill="none" stroke="#8ba5b6" stroke-width="5" stroke-linecap="round"/>'+
+   '<rect x="'+(cx-22)+'" y="408" width="44" height="24" rx="4" fill="#eef1f3" stroke="#a0aeb5" stroke-width="2"/>'+
+   Array.from({length:7},(_,j)=>'<path d="M'+(cx-17+j*5.5)+' 412v15" stroke="#c0c8cd" stroke-width="1.2"/>').join('')+
    '<rect x="'+(cx-19)+'" y="451" width="38" height="29" rx="4" fill="#fbfeff" stroke="#c8dce5"/>'+
    '<text x="'+cx+'" y="465" text-anchor="middle" font-size="10.5" font-weight="900" fill="'+labelTone+'">CAL 1</text>'+
    '<text x="'+cx+'" y="474" text-anchor="middle" font-size="7" fill="#72909f">LIQUID</text>'+
@@ -83,7 +83,7 @@ function laneSourceVial(item,i,group){
    '<rect x="'+(cx-20)+'" y="449" width="40" height="33" rx="3" fill="#fafdff" stroke="#d8e4e9" stroke-width=".8"/>'+
    (isQc?'<rect x="'+(cx-20)+'" y="449" width="40" height="7" fill="'+labelTone+'"/>':'')+
    '<text x="'+cx+'" y="'+(isQc?468:464)+'" text-anchor="middle" font-size="'+(isQc?11:10.5)+'" font-weight="900" fill="'+labelTone+'">'+short+'</text>'+
-   '<text x="'+cx+'" y="478" text-anchor="middle" font-size="7.4" font-weight="850" fill="#486c81">'+(isQc?'#'+esc(code):'MIXED')+'</text>'+
+   '<text x="'+cx+'" y="478" text-anchor="middle" font-size="7.4" font-weight="850" fill="#486c81">'+(isQc?(code==='Level 1B'?'1B':'#'+esc(code)):'MIXED')+'</text>'+
   '</g>';
  return '<g role="group" aria-label="Lane '+(i+1)+' source: '+(isCal1?'CAL 1 liquid':isCal2?'Same single reconstituted CAL 2 vial as the other CAL 2 lane':('Bio-Rad '+esc(level?.[1]||'QC')+' catalog '+esc(code)))+'">'+
   '<path d="M'+cx+' 400 V348" stroke="'+item.ink+'" stroke-width="2.4" stroke-dasharray="5 5" fill="none" opacity=".78"/>'+
@@ -109,11 +109,10 @@ function rack(filled=false,group=null,showVials=false){
  (showVials?'<p class="pf-rack-transfer-note"><strong>CAL 2 lanes 3 and 4:</strong> Both transfers use the <strong>same single reconstituted vial</strong>, not two separately mixed vials. The two vial icons represent the shared source for each cartridge well.</p>':'');
 }
 function svgCal1(){
- return '<svg class="pf-material-svg" viewBox="0 0 210 146" role="img" aria-label="CAL 1 liquid bottle with dispensing spout" xmlns="http://www.w3.org/2000/svg">'+defs()+
+ return '<svg class="pf-material-svg" viewBox="0 0 210 146" role="img" aria-label="CAL 1 capped liquid calibrator bottle" xmlns="http://www.w3.org/2000/svg">'+defs()+
  '<ellipse cx="107" cy="133" rx="49" ry="7" fill="#d9e2e7"/>'+
- '<rect x="84" y="12" width="43" height="32" rx="6" fill="#f1f5f7" stroke="#9daeb7" stroke-width="2"/>'+
- '<path d="M95 12 L104 2 L117 2 L125 13" fill="#dae8ee" stroke="#9daeb7" stroke-width="2"/>'+
- '<path d="M118 5 L135 2" stroke="#698ba1" stroke-width="4" stroke-linecap="round"/>'+
+ '<rect x="78" y="12" width="54" height="34" rx="5" fill="#eef1f3" stroke="#a0aeb5" stroke-width="2"/>'+
+ Array.from({length:9},(_,i)=>'<path d="M'+(83+i*5.5)+' 16v25" stroke="#c0c8cd" stroke-width="1.3"/>').join('')+
  '<rect x="73" y="41" width="65" height="90" rx="13" fill="url(#pfxglass)" stroke="#91a7b4" stroke-width="2"/>'+
  '<rect x="77" y="65" width="57" height="49" rx="5" fill="#e3f0f7" stroke="#bfd0d9"/>'+
  '<text x="105" y="84" text-anchor="middle" fill="#1f698a" font-size="12" font-weight="900">CAL 1</text>'+
@@ -126,7 +125,7 @@ function svgCal2(count=2){
  '<rect x="'+(x+10)+'" y="36" width="39" height="92" rx="8" fill="url(#pfxglass)" stroke="#8da4b1" stroke-width="2"/>'+
  '<rect x="'+(x+13)+'" y="58" width="33" height="41" rx="3" fill="#f5f7f9" stroke="#b8cad4"/>'+
  '<text x="'+(x+30)+'" y="74" text-anchor="middle" font-size="10" fill="#745ba3" font-weight="900">CAL 2</text>'+
- '<path d="M'+(x+15)+' 113 Q'+(x+30)+' 104 '+(x+46)+' 113 L'+(x+46)+' 121 L'+(x+15)+' 121Z" fill="#e8dcf2" stroke="#b8aad1"/></g>'}
+ '<path d="M'+(x+15)+' 113 Q'+(x+30)+' 104 '+(x+46)+' 113 L'+(x+46)+' 121 L'+(x+15)+' 121Z" fill="#e9e5dc" stroke="#bdb7ac"/></g>'}
  return body+'</svg>';
 }
 function svgReconstitutedCal2(){
@@ -134,7 +133,7 @@ function svgReconstitutedCal2(){
  '<ellipse cx="105" cy="134" rx="37" ry="6" fill="#dce4e8"/>'+
  '<rect x="81" y="13" width="48" height="23" rx="5" fill="#d6e3ec" stroke="#8ba4b4" stroke-width="2"/>'+
  '<rect x="85" y="36" width="40" height="92" rx="8" fill="url(#pfxglass)" stroke="#8da4b1" stroke-width="2"/>'+
- '<rect x="90" y="77" width="30" height="46" rx="4" fill="#b9b4e5" stroke="#9692bf" stroke-width="1"/>'+
+ '<rect x="90" y="77" width="30" height="46" rx="4" fill="#59bee9" stroke="#408fb6" stroke-width="1"/>'+
  '<rect x="89" y="54" width="32" height="26" rx="3" fill="#f5f8fc" stroke="#b8cad4"/>'+
  '<text x="105" y="68" text-anchor="middle" font-size="10" fill="#745ba3" font-weight="900">CAL 2</text>'+
  '<text x="105" y="76" text-anchor="middle" font-size="6" fill="#745ba3">MIXED</text></svg>';
@@ -157,8 +156,8 @@ function cal2MixIllustration(){
   return '<g transform="translate('+x+',35)">'+
     '<rect x="18" y="0" width="43" height="23" rx="5" fill="'+(diluent?"#3b98ca":"#dce3e9")+'" stroke="#94aab6" stroke-width="2"/>'+
     '<rect x="21" y="23" width="37" height="81" rx="7" fill="#e7eef3" stroke="#93afbc" stroke-width="2"/>'+
-    (powder?'<path d="M26 94h27v7H26z" fill="#c7acd9"/>':
-    '<rect x="26" y="'+(diluent?61:53)+'" width="27" height="'+(diluent?40:48)+'" rx="3" fill="'+(diluent?"#70c4e9":"#b6b7e3")+'"/>')+
+    (powder?'<path d="M26 94h27v7H26z" fill="#e5e1d9"/>':
+    '<rect x="26" y="'+(diluent?61:53)+'" width="27" height="'+(diluent?40:48)+'" rx="3" fill="'+(diluent?"#70c4e9":"#59bee9")+'"/>')+
     '<rect x="24" y="45" width="31" height="24" rx="2" fill="#fff" opacity=".95"/>'+
     '<text x="40" y="60" font-size="9" font-weight="900" text-anchor="middle" fill="#536b95">'+label+'</text></g>';
  }
@@ -386,19 +385,18 @@ function storageSymbol(type){
  '</svg>';
 }
 function returnMaterials(group){
- const header='<div class="pf-storage-intro"><strong>03 · Return materials to approved storage</strong><p>After recording acceptable results for '+esc(group.label)+', cap and store each material according to its own storage and stability requirements.</p></div>';
- const cal1='<article class="pf-storage-card"><header><span class="pf-storage-dot cal"></span><strong>CAL 1 and unopened kit</strong><small>Refrigerate at 2–8°C</small></header>'+
-  '<div class="pf-storage-visual"><div class="pf-storage-cal-images">'+svgCal1()+'</div>'+storageSymbol("cal")+'</div>'+
-  '<p>Refrigerate CAL 1 and the unopened backup CAL 2 powder and matching diluent at <b>2–8°C</b> in accordance with the reagent IFU.</p></article>';
- const cal2='<article class="pf-storage-card"><header><span class="pf-storage-dot qc"></span><strong>Reconstituted CAL 2</strong><small>Freeze remaining prepared vial after use</small></header>'+
-  '<div class="pf-storage-visual"><div class="pf-storage-cal-images">'+svgReconstitutedCal2()+'</div>'+storageSymbol("cal2")+'</div>'+
-  '<p>After dispensing into both CAL 2 cartridge wells, promptly recap, label and <b>freeze the single prepared CAL 2 vial at −20°C or colder</b> when permitted by the assay IFU. Record reconstitution date, expiration and freeze/thaw history; do not exceed assay-specific stability.</p></article>';
- const qc='<article class="pf-storage-card"><header><span class="pf-storage-dot qc"></span><strong>'+esc(group.qc)+'</strong><small>'+(group.id==="ddimer"?'Single-use QC: discard both vials after first use':'Cardiac Levels 1, 1B and 3: two uses maximum per vial')+'</small></header>'+
-  '<div class="pf-storage-visual"><div class="pf-storage-qc-images">'+group.vials.map(function(v,i){return '<div class="pf-storage-vial"><span style="--cap:'+(i?"#a8e1c5":"#f4d082")+'"></span><b>QC'+(i+1)+'</b><small>'+(group.id==="troponin"&&i===0?'Level 1B':('#'+esc(v[2])))+'</small></div>';}).join('')+'</div>'+(group.id==="ddimer"?'<div style="font-weight:900;color:#ab4b48;text-align:center;padding:12px">DISCARD AFTER USE</div>':storageSymbol("qc"))+'</div>'+
-  (group.id==="ddimer"?'<p><b>Discard each D-dimer QC bottle after its first use:</b> Low (QC1) and Level 1 (QC2). Do not return a used D-dimer vial to freezer storage.</p>':'<p>'+(group.id==="troponin"?'<b>Troponin QC1 defaults to Level 1B</b> (Level 1 is also acceptable). ':'')+'For each <b>Cardiac Level 1, 1B or 3</b>, if the cap has no X, use the vial, recap, and mark an <b>X on the cap</b> before refreezing. If the cap already has an X, <b>discard after use</b>. Never refreeze a vial after its second use.</p>')+'</article>';
-  return '<section class="pf-return-storage" aria-label="Storage for CAL 1, prepared CAL 2 and quality controls">'+header+
-   '<div class="pf-storage-grid pf-storage-three">'+cal1+cal2+qc+'</div>'+
-   '<p class="pf-workflow-note"><strong>All three assays:</strong> follow applicable CAL 2 storage instructions. <strong>Cardiac controls:</strong> mark an X on the cap before refreezing after first use; if an X is already present, discard after use. <strong>D-dimer controls:</strong> one use then discard. More restrictive lot-specific instructions take precedence.</p></section>';
+ const dimer=group.id==='ddimer',trop=group.id==='troponin';
+ const qcPic=(file,label)=>'<div class="pf-storage-item"><img src="assets/pathfast-qc/'+file+'" alt="'+esc(label)+'" loading="lazy"><b>'+label+'</b></div>';
+ const calPic=(art,label)=>'<div class="pf-storage-item">'+art+'<b>'+label+'</b></div>';
+ const controls=qcPic(dimer?'d-dimer-low.webp':trop?'cardiac-level-1b.webp':'cardiac-level-1.webp',dimer?'QC1 · Low':trop?'QC1 · Level 1B':'QC1 · Level 1')+qcPic(dimer?'d-dimer-level-1.webp':'cardiac-level-3.webp',dimer?'QC2 · Level 1':'QC2 · Level 3');
+ const bag='<div class="pf-freezer-bag"><div class="pf-bag-zip" aria-hidden="true"></div><div class="pf-bag-label">'+esc(group.label)+' · reagent LOT / date</div><div class="pf-bag-contents">'+calPic(svgReconstitutedCal2(),'CAL 2 · mixed')+(dimer?'':controls)+'</div></div>';
+ return '<section class="pf-return-storage pf-storage-routes" aria-label="Return calibration and QC materials to storage">'+
+ '<div class="pf-storage-intro"><strong>Return materials to storage</strong><p>Recap and label each eligible vial. Keep materials organized by assay and reagent lot.</p></div>'+
+ '<article class="pf-storage-route"><div class="pf-storage-route-head"><b>Refrigerator · 2–8°C</b><span>CAL 1 and unopened kit</span></div><div class="pf-storage-route-visual">'+calPic(svgCal1(),'CAL 1')+'<span class="pf-storage-arrow" aria-hidden="true">→</span>'+storageSymbol('cal')+'</div><p>Return CAL 1 and unopened CAL 2 powder and diluent to the refrigerator.</p></article>'+
+ '<article class="pf-storage-route"><div class="pf-storage-route-head"><b>Freezer</b><span>Only materials approved for freezing and reuse</span></div><div class="pf-storage-route-visual">'+bag+'<span class="pf-storage-arrow" aria-hidden="true">→</span>'+storageSymbol('cal2')+'</div><p>Place the capped, labeled mixed CAL 2 in the assay-specific freezer bag when permitted by the kit IFU (typically −20°C or colder). Record preparation date, expiration and freeze/thaw history.</p>'+
+ (dimer?'':'<p>Cardiac QC: mark an X on the cap before returning a first-use vial to the bag, if reuse is permitted. Discard after second use. Do not return expired or ineligible controls. '+(trop?'Use the actual approved QC1 level (1B or 1).':'')+'</p>')+'</article>'+
+ (dimer?'<article class="pf-storage-route pf-storage-discard"><div class="pf-storage-route-head"><b>Discard after use</b><span>D-dimer QC1 and QC2</span></div><div class="pf-bag-contents">'+controls+'</div><p>Both D-dimer controls are single-use. Do not return either used vial to the freezer.</p></article>':'')+
+ '<p class="pf-workflow-note">Follow the current assay IFU, control insert and approved SOP for storage and stability. Do not freeze CAL 1 or store any used single-use control for reuse. <a href="https://www.phchd.com/eu/ivd/pathfast/ifu/english" target="_blank" rel="noopener noreferrer">Manufacturer IFUs ↗</a></p></section>';
 }
 
 let selectedPanel=null;

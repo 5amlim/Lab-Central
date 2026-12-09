@@ -546,3 +546,23 @@
 .pf-cal-printout figcaption{padding:11px 14px;border-top:1px solid #dbe6eb;font-size:11px;line-height:1.6;color:#526e7c}
 .pf-cal-printout figcaption a{color:#246d83;font-weight:700;text-decoration:underline}
 @media print{.pf-cal-printout{break-inside:avoid}.pf-receipt-paper{box-shadow:none}}
+
+
+/* Storage destinations with a labeled freezer bag, not a common-temperature kit. */
+.pf-storage-routes{display:grid;gap:12px}
+.pf-storage-routes .pf-storage-intro{margin:0}
+.pf-storage-route{background:white;border:1px solid #d7e5eb;border-radius:12px;padding:13px;min-width:0}
+.pf-storage-route-head{display:flex;align-items:baseline;gap:8px 14px;flex-wrap:wrap;margin-bottom:9px;color:#29556b}
+.pf-storage-route-head span{font-size:12px;color:#5a7583}
+.pf-storage-route-visual{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px;background:#f2f8fb;border-radius:9px;min-width:0}
+.pf-storage-item{min-width:0;display:grid;justify-items:center;align-items:center;gap:4px;text-align:center;font-size:11px;color:#29485d}
+.pf-storage-item svg,.pf-storage-item img{display:block;width:100%;max-width:100px;height:96px;object-fit:contain}
+.pf-storage-arrow{font-size:26px;font-weight:750;color:#488597;flex:none}
+.pf-freezer-bag{flex:0 1 380px;min-width:0;border:2px solid #a5c6d8;border-radius:5px 5px 15px 15px;padding:5px 8px 10px;background:linear-gradient(120deg,#e8f4fb80,#ffffffaa 40%,#d5e9f280);box-shadow:inset 0 0 9px #9ebdcd33}
+.pf-bag-zip{height:8px;border-top:2px solid #3988ba;border-bottom:2px solid #3988ba;margin:1px -5px 8px}
+.pf-bag-label{background:#fff;border:1px solid #d7e4eb;border-radius:5px;padding:5px;text-align:center;font-size:11px;font-weight:750;color:#30566c;margin-bottom:6px}
+.pf-bag-contents{display:flex;align-items:end;justify-content:center;gap:7px;flex-wrap:wrap}
+.pf-bag-contents .pf-storage-item{flex:1 1 75px;max-width:105px}
+.pf-storage-route p{font-size:12px;line-height:1.55;color:#456477;margin:9px 0 0}
+.pf-storage-discard{border-color:#e6d4c0}.pf-storage-discard .pf-storage-route-head b{color:#995a2a}
+@media(max-width:550px){.pf-storage-route-visual{flex-wrap:wrap}.pf-freezer-bag{flex-basis:100%}.pf-storage-arrow{font-size:20px}}
