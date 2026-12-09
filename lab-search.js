@@ -103,7 +103,7 @@ const quickGuideRoutes=[
  ['Tools','PathMD molecular test menu','PathMD PCR panels, collection and ordering','pathmd molecular pcr test menu swab white top','#calculators/pathmd'],
 ];
 const templates=[
- ['temperature','Daily Temperature and Humidity Log','fridge freezer ambient temperature humidity daily'],
+ ['temperature','Daily Temperature & Humidity Log','fridge freezer ambient temperature humidity daily'],
  ['cleaning','Daily Cleaning and Disinfection Log','cleaning disinfection daily sanitation'],
  ['sysmex-control','Pochi Daily Blank Check and Control Log','sysmex pochi blank qc three levels daily control'],
  ['sysmex-maint','pocH-100i Maintenance Log','sysmex pochi maintenance daily cleaning'],

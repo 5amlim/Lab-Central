@@ -77,7 +77,7 @@ const sharedTasks=[
 /* Tasks stay market-scoped; clinic selection provides a dedicated view for each site.
    The equipment/binder inventory must be verified locally before SOP use. */
 const socalBinder=[
- {"id":"temperature","title":"Daily Temperature and Humidity Log","desc":"Record and file required room, refrigerator, freezer and humidity readings. Document any excursion and corrective action.","role":"Lab personnel / RN","template":"temperature"},
+ {"id":"temperature","title":"Daily Temperature & Humidity Log","desc":"Record and file required room, refrigerator, freezer and humidity readings. Document any excursion and corrective action.","role":"Lab personnel / RN","template":"temperature"},
  {"id":"cleaning","title":"Daily Cleaning and Disinfection Log","desc":"Record required work-surface cleaning, disinfection and operator initials. Note any missed tasks or corrective action.","role":"Lab personnel / RN","template":"cleaning"},
  {"id":"sysmex-control","title":"Pochi Daily Blank Check and Control Log","desc":"If installed, record the daily blank check and EIGHTCHECK Low, Normal and High QC together. Attach the blank-check printout and all three QC printouts.","role":"Trained lab personnel / RN","template":"sysmex-control","badges":["Printouts Needed"]},
  
@@ -127,7 +127,7 @@ const monthlyBinder=[
  {"id":"fire-extinguisher","title":"Fire Extinguisher Monthly Inspection Record","desc":"Confirm monthly inspection is documented for each extinguisher on an approved tag, Facilities checklist or electronic log. If a current record exists, do not duplicate it; otherwise coordinate the inspection and record it. Report deficiencies promptly.","role":"Facilities / designated clinic staff","template":"fire-extinguisher"}
 ];
 const sharedBinder=[
- {"id":"temperature","title":"Daily Temperature and Humidity Log","desc":"Record and file required room, refrigerator, freezer and humidity readings. Document any excursion and corrective action.","role":"Lab personnel / RN","template":"temperature"},
+ {"id":"temperature","title":"Daily Temperature & Humidity Log","desc":"Record and file required room, refrigerator, freezer and humidity readings. Document any excursion and corrective action.","role":"Lab personnel / RN","template":"temperature"},
  {"id":"cleaning","title":"Daily Cleaning and Disinfection Log","desc":"Record required work-surface cleaning, disinfection and operator initials. Note any missed tasks or corrective action.","role":"Lab personnel / RN","template":"cleaning"},
  {"id":"sysmex-control","title":"Pochi Daily Blank Check and Control Log","desc":"If installed, record the daily blank check and EIGHTCHECK Low, Normal and High QC together. Attach the blank-check printout and all three QC printouts.","role":"Trained lab personnel / RN","template":"sysmex-control","badges":["Printouts Needed"]},
  
@@ -353,7 +353,7 @@ const dailyDocumentationLinks={
  'triage-daily':'assets/lab-templates/Triage-MeterPro-Daily-QC-Log.pdf?v=20261202-natural-fonts'
 };
 const dailyDocumentationLabels={
- temperature:'Temperature & Humidity Log',cleaning:'Cleaning & Disinfection Log',eyewash:'Eyewash Maintenance Log',
+ temperature:'Daily Temperature & Humidity Log',cleaning:'Cleaning & Disinfection Log',eyewash:'Eyewash Maintenance Log',
  'clinitek-maint':'Clinitek Maintenance Log','sysmex-control':'Pochi Blank Check & Control Log','sysmex-maint':'pocH-100i Maintenance Log',
  'triage-daily':'Triage Daily QC Log','waived-qc':'Waived Test QC Log','sofia-qc':'Sofia 2 QC Log','febridx-qc':'FebriDx QC Log',remedial:'Remedial Action Log'
 };
