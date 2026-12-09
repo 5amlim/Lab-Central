@@ -698,11 +698,12 @@
 @media print{.dqc-category-chevron{display:none}}
 
 
-/* One binder-style header for a whole documentation category. */
-.dqc-scan-binder-group{border-color:#d9ded1;box-shadow:inset 3px 0 #b8aa83}
-.dqc-scan-binder-group>summary{background:#f1f4ec;border-bottom-color:#e1e6da}
-.dqc-scan-binder-group>summary h3{color:#3c5c52}
-.dqc-scan-group>summary>.dqc-binder-group-label{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;border:1px solid #dcd3b9;border-radius:5px;background:#faf7ee;padding:4px 7px;color:#79612e;font-size:10px;font-weight:700;line-height:1.2}
-.dqc-binder-group-label svg{width:13px;height:13px;flex:none}
-@media(max-width:540px){.dqc-scan-binder-group>summary{flex-wrap:wrap;column-gap:7px;row-gap:6px}.dqc-scan-binder-group>summary h3{flex:1 1 calc(100% - 25px)}.dqc-scan-group>summary>.dqc-binder-group-label{margin-right:auto}.dqc-scan-binder-group>summary>.dqc-category-chevron{order:-1}}
-@media print{.dqc-scan-binder-group{box-shadow:none}.dqc-scan-binder-group>summary{background:white}}
+/* One prominent binder-style header for a whole documentation category. */
+.dqc-scan-binder-group{border:1px solid #b9c8b4;border-left:6px solid #67836a;box-shadow:none}
+.dqc-scan-binder-group>summary{background:#e4eee2;border-bottom-color:#c5d4c1;padding:13px 15px}
+.dqc-scan-binder-group>summary h3{color:#294d39;font-weight:850}
+.dqc-scan-group>summary>.dqc-binder-group-label{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;border:1px solid #405f48;border-radius:6px;background:#405f48;padding:7px 10px;color:#fff;font-size:12px;font-weight:750;line-height:1.25;white-space:normal}
+.dqc-binder-group-label svg{width:19px;height:19px;flex:none}
+.dqc-scan-binder-group>summary>span:not(.dqc-binder-group-label){color:#42634b}
+@media(max-width:540px){.dqc-scan-binder-group>summary{flex-wrap:wrap;column-gap:7px;row-gap:8px;padding:12px}.dqc-scan-binder-group>summary h3{flex:1 1 calc(100% - 25px)}.dqc-scan-group>summary>.dqc-binder-group-label{margin-right:auto;max-width:100%;flex-shrink:1}.dqc-scan-binder-group>summary>.dqc-category-chevron{order:-1}}
+@media print{.dqc-scan-binder-group{box-shadow:none;border-color:#687e68}.dqc-scan-binder-group>summary{background:white}.dqc-scan-group>summary>.dqc-binder-group-label{background:white;color:#294d39;border-color:#687e68}}
