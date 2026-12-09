@@ -335,15 +335,17 @@ function panelContent(group){
  const qc2=group.id==='ddimer'?'Level 1':'Level 3';
  const summary='<div class="pf-gather-summary" aria-label="Materials to gather"><div><b>6</b><span>Cartridges<small>Refrigerator</small></span></div><div><b>1</b><span>CAL 1 bottle<small>New: fridge · opened: freezer bag</small></span></div><div><b>1</b><span>CAL 2 vial<small>New: fridge + diluent · prepared: freezer</small></span></div><div><b>2</b><span>Bio-Rad controls<small>Freezer · '+qc1+' + '+qc2+'</small></span></div></div>';
  const kit=cartridgePack(group).replace('viewBox="0 0 790 360"','viewBox="224 0 550 360"');
- const calibrators='<div class="pf-gather-cal1">'+material('CAL 1','NEW: FRIDGE · OPENED: FREEZER','Retrieve the matching CAL 1 bottle from the new reagent kit or labeled freezer bag.',svgCal1(group),'cal1')+'</div>'+
- '<div class="pf-gather-cal-choice"><section><h4>New CAL 2 <small>Refrigerator · 2–8°C</small></h4><div class="pf-gather-new-cal">'+
- material('CAL 2 powder','1 VIAL','From the matching reagent kit.',svgCal2(1,group),'cal2')+
- material('Blue diluent','1 VIAL','From the same kit.',svgDiluent(1),'diluent')+'</div></section>'+
- '<span class="pf-gather-or">OR</span><section><h4>Already prepared CAL 2 <small>Freezer</small></h4>'+
- material('Mixed CAL 2','1 VIAL','Retrieve the labeled vial for the matching kit and reagent lot, if still valid under the assay IFU.',svgReconstitutedCal2(group),'cal2')+'</section></div>';
+ const gatherItem=(label,art)=>'<div class="pf-cal-source-item">'+art+'<strong>'+esc(label)+'</strong></div>';
+ const calibrators='<div class="pf-cal-source-stack">'+
+ '<section class="pf-cal-source"><div class="pf-cal-source-heading"><strong>New reagent kit</strong><small>Refrigerator · 2–8°C</small><p>Get one CAL 1, one CAL 2 powder vial and its matching blue diluent.</p></div><div class="pf-cal-source-items three">'+
+ gatherItem('CAL 1',svgCal1(group))+gatherItem('CAL 2 powder',svgCal2(1,group))+gatherItem('Blue diluent',svgDiluent(1))+'</div></section>'+
+ '<div class="pf-cal-source-or"><span>OR</span></div>'+
+ '<section class="pf-cal-source frozen"><div class="pf-cal-source-heading"><strong>Previously used calibrators</strong><small>Freezer · labeled assay bag</small><p>Get CAL 1 and mixed CAL 2. Confirm the reagent lot and that both are still within approved stability limits.</p></div><div class="pf-cal-source-items two">'+
+ gatherItem('CAL 1',svgCal1(group))+gatherItem('Mixed CAL 2',svgReconstitutedCal2(group))+'</div></section></div>';
+
  return '<div class="pf-assay-content pf-panel-content pf-gather-materials" aria-label="'+esc(group.label)+' calibration and QC materials">'+summary+
  section('A','Reagent cartridges','Refrigerator · 2–8°C',kit)+
- section('B','Calibrators','Get CAL 1 and choose one CAL 2 option',calibrators+'<p class="pf-workflow-note">Bottle illustrations use the D-Dimer kit as a visual reference. Confirm the actual assay and label before use.</p>')+
+ section('B','Calibrators','Choose the matching new kit or stored calibrators',calibrators+'<p class="pf-workflow-note">Bottle illustrations use the D-Dimer kit as a visual reference. Confirm the actual assay and label before use.</p>')+
  section('C','Bio-Rad controls','Freezer · match QC1 and QC2 to '+esc(group.label),qcGallery(group,true))+'</div>';
 }
 const workflow=[

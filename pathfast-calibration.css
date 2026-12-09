@@ -598,3 +598,22 @@
 .pf-storage-routes .pf-freezer-bag .pf-storage-item{width:100%;max-width:none}
 .pf-storage-routes .pf-freezer-bag .pf-bag-contents:has(>.pf-storage-item:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:550px){.pf-storage-routes .pf-freezer-bag{flex-basis:100%}.pf-storage-routes .pf-freezer-bag .pf-bag-contents{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Step 1: vertically stacked calibrator sources, with compact bottle artwork. */
+.pf-cal-flow .pf-cal-source-stack{display:flex;flex-direction:column;gap:7px}
+.pf-cal-flow .pf-cal-source{display:grid;grid-template-columns:minmax(145px,1fr) minmax(0,1.65fr);gap:16px;align-items:center;border:1px solid #d4e3e9;border-left:3px solid #397e9b;border-radius:11px;background:#f7fafc;padding:13px 15px;min-width:0}
+.pf-cal-flow .pf-cal-source.frozen{border-left-color:#368d83;background:#f3f9f8}
+.pf-cal-flow .pf-cal-source-heading strong{display:block;color:#29485d;font-size:15px;line-height:1.35}
+.pf-cal-flow .pf-cal-source-heading small{display:block;color:#527787;font-size:12px;font-weight:700;margin-top:3px}
+.pf-cal-flow .pf-cal-source-heading p{font-size:12px;line-height:1.5;color:#526e7c;margin:8px 0 0}
+.pf-cal-flow .pf-cal-source-items{display:grid;gap:6px;align-items:end;justify-items:center;min-width:0}
+.pf-cal-flow .pf-cal-source-items.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pf-cal-flow .pf-cal-source-items.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:330px;width:100%;justify-self:center}
+.pf-cal-flow .pf-cal-source-item{min-width:0;text-align:center;width:100%;display:flex;flex-direction:column;align-items:center;gap:3px}
+.pf-cal-flow .pf-cal-source-item .pf-material-svg{display:block;width:100%;max-width:155px;height:124px;max-height:none}
+.pf-cal-flow .pf-cal-source-item strong{font-size:12px;color:#29485d;line-height:1.35;overflow-wrap:anywhere}
+.pf-cal-flow .pf-cal-source-or{display:flex;align-items:center;gap:10px;color:#617e8a;font-size:10px;font-weight:800;letter-spacing:.08em}
+.pf-cal-flow .pf-cal-source-or:before,.pf-cal-flow .pf-cal-source-or:after{content:"";height:1px;background:#dce7eb;flex:1}
+@container (max-width:560px){.pf-cal-flow .pf-cal-source{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px}.pf-cal-flow .pf-cal-source-item .pf-material-svg{height:108px}}
+@media print{.pf-cal-flow .pf-cal-source{break-inside:avoid}.pf-cal-flow .pf-cal-source-item .pf-material-svg{height:95px}}
