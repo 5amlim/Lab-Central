@@ -457,3 +457,11 @@
 .lc-sop-document .lc-pf-paper-group>ul{margin:2px 0 4px;padding-left:16px}
 .lc-sop-document .lc-pf-paper-group li{margin:3px 0;line-height:1.5}
 @media print{.lc-sop-document .lc-pf-paper-phase,.lc-sop-document .lc-pf-paper-group h3{break-after:avoid-page}.lc-sop-document .lc-pf-paper-group li{break-inside:avoid-page}}
+
+
+/* Compact instrument SOPs: prevent orphan headings and keep short substeps together. */
+.lc-sop-document .lc-compact-step-head{break-after:avoid-page}
+.lc-sop-document .lc-compact-step li{orphans:2;widows:2;overflow-wrap:anywhere}
+.lc-sop-document .lc-pf-paper-group{max-width:100%}
+.lc-sop-document .lc-compact-note{overflow-wrap:anywhere}
+@media print{.lc-sop-document .lc-compact-step>ul>li{break-inside:avoid-page}.lc-sop-document .lc-compact-step-head+.lc-compact-note{break-before:avoid-page}}

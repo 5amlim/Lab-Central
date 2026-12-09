@@ -283,7 +283,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 <link rel="stylesheet" href="lab-container-reference.css?v=20261104" media="all">
 <link rel="stylesheet" href="supply-vendor-reference.css?v=20261104" media="all">
 <script src="envi-ordering-guide.js?v=20261202-all-workflow-rails"></script>
-<link rel="stylesheet" href="sop-print.css?v=20261208-pathfast-paper" media="all">
+<link rel="stylesheet" href="sop-print.css?v=20261208-all-instrument-paper" media="all">
 <script src="sop-print.js?v=20261203-pathmd-fl"></script>
 <script src="ny-scheduled-workflow.js?v=20261205-shared-polish"></script>
 <style id="lab-central-athena-icon-theme">
@@ -5205,7 +5205,10 @@ el('sidebarScrim').addEventListener('click',()=>closeMobileNavigation(true));
 function procedurePrintGroup(){
  const route=sectionFromHash();
  const sec=all.find(x=>x.id===route.id);
- if(!sec||sec.id==='poc'||sec.archived||!instrumentCategories.includes(sec.category))return null;
+ if(!sec||sec.archived||!instrumentCategories.includes(sec.category))return null;
+ if(sec.id==='poc')return window.LAB_POC_KITS?.sidebarKits?.some(([id])=>id===route.tab)?{sec,group:{title:'QuickVue'},custom:'quickvue',kit:route.tab}:null;
+ if(route.tab==='pt-testing'&&window.LAB_PT_TESTING?.supports(sec))return {sec,group:{title:'Proficiency testing'},custom:'pt'};
+
  if(sec.id==='pathfast'&&['lot-qc-setup','lot-reagent-setup','weekly-monthly-maint','six-month-linearity'].includes(route.tab))return {sec,group:{title:route.tab},custom:route.tab};
  if(sec.id==='pathfast'&&route.tab==='rn-collection')return {sec,group:{title:'RN collection & timing'},custom:'rn'};
  if(sec.id==='pathfast'&&route.tab==='cal-qc'){
@@ -5261,8 +5264,8 @@ function textFromCompactElement(element){
  return (clone.textContent||'').replace(/\s+/g,' ').trim();
 }
 // Preserve written instructions, not the labels inside training illustrations.
-function pathfastPaper(title,subtitle,meta,body){
- return '<div class="lc-compact-head"><span class="lc-compact-kicker">LAB CENTRAL · PATHFAST</span><h1>'+safeHtml(title)+'</h1><p>'+safeHtml(subtitle)+'</p></div>'+
+function pathfastPaper(title,subtitle,meta,body,kicker='PATHFAST'){
+ return '<div class="lc-compact-head"><span class="lc-compact-kicker">LAB CENTRAL · '+safeHtml(kicker)+'</span><h1>'+safeHtml(title)+'</h1><p>'+safeHtml(subtitle)+'</p></div>'+
  (meta.length?'<div class="lc-compact-meta">'+meta.map(x=>'<span>'+safeHtml(x)+'</span>').join('')+'</div>':'')+
  body+'<div class="lc-compact-footer">Procedure reference. Follow the current approved site SOP, assay IFU and applicable control insert. Use Current view for illustrated instructions.</div>';
 }
@@ -5414,40 +5417,104 @@ function compactPathfastRN(sec){
  }
  return head+out+'<div class="lc-compact-footer">Record the actual collection time. Verify timing windows in the current clinical pathway and obtain provider authorization for any fallback. Use Current view to print the visible serial collection details and illustrations.</div>';
 }
+function compactQuickVue(id){
+ const kit=window.LAB_POC_KITS.sidebarKits.find(([key])=>key===id)?.[1];
+ if(!kit)return null;
+ // Render the selected kit, not the overview or another market's unavailable kit.
+ const display=document.createElement('div');
+ display.innerHTML=window.LAB_POC_KITS.render(id,{orders:orderSetsFor({id:'poc'}),icon:svg,favorite:false});
+ const detail=display.querySelector('.poc-kit-detail');
+ if(!detail)return null;
+ let out='';
+ const notice=detail.querySelector('.poc-kit-notice');
+ if(notice)out+=pathfastPaperNote([notice.querySelector('strong')?.textContent,notice.querySelector('p')?.textContent,notice.querySelector('a')?.href].filter(Boolean).join(' · '));
+ for(const card of detail.querySelectorAll('.poc-kit-columns > .poc-guide-card')){
+  const title=card.querySelector('h3')?.textContent||'Reference';
+  out+=pathfastPaperPhase(title);
+  if(title==='Athena orders'){
+   const groups=Array.from(card.querySelectorAll('.athena-order-group'));
+   if(groups.length){
+    for(const group of groups)out+=pathfastPaperGroup(group.getAttribute('aria-label')||'Athena orders',Array.from(group.querySelectorAll('.athena-order-row')).map(row=>Array.from(row.children).map(pathfastPaperText).join(' · ')));
+   }else out+=pathfastPaperList(pathfastPaperNodes(card,'p'));
+   continue;
+  }
+  let n=0;
+  for(const item of card.querySelectorAll('.poc-guide-steps > li'))out+=pathfastPaperStep(++n,item.querySelector('strong').textContent,pathfastPaperList(pathfastPaperNodes(item,'p')));
+  for(const row of card.querySelectorAll('.poc-guide-rows > div'))out+=pathfastPaperGroup(row.querySelector('dt').textContent,pathfastPaperNodes(row,'dd'));
+ }
+ const trouble=detail.querySelector('details.poc-guide-card:not(.poc-pamphlet)');
+ if(trouble){out+=pathfastPaperPhase('Troubleshooting');for(const item of trouble.querySelectorAll('.poc-guide-steps > li'))out+=pathfastPaperGroup(item.querySelector('strong').textContent,pathfastPaperNodes(item,'p'));}
+ out+=pathfastPaperGroup('Result entry',[kit.entry]);
+ out+=pathfastPaperGroup('Manufacturer instructions',[kit.insert]);
+ return pathfastPaper(kit.name,'REF '+kit.ref+' · '+kit.target,['Specimen: '+kit.specimen,'Read time: '+kit.read,'Storage: '+kit.storage],out,'QUICKVUE');
+}
+function compactInstrumentPT(sec){
+ const display=document.createElement('div');
+ display.innerHTML=window.LAB_PT_TESTING.render(sec,buildGroups(sec));
+ const cards=Array.from(display.querySelectorAll('.ptg-print-only .ptg-stage'));
+ if(!cards.length)return null;
+ let out='';
+ cards.forEach((card,i)=>{
+  const title=card.querySelector('h3')?.textContent||'PT step';
+  let body=pathfastPaperList(pathfastPaperNodes(card,'.ptg-stage-description'));
+  if(i===0){
+   const refs=Array.from(card.querySelectorAll('.ptg-reference-copy')).map(x=>Array.from(x.querySelectorAll('strong,p')).map(pathfastPaperText).join(' · '));
+   body+=pathfastPaperGroup('Assigned material and reagent',refs.length?refs:pathfastPaperNodes(card,'.ptg-selection-prompt p'));
+  }
+  body+=pathfastPaperGroup('Adapter',pathfastPaperNodes(card,'.ptg-adapter p'));
+  body+=pathfastPaperList(Array.from(card.querySelectorAll('.ptg-file-instruction > div')).map(x=>[x.querySelector('strong')?.textContent,x.querySelector('p')?.textContent].filter(Boolean).join(': ')));
+  out+=pathfastPaperStep(i+1,title,body);
+ });
+ out+=pathfastPaperNote(pathfastPaperText(display.querySelector('.ptg-foot')));
+ return pathfastPaper(sec.title+' · Proficiency testing','Use the assigned PT material and exact event ID.',[],out,'PROFICIENCY TESTING');
+}
 function buildCompactPrint(){
  if(isSharedMarketRoute(sectionFromHash()))return null;
  const selected=procedurePrintGroup();
  if(!selected)return window.LAB_SOP_PRINT?.build(sectionFromHash(),el('mainContent'))||null;
  const {sec,group}=selected;
+ if(selected.custom==='quickvue')return compactQuickVue(selected.kit);
+ if(selected.custom==='pt')return compactInstrumentPT(sec);
  if(selected.custom==='rn')return compactPathfastRN(sec);
  if(selected.custom==='cal')return compactPathfastCalibration(sec);
  if(['lot-qc-setup','lot-reagent-setup'].includes(selected.custom))return compactPathfastLot(selected.custom);
  if(selected.custom==='weekly-monthly-maint')return compactPathfastMaintenance();
  if(selected.custom==='six-month-linearity')return compactPathfastLinearity();
+ return compactInstrumentProcedure(sec,group);
+}
+function compactInstrumentProcedure(sec,group){
  const steps=guideStepData(makeTree(group.blocks||[]));
  const title=instrumentTabTitle(group.title);
- const head='<div class="lc-compact-head"><span class="lc-compact-kicker">LAB CENTRAL · PROCEDURE STEPS</span><h1>'+safeHtml(sec.title)+' · '+safeHtml(title)+'</h1><p>'+safeHtml(sec.subtitle||'')+'</p></div>';
+ const head='<div class="lc-compact-head"><span class="lc-compact-kicker">LAB CENTRAL · PROCEDURE REFERENCE</span><h1>'+safeHtml(sec.title)+' · '+safeHtml(title)+'</h1><p>'+safeHtml(sec.subtitle||'')+'</p></div>';
  let meta='<div class="lc-compact-meta"><span>'+safeHtml(sec.category)+'</span>';
- if(sec.sample)meta+='<span>Specimen: '+safeHtml(sec.sample)+'</span>';
+ if(sec.sample&&/^patient testing$|^UA strip|^hCG cassette/i.test(title))meta+='<span>Specimen: '+safeHtml(sec.sample)+'</span>';
  if(sec.qc&&/\bqc\b|control|calibrat/i.test(group.title))meta+='<span>QC: '+safeHtml(sec.qc)+'</span>';
  meta+='</div>';
- if(instrumentCategories.includes(sec.category)&&/^patient testing$/i.test(title))meta+='<aside class="lc-compact-note"><strong>Patient identification</strong> Match the patient and specimen to the order. Enter and verify the MRN or other required identifiers if prompted by the instrument before testing.</aside>';
+ if(instrumentCategories.includes(sec.category)&&/^patient testing$/i.test(title))meta+='<aside class="lc-compact-note"><strong>Patient identification</strong> Match the patient and specimen to the order. Use the identifier required by the instrument and approved site procedure.</aside>';
  let list='';
  steps.forEach(function(entry,i){
   let content='';
   for(const note of entry.leading||[])content+=compactNote(note);
   content+=compactChildren(entry.root.children||[]);
   for(const note of entry.notes||[])content+=compactNote(note);
-  list+='<article class="lc-compact-step"><div class="lc-compact-step-head"><span class="lc-compact-step-number">'+String(i+1)+'</span><h2>'+markText(entry.root.text||'')+'</h2></div>'+content+'</article>';
+  const parts=guideStepParts(entry,sec);
+  if(parts.instruction)content='<p>'+markText(parts.instruction)+'</p>'+content;
+  if(sec.id==='sysmex'&&group.id==='daily-qc'&&/^Grab the QC controls/i.test(entry.root.text)&&window.LAB_QC_GUIDE?.controlNotes){
+   const temp=document.createElement('div');temp.innerHTML=window.LAB_QC_GUIDE.controlNotes();
+   content+=pathfastPaperGroup('Control handling',Array.from(temp.querySelectorAll('.qc-control-note')).map(x=>[x.querySelector('strong')?.textContent,x.querySelector('p')?.textContent].filter(Boolean).join(': ')));
+  }
+  const heading=String(parts.title||entry.root.text||'').replace(/^Step\s*\d+\s*[:.\-–]\s*/i,'')||entry.root.text;
+  list+='<article class="lc-compact-step"><div class="lc-compact-step-head"><span class="lc-compact-step-number">'+String(i+1)+'</span><h2>'+markText(heading)+'</h2></div>'+content+'</article>';
  });
- // Some Sysmex QC control handling details are supplied separately from the base procedure blocks.
- if(sec.id==='sysmex'&&/\bQC\b/i.test(group.title)&&window.LAB_QC_GUIDE?.controlNotes){
-  const temp=document.createElement('div');
-  temp.innerHTML=window.LAB_QC_GUIDE.controlNotes();
-  const extra=temp.textContent.trim();
-  if(extra&&extra.length>30)list+='<aside class="lc-compact-note">'+safeHtml(extra)+'</aside>';
+ // Include instrument-specific documentation that the illustrated guide supplies separately.
+ const filingIds=['sysmex','piccolo','triage','clinitek','sofia','torch','spotfire','coagsense'];
+ if(filingIds.includes(sec.id)&&window.LAB_QC_GUIDE?.isQcGroup(sec,group)&&window.LAB_QC_GUIDE?.printStep){
+  const temp=document.createElement('div');temp.innerHTML=window.LAB_QC_GUIDE.printStep(sec.id);
+  const instructions=pathfastPaperNodes(temp,'.qc-final-intro p,.qc-piccolo-auto-print p,.qc-binder-text li,.qc-binder-text p');
+  const binder=temp.querySelector('.qc-binder-text strong')?.textContent;
+  list+=pathfastPaperPhase('QC documentation')+pathfastPaperGroup(binder||'Required QC record',instructions);
  }
- const foot='<div class="lc-compact-footer">Staff reference only. Verify against the approved SOP and manufacturer IFU. Procedure steps and their written substeps are included; equipment illustrations are excluded. Use Current view to include the visible illustrations.</div>';
+ const foot='<div class="lc-compact-footer">Procedure reference. Follow the current approved site SOP and manufacturer IFU. Use Current view for illustrations.</div>';
  return head+meta+list+foot;
 }
 function removeCompactPrint(){
