@@ -566,3 +566,12 @@
 .pf-storage-route p{font-size:12px;line-height:1.55;color:#456477;margin:9px 0 0}
 .pf-storage-discard{border-color:#e6d4c0}.pf-storage-discard .pf-storage-route-head b{color:#995a2a}
 @media(max-width:550px){.pf-storage-route-visual{flex-wrap:wrap}.pf-freezer-bag{flex-basis:100%}.pf-storage-arrow{font-size:20px}}
+
+
+/* Keep the elongated six-cartridge rack fully visible in the CAL/QC guide. */
+.pf-cal-flow .pf-qc-vertical-layout{grid-template-columns:minmax(0,1fr);align-items:start;gap:12px}
+.pf-cal-flow .pf-qc-vertical-layout .pf-rack-svg{min-width:0;width:100%;max-width:940px;height:auto}
+.pf-cal-flow .pf-qc-vertical-layout .pf-rack-scroll{overflow:visible}
+.pf-cal-flow .pf-qc-vertical-layout .pf-qc-lane-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:600px){.pf-cal-flow .pf-qc-vertical-layout .pf-qc-lane-list{grid-template-columns:minmax(0,1fr)}}
+@media print{.pf-cal-flow .pf-qc-vertical-layout{display:block}}

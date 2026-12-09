@@ -26,26 +26,26 @@ function laneSvg(item,i,filled=false){
  let codes='';
  for(let j=0;j<9;j++)codes+='<rect x="'+(x+36+j*5)+'" y="171" width="'+(j%3===0?3:1.5)+'" height="'+(j%2?19:24)+'" fill="#d0dbe2"/>';
  const sample=filled?
-  '<rect x="'+(x+24)+'" y="276" width="76" height="45" rx="7" fill="'+item.well+'" stroke="'+item.ink+'" stroke-width="2.4"/>'+
-  '<rect x="'+(x+30)+'" y="281" width="64" height="32" rx="5" fill="'+item.tone+'" opacity=".94"/>'+
-  '<text x="'+cx+'" y="302" text-anchor="middle" font-weight="900" font-size="14" fill="'+item.ink+'">'+item.name+'</text>':
-  '<rect x="'+(x+24)+'" y="276" width="76" height="45" rx="7" fill="#f6fbfe" stroke="#9ab6c6" stroke-width="2.4"/>'+
-  '<rect x="'+(x+30)+'" y="281" width="64" height="32" rx="5" fill="#e8f2f6" stroke="#c8dce5" stroke-width="1"/>'+
-  '<path d="M'+(x+34)+' 285 L'+(x+43)+' 285" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>'+
-  '<text x="'+cx+'" y="302" text-anchor="middle" font-weight="800" font-size="11" fill="#7190a2">EMPTY</text>';
+  '<rect x="'+(x+24)+'" y="352" width="76" height="45" rx="7" fill="'+item.well+'" stroke="'+item.ink+'" stroke-width="2.4"/>'+
+  '<rect x="'+(x+30)+'" y="357" width="64" height="32" rx="5" fill="'+item.tone+'" opacity=".94"/>'+
+  '<text x="'+cx+'" y="378" text-anchor="middle" font-weight="900" font-size="14" fill="'+item.ink+'">'+item.name+'</text>':
+  '<rect x="'+(x+24)+'" y="352" width="76" height="45" rx="7" fill="#f6fbfe" stroke="#9ab6c6" stroke-width="2.4"/>'+
+  '<rect x="'+(x+30)+'" y="357" width="64" height="32" rx="5" fill="#e8f2f6" stroke="#c8dce5" stroke-width="1"/>'+
+  '<path d="M'+(x+34)+' 361 L'+(x+43)+' 361" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>'+
+  '<text x="'+cx+'" y="378" text-anchor="middle" font-weight="800" font-size="11" fill="#7190a2">EMPTY</text>';
  return '<g role="group" aria-label="Lane '+(i+1)+' '+item.name+', '+(filled?'matching calibrator or QC added':'sample well empty')+'">'+
  '<rect x="'+x+'" y="8" width="123" height="59" rx="10" fill="'+item.tone+'" stroke="'+item.ink+'" stroke-opacity=".35"/>'+
  '<text x="'+cx+'" y="31" text-anchor="middle" font-size="12" font-weight="850" fill="'+item.ink+'">LANE '+(i+1)+'</text>'+
  '<text x="'+cx+'" y="54" text-anchor="middle" font-size="18" font-weight="900" fill="'+item.ink+'">'+item.name+'</text>'+
- '<rect x="'+(x-2)+'" y="90" width="127" height="239" rx="10" fill="#c8d5dc" stroke="#9db2bf" stroke-width="2"/>'+
- '<rect x="'+(x+7)+'" y="100" width="110" height="220" rx="6" fill="url(#pfxmetal)" stroke="#fff"/>'+
- '<rect x="'+(x+21)+'" y="110" width="82" height="161" rx="6" fill="#1e2b36" stroke="#13212d"/>'+
+ '<rect x="'+(x-2)+'" y="90" width="127" height="315" rx="10" fill="#c8d5dc" stroke="#9db2bf" stroke-width="2"/>'+
+ '<rect x="'+(x+7)+'" y="100" width="110" height="296" rx="6" fill="url(#pfxmetal)" stroke="#fff"/>'+
+ '<rect x="'+(x+21)+'" y="110" width="82" height="237" rx="6" fill="#1e2b36" stroke="#13212d"/>'+
  '<rect x="'+(x+21)+'" y="111" width="82" height="15" rx="3" fill="#d34b4a"/>'+
  '<rect x="'+(x+27)+'" y="132" width="70" height="25" rx="3" fill="#394853"/>'+
  '<text x="'+cx+'" y="149" text-anchor="middle" font-size="9.8" fill="#e5ebed" font-weight="800">PATHFAST</text>'+
  codes+
- '<circle cx="'+cx+'" cy="227" r="17" fill="#141e26" stroke="#899faa" stroke-width="3"/>'+
- '<circle cx="'+cx+'" cy="227" r="7" fill="#455765"/>'+
+ '<circle cx="'+cx+'" cy="303" r="17" fill="#141e26" stroke="#899faa" stroke-width="3"/>'+
+ '<circle cx="'+cx+'" cy="303" r="7" fill="#455765"/>'+
  sample+
  '</g>';
 }
@@ -85,7 +85,7 @@ function laneSourceVial(item,i,group){
    '<text x="'+cx+'" y="'+(isQc?468:464)+'" text-anchor="middle" font-size="'+(isQc?11:10.5)+'" font-weight="900" fill="'+labelTone+'">'+short+'</text>'+
    '<text x="'+cx+'" y="478" text-anchor="middle" font-size="7.4" font-weight="850" fill="#486c81">'+(isQc?(code==='Level 1B'?'1B':'#'+esc(code)):'MIXED')+'</text>'+
   '</g>';
- return '<g role="group" aria-label="Lane '+(i+1)+' source: '+(isCal1?'CAL 1 liquid':isCal2?'Same single reconstituted CAL 2 vial as the other CAL 2 lane':('Bio-Rad '+esc(level?.[1]||'QC')+' catalog '+esc(code)))+'">'+
+ return '<g transform="translate(0 76)" role="group" aria-label="Lane '+(i+1)+' source: '+(isCal1?'CAL 1 liquid':isCal2?'Same single reconstituted CAL 2 vial as the other CAL 2 lane':('Bio-Rad '+esc(level?.[1]||'QC')+' catalog '+esc(code)))+'">'+
   '<path d="M'+cx+' 400 V348" stroke="'+item.ink+'" stroke-width="2.4" stroke-dasharray="5 5" fill="none" opacity=".78"/>'+
   '<path d="M'+(cx-7)+' 357 L'+cx+' 348 L'+(cx+7)+' 357" stroke="'+item.ink+'" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+
   '<path d="M'+cx+' 367 C'+(cx-8)+' 377 '+(cx-9)+' 382 '+(cx-8)+' 387 Q'+cx+' 402 '+(cx+8)+' 387 C'+(cx+10)+' 381 '+(cx+6)+' 373 '+cx+' 367Z" fill="'+item.well+'" stroke="'+item.ink+'" stroke-width="2"/>'+
@@ -96,16 +96,16 @@ function laneSourceVial(item,i,group){
 }
 function rack(filled=false,group=null,showVials=false){
  const vials=showVials?lanes.map((item,i)=>laneSourceVial(item,i,group)).join(''):'';
- const height=showVials?548:365;
+ const height=showVials?624:441;
  const label=showVials?'SOURCE VIALS BELOW · DROPLETS / ARROWS INDICATE TRANSFER INTO SAMPLE WELLS':filled?'FRONT · MATERIALS ADDED TO SAMPLE WELLS':'FRONT · SAMPLE WELLS EMPTY BEFORE DISPENSING';
  return '<div class="pf-rack-scroll" role="region" tabindex="0" aria-label="Six cartridge loading positions, horizontally scrollable">'+
  '<svg class="pf-rack-svg'+(showVials?' pf-rack-with-vials':'')+'" viewBox="0 0 940 '+height+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(filled?'PATHFAST six-lane rack after adding matching calibrators and QC materials':'PATHFAST six-lane rack with all six transparent sample wells empty')+(showVials?'; a matching source vial and upward droplet under each lane':'')+'">'+
  defs()+
- '<rect x="17" y="83" width="892" height="255" rx="17" fill="#dbe7ec" stroke="#9cabb6" stroke-width="4"/>'+
- '<rect x="25" y="92" width="876" height="235" rx="13" fill="#cfdae2" stroke="#f9fcfd" stroke-width="2"/>'+
+ '<rect x="17" y="83" width="892" height="331" rx="17" fill="#dbe7ec" stroke="#9cabb6" stroke-width="4"/>'+
+ '<rect x="25" y="92" width="876" height="311" rx="13" fill="#cfdae2" stroke="#f9fcfd" stroke-width="2"/>'+
  lanes.map((item,i)=>laneSvg(item,i,filled)).join('')+
  vials+
- '<text x="469" y="'+(showVials?545:358)+'" text-anchor="middle" fill="#698091" font-size="'+(showVials?11:11)+'" letter-spacing="'+(showVials?.7:1.5)+'" font-weight="850">'+label+'</text></svg></div>'+
+ '<text x="469" y="'+(showVials?621:434)+'" text-anchor="middle" fill="#698091" font-size="'+(showVials?11:11)+'" letter-spacing="'+(showVials?.7:1.5)+'" font-weight="850">'+label+'</text></svg></div>'+
  (showVials?'<p class="pf-rack-transfer-note"><strong>CAL 2 lanes 3 and 4:</strong> Both transfers use the <strong>same single reconstituted vial</strong>, not two separately mixed vials. The two vial icons represent the shared source for each cartridge well.</p>':'');
 }
 function svgCal1(){
@@ -688,7 +688,7 @@ function render(){
   const laneList='<div class="pf-qc-lane-list" role="list" aria-label="Six sample-to-lane assignments">'+laneNames.map((name,i)=>
      '<div role="listitem" class="pf-qc-lane-item"><b class="pf-qc-lane-no">'+(i+1)+'</b><strong>'+esc(name)+'</strong><span>'+esc(laneDesc[i])+(group.id==="troponin"&&i===4?'<small class="pf-qc-level-alt-note">Level 1 (#146) also acceptable</small>':'')+'</span></div>'
     ).join('')+'</div>';
-  const laneMap=(filled=false,withVials=false)=>'<div class="pf-rack-header"><div><span class="pf-eyebrow">SIX-LANE RACK · TOP TO BOTTOM</span><h3>'+(withVials?'Transfer the matching vial into each sample well':'Which material goes in each cartridge?')+'</h3></div></div>'+
+  const laneMap=(filled=false,withVials=false)=>'<div class="pf-rack-header"><div><span class="pf-eyebrow">SIX-LANE RACK · LANES 1–6</span><h3>'+(withVials?'Transfer the matching vial into each sample well':'Which material goes in each cartridge?')+'</h3></div></div>'+
    '<div class="pf-qc-vertical-layout"><div class="pf-rack-box">'+rack(filled,group,withVials)+'</div>'+laneList+'</div>'+
    '<p class="pf-workflow-note">Example layout: 2 CAL 1, 2 CAL 2, QC1 and QC2. Confirm actual analyzer lane assignments; replicate and lockout settings may change the order.</p>';
   h+='<div class="pf-selected-panel"><span class="pf-selected-dot"></span><strong>'+x+'</strong><span>CAL + QC</span></div>'+
