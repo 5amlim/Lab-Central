@@ -174,6 +174,7 @@ function dqcSectionIcon(kind){
   qc:'<path d="M12 3 3.5 7v5.5c0 4.2 3.1 7.4 8.5 9 5.4-1.6 8.5-4.8 8.5-9V7L12 3Z"/><path d="m8.5 12.1 2.5 2.5 4.8-5.2"/>',
   monthly:'<rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 10h17M8 14h2M13 14h3M8 17.4h2M13 17.4h3"/>',
   inventory:'<rect x="3.5" y="7" width="17" height="14" rx="2"/><path d="M3.5 11h17M8 7V3.5h8V7M10 15h4"/>',
+  printer:'<path d="M6 8V3h12v5M6 17H4a2 2 0 0 1-2-2v-4a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v4a2 2 0 0 1-2 2h-2M6 14h12v7H6zM17 11h2"/>',
   templates:'<path d="M5 3.5h10l4 4V21H5zM15 3.5v4h4M8 12h8M8 16h8M8 9h3"/>'
  };
  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(shapes[kind]||shapes.checklist)+'</svg>';
@@ -319,11 +320,12 @@ function scanLines(t){
  return lines;
 }
 function scanTask(t,scope){
- const actions=taskItem(t).match(/<div class="dqc-task-actions">[\s\S]*<\/div><\/article>$/)?.[0].replace(/<\/article>$/,'')||'';
+ const actions=taskItem({...t,badges:[]}).match(/<div class="dqc-task-actions">[\s\S]*<\/div><\/article>$/)?.[0].replace(/<\/article>$/,'')||'';
+ const tags=t.badges?.length?'<div class="dqc-task-badges dqc-scan-top-tags" aria-label="Task requirements">'+t.badges.map(b=>'<span class="dqc-task-badge '+(b==='QC'?'is-qc':'is-print')+'">'+dqcSectionIcon(b==='QC'?'qc':'printer')+safe(b)+'</span>').join('')+'</div>':'';
  const trained=t.role.startsWith('Trained');
  const panelId='dqc-details-'+scope+'-'+t.id;
  const toggle='<button type="button" class="dqc-scan-detail-toggle" data-dqc-detail-toggle aria-expanded="false" aria-controls="'+safe(panelId)+'" aria-label="Full instructions for '+safe(t.title)+'"><span>Details</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></button>';
- return '<article class="dqc-scan-task" data-dqc-task="'+safe(t.id)+'"><div class="dqc-scan-task-heading"><h4>'+safe(t.title)+'</h4>'+(trained?'<span class="dqc-scan-role">Trained personnel</span>':'')+toggle+'</div><div class="dqc-scan-task-body"><ul>'+scanLines(t).map(line=>'<li><span class="dqc-ny-mark" aria-hidden="true"></span><span>'+safe(line)+'</span></li>').join('')+'</ul>'+(t.note?'<p class="dqc-task-note">'+safe(t.note)+'</p>':'')+actions+'<div id="'+safe(panelId)+'" class="dqc-scan-details" hidden><p>'+safe(t.desc)+'</p><small>'+safe(t.role)+'</small></div></div></article>';
+ return '<article class="dqc-scan-task" data-dqc-task="'+safe(t.id)+'"><div class="dqc-scan-task-heading"><h4>'+safe(t.title)+'</h4>'+(trained?'<span class="dqc-scan-role">Trained personnel</span>':'')+toggle+'</div><div class="dqc-scan-task-body"><div class="dqc-scan-top'+(tags?' has-tags':'')+'"><ul>'+scanLines(t).map(line=>'<li><span class="dqc-ny-mark" aria-hidden="true"></span><span>'+safe(line)+'</span></li>').join('')+'</ul>'+tags+'</div>'+(t.note?'<p class="dqc-task-note">'+safe(t.note)+'</p>':'')+actions+'<div id="'+safe(panelId)+'" class="dqc-scan-details" hidden><p>'+safe(t.desc)+'</p><small>'+safe(t.role)+'</small></div></div></article>';
 }
 function scanGroup(title,items){
  if(!items.length)return '';

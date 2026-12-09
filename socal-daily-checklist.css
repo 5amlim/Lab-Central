@@ -650,3 +650,13 @@
 .dqc-scan-task .dqc-task-actions{margin-top:7px;padding-top:0;border:0}
 @media(max-width:650px){.dqc-scan-task{grid-template-columns:minmax(0,1fr);gap:5px;padding:12px 0}.dqc-scan-items{padding:0 12px}.dqc-scan-role{margin-top:1px}}
 @media print{.dqc-scan-task{display:block}.dqc-scan-task-body{margin-top:5px}.dqc-scan-detail-toggle,.dqc-scan-details{display:none}}
+
+
+/* Place the requirement tags beside the first instruction, separate from links. */
+.dqc-scan-task-body{container-type:inline-size}
+.dqc-scan-top.has-tags{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:start}
+.dqc-scan-top-tags{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:wrap;margin:0;padding:0}
+.dqc-scan-top-tags .dqc-task-badge{gap:4px;padding:4px 7px;font-size:9px;letter-spacing:0}
+.dqc-scan-top-tags svg{width:11px;height:11px;flex:none}
+@container(max-width:460px){.dqc-scan-top.has-tags{grid-template-columns:minmax(0,1fr);gap:5px}.dqc-scan-top-tags{grid-row:1;justify-content:flex-start}}
+@media print{.dqc-scan-task-body{container-type:normal}.dqc-scan-top.has-tags{display:block}.dqc-scan-top-tags{justify-content:flex-start;margin:4px 0}}
