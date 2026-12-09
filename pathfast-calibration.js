@@ -545,7 +545,7 @@ function lotSetupReference(mode="qc"){
  '<p><b>Enter the Bio-Rad QC lot number</b> printed on the vial or box. If not found, search by product name or catalog number (REF), then select the matching lot.</p>'+art(lookup(),'Select the correct lot → download insert → check PATHFAST method.')+
  '<div class="pf-bottom-actions"><a class="pfm-log-button" href="https://myeinserts-app.qcnet.com/" target="_blank" rel="noopener noreferrer">Open Bio-Rad My eInserts ↗</a></div>'+
  note('Match method, lot, level, units and reagent-lot applicability. Use lab-approved ranges only; obtain kit-specific sheet if required.')+'</div></details>'+
- '<details class="pflot-optional pflot-optional-stop"><summary>C · Still no applicable range</summary><div class="pflot-optional-body"><p>Contact your lab supervisor to obtain the correct lot-specific control data sheet.</p><p><b>Provide:</b> Assay, reagent LOT, control LOT and level.</p></div></details>'+
+ '<details class="pflot-optional pflot-optional-stop"><summary>C · Still no applicable range</summary><div class="pflot-optional-body"><p>Contact your lab supervisor or Polymedco Technical Support (<a href="mailto:Ts@polymedco.com">Ts@polymedco.com</a>) to obtain the correct lot-specific control data sheet.</p><p><b>Provide:</b> Assay, reagent LOT, control LOT and level.</p></div></details>'+
  note('<b>No approved range? Do not use the new lot.</b> Use a valid existing lot per SOP or hold affected testing and arrange alternate testing. Never borrow ranges or disable lockout.')],
  ['Match the control batch and method','Control lot setup',[
  "Match full <b>LOT / batch and level</b>. REF is not the lot.",
