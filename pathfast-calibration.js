@@ -679,7 +679,7 @@ function render(){
    ['6','QC2',qc2,'qc2','']
   ];
   const laneList='<div class="pf-cal-lane-summary" role="list" aria-label="Materials by lane">'+laneGroups.map(([range,name,description,tone,extra])=>
-   '<div role="listitem" class="pf-cal-lane-card '+tone+'"><span class="pf-cal-lane-range">'+(range.includes('–')?'LANES ':'LANE ')+range+'</span><strong>'+esc(name)+'</strong><span>'+esc(description)+'</span>'+(extra?'<small>'+esc(extra)+'</small>':'')+'</div>'
+   '<div role="listitem" class="pf-cal-lane-card '+tone+'"><span class="pf-cal-lane-range">'+(range.includes('–')?'LANES ':'LANE ')+range+'</span><strong>'+esc(name)+'</strong><span class="pf-cal-lane-count">'+(range.includes('–')?'2 cartridges':'1 cartridge')+'</span><span>'+esc(description)+'</span>'+(extra?'<small>'+esc(extra)+'</small>':'')+'</div>'
   ).join('')+'</div>';
   const laneMap=(filled=false,withVials=false)=>'<div class="pf-rack-header"><div><h3>'+(withVials?'Transfer the matching material into each sample well':filled?'Compare the prepared rack':'Six seated cartridges · empty sample wells')+'</h3></div></div>'+
    '<div class="pf-qc-vertical-layout"><div class="pf-rack-box">'+rack(filled,group,withVials)+'</div>'+(withVials?laneList:'')+'</div>'+
