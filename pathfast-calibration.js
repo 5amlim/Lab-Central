@@ -668,14 +668,21 @@ function render(){
   h+='<div class="pf-panel-empty" aria-live="polite"><span class="pf-panel-empty-icon">▤</span><strong>Select the assay to start</strong><p>Choose the test you are calibrating to view its materials and instructions.</p></div>';
  }else{
   const total=14;
-  const laneNames=['CAL 1','CAL 1','CAL 2','CAL 2','QC 1','QC 2'];
-  const laneDesc=['CAL 1 liquid','CAL 1 liquid','CAL 2 from the one reconstituted vial','CAL 2 from the SAME reconstituted vial',group.id==="troponin"?'CONTROL LEVEL 1B · DEFAULT':group.vials[0][1]+' · Bio-Rad #'+group.vials[0][2],group.vials[1][1]+' · Bio-Rad #'+group.vials[1][2]];
-  const laneList='<div class="pf-qc-lane-list" role="list" aria-label="Six sample-to-lane assignments">'+laneNames.map((name,i)=>
-     '<div role="listitem" class="pf-qc-lane-item"><b class="pf-qc-lane-no">'+(i+1)+'</b><strong>'+esc(name)+'</strong><span>'+esc(laneDesc[i])+(group.id==="troponin"&&i===4?'<small class="pf-qc-level-alt-note">Level 1 (#146) also acceptable</small>':'')+'</span></div>'
-    ).join('')+'</div>';
-  const laneMap=(filled=false,withVials=false)=>'<div class="pf-rack-header"><div><span class="pf-eyebrow">SIX-LANE RACK · LANES 1–6</span><h3>'+(withVials?'Transfer the matching vial into each sample well':'Which material goes in each cartridge?')+'</h3></div></div>'+
-   '<div class="pf-qc-vertical-layout"><div class="pf-rack-box">'+rack(filled,group,withVials)+'</div>'+laneList+'</div>'+
-   '<p class="pf-workflow-note">Example layout: 2 CAL 1, 2 CAL 2, QC1 and QC2. Confirm actual analyzer lane assignments; replicate and lockout settings may change the order.</p>';
+  const qc1=group.id==='troponin'?'Level 1B':group.id==='ddimer'?'Low':'Level 1';
+  const qc2=group.id==='ddimer'?'Level 1':'Level 3';
+  const laneGroups=[
+   ['1–2','CAL 1','Use the same liquid calibrator bottle.','cal1',''],
+   ['3–4','CAL 2','Use the same reconstituted vial.','cal2',''],
+   ['5','QC1',qc1,'qc1',group.id==='troponin'?'Level 1 (#146) also acceptable if approved.':''],
+   ['6','QC2',qc2,'qc2','']
+  ];
+  const laneList='<div class="pf-cal-lane-summary" role="list" aria-label="Materials by lane">'+laneGroups.map(([range,name,description,tone,extra])=>
+   '<div role="listitem" class="pf-cal-lane-card '+tone+'"><span class="pf-cal-lane-range">'+(range.includes('–')?'LANES ':'LANE ')+range+'</span><strong>'+esc(name)+'</strong><span>'+esc(description)+'</span>'+(extra?'<small>'+esc(extra)+'</small>':'')+'</div>'
+  ).join('')+'</div>';
+  const laneMap=(filled=false,withVials=false)=>'<div class="pf-rack-header"><div><h3>'+(withVials?'Transfer the matching material into each sample well':filled?'Compare the prepared rack':'Six seated cartridges · empty sample wells')+'</h3></div></div>'+
+   '<div class="pf-qc-vertical-layout"><div class="pf-rack-box">'+rack(filled,group,withVials)+'</div>'+(withVials?laneList:'')+'</div>'+
+   '<p class="pf-workflow-note">Example lane layout. Confirm actual analyzer assignments; replicate and lockout settings may change the order.</p>';
+
   h+='<div class="pf-selected-panel"><span class="pf-selected-dot"></span><strong>'+x+'</strong><span>CAL + QC</span></div>'+
    '<div class="pfux-cal-toolbar"><div><strong>'+(showAllSteps?'All 14 steps':'Step '+currentStep+' of '+total)+'</strong><span>Use the sidebar to jump to any step.</span></div><div class="pfux-cal-toolbar-actions"><div class="pfux-cal-mode-switch" role="group" aria-label="Calibration procedure display mode"><button type="button" data-pf-view="guided" aria-pressed="'+(!showAllSteps)+'">Step by step</button><button type="button" data-pf-view="all" aria-pressed="'+showAllSteps+'">All steps</button></div></div></div>'+
    '<nav class="pfux-stage-nav pfux-cal-stage-nav" aria-label="PATHFAST calibration and quality control steps"><div class="pfux-stage-track" role="group" aria-label="Select a calibration step">'+[

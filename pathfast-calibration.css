@@ -575,3 +575,18 @@
 .pf-cal-flow .pf-qc-vertical-layout .pf-qc-lane-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 @media(max-width:600px){.pf-cal-flow .pf-qc-vertical-layout .pf-qc-lane-list{grid-template-columns:minmax(0,1fr)}}
 @media print{.pf-cal-flow .pf-qc-vertical-layout{display:block}}
+
+
+/* One grouped lane reference, only at the dispensing step. */
+.pf-cal-flow .pf-cal-lane-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.pf-cal-flow .pf-cal-lane-card{display:flex;flex-direction:column;gap:5px;min-width:0;border:1px solid #dbe7ed;border-top:3px solid var(--lane-ink);border-radius:9px;padding:10px 12px;background:var(--lane-bg);color:#35556b;font-size:12px;line-height:1.4}
+.pf-cal-flow .pf-cal-lane-card.cal1{--lane-ink:#226c97;--lane-bg:#f2f8ff}
+.pf-cal-flow .pf-cal-lane-card.cal2{--lane-ink:#76569e;--lane-bg:#f7f3ff}
+.pf-cal-flow .pf-cal-lane-card.qc1{--lane-ink:#a67324;--lane-bg:#fff9eb}
+.pf-cal-flow .pf-cal-lane-card.qc2{--lane-ink:#19755e;--lane-bg:#effaf6}
+.pf-cal-flow .pf-cal-lane-range{font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--lane-ink)}
+.pf-cal-flow .pf-cal-lane-card strong{font-size:16px;color:var(--lane-ink)}
+.pf-cal-flow .pf-cal-lane-card small{font-size:11px;color:#526d7c}
+@media(max-width:1150px){.pf-cal-flow .pf-cal-lane-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.pf-cal-flow .pf-cal-lane-card{padding:8px}.pf-cal-flow .pf-cal-lane-card strong{font-size:14px}}
+@media print{.pf-cal-flow .pf-cal-lane-summary{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px;break-inside:avoid}}
