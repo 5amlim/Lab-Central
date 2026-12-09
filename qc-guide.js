@@ -445,10 +445,10 @@ function sysmexNewLotStep(title){
   {heading:"Confirm with OK",screen:"SAVE CONFIRMATION",items:["OK"],focus:"OK",tip:"After saving, return to the file and verify the stored information. Repeat for Low, Normal and High."}
  ]);
  if(/^(run the comparison|compare qc lots)/i.test(title))return checklist("Lot comparison record",[
-  ["Old lot","Retain results by level for the valid old lot as required by the SOP."],
-  ["New lot","Record Low, Normal and High results and compare using the approved criteria."],
-  ["Review and approval","Document findings and acceptance before releasing the new lot for routine QC."]
- ]);
+  ["Current lot","Continue routine daily QC using valid controls. File reports in the daily QC log."],
+  ["New lot · 5 days","Run Low, Normal and High twice daily. Collect at least 10 results per level and retain the reports in the validation log."],
+  ["Review and approval","Establish the new analyte target means, verify them against the expected ranges and approve QC limits per policy before switching lots."]
+ ])+'<p class="qc-poch-reference qc-poch-reference--lot"><a href="https://www.inofficelab.com/v/vspfiles/assets/images/package_inserts_eightcheck-3wpx-tra.pdf" target="_blank" rel="noopener noreferrer">EIGHTCHECK package insert · QC Targets</a></p>';
  return "";
 }
 function qcClickStep(sec,groupId,title){
@@ -502,7 +502,7 @@ function controlNotes(){
  return '<div class="qc-control-summary" aria-label="pocH QC storage and lot transition notes">'+
  '<div class="qc-control-note"><span class="qc-note-icon">1</span><div><strong>Condition controls</strong><p>Retrieve all three EIGHTCHECK-3WP levels from the refrigerator and allow at least 15 minutes at room temperature. Mix only as specified in the approved IFU.</p></div></div>'+
  '<div class="qc-control-note"><span class="qc-note-icon">2</span><div><strong>14-day in-use window</strong><p>Refrigerate opened controls and replace the current set 14 days after initial use, or sooner if expired under the lot labeling or SOP.</p></div></div>'+
- '<div class="qc-control-note"><span class="qc-note-icon">3</span><div><strong>New-lot parallel comparison</strong><p>When replacing a lot, retain old- and new-lot QC printouts separately during the approved parallel-testing period. The current guide specifies five days, but its later text says one week. Confirm the active local policy.</p></div></div>'+
+ '<div class="qc-control-note"><span class="qc-note-icon">3</span><div><strong>New-lot parallel comparison</strong><p>Start while both lots are valid. Continue routine daily QC with the current lot. Run all three new control levels twice daily for five days (10 results per level minimum). File current-lot reports in the daily QC log and new-lot reports in the validation log. Switch only after documented approval.</p></div></div>'+
  '</div>';
 }
 function printStep(id){
