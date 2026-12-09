@@ -232,7 +232,7 @@ function binderCard(item,market,view){
 }
 /* Blank, print-ready adaptations of the logs supplied for the lab templates library. */
 const dailyTemplateCatalog=[
- {id:'temperature',title:'Daily Temperature Log',detail:'Room, refrigerator, freezer and humidity readings',group:'Environment'},
+ {id:'temperature',title:'Daily Temperature & Humidity Log',detail:'Room, refrigerator, freezer and humidity readings',group:'Environment'},
  {id:'cleaning',title:'Daily Cleaning and Disinfection Log',detail:'Bench and work-area cleaning documentation',group:'Environment'},
  {id:'sysmex-control',title:'Pochi Daily Blank Check and Control Log',detail:'One PDF for the blank check and three QC levels',group:'Instrument QC'},
   {id:'sysmex-maint',title:'pocH-100i Maintenance Log',detail:'Original Sysmex maintenance form (PDF)',group:'Maintenance'},
