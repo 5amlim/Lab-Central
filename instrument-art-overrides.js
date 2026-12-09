@@ -35,43 +35,68 @@ function uprightRack(mode,filled){
  'Upright six-lane PATHFAST metal rack with clear base: lanes one and two CAL 1, lanes three and four CAL 2, lane five QC 1 and lane six QC 2. Verify analyzer lane assignments':
  'Straight vertical six-channel PATHFAST rack, with two black cartridges in lanes one and two, clear sample wells at lower ends');
 }
+// Front-facing interior arrangement, based on PATHFAST Operator's Manual 4.70EN,
+ // figures on printed pages 4-7 and 8-7. Schematic, not a scale drawing.
 function combinedRack(mode){
- let h='<rect x="20" y="20" width="940" height="486" rx="20" fill="#f6fbfd" stroke="#d0e2e9" stroke-width="3"/>';
- h+='<text x="246" y="58" text-anchor="middle" font-weight="850" font-size="20" fill="#337388" font-family="Arial">UPRIGHT CARTRIDGES</text>'+
- '<text x="614" y="58" text-anchor="middle" font-weight="850" font-size="20" fill="#337388" font-family="Arial">WASTE TIP BOX</text>'+
- '<text x="828" y="58" text-anchor="middle" font-weight="850" font-size="20" fill="#337388" font-family="Arial">NEW TIPS</text>';
  const cal=mode==="cal",active=cal?6:2;
-  const wellColors=["#a9d8fa","#a9d8fa","#d1c3f3","#d1c3f3","#f4d082","#a8e1c5"];
+ const names=cal?['CAL 1','CAL 1','CAL 2','CAL 2','QC1','QC2']:['1','2','3','4','5','6'];
+ let h='<defs><linearGradient id="pfsetup-metal" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8b9da7"/><stop offset=".3" stop-color="#e1e7eb"/><stop offset=".6" stop-color="#b0bec6"/><stop offset="1" stop-color="#778b96"/></linearGradient><linearGradient id="pfsetup-foil" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#15222b"/><stop offset=".5" stop-color="#34434b"/><stop offset="1" stop-color="#17242d"/></linearGradient><linearGradient id="pfsetup-tip" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#c7dfe9" stop-opacity=".8"/><stop offset=".45" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#b1cbd7" stop-opacity=".8"/></linearGradient></defs>'+
+ '<rect x="13" y="12" width="954" height="565" rx="18" fill="#f6fafc" stroke="#d8e5eb"/>'+
+ '<text x="42" y="43" font-family="Arial" font-size="13" font-weight="700" fill="#607b89" letter-spacing="1.3">VIEW FROM THE FRONT · COVER OPEN</text>'+
+ '<rect x="211" y="57" width="558" height="93" rx="9" fill="#52646e" stroke="#879ca7" stroke-width="2"/>'+
+ '<rect x="228" y="67" width="524" height="72" rx="5" fill="url(#pfsetup-metal)"/>'+
+ Array.from({length:6},(_,i)=>'<rect x="'+(247+i*84)+'" y="75" width="58" height="55" rx="4" fill="#b2bec4" stroke="#85949e"/><rect x="'+(267+i*84)+'" y="95" width="13" height="32" rx="6" fill="#52636b"/>').join('')+
+ '<path d="M212 143H768L853 494Q857 515 833 525H147Q123 515 127 494Z" fill="#dbe3e8" stroke="#8298a4" stroke-width="3"/>'+
+ '<path d="M212 143H768L808 364H172Z" fill="#34444f" stroke="#768894" stroke-width="2"/>'+
+ '<path d="M218 151H762L800 351H180Z" fill="url(#pfsetup-metal)" stroke="#6c8491"/>';
  for(let i=0;i<6;i++){
-  const x=86+i*61,has=i<active;
-  h+='<rect x="'+x+'" y="106" width="52" height="322" rx="7" fill="#d7e6ed" stroke="#9db5c1" stroke-width="2"/>'+
-   '<rect x="'+(x+6)+'" y="115" width="40" height="300" rx="3" fill="'+(has?"#18252f":"#f4f9fa")+'" stroke="#b4c9d3"/>'+
-   (has?'<rect x="'+(x+8)+'" y="118" width="36" height="22" fill="#d84c51"/>'+
-    '<rect x="'+(x+13)+'" y="348" width="26" height="55" rx="6" fill="#e2eff5" stroke="#8db4c2"/>'+
-    '<path d="M'+(x+17)+' 374h18v24h-18Z" fill="'+(cal?wellColors[i]:"#b94857")+'"/>':'')+
-   '<text x="'+(x+26)+'" y="449" text-anchor="middle" font-size="15" fill="#377084" font-weight="800" font-family="Arial">'+(i+1)+'</text>';
+  const bx=239+i*82,fx=192+i*102,has=i<active;
+  // Perspective: cartridges run back to front, with barcode at rear,
+  // detection well behind the sealed reagent area and sample well nearest operator.
+  h+='<path d="M'+bx+' 155h65L'+(fx+82)+' 350H'+fx+'Z" fill="#b7c5ce" stroke="#6f8590" stroke-width="1.4"/>';
+  if(has){
+   h+='<path d="M'+(bx+8)+' 159h48L'+(fx+70)+' 320H'+(fx+11)+'Z" fill="url(#pfsetup-foil)" stroke="#15242e"/>'+
+   '<path d="M'+(bx+13)+' 166h36l3 39h-39Z" fill="#edf0ef" stroke="#aab6bc"/>'+
+   Array.from({length:12},(_,j)=>'<path d="M'+(bx+15)+' '+(169+j*2.9)+'h'+(32+j*.17)+'" stroke="#343f46" stroke-width="'+(j%3===0?1.9:.8)+'"/>').join('')+
+   '<ellipse cx="'+(bx+31+(fx+41-bx-31)*.33)+'" cy="222" rx="18" ry="10" fill="#101c25" stroke="#71848d" stroke-width="2"/>'+
+   '<ellipse cx="'+(bx+31+(fx+41-bx-31)*.33)+'" cy="222" rx="9" ry="5" fill="#263741"/>'+
+   '<path d="M'+(fx+16)+' 251l48 0M'+(fx+14)+' 263h51M'+(fx+13)+' 275h53M'+(fx+12)+' 287h56" stroke="#536570" stroke-width="1" opacity=".6"/>'+
+   '<path d="M'+(fx+12)+' 309h57l3 15h-61Z" fill="#cc4b49" stroke="#a73f40"/>'+
+   '<path d="M'+(fx+9)+' 326h64l2 22h-68Z" fill="#d9edf2" fill-opacity=".85" stroke="#819eaa"/>'+
+   '<path d="M'+(fx+17)+' 336h48v7h-48Z" fill="#a9c9d5" opacity=".8"/>';
+  }
+  h+='<text x="'+(fx+41)+'" y="370" text-anchor="middle" font-family="Arial" font-size="11" font-weight="750" fill="#405a69">'+E(names[i])+'</text>';
  }
- h+='<rect x="529" y="182" width="165" height="224" rx="20" fill="#e5eef3" stroke="#9fb6c4" stroke-width="5"/>'+
- '<rect x="546" y="215" width="131" height="158" rx="10" fill="#fff" stroke="#d4e2e8"/>'+
- '<text x="612" y="281" text-anchor="middle" font-size="18" font-family="Arial" font-weight="850" fill="#416d85">WASTE</text>'+
- '<text x="612" y="310" text-anchor="middle" font-size="18" font-family="Arial" font-weight="850" fill="#416d85">TIP BOX</text>'+
- '<rect x="745" y="184" width="187" height="224" rx="15" fill="#e0ecf1" stroke="#a2bcc9" stroke-width="4"/>';
+ // Single removable white waste-tip trough spanning the six lanes.
+ h+='<rect x="173" y="380" width="634" height="62" rx="16" fill="#d5dde1" stroke="#8b9fa9" stroke-width="2"/>'+
+ '<rect x="178" y="375" width="624" height="49" rx="15" fill="#fcfdfd" stroke="#a3b4bd" stroke-width="2"/>'+
+ '<rect x="194" y="383" width="592" height="24" rx="10" fill="#b9c9d1" stroke="#c8d6dd"/>'+
+ '<path d="M203 388H777" stroke="#8499a5" stroke-width="2"/>'+
+ '<path d="M188 420H792" stroke="#fff" stroke-width="3"/>'+
+ // Front numbered tip holder; tips sit vertically in the holder holes.
+ '<rect x="153" y="455" width="674" height="42" rx="12" fill="#ecebdb" stroke="#aab0a5" stroke-width="2"/>'+
+ '<rect x="160" y="450" width="660" height="32" rx="10" fill="#faf9ef" stroke="#c7c8b9"/>';
  for(let i=0;i<6;i++){
-  const x=764+i*28,used=i<active;
-  h+='<ellipse cx="'+x+'" cy="363" rx="10" ry="6" fill="#9fb6c2"/>'+
-    (used?'<rect x="'+(x-7)+'" y="236" width="15" height="130" rx="5" fill="#ebf8fb" stroke="#91b4c3" stroke-width="2"/>'+
-    '<path d="M'+(x-6)+' 361l6 20 6-20Z" fill="#afcedc"/>':'')+
-    '<text x="'+x+'" y="401" text-anchor="middle" font-size="12" fill="#4c7890" font-family="Arial">'+(i+1)+'</text>';
+  const x=233+i*102,has=i<active;
+  h+='<ellipse cx="'+x+'" cy="465" rx="19" ry="8" fill="#9daeb5" stroke="#788e99"/>'+
+  (has?'<path d="M'+(x-12)+' 437h24l-3 20-9 12-9-12Z" fill="url(#pfsetup-tip)" stroke="#92afbc"/><rect x="'+(x-10)+'" y="440" width="20" height="9" rx="2" fill="#f7f8f4"/><ellipse cx="'+x+'" cy="437" rx="12" ry="5" fill="#f4fafb" stroke="#91aeba"/><ellipse cx="'+x+'" cy="437" rx="7" ry="2.8" fill="#c6d9e1"/>':'')+
+  '<text x="'+x+'" y="514" text-anchor="middle" font-family="Arial" font-size="15" font-weight="750" fill="#425b68">'+(i+1)+'</text>';
  }
- return svg(h,'0 0 980 520','PATHFAST complete physical arrangement: upright cartridge rack on left, centered waste-tip box and new tips in corresponding active positions on right');
+ const callout=(x,y,w,label,path)=>'<path d="'+path+'" stroke="#39758a" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="'+x+'" y="'+y+'" width="'+w+'" height="31" rx="6" fill="#fff" stroke="#c9dce5"/><text x="'+(x+w/2)+'" y="'+(y+20)+'" text-anchor="middle" font-family="Arial" font-size="13" font-weight="750" fill="#315c70">'+label+'</text>';
+ h+=callout(25,176,154,cal?'6 seated cartridges':'Cartridge rack','M179 191H196L245 245')+
+ callout(790,390,155,'Waste-tip box','M790 406H763')+
+ callout(25,447,123,cal?'6 new tips':'New tips','M148 462H170L221 440')+
+ '<text x="490" y="554" text-anchor="middle" font-family="Arial" font-size="13" font-weight="750" fill="#526f7e">FRONT · NUMBERED TIP POSITIONS 1–6</text>';
+ return svg(h,'0 0 980 588','PATHFAST interior schematic viewed from the front: cartridge rack at rear, long white waste-tip box across the middle, numbered tip holder nearest operator with '+active+' new tips in active lanes.');
 }
+
 const base=art.pathfastActionVisual;
 art.pathfastActionVisual=function(stage,mode){
  if(['base','rack-empty','rack','assembled'].includes(stage)){
   let label=stage==="base"?"EMPTY UPRIGHT METAL RACK · SIX LANES":stage==="assembled"?"COMPLETE SETUP · RACK / WASTE BOX / TIPS":stage==="rack-empty"?"CARTRIDGES SEATED · EMPTY SAMPLE WELLS":"CARTRIDGES VERTICAL · MATERIALS SEATED";
   let visual=stage==="assembled"?combinedRack(mode):uprightRack(stage==="base"?"setup":mode,stage==="rack");
   return '<figure class="pf-action-figure pf-upright-rack"><div class="pf-action-heading">'+label+'</div><div class="pf-action-image">'+visual+'</div><figcaption>'+(
-    stage==="assembled"?"The central waste-tip box is between the upright cartridge rack and the new tips. Match occupied lanes and review the actual instrument before START.":
+    stage==="assembled"?"Check the seated rack at the rear, the empty waste-tip box across the middle and one new tip in each occupied lane at the front. Illustrated from the PATHFAST operator manual; confirm on the actual analyzer.":
     stage==="base"?"The metal six-lane rack is seated in its clear loading base. Keep channels straight; match the numbered positions.":
     stage==="rack-empty"?"Seat the cartridges securely. Do not add material until the correct front wells and lane assignments are confirmed.":
     "Illustrated assay placement, not a substitute for the actual CAL/QC lane assignment screen.")+'</figcaption></figure>';
