@@ -38,3 +38,34 @@
 .qc-step-template-footer{width:100%;box-sizing:border-box;margin:20px 0 22px}
 .guide-stage>.qc-step-template-footer{align-self:stretch}
 @media(max-width:650px){.qc-step-template-footer{align-items:stretch;flex-direction:column;gap:12px}.qc-step-template-footer .pfm-log-button{width:100%;white-space:normal;text-align:center}}
+
+
+/* PATHFAST maintenance: compact supplies panel and scannable frequency groups. */
+.pfm-page .pfm-header{padding:18px 24px;margin-bottom:16px}
+.pfm-page .pfm-header h2{margin:5px 0 6px}
+.pfm-page .pfm-grid{gap:14px}
+.pfm-supplies{grid-column:1/-1;padding:15px 18px;background:#fff;border:1px solid #d8e7eb;border-radius:13px}
+.pfm-supplies-title{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.pfm-supplies-title h3{margin:0;font-size:15px;color:#244e60}
+.pfm-supplies-title>span{font-size:11px;color:#617b89}
+.pfm-supply-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pfm-supply{display:flex;align-items:center;gap:9px;padding:8px 10px;min-width:0;background:#f5f9fa;border:1px solid #e2edf0;border-radius:9px}
+.pfm-supply svg{flex:0 0 49px;width:49px;height:44px}
+.pfm-supply strong,.pfm-supply small{display:block;line-height:1.35}
+.pfm-supply strong{font-size:13px;color:#284e60}
+.pfm-supply small{font-size:11px;color:#627e8a;margin-top:3px}
+.pfm-supply-note{margin:10px 0 0;font-size:12px;line-height:1.55;color:#526e7c}
+.pfm-page .pfm-card-top{padding:13px 18px 12px;border-top:3px solid #428f88;background:#f4f9f8}
+.pfm-page .pfm-monthly .pfm-card-top{border-top-color:#5c89ae;background:#f3f7fb}
+.pfm-period{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pfm-task-total{font-size:11px;color:#5c7787}
+.pfm-page .pfm-card-top h3{margin:7px 0 0;font-size:17px}
+.pfm-page .pfm-monthly .pfm-frequency{background:#e3edf8;color:#37658a}
+.pfm-page .pfm-list{padding:4px 18px 5px}
+.pfm-page .pfm-list li{padding:12px 0;gap:12px}
+.pfm-page .pfm-count{border-radius:7px;font-size:12px}
+.pfm-page .pfm-monthly .pfm-count{background:#eaf1f8;color:#37658a}
+.pfm-page .pfm-misc{margin:14px 0;padding:14px 18px}
+.pfm-page .pfm-document{padding:18px 20px}
+@media(max-width:520px){.pfm-page .pfm-header{padding:16px}.pfm-supplies{padding:12px}.pfm-supply{padding:7px;gap:5px}.pfm-supply svg{flex-basis:36px;width:36px;height:36px}.pfm-supply strong{font-size:12px}.pfm-supply small{font-size:10px}}
+@media print{.pfm-supplies,.pfm-card{break-inside:avoid}.pfm-page .pfm-card-top{padding:9px 14px}.pfm-page .pfm-list li{padding:8px 0}}
