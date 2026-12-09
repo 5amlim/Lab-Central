@@ -495,6 +495,13 @@ function checklist(route){
  const monthly=route.id==='lab-monthly-checklist';
  const data=window.LAB_DAILY_CHECKLIST?.compactPrintData?.(monthly?'monthly':'daily');
  if(!data||!data.groups.length)return null;
+ if(!monthly&&data.marketId==='ny'){
+  let h=header('New York · Daily Lab Checklist','Daily lab tasks, shutdown and inventory minimums',data.market+' · '+data.clinic,'Techs / Nursing');
+  h+=note('Reference only','Perform applicable checks for installed equipment and document completion in the approved clinic records.');
+  const nyPaperSection=g=>'<section class="lc-ny-paper-section">'+section(g.title,g.description)+g.items.map(item=>'<article class="lc-ny-paper-group"><h3>'+E(item.title)+'</h3><ul>'+item.items.map(text=>'<li><span class="lc-ny-paper-box" aria-hidden="true"></span>'+E(text)+'</li>').join('')+'</ul>'+(item.note?'<p class="lc-ny-paper-note">'+E(item.note)+'</p>':'')+'</article>').join('')+'</section>';
+  h+='<div class="lc-ny-paper"><div>'+nyPaperSection(data.groups[0])+'</div><div>'+data.groups.slice(1).map(nyPaperSection).join('')+'</div></div>';
+  return h+finish();
+ }
  let h=header(monthly?'Lab Monthly Checklist':'Lab Daily Checklist',monthly?'Recurring QC, calibration, maintenance and binder documentation.':'Daily opening, readiness, QC and binder documentation.',data.market+' · '+data.clinic,'Lab personnel / RN · authorized trained personnel');
  h+=note('Reference only','Use the approved site SOP and perform only checks applicable to installed equipment and required or due tasks. Record actual results, exceptions and operator initials in the approved log. This printout is not a signed QC record.');
  const clinitek='UA and hCG external QC is monthly and event-triggered per approved site SOP, not routine daily QC. File QC printouts in the monthly binder.';

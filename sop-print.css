@@ -465,3 +465,14 @@
 .lc-sop-document .lc-pf-paper-group{max-width:100%}
 .lc-sop-document .lc-compact-note{overflow-wrap:anywhere}
 @media print{.lc-sop-document .lc-compact-step>ul>li{break-inside:avoid-page}.lc-sop-document .lc-compact-step-head+.lc-compact-note{break-before:avoid-page}}
+
+
+.lc-ny-paper{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px;align-items:start}
+.lc-ny-paper-section .lc-sop-section{margin:8px 0 5px}
+.lc-ny-paper-group{break-inside:avoid;padding:5px 0;border-bottom:1px solid #e0e8eb}
+.lc-ny-paper-group h3{font-size:11px;margin:0 0 4px;color:#315365}
+.lc-ny-paper-group ul{list-style:none;padding:0;margin:0}
+.lc-ny-paper-group li{display:flex;gap:6px;align-items:baseline;font-size:10px;line-height:1.4;margin:2px 0}
+.lc-ny-paper-box{display:inline-block;border:1px solid #82949e;width:9px;height:9px;flex:0 0 9px}
+.lc-ny-paper-note{font-size:10px;color:#765a2d;margin:4px 0}
+@media screen and (max-width:560px){.lc-ny-paper{grid-template-columns:1fr}}

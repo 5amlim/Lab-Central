@@ -15,6 +15,32 @@ const socalTasks=[
  {id:'rapid',group:'Instrument QC & readiness',title:'Rapid POC station and test-kit QC',desc:'Check supplies, stock, expiry and required new shipment/lot QC for QuickVue, Sofia, FebriDx and other active POC kits. Document any failed controls or unavailable kits.',role:'Lab personnel / RN'},
  {id:'navigator',group:'Tasks & handoff',title:'Check and resolve Navigator tasks',desc:'Review open specimen follow-ups, rejected tests, provider communications and lab-related Navigator tasks. Close only resolved items and hand off outstanding issues.',role:'Lab personnel / RN'}
 ];
+// New York checklist supplied by the NY lab team. Keep the three source sections
+// separate from the generic market checklist and do not infer site equipment.
+const nySections=[
+ {id:'daily',title:'Daily lab tasks',description:'Opening and daily readiness checks',groups:[
+  {title:'Sysmex pocH-100i (CBC)',items:['Power on and complete startup','Print and review blank check','Run three control levels (Red, White, Black)','Verify QC is within range and documented']},
+  {title:'Triage (Troponin I, D-Dimer, BNP)',items:['Instrument on and operational','QC device: check daily versus monthly requirements','Cassettes stored at appropriate temperature']},
+  {title:'Piccolo Xpress',items:['Instrument on with no error messages','Cassettes stored at appropriate temperature','Rotor drawer clean and empty']},
+  {title:'Siemens Clinitek (Urinalysis)',items:['Instrument on','Platform clean','Verify strip and hCG cassette lots and expiration']},
+  {title:'BioFire SPOTFIRE',items:['Instrument status normal','Pouches stored correctly','Weekly restart completed if due'],note:'QC on new shipments; no routine monthly QC.'},
+  {title:'Eyewash station',items:['Bump test completed','Weekly three-minute flush if due']},
+  {title:'Temperatures',items:['Lab temperature and humidity recorded','Refrigerator temperature recorded','Freezer temperature recorded']}
+ ]},
+ {id:'shutdown',title:'End-of-day shutdown',description:'Instrument shutdown and laboratory close',groups:[
+  {title:'Sysmex pocH-100i (CBC)',items:['Instrument shut down per protocol','No samples remaining']},
+  {title:'Triage / Quidel',items:['No samples remaining','Instrument powered off']},
+  {title:'Piccolo Xpress',items:['No samples remaining','Instrument powered off']},
+  {title:'Siemens Clinitek',items:['Platform cleaned','No samples remaining','Instrument powered off']},
+  {title:'BioFire SPOTFIRE',items:['No samples remaining','Restart per protocol (weekly)']},
+  {title:'General laboratory close',items:['Biohazard waste disposed','Surfaces disinfected','Supplies requested if needed']}
+ ]},
+ {id:'inventory',title:'Inventory minimums',description:'Maintain at least one full box of each item',groups:[
+  {title:'Minimum stock',items:['CBC reagents','Triage test cassettes','Piccolo cassettes','Urinalysis strips / hCG cassettes','BioFire SPOTFIRE pouches: one full-panel box and one mini-panel box']}
+ ]}
+];
+const nyCount=section=>section.groups.reduce((sum,g)=>sum+g.items.length,0);
+const nyTaskRows=nySections.flatMap(section=>section.groups.map((group,i)=>({id:section.id+'-'+i,group:section.title,title:group.title,desc:group.items.join('; '),note:group.note,role:'Lab personnel / RN'})));
 const sharedTasks=[
  {id:'pending',group:'Courier readiness',title:'Review sendout bins and staging areas',desc:'At opening, inspect receiving-lab bins, lockboxes (if applicable) and staging areas for specimens or sealed bags left from the previous shift. Check labeling, storage conditions and missed pickups.',role:'Lab personnel / RN'},
  {id:'couriers',group:'Courier readiness',title:'Confirm courier pickup readiness',desc:'Check assigned receiving-lab pickup points, shipping bags and courier schedules. Escalate missed collections using the market procedure.',role:'Lab personnel / RN'},
@@ -102,7 +128,7 @@ const markets=[
   {id:'sf',name:'San Francisco'},
   {id:'palo-alto',name:'Palo Alto'}
  ]},
- {id:'ny',name:'New York',short:'New York',tasks:sharedTasks,monthly:monthlyQcTasks,monthlyBinder:monthlyBinder,binder:sharedBinder,clinics:[
+ {id:'ny',name:'New York',short:'New York',tasks:nyTaskRows,monthly:monthlyQcTasks,monthlyBinder:monthlyBinder,binder:sharedBinder,clinics:[
   {id:'ues',name:'Upper East Side'},
   {id:'tribeca',name:'Tribeca'},
   {id:'hamptons',name:'Hamptons'},
@@ -228,7 +254,22 @@ function renderTemplatePanel(market,page){
  return '<section id="'+panelId+'" class="dqc-workstream dqc-templates-workstream" role="tabpanel" aria-labelledby="'+tabId+'"'+(active?'':' hidden')+'><header class="dqc-workstream-header"><div><span class="dqc-workstream-index">'+dqcSectionIcon('templates')+'</span><div><h2>Lab Templates</h2><p>Blank log sheets for '+(page==='monthly'?'recurring QC, maintenance and as-needed documentation':'daily checks, controls and lab documentation')+'</p></div></div><span class="dqc-check-count">'+records.length+' templates</span></header><p class="dqc-template-intro">Open a print-ready log and fill in the header if needed, then print or save it as a PDF. These are adapted from the supplied lab logs. Verify the current controlled form and site SOP before clinical use.</p><div class="dqc-template-grid">'+cards+'</div></section>';
 }
 
+function nyDailySections(market){
+ const tabs=[...nySections.map(x=>({id:x.id,title:x.title,sub:nyCount(x)+' checks',icon:x.id==='daily'?'checklist':x.id==='shutdown'?'monthly':'qc'})),{id:'binder',title:'Binder Documentation',sub:market.binder.length+' record groups',icon:'binder'},{id:'templates',title:'Lab Templates',sub:templatesForMarket(market,'daily').length+' templates',icon:'templates'}];
+ const tab=t=>'<button type="button" id="dqc-tab-'+t.id+'" class="dqc-view-button'+(selectedView===t.id?' is-selected':'')+'" role="tab" data-dqc-view="'+t.id+'" aria-controls="dqc-panel-'+t.id+'" aria-selected="'+(selectedView===t.id)+'" tabindex="'+(selectedView===t.id?'0':'-1')+'"><span class="dqc-view-icon">'+dqcSectionIcon(t.icon)+'</span><span class="dqc-view-label"><strong>'+safe(t.title)+'</strong><small>'+safe(t.sub)+'</small></span></button>';
+ const nav='<nav class="dqc-view-switch" role="tablist" aria-orientation="vertical" aria-label="New York checklist sections">'+tabs.map(tab).join('')+'</nav>';
+ const panels=nySections.map((section,i)=>'<section id="dqc-panel-'+section.id+'" role="tabpanel" aria-labelledby="dqc-tab-'+section.id+'" class="dqc-workstream dqc-ny-workstream dqc-ny-'+section.id+'"'+(selectedView===section.id?'':' hidden')+'><header class="dqc-workstream-header"><div><span class="dqc-workstream-index">'+dqcSectionIcon(tabs[i].icon)+'</span><div><h2>'+safe(section.title)+'</h2><p>'+safe(section.description)+'</p></div></div><span class="dqc-check-count">'+nyCount(section)+' checks</span></header>'+
+  (section.id==='daily'?'<p class="dqc-ny-scope">Techs / Nursing · Perform the checks applicable to your clinic’s installed equipment and approved procedures.</p>':'')+
+  '<div class="dqc-ny-grid">'+section.groups.map(g=>'<article class="dqc-ny-card"><h3>'+safe(g.title)+'</h3><ul>'+g.items.map(text=>'<li><span class="dqc-ny-mark" aria-hidden="true"></span><span>'+safe(text)+'</span></li>').join('')+'</ul>'+(g.note?'<p class="dqc-ny-qc-note"><strong>QC:</strong> '+safe(g.note.replace(/^QC /,''))+'</p>':'')+'</article>').join('')+'</div>'+
+  (section.id==='shutdown'?'<p class="dqc-ny-scope">Complete shutdown according to the applicable instrument procedure. SPOTFIRE restart is weekly, not a daily power-off instruction.</p>':'')+'</section>').join('');
+ const binder='<section id="dqc-panel-binder" role="tabpanel" class="dqc-workstream dqc-binder-workstream" aria-labelledby="dqc-tab-binder"'+(selectedView==='binder'?'':' hidden')+'><header class="dqc-workstream-header"><div><span class="dqc-workstream-index">'+dqcSectionIcon('binder')+'</span><div><h2>Binder Documentation</h2><p>Supplementary Lab Central log references</p></div></div><span class="dqc-check-count">'+market.binder.length+' record groups</span></header><div class="dqc-binder-grid">'+groupedBinder(market.binder,market,'daily')+'</div><p class="dqc-binder-note">Use only the forms and records approved for your New York clinic.</p></section>';
+ return nav+panels+binder+renderTemplatePanel(market,'daily');
+}
+function dailyViews(){
+ return selectedMarket==='ny'?['daily','shutdown','inventory','binder','templates']:['daily','daily-qc','binder','templates'];
+}
 function renderDailySections(market,dailyQcTasks){
+ if(market.id==='ny')return nyDailySections(market);
  return '<nav class="dqc-view-switch" role="tablist" aria-orientation="vertical" aria-label="Lab checklist sections">'+
  '<button type="button" id="dqc-tab-daily" class="dqc-view-button'+(selectedView==='daily'?' is-selected':'')+'" role="tab" data-dqc-view="daily" aria-controls="dqc-panel-daily" aria-selected="'+(selectedView==='daily')+'" tabindex="'+(selectedView==='daily'?'0':'-1')+'"><span class="dqc-view-icon">'+dqcSectionIcon('checklist')+'</span><span class="dqc-view-label"><strong>Daily Task Checklist</strong><small>'+market.tasks.length+' checks</small></span></button>'+
  '<button type="button" id="dqc-tab-daily-qc" class="dqc-view-button'+(selectedView==='daily-qc'?' is-selected':'')+'" role="tab" data-dqc-view="daily-qc" aria-controls="dqc-panel-daily-qc" aria-selected="'+(selectedView==='daily-qc')+'" tabindex="'+(selectedView==='daily-qc'?'0':'-1')+'"><span class="dqc-view-icon">'+dqcSectionIcon('qc')+'</span><span class="dqc-view-label"><strong>Daily QC</strong><small>'+dailyQcTasks.length+' checks</small></span></button>'+
@@ -274,11 +315,12 @@ function renderMonthlySections(market,monthlyTasks){
 function render(page='daily'){
  currentPage=page==='monthly'?'monthly':'daily';
  const market=markets.find(m=>m.id===selectedMarket)||markets[0];
+ if(currentPage==='daily'&&!dailyViews().includes(selectedView))selectedView='daily';
  const clinic=market.clinics.find(c=>c.id===siteByMarket[market.id])||market.clinics[0];
  const dailyQcTasks=market.tasks.filter(t=>t.group==='Instrument QC & readiness' && t.id!=='rapid' && t.id!=='clinitek');
  const monthlyTasks=market.monthly||[];
  return '<section class="dqc-page" aria-label="'+(currentPage==='monthly'?'Lab Monthly Checklist':'Lab Daily Checklist')+' reference">'+
- '<header class="dqc-hero"><div><span class="dqc-eyebrow">'+(currentPage==='monthly'?'LAB OPERATIONS / RECURRING LAB QC':'LAB OPERATIONS / DAILY LAB TASKS')+'</span><h1>'+(currentPage==='monthly'?'Lab Monthly Checklist':'Lab Daily Checklist')+'</h1><p>'+(currentPage==='monthly'?'Recurring QC/calibration tasks and monthly binder documentation by clinic.':'Daily readiness tasks, QC and binder documentation by clinic.')+'</p></div><span class="dqc-readonly">REFERENCE ONLY</span></header>'+
+ '<header class="dqc-hero"><div><span class="dqc-eyebrow">'+(currentPage==='monthly'?'LAB OPERATIONS / RECURRING LAB QC':'LAB OPERATIONS / DAILY LAB TASKS')+'</span><h1>'+(currentPage==='monthly'?'Lab Monthly Checklist':'Lab Daily Checklist')+'</h1><p>'+(currentPage==='monthly'?'Recurring QC/calibration tasks and monthly binder documentation by clinic.':market.id==='ny'?'Daily lab tasks, end-of-day shutdown and inventory minimums.':'Daily readiness tasks, QC and binder documentation by clinic.')+'</p></div><span class="dqc-readonly">REFERENCE ONLY</span></header>'+
  (!window.LAB_MARKET?.get()?('<nav class="dqc-market-picker" aria-label="Select checklist market"><span class="dqc-picker-label">MARKET</span><div class="dqc-market-buttons">'+markets.map(function(m){
   return '<button type="button" data-dqc-market="'+safe(m.id)+'" class="dqc-market-choice'+(market.id===m.id?' is-selected':'')+'" aria-pressed="'+(market.id===m.id)+'">'+safe(m.short)+'</button>';
  }).join('')+'</div></nav>'):'')+
@@ -315,7 +357,7 @@ function setLocationMenu(open,focusSelected=false,returnFocus=false){
 }
 function switchView(next,returnFocus=false){
  const monthly=currentPage==='monthly';
- const valid=monthly?['monthly','monthly-binder','monthly-templates']:['daily','daily-qc','binder','templates'];
+ const valid=monthly?['monthly','monthly-binder','monthly-templates']:dailyViews();
  if(!valid.includes(next)||(monthly?selectedMonthlyView:selectedView)===next)return;
  if(monthly)selectedMonthlyView=next;else selectedView=next;
  rerender();
@@ -378,7 +420,7 @@ document.addEventListener('keydown',function(e){
  const tab=e.target.closest('.dqc-page [data-dqc-view]');
  if(tab&&['ArrowRight','ArrowLeft','ArrowDown','ArrowUp','Home','End'].includes(e.key)){
   e.preventDefault();
-  const order=currentPage==='monthly'?['monthly','monthly-binder','monthly-templates']:['daily','daily-qc','binder','templates'];
+  const order=currentPage==='monthly'?['monthly','monthly-binder','monthly-templates']:dailyViews();
   const index=order.indexOf(tab.dataset.dqcView);
   const next=e.key==='Home'?order[0]:e.key==='End'?order[order.length-1]:order[(index+(['ArrowRight','ArrowDown'].includes(e.key)?1:-1)+order.length)%order.length];
   switchView(next,true);
@@ -396,6 +438,7 @@ function compactPrintData(page='daily'){
  const monthly=page==='monthly';
  const market=markets.find(m=>m.id===selectedMarket)||markets[0];
  const clinic=market.clinics.find(c=>c.id===siteByMarket[market.id])||market.clinics[0];
+ if(!monthly&&market.id==='ny')return {market:market.name,marketId:market.id,clinic:clinic.name,groups:nySections.map(section=>({title:section.title,description:section.description,items:section.groups.map(g=>({...g,items:[...g.items]}))})),binder:[],templates:[]};
  const tasks=monthly?market.monthly||[]:market.tasks;
  const groups=monthly?['Recurring QC & calibration','Routine instrument maintenance','Safety & Facilities']:groupOrder;
  const records=monthly?market.monthlyBinder||monthlyBinder:market.binder;

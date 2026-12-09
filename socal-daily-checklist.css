@@ -570,3 +570,22 @@
  .dqc-checklist-reminder dl{gap:9px}
  .dqc-checklist-reminder dl>div{grid-template-columns:minmax(0,1fr);gap:1px}
 }
+
+
+/* NY supplied daily checklist: distinct opening, closing and stock views. */
+.dqc-ny-workstream .dqc-ny-scope{font-size:12px;line-height:1.55;color:#617d8b;margin:14px 0}
+.dqc-ny-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:16px;align-items:start}
+.dqc-ny-card{min-width:0;border:1px solid #dce8eb;border-radius:10px;background:#fff;overflow:hidden;break-inside:avoid}
+.dqc-ny-card h3{margin:0;padding:11px 14px;background:#edf5f4;color:#315e65;font-size:13px;line-height:1.4;font-weight:800;border-bottom:1px solid #dde9e8}
+.dqc-ny-card ul{list-style:none;margin:0;padding:5px 14px}
+.dqc-ny-card li{display:flex;align-items:flex-start;gap:10px;padding:9px 0;font-size:12px;line-height:1.5;color:#3d5b6e}
+.dqc-ny-card li+li{border-top:1px solid #edf1f3}
+.dqc-ny-mark{display:block;flex:0 0 7px;height:7px;margin-top:6px;border-radius:2px;background:#8ab4ae}
+.dqc-ny-qc-note{margin:0 12px 12px;padding:8px 10px;border-left:2px solid #bca16b;background:#fbf7ed;border-radius:3px;color:#755c36;font-size:11px;line-height:1.5}
+.dqc-ny-shutdown .dqc-ny-card h3{background:#eef3f8;color:#466781;border-color:#dfe8ee}
+.dqc-ny-shutdown .dqc-ny-mark{background:#91aabb}
+.dqc-ny-inventory .dqc-ny-grid{grid-template-columns:minmax(0,1fr)}
+.dqc-ny-inventory .dqc-ny-card h3{background:#f3f6f8;color:#456879}
+.dqc-ny-inventory .dqc-ny-card li{padding:13px 0}
+@media(max-width:650px){.dqc-ny-grid{grid-template-columns:minmax(0,1fr)}}
+@media print{.dqc-ny-mark{border:1px solid #7c8b93;background:transparent;border-radius:0;width:10px;height:10px;flex-basis:10px}.dqc-ny-grid{display:block}.dqc-ny-card{margin:0 0 9px}}
