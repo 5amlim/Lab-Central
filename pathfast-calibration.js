@@ -312,11 +312,11 @@ function qcGallery(group,gatherOnly=false){
    '</div>'+
    '<div class="pf-qc-choice-or" aria-label="or">OR</div>'+
    '<div class="pf-qc-choice-option pf-qc-choice-option--default">'+
-    '<span class="pf-qc-default-tag">DEFAULT QC1 CONTROL</span>'+
     '<div class="pf-qc-bottle-wrap">'+qcVialArt(group,level1b,0)+'</div>'+
     '<strong class="pf-qc-level">LEVEL 1B</strong>'+
     '<small>Bio-Rad Cardiac Markers Plus · yellow cap</small>'+
     qcPhotoButton("assets/pathfast-qc/cardiac-level-1b.webp","Actual Bio-Rad Cardiac Level 1B vial photo","CARDIAC LEVEL 1B · yellow cap")+
+    '<span class="pf-qc-default-tag">DEFAULT QC1 CONTROL</span>'+
    '</div>'+
   '</div></article>';
  const cards=isTroponin?troponinQC1+regularVial(group.vials[1],1):group.vials.map(regularVial).join("");

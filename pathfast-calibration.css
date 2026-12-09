@@ -386,7 +386,8 @@
  align-items:center;
  justify-content:center;
  max-width:100%;
- margin-bottom:5px;
+ margin-top:9px;
+ margin-bottom:0;
  border-radius:999px;
  padding:6px 11px;
  background:#95680c;
@@ -617,3 +618,5 @@
 .pf-cal-flow .pf-cal-source-or:before,.pf-cal-flow .pf-cal-source-or:after{content:"";height:1px;background:#dce7eb;flex:1}
 @container (max-width:560px){.pf-cal-flow .pf-cal-source{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px}.pf-cal-flow .pf-cal-source-item .pf-material-svg{height:108px}}
 @media print{.pf-cal-flow .pf-cal-source{break-inside:avoid}.pf-cal-flow .pf-cal-source-item .pf-material-svg{height:95px}}
+
+@media(min-width:701px){.pf-calibration-guide .pf-qc-choice-option:not(.pf-qc-choice-option--default)::after{content:"";display:block;height:36px;flex:none;margin-top:9px}}
