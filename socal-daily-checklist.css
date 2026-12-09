@@ -589,3 +589,24 @@
 .dqc-ny-inventory .dqc-ny-card li{padding:13px 0}
 @media(max-width:650px){.dqc-ny-grid{grid-template-columns:minmax(0,1fr)}}
 @media print{.dqc-ny-mark{border:1px solid #7c8b93;background:transparent;border-radius:0;width:10px;height:10px;flex-basis:10px}.dqc-ny-grid{display:block}.dqc-ny-card{margin:0 0 9px}}
+
+
+/* Daily checklists, excluding NY's source-specific layout. */
+.dqc-scan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin:16px 0 0;align-items:start}
+.dqc-scan-group{border:1px solid #dce8eb;border-radius:11px;background:#fff;min-width:0;overflow:hidden}
+.dqc-scan-group>header{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#edf5f4;padding:12px 14px;border-bottom:1px solid #dde9e8}
+.dqc-scan-group>header h3{font-size:13px;color:#315e65;font-weight:800;margin:0;line-height:1.4}
+.dqc-scan-group>header>span{font-size:10px;color:#638287;white-space:nowrap}
+.dqc-scan-items{padding:0 13px}
+.dqc-scan-task{padding:12px 0;min-width:0}
+.dqc-scan-task+.dqc-scan-task{border-top:1px solid #e3ecef}
+.dqc-scan-task-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:3px 9px}
+.dqc-scan-task h4{margin:0;font-size:12.5px;line-height:1.45;font-weight:800;color:#2d5066}
+.dqc-scan-role{font-size:10px;color:#6b8392;line-height:1.4}
+.dqc-scan-task ul{margin:7px 0 0;padding:0;list-style:none}
+.dqc-scan-task li{display:flex;gap:8px;align-items:flex-start;padding:3px 0;font-size:12px;line-height:1.55;color:#456476}
+.dqc-scan-task .dqc-task-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:10px;padding-top:8px;border-top:1px solid #edf1f3}
+.dqc-scan-task .dqc-task-badges{margin-left:0}
+.dqc-scan-task .dqc-binder-template-link{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:650px){.dqc-scan-grid{grid-template-columns:minmax(0,1fr)}}
+@media print{.dqc-scan-grid{display:block}.dqc-scan-group{margin:0 0 10px}.dqc-scan-task{break-inside:avoid}}

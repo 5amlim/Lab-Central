@@ -476,3 +476,5 @@
 .lc-ny-paper-box{display:inline-block;border:1px solid #82949e;width:9px;height:9px;flex:0 0 9px}
 .lc-ny-paper-note{font-size:10px;color:#765a2d;margin:4px 0}
 @media screen and (max-width:560px){.lc-ny-paper{grid-template-columns:1fr}}
+
+.lc-daily-paper-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px;align-items:start}.lc-daily-paper-role{font-size:10px;color:#627783;margin:0 0 5px}@media screen and (max-width:560px){.lc-daily-paper-checks{grid-template-columns:1fr}}

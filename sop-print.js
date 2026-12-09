@@ -512,7 +512,12 @@ function checklist(route){
  }
  for(const group of data.groups){
   h+=section(group.title,group.items.length+' checks');
-  h+=bullet(...group.items.map(row));
+  if(!monthly)h+='<div class="lc-daily-paper-checks">'+group.items.map(t=>'<article class="lc-ny-paper-group"><h3>'+E(t.title)+'</h3><p class="lc-daily-paper-role">'+E(t.role)+(t.badges?.length?' · '+t.badges.map(E).join(' · '):'')+'</p><ul>'+((t.lines||[t.desc]).map(x=>'<li><span class="lc-ny-paper-box" aria-hidden="true"></span><span>'+E(x)+'</span></li>').join(''))+'</ul>'+(t.note?'<p class="lc-ny-paper-note">'+E(t.note)+'</p>':'')+'</article>').join('')+'</div>';
+  else h+=bullet(...group.items.map(row));
+ }
+ if(!monthly&&data.inventory){
+  h+=section(data.inventory.title,data.inventory.description);
+  h+='<div class="lc-ny-paper-group"><ul>'+data.inventory.items.map(x=>'<li><span class="lc-ny-paper-box" aria-hidden="true"></span><span>'+E(x)+'</span></li>').join('')+'</ul></div>';
  }
  h+=section(monthly?'Monthly Binder Documentation':'Daily Binder Documentation',data.binder.length+' record groups');
  h+=bullet(...data.binder.map(row));
