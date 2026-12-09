@@ -730,7 +730,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
   <script src="cedars-test-directory.js?v=20261204-gallery-photos"></script>
   <script src="lab-calculators-guide.js?v=20261204-cedars-cleanup"></script>
 <script src="pathmd-reference.js?v=20261204-shared-workspace"></script>
-<script src="operations-guides.js?v=20261204-handout-lab-prefix"></script>
+<script src="operations-guides.js?v=20261208-home-collection"></script>
 <script src="socal-daily-checklist.js?v=20261208-template-sidebar-fix"></script>
 <script src="training-competency.js?v=20261208-qc-cap-ny"></script>
 <script src="instrument-qc-overview.js?v=20261202-clinitek-cadence"></script>
@@ -818,7 +818,7 @@ if(sendoutLogistics){
  sendoutLogistics.subtitle='Receiving labs, clinic pickups, specimen containers and transport';
 }
 const homeCollectionSection=all.find(s=>s.id==='outside');
-if(homeCollectionSection){homeCollectionSection.title='Home stool & urine collection';homeCollectionSection.subtitle='Take-home kits & patient guidance';homeCollectionSection.category='Home collection';}
+if(homeCollectionSection){homeCollectionSection.title='Home Collection';homeCollectionSection.subtitle='Take-home kits & patient guidance';homeCollectionSection.category='Home collection';}
 const categories=['Analyzers','Point of care','Home collection','Send-outs','Quality & compliance','Operations','Archived'];
 const calculators=[
  {name:'Quest',tag:'QUEST DIAGNOSTICS',url:'https://5amlim.github.io/Lab-Calculator/',note:'Test selection, tubes, processing and collection instructions.',accent:'quest'},
@@ -965,7 +965,6 @@ function showNav(){
    out+=`<button type="button" class="nav-link ${selected===s.id?'active':''}" data-go="${safeHtml(s.id)}"><span class="nav-icon">${sectionSvg(s)}</span><span>${safeHtml(s.title)}</span>${s.id==='coagsense'&&window.LAB_MARKET?.get()==='ny'?'<span class="nav-end">Flagship only</span>':''}${s.archived?'<span class="nav-end">OLD</span>':''}</button>`;
   }
   if(cat==='Operations'&&list.some(s=>s.id==='supplies'))out+=`<button type="button" class="nav-link ${selected==='envi-ordering'?'active':''}" data-go="supplies" data-target-tab="envi"><span class="nav-icon">${navIconSvg('envi-ordering','package')}</span>Envi Ordering</button>`;
-  if(cat==='Home collection')out+=`<a class="nav-link" href="collection-handouts.html?guide=biofire-stool${window.LAB_MARKET?.get()?'&amp;market='+encodeURIComponent(window.LAB_MARKET.get()):''}&amp;v=20261204-handout-sidebar" target="_blank" rel="noopener noreferrer"><span class="nav-icon">${svg('file-text')}</span><span>Patient handouts</span><span class="nav-end" aria-hidden="true">↗</span></a>`;
   if(cat==='Home collection')out+=`<button type="button" class="nav-link ${r.id==='specimen-dropoff'?'active':''}" data-go="specimen-dropoff"><span class="nav-icon">${navIconSvg('specimen-dropoff','clipboard-check')}</span>Specimen drop-off</button>`;
   if(cat==='Send-outs'&&labEntries.length){
    const opened=sendoutLabsExpanded||selected.startsWith('sendout-lab-')||Boolean(search);

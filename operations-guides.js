@@ -121,7 +121,7 @@ return h;
 }
 function home(tab){
 var selected=['staff','stool','urine'].includes(tab)?tab:'staff';
-var h=heading('HOME COLLECTION / STAFF & PATIENT INSTRUCTIONS','Home stool &amp; urine collection','Take-home kits, specimen-specific patient instructions, and container guidance. These are at-home collections, not specimens collected by clinic staff.');
+var h=heading('HOME COLLECTION / STAFF & PATIENT INSTRUCTIONS','Home Collection','Take-home kits, specimen-specific patient instructions, and container guidance. These are at-home collections, not specimens collected by clinic staff.');
 h+=printHandoutPanel();
 h+=tabs(selected);
 h+=selected==='staff'?kit():patient(selected);
@@ -178,5 +178,5 @@ function sendout(){
  return h+'</section>';
 }
 
-window.LAB_OPS={render:function(page,tab){if(page==='outside')return home(tab);if(page==='specimen-dropoff')return dropoff();if(page==='sendout-log')return sendout();return '';},titles:{outside:'Home stool & urine collection','specimen-dropoff':'Specimen drop-off','sendout-log':'Lab Sendout Log'}};
+window.LAB_OPS={render:function(page,tab){if(page==='outside')return home(tab);if(page==='specimen-dropoff')return dropoff();if(page==='sendout-log')return sendout();return '';},titles:{outside:'Home Collection','specimen-dropoff':'Specimen drop-off','sendout-log':'Lab Sendout Log'}};
 })();
