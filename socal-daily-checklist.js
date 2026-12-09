@@ -279,15 +279,16 @@ function inventoryMinimumBanner(isNY=false){
  return '<div class="dqc-stock-rule"><span class="dqc-stock-rule-icon">'+dqcSectionIcon('inventory')+'</span><div><span class="dqc-stock-rule-label">MINIMUM STOCK REQUIREMENT</span><strong>Maintain at least <span>one full box</span> of each '+(isNY?'item':'applicable item')+'.</strong>'+(!isNY?'<small>Only stock assays and supplies used at your clinic.</small>':'')+'</div></div>';
 }
 function nyDailySections(market){
- const tabs=[...nySections.map(x=>({id:x.id,title:x.title,sub:nyCount(x)+' checks',icon:x.id==='daily'?'checklist':x.id==='shutdown'?'monthly':'qc'})),{id:'binder',title:'Binder Documentation',sub:market.binder.length+' record groups',icon:'binder'},{id:'templates',title:'Lab Templates',sub:templatesForMarket(market,'daily').length+' templates',icon:'templates'}];
+ const tabs=[...nySections.map(x=>({id:x.id,title:x.title,sub:nyCount(x)+' checks',icon:x.id==='daily'?'checklist':x.id==='shutdown'?'monthly':'qc'})),{id:'binder',title:'Binder Documentation',sub:documentationRecords(market).length+' record groups',icon:'binder'},{id:'templates',title:'Lab Templates',sub:templatesForMarket(market,'daily').length+' templates',icon:'templates'}];
  const tab=t=>'<button type="button" id="dqc-tab-'+t.id+'" class="dqc-view-button'+(selectedView===t.id?' is-selected':'')+'" role="tab" data-dqc-view="'+t.id+'" aria-controls="dqc-panel-'+t.id+'" aria-selected="'+(selectedView===t.id)+'" tabindex="'+(selectedView===t.id?'0':'-1')+'"><span class="dqc-view-icon">'+dqcSectionIcon(t.icon)+'</span><span class="dqc-view-label"><strong>'+safe(t.title)+'</strong><small>'+safe(t.sub)+'</small></span></button>';
  const nav='<nav class="dqc-view-switch" role="tablist" aria-orientation="vertical" aria-label="New York checklist sections">'+tabs.map(tab).join('')+'</nav>';
  const panels=nySections.map((section,i)=>'<section id="dqc-panel-'+section.id+'" role="tabpanel" aria-labelledby="dqc-tab-'+section.id+'" class="dqc-workstream dqc-ny-workstream dqc-ny-'+section.id+'"'+(selectedView===section.id?'':' hidden')+'><header class="dqc-workstream-header"><div><span class="dqc-workstream-index">'+dqcSectionIcon(tabs[i].icon)+'</span><div><h2>'+safe(section.title)+'</h2><p>'+safe(section.id==='inventory'?'Supply readiness':section.description)+'</p></div></div><span class="dqc-check-count">'+nyCount(section)+' checks</span></header>'+
   (section.id==='inventory'?inventoryMinimumBanner(true):'')+
   (section.id==='daily'?'<p class="dqc-ny-scope">Techs / Nursing · Perform the checks applicable to your clinic’s installed equipment and approved procedures.</p>':'')+
   '<div class="dqc-ny-grid">'+section.groups.map(g=>'<article class="dqc-ny-card"><div class="dqc-ny-card-head"><h3>'+safe(g.title)+'</h3>'+dailyRequirementTags(g.badges)+'</div><ul>'+g.items.map(text=>'<li><span class="dqc-ny-mark" aria-hidden="true"></span><span>'+safe(text)+'</span></li>').join('')+'</ul>'+(g.note?'<p class="dqc-ny-qc-note"><strong>QC:</strong> '+safe(g.note.replace(/^QC /,''))+'</p>':'')+'</article>').join('')+'</div>'+
+  (section.id==='daily'?inlineDailyDocumentation(market):'')+
   (section.id==='shutdown'?'<p class="dqc-ny-scope">Complete shutdown according to the applicable instrument procedure. SPOTFIRE restart is weekly, not a daily power-off instruction.</p>':'')+'</section>').join('');
- const binder='<section id="dqc-panel-binder" role="tabpanel" class="dqc-workstream dqc-binder-workstream" aria-labelledby="dqc-tab-binder"'+(selectedView==='binder'?'':' hidden')+'><header class="dqc-workstream-header"><div><span class="dqc-workstream-index">'+dqcSectionIcon('binder')+'</span><div><h2>Binder Documentation</h2><p>Supplementary Lab Central log references</p></div></div><span class="dqc-check-count">'+market.binder.length+' record groups</span></header><div class="dqc-binder-grid">'+groupedBinder(market.binder,market,'daily')+'</div><p class="dqc-binder-note">Use only the forms and records approved for your New York clinic.</p></section>';
+ const binder='<section id="dqc-panel-binder" role="tabpanel" class="dqc-workstream dqc-binder-workstream" aria-labelledby="dqc-tab-binder"'+(selectedView==='binder'?'':' hidden')+'><header class="dqc-workstream-header"><div><span class="dqc-workstream-index">'+dqcSectionIcon('binder')+'</span><div><h2>Binder Documentation</h2><p>Supplementary Lab Central log references</p></div></div><span class="dqc-check-count">'+documentationRecords(market).length+' record groups</span></header><div class="dqc-binder-grid">'+dailyDocumentationGroups(market)+'</div><p class="dqc-binder-note">Use only the forms and records approved for your New York clinic.</p></section>';
  return nav+panels+binder+renderTemplatePanel(market,'daily');
 }
 function dailyViews(){
@@ -329,8 +330,47 @@ function dailyRequirementTags(badges){
   return '<span class="dqc-task-badge '+tone+'">'+dqcSectionIcon(qc?'qc':print?'printer':'checklist')+safe(b)+'</span>';
  }).join('')+'</div>';
 }
+const dailyDocumentationByTask={
+ clean:['cleaning'],fridge:['temperature'],freezer:['temperature'],room:['temperature'],
+ eyewash:['eyewash'],clinitek:['clinitek-maint'],sysmex:['sysmex-control','sysmex-maint'],
+ triage:['triage-daily'],rapid:['waived-qc','sofia-qc','febridx-qc','remedial']
+};
+const dailyDocumentationLinks={
+ ...GENERATED_PRINTABLE_PDFS,
+ 'sysmex-control':'assets/lab-templates/Pochi_Daily_Blank_Check_and_Control_Log.pdf?v=20261202-natural-fonts',
+ 'sysmex-maint':'assets/lab-templates/pocH-100i-Maintenance-Log.pdf?v=20261202-wordmark',
+ 'triage-daily':'assets/lab-templates/Triage-MeterPro-Daily-QC-Log.pdf?v=20261202-natural-fonts'
+};
+const dailyDocumentationLabels={
+ temperature:'Temperature & Humidity Log',cleaning:'Cleaning & Disinfection Log',eyewash:'Eyewash Maintenance Log',
+ 'clinitek-maint':'Clinitek Maintenance Log','sysmex-control':'Pochi Blank Check & Control Log','sysmex-maint':'pocH-100i Maintenance Log',
+ 'triage-daily':'Triage Daily QC Log','waived-qc':'Waived Test QC Log','sofia-qc':'Sofia 2 QC Log','febridx-qc':'FebriDx QC Log',remedial:'Remedial Action Log'
+};
+function dailyTaskResources(t){
+ const qc=t.qcGuide?'<button type="button" class="dqc-qc-guide-link" data-go="'+safe(t.qcGuide.instrument)+'" data-target-tab="'+safe(t.qcGuide.tab)+'" aria-label="Open '+safe(t.title)+' QC instructions">View QC guide <span aria-hidden="true">↗</span></button>':'';
+ const keys=dailyDocumentationByTask[t.id]||[];
+ const links=keys.filter(k=>dailyDocumentationLinks[k]).map(k=>'<a class="dqc-binder-template-link" href="'+safe(dailyDocumentationLinks[k])+'" target="_blank" rel="noopener noreferrer">'+safe(dailyDocumentationLabels[k])+' (PDF) <span aria-hidden="true">↗</span></a>');
+ if(t.logUrl&&!keys.some(k=>dailyDocumentationLinks[k]===t.logUrl))links.unshift('<a class="dqc-binder-template-link" href="'+safe(t.logUrl)+'" target="_blank" rel="noopener noreferrer">'+safe(t.logLabel||'Open log template (PDF)')+' <span aria-hidden="true">↗</span></a>');
+ return qc||links.length?'<div class="dqc-task-actions">'+qc+links.join('')+'</div>':'';
+}
+function categoryChevron(){return '<svg class="dqc-category-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>';}
+function documentationRecords(market){
+ return [...market.binder,...monthlyBinder.filter(t=>['waived-qc','sofia-qc','febridx-qc','remedial'].includes(t.id))];
+}
+function dailyDocumentationGroups(market){
+ const records=documentationRecords(market);
+ const groups=['Environment & cleaning','Daily instrument QC','Instrument maintenance','Safety & facilities','As-needed documentation'];
+ return groups.map(g=>{
+  const rows=records.filter(r=>binderCategory(r,'daily')===g);
+  if(!rows.length)return '';
+  return '<details class="dqc-doc-category dqc-preview-group"><summary class="dqc-preview-group-heading"><h3>'+safe(g)+'</h3><span>'+rows.length+' '+(rows.length===1?'record':'records')+'</span>'+categoryChevron()+'</summary><div class="dqc-preview-rows">'+rows.map(r=>binderCard(r,market,'daily')).join('')+'</div></details>';
+ }).join('');
+}
+function inlineDailyDocumentation(market){
+ return '<section class="dqc-inline-docs" aria-label="Daily documentation"><header><div><h3>Documentation & logs</h3><p>File completed daily records. Use event-triggered forms only when applicable.</p></div><span>'+documentationRecords(market).length+' records</span></header><div class="dqc-inline-doc-groups">'+dailyDocumentationGroups(market)+'</div></section>';
+}
 function scanTask(t,scope){
- const actions=taskItem({...t,badges:[]}).match(/<div class="dqc-task-actions">[\s\S]*<\/div><\/article>$/)?.[0].replace(/<\/article>$/,'')||'';
+ const actions=dailyTaskResources(t);
  const tags=dailyRequirementTags(t.badges);
  const trained=t.role.startsWith('Trained');
  const panelId='dqc-details-'+scope+'-'+t.id;
@@ -339,7 +379,7 @@ function scanTask(t,scope){
 }
 function scanGroup(title,items){
  if(!items.length)return '';
- return '<section class="dqc-scan-group"><header><h3>'+safe(title)+'</h3><span>'+items.length+' '+(items.length===1?'check':'checks')+'</span></header><div class="dqc-scan-items">'+items.map(t=>scanTask(t,title==='Daily instrument controls'?'qc':'daily')).join('')+'</div></section>';
+ return '<details class="dqc-scan-group" open><summary><h3>'+safe(title)+'</h3><span>'+items.length+' '+(items.length===1?'check':'checks')+'</span>'+categoryChevron()+'</summary><div class="dqc-scan-items">'+items.map(t=>scanTask(t,title==='Daily instrument controls'?'qc':'daily')).join('')+'</div></details>';
 }
 function inventoryPanel(){
  return '<section id="dqc-panel-inventory" role="tabpanel" class="dqc-workstream dqc-ny-workstream dqc-ny-inventory" aria-labelledby="dqc-tab-inventory"'+(selectedView==='inventory'?'':' hidden')+'><header class="dqc-workstream-header"><div><span class="dqc-workstream-index">'+dqcSectionIcon('inventory')+'</span><div><h2>Inventory minimums</h2><p>Supply readiness</p></div></div><span class="dqc-check-count">'+otherInventory.length+' categories</span></header>'+inventoryMinimumBanner()+'<div class="dqc-ny-grid"><article class="dqc-ny-card"><h3>Minimum stock</h3><ul>'+otherInventory.map(x=>'<li><span class="dqc-ny-mark" aria-hidden="true"></span><span>'+safe(x)+'</span></li>').join('')+'</ul></article></div></section>';
@@ -350,10 +390,10 @@ function renderDailySections(market,dailyQcTasks){
  '<button type="button" id="dqc-tab-daily" class="dqc-view-button'+(selectedView==='daily'?' is-selected':'')+'" role="tab" data-dqc-view="daily" aria-controls="dqc-panel-daily" aria-selected="'+(selectedView==='daily')+'" tabindex="'+(selectedView==='daily'?'0':'-1')+'"><span class="dqc-view-icon">'+dqcSectionIcon('checklist')+'</span><span class="dqc-view-label"><strong>Daily Task Checklist</strong><small>'+market.tasks.length+' checks</small></span></button>'+
  '<button type="button" id="dqc-tab-daily-qc" class="dqc-view-button'+(selectedView==='daily-qc'?' is-selected':'')+'" role="tab" data-dqc-view="daily-qc" aria-controls="dqc-panel-daily-qc" aria-selected="'+(selectedView==='daily-qc')+'" tabindex="'+(selectedView==='daily-qc'?'0':'-1')+'"><span class="dqc-view-icon">'+dqcSectionIcon('qc')+'</span><span class="dqc-view-label"><strong>Daily QC</strong><small>'+dailyQcTasks.length+' checks</small></span></button>'+
  '<button type="button" id="dqc-tab-inventory" class="dqc-view-button'+(selectedView==='inventory'?' is-selected':'')+'" role="tab" data-dqc-view="inventory" aria-controls="dqc-panel-inventory" aria-selected="'+(selectedView==='inventory')+'" tabindex="'+(selectedView==='inventory'?'0':'-1')+'"><span class="dqc-view-icon">'+dqcSectionIcon('inventory')+'</span><span class="dqc-view-label"><strong>Inventory Minimums</strong><small>'+otherInventory.length+' categories</small></span></button>'+
- '<button type="button" id="dqc-tab-binder" class="dqc-view-button'+(selectedView==='binder'?' is-selected':'')+'" role="tab" data-dqc-view="binder" aria-controls="dqc-panel-binder" aria-selected="'+(selectedView==='binder')+'" tabindex="'+(selectedView==='binder'?'0':'-1')+'"><span class="dqc-view-icon">'+dqcSectionIcon('binder')+'</span><span class="dqc-view-label"><strong>Binder Documentation</strong><small>'+market.binder.length+' record groups</small></span></button>'+
+ '<button type="button" id="dqc-tab-binder" class="dqc-view-button'+(selectedView==='binder'?' is-selected':'')+'" role="tab" data-dqc-view="binder" aria-controls="dqc-panel-binder" aria-selected="'+(selectedView==='binder')+'" tabindex="'+(selectedView==='binder'?'0':'-1')+'"><span class="dqc-view-icon">'+dqcSectionIcon('binder')+'</span><span class="dqc-view-label"><strong>Binder Documentation</strong><small>'+documentationRecords(market).length+' record groups</small></span></button>'+
  '<button type="button" id="dqc-tab-templates" class="dqc-view-button'+(selectedView==='templates'?' is-selected':'')+'" role="tab" data-dqc-view="templates" aria-controls="dqc-panel-templates" aria-selected="'+(selectedView==='templates')+'" tabindex="'+(selectedView==='templates'?'0':'-1')+'"><span class="dqc-view-icon">'+dqcSectionIcon('templates')+'</span><span class="dqc-view-label"><strong>Lab Templates</strong><small>'+templatesForMarket(market,'daily').length+' templates</small></span></button></nav>'+
  '<section id="dqc-panel-daily" role="tabpanel" class="dqc-workstream dqc-scan-workstream" aria-labelledby="dqc-tab-daily"'+(selectedView==='daily'?'':' hidden')+'><header class="dqc-workstream-header"><div><span class="dqc-workstream-index">'+dqcSectionIcon('checklist')+'</span><div><h2 id="dqc-daily-title">Daily Task Checklist</h2><p>Opening checks, QC readiness and unresolved lab handoffs</p></div></div><span class="dqc-check-count">'+market.tasks.length+' checks</span></header>'+
- '<p class="dqc-scan-scope">Lab personnel / RN · Instrument-specific checks require trained personnel. Follow the approved clinic procedure.</p><div class="dqc-scan-grid">'+groupOrder.map(group=>scanGroup(group,market.tasks.filter(t=>t.group===group))).join('')+'</div></section>'+
+ '<p class="dqc-scan-scope">Lab personnel / RN · Instrument-specific checks require trained personnel. Follow the approved clinic procedure.</p><div class="dqc-scan-grid">'+groupOrder.map(group=>scanGroup(group,market.tasks.filter(t=>t.group===group))).join('')+'</div>'+inlineDailyDocumentation(market)+'</section>'+
  '<section id="dqc-panel-daily-qc" role="tabpanel" class="dqc-workstream dqc-daily-qc-workstream dqc-scan-workstream" aria-labelledby="dqc-tab-daily-qc"'+(selectedView==='daily-qc'?'':' hidden')+'><header class="dqc-workstream-header"><div><span class="dqc-workstream-index">'+dqcSectionIcon('qc')+'</span><div><h2>Daily QC</h2><p>Instrument QC and readiness tasks, based on the approved market schedule</p></div></div><span class="dqc-check-count">'+dailyQcTasks.length+' checks</span></header>'+
  '<div class="dqc-cadence-note dqc-checklist-reminder" role="note"><div class="dqc-reminder-title">Before you begin</div>'+
  '<dl><div><dt>Applicability</dt><dd>Only perform checks for instruments and tests available at your clinic.</dd></div>'+
@@ -361,8 +401,8 @@ function renderDailySections(market,dailyQcTasks){
  '<div><dt>Readiness</dt><dd>Readiness checks do not replace required external QC.</dd></div>'+
  '<div><dt>Clinitek UA/hCG</dt><dd>External QC is monthly and event-triggered per approved site SOP, not routinely daily.</dd></div></dl></div>'+
  '<div class="dqc-scan-grid">'+scanGroup('Daily instrument controls',dailyQcTasks)+'</div></section>'+inventoryPanel()+
- '<section id="dqc-panel-binder" role="tabpanel" class="dqc-workstream dqc-binder-workstream" aria-labelledby="dqc-tab-binder"'+(selectedView==='binder'?'':' hidden')+'><header class="dqc-workstream-header"><div><span class="dqc-workstream-index">'+dqcSectionIcon('binder')+'</span><div><h2 id="dqc-binder-title">Binder Documentation</h2><p>File or verify completed records in the clinic-approved binder or electronic log</p></div></div><span class="dqc-check-count">'+market.binder.length+' record groups</span></header>'+
- '<div class="dqc-binder-grid">'+groupedBinder(market.binder,market,'daily')+'</div>'+
+ '<section id="dqc-panel-binder" role="tabpanel" class="dqc-workstream dqc-binder-workstream" aria-labelledby="dqc-tab-binder"'+(selectedView==='binder'?'':' hidden')+'><header class="dqc-workstream-header"><div><span class="dqc-workstream-index">'+dqcSectionIcon('binder')+'</span><div><h2 id="dqc-binder-title">Binder Documentation</h2><p>File or verify completed records in the clinic-approved binder or electronic log</p></div></div><span class="dqc-check-count">'+documentationRecords(market).length+' record groups</span></header>'+
+ '<div class="dqc-binder-grid">'+dailyDocumentationGroups(market)+'</div>'+
  '<p class="dqc-binder-note">File daily QC records, cleaning logs and event-based controls required by the clinic SOP. For recurring 28-day or 30-day QC and calibration printouts, use the separate Lab Monthly Checklist binder. Consult the approved site binder index.</p></section>'+renderTemplatePanel(market,'daily');
 }
 function renderMonthlySections(market,monthlyTasks){
@@ -528,7 +568,7 @@ function compactPrintData(page='daily'){
  if(!monthly&&market.id==='ny')return {market:market.name,marketId:market.id,clinic:clinic.name,groups:nySections.map(section=>({title:section.title,description:section.description,items:section.groups.map(g=>({...g,items:[...g.items]}))})),binder:[],templates:[]};
  const tasks=monthly?market.monthly||[]:market.tasks;
  const groups=monthly?['Recurring QC & calibration','Routine instrument maintenance','Safety & Facilities']:groupOrder;
- const records=monthly?market.monthlyBinder||monthlyBinder:market.binder;
+ const records=monthly?market.monthlyBinder||monthlyBinder:documentationRecords(market);
  const copy=t=>({...t,badges:t.badges?[...t.badges]:[],qcGuide:t.qcGuide?{...t.qcGuide}:undefined});
  return {market:market.name,marketId:market.id,clinic:clinic.name,
   groups:groups.map(title=>({title,items:tasks.filter(t=>t.group===title).map(t=>({...copy(t),...(!monthly?{lines:dailyTaskLines(t)}:{})}))})).filter(g=>g.items.length),

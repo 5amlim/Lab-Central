@@ -680,3 +680,25 @@
 .dqc-scan-task-body{display:flex;flex-direction:column;align-self:stretch}
 .dqc-scan-task .dqc-task-actions{justify-content:flex-end;align-items:center;margin-top:auto;padding-top:8px;gap:6px 12px}
 .dqc-scan-task .dqc-task-actions>:is(.dqc-qc-guide-link,.dqc-binder-template-link){margin:0;padding:3px 0;line-height:1.4;text-align:right;min-width:0;max-width:100%}
+
+
+/* Daily checklist and documentation categories use the same unobtrusive disclosure. */
+.dqc-scan-group>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#edf5f4;padding:10px 15px;border-bottom:1px solid #dde9e8;cursor:pointer;list-style:none}
+.dqc-scan-group>summary h3{font-size:14px;color:#315e65;font-weight:800;margin:0;line-height:1.4;flex:1}
+.dqc-scan-group>summary>span{font-size:10px;color:#638287;white-space:nowrap}
+.dqc-category-chevron{width:15px;height:15px;flex:none;color:#65828a;transition:transform .15s ease}
+.dqc-scan-group[open]>summary .dqc-category-chevron,.dqc-doc-category[open]>summary .dqc-category-chevron{transform:rotate(180deg)}
+.dqc-scan-group>summary::-webkit-details-marker,.dqc-doc-category>summary::-webkit-details-marker{display:none}
+.dqc-scan-group>summary::marker,.dqc-doc-category>summary::marker{content:""}
+.dqc-scan-group:not([open])>summary{border-bottom:0}
+.dqc-scan-group>summary:focus-visible,.dqc-doc-category>summary:focus-visible{outline:2px solid #87c7bd;outline-offset:-2px}
+.dqc-inline-docs{margin-top:24px;border:1px solid #dce8eb;border-radius:10px;background:#fff;overflow:hidden}
+.dqc-inline-docs>header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 16px;background:#f5f9fa;border-bottom:1px solid #e2ebed}
+.dqc-inline-docs>header h3{margin:0;font-size:15px;color:#315e65}
+.dqc-inline-docs>header p{font-size:12px;color:#617d8b;margin:4px 0 0;line-height:1.5}
+.dqc-inline-docs>header>span{font-size:10px;color:#638287;white-space:nowrap}
+.dqc-inline-doc-groups{padding:0 14px 12px}
+.dqc-page .dqc-doc-category>summary.dqc-preview-group-heading{cursor:pointer;list-style:none}
+.dqc-doc-category>summary h3{flex:1}
+.dqc-doc-category .dqc-binder-main>.dqc-binder-template-link{display:flex;width:fit-content;margin-left:auto}
+@media print{.dqc-category-chevron{display:none}}
