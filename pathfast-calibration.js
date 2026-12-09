@@ -657,7 +657,7 @@ function render(){
     '<header class="pf-workflow-head"><span class="pf-workflow-no">'+String(n)+'</span>'+
     '<span class="pf-workflow-label"><strong>'+title+'</strong><small>'+desc+'</small></span>'+
     (guided?calHeaderNavigation():'')+'</header>'+
-    '<div class="pf-workflow-detail">'+(inner||"")+'</div></article>'+calQcTemplateFooter();
+    '<div class="pf-workflow-detail">'+(inner||"")+'</div></article>';
  }
  let h='<section class="pf-calibration-guide" aria-label="PATHFAST 28-day calibration and QC guide">'+
  '<header class="pf-calibration-heading"><div><span class="pf-eyebrow">PATHFAST · CALIBRATION AND QC</span>'+
@@ -734,14 +734,12 @@ function render(){
       '<p class="pf-workflow-note">Review CAL 1, CAL 2 and both Bio-Rad controls against lot-specific criteria; confirm results are acceptable before patient testing. Failed controls require resolution.</p>');
   h+=step(14,'Print, file and return CAL/QC materials to storage','Document both control levels and return each material to the correct temperature',
       (window.LAB_QC_GUIDE?.printStep?window.LAB_QC_GUIDE.printStep('pathfast'):'<p class="pf-workflow-note">Print and retain the accepted calibration and QC results in the approved binder.</p>')+
-      '<p class="pf-workflow-note">Confirm the assay, reagent lot, control lots, levels, date and operator are recorded in the approved QC log. Mark an X on each cardiac control cap before refreezing after first use. If the cap already has an X, discard the vial after use. Discard D-dimer control vials after first use.</p>'+returnMaterials(group));
+      '<p class="pf-workflow-note">Confirm the assay, reagent lot, control lots, levels, date and operator are recorded in the approved QC log. Mark an X on each cardiac control cap before refreezing after first use. If the cap already has an X, discard the vial after use. Discard D-dimer control vials after first use.</p>'+calQcTemplateFooter()+returnMaterials(group));
 
   h+='<div class="pf-tip"><span class="pf-tip-icon">!</span><div>Current manufacturer IFU and SOP govern dilution volumes, incubation, stability, QC ranges and any additional QC required outside the 28-day calibration cycle.</div></div>'+
       '<div class="pf-bottom-actions"><button type="button" class="pf-video-button" data-pf-play-video aria-haspopup="dialog">▶ Play combined CAL + QC training video</button>'+
       '<button type="button" class="pf-procedure-button" data-gotab="notes">Handling notes ↗</button></div>';
  }
- // Keep the documentation footer available before an assay is chosen.
- if(!group)h+=calQcTemplateFooter();
  return h+'</div></section>';
 }
 if(typeof document!=='undefined' && typeof document.addEventListener==='function'){
