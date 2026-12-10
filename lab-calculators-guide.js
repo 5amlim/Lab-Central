@@ -45,7 +45,7 @@ function molecular(){
    '<div class="calculator-brand-title"><span class="calc2-molecule-icon">'+moleculeIcon()+'</span><h2>'+E(v.name)+'</h2></div>'+
    '<p>'+E(v.desc)+'</p>'+
    '<div class="calc2-clinic-note"><strong>'+E(m.name)+'</strong><span>Verify approved panels, specimen media and courier arrangements.</span></div>'+
-   '<details class="calc2-guide-details"><summary>Collection &amp; sendout checkpoints <span class="calc2-detail-chevron" aria-hidden="true"></span></summary><ol>'+v.tips.map(t=>'<li>'+E(t)+'</li>').join('')+'</ol></details>'+
+   '<details class="calc2-guide-details"><summary>Collection &amp; sendout checkpoints <span class="calc2-detail-chevron" aria-hidden="true"></span></summary><ol>'+[...v.tips,...(window.LAB_PATHMD_REFERENCE?.regionalPacking(m.id)||[]).map(([title,body])=>title+': '+body)].map(t=>'<li>'+E(t)+'</li>').join('')+'</ol></details>'+
    '<button type="button" class="calculator-go calc2-molecular-go" data-calc2-sendout="'+E(v.id)+'">Open '+E(v.name)+' sendout guide <span aria-hidden="true">↗</span></button>'+
   '</article>').join('')+'</div>'+
   '<p class="calc2-molecular-warning">Availability is not confirmed by this directory. Never substitute collection kits, specimens or courier instructions between molecular laboratories.</p>'+
@@ -78,10 +78,10 @@ const labData={
  ["Choose the approved kit","Confirm panel eligibility and the specimen source."],
  ["Verify identifiers","Check requisition, label and collection date/time."],
  ["Arrange the shipment","Confirm HTRX-specific manifest, shipping label and site courier."]]},
- pathmd:{tag:"PATHMD",title:"PathMD",kind:"Molecular sendout guide · Trial",desc:"Current paper requisition and Athena aftercare workflow, molecular collection and local sendout guidance. Electronic PCR order sets coming soon.",steps:[
- ["Use the current paper workflow","Submit the Athena aftercare follow-up instruction for the exact requested panel. Electronic PCR order sets are coming soon."],
- ["Complete the paper requisition","Dymo member name and DOB; approved ordering provider name and signature; one panel, ICD-10, collection date and specimen source."],
- ["Package and document","Follow the clinic courier procedure. Results fax through Athena and match by name and DOB."]]}
+ pathmd:{tag:"PATHMD",title:"PathMD",kind:"Molecular sendout guide · Trial",desc:"Order in Athena by default. Results go to the member’s chart but will not automatically match to the order.",steps:[
+ ["Order in Athena","Select the corresponding PCR PathMD order set for the requested panel."],
+ ["Verify the order and paperwork","Confirm member name and DOB, ordering provider, panel, ICD-10, collection date and specimen source. Use paper requisition as backup or when required."],
+ ["Package and document","Follow the clinic courier procedure. Results fax through Athena to the chart by name and DOB, but do not automatically match to the order."]]}
 };
 function availableLabs(){return labOrder[activeMarket]||labOrder.socal;}
 function selectedLab(){

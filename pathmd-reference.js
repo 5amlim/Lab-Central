@@ -15,40 +15,40 @@ const abxBacteria=items("Acinetobacter baumannii|Chlamydia trachomatis|Citrobact
 const abxFungi=items("Candida albicans|Candida dubliniensis/lusitaniae/tropicalis (group)|Candida glabrata|Candida krusei|Candida parapsilosis");
 const abxMarkers=items("Beta lactamase ampC|Beta lactamase CTX-M group 1|Beta lactamase CTX-M group 2|Beta lactamase SHV|Beta lactamase TEM|Carbapenem OXA-48|Carbapenem blaNDM/blaKPC|Fluoroquinolone gyrA|Fluoroquinolone parC|Fluoroquinolone qnrA|Fluoroquinolone qnrB|Fosfomycin fosA|Methicillin mecA|Sulfonamide sul|Tetracycline tetM/tetB/tetO|Trimethoprim dfrA|Vancomycin vanA|Vancomycin vanB");
 const panels=[
- {id:"resp-plus",order:"PCR PathMD RespPlus",category:"Respiratory",name:"Respiratory Plus Panel",page:1,terms:"upper respiratory comprehensive respiratory plus",groups:{
+ {id:"resp-plus",icd10:["R05.1","J06.9"],order:"PCR PathMD - Respiratory Plus Panel",category:"Respiratory",name:"Respiratory Plus Panel",page:1,terms:"upper respiratory comprehensive respiratory plus",groups:{
   bacterial:items("Acinetobacter baumannii|Bordetella pertussis|Chlamydophila pneumoniae|Enterobacter cloacae|Haemophilus influenzae|Klebsiella aerogenes|Klebsiella pneumoniae|Legionella pneumophila|Moraxella catarrhalis|Mycoplasma pneumoniae|Proteus mirabilis|Pseudomonas aeruginosa|Staphylococcus aureus|Staphylococcus epidermidis|Streptococcus pneumoniae|Streptococcus pyogenes (Group A)"),
   viral:respExtended,resistance:items("Methicillin/Oxacillin mecA")}},
 
 
- {id:"strep-a",order:"PCR PathMD- Strep A",category:"Respiratory",name:"Group A Strep (Streptococcus pyogenes) Panel",page:1,terms:"strep a group a GAS sore throat",groups:{
+ {id:"strep-a",icd10:["J02.9","J02.8"],order:"PCR PathMD - Strep A Panel",category:"Respiratory",name:"Group A Strep (Streptococcus pyogenes) Panel",page:1,terms:"strep a group a GAS sore throat",groups:{
   bacterial:items("Streptococcus pyogenes (Group A)")}},
- {id:"peds-resp",order:"PCR PathMD-RespPlusPM (Peds Resp Panel)",category:"Respiratory",name:"Pediatrics Respiratory Panel",page:1,terms:"pediatric children paediatric",groups:{
+ {id:"peds-resp",icd10:["R05.1","J06.9"],order:"PCR PathMD - Pediatrics Respiratory Panel",category:"Respiratory",name:"Pediatrics Respiratory Panel",page:1,terms:"pediatric children paediatric",groups:{
   bacterial:items("Bordetella pertussis|Chlamydophila pneumoniae|Legionella pneumophila|Mycoplasma pneumoniae"),
   viral:items("Adenovirus|Coronavirus 229E|Coronavirus HKU1|Coronavirus NL63|Coronavirus OC43|Epstein-Barr virus (EBV, mononucleosis)|Enterovirus|Human metapneumovirus A|Human metapneumovirus B|Influenza A|Influenza B|Parainfluenza 1|Parainfluenza 2|Parainfluenza 3|Parainfluenza 4|Rhinovirus|RSV|SARS-CoV-2 (COVID-19)")}},
- {id:"resp-limited",order:"PCR PathMD LimitResp",category:"Respiratory",name:"Limited Respiratory Panel",page:1,terms:"limited respiratory pharyngitis sore throat tonsillar tonsil swab oropharyngeal throat",groups:{
+ {id:"resp-limited",icd10:["R05.1","J06.9"],order:"PCR PathMD - Limited Respiratory Panel",category:"Respiratory",name:"Limited Respiratory Panel",page:1,terms:"limited respiratory pharyngitis sore throat tonsillar tonsil swab oropharyngeal throat",groups:{
   bacterial:items("Bordetella pertussis|Chlamydophila pneumoniae|Mycoplasma pneumoniae|Streptococcus pneumoniae|Streptococcus pyogenes (Group A)"),viral:respCore}},
- {id:"gi",order:"PCR PathMD GI-16",category:"Gastrointestinal",name:"Gastrointestinal Pathogen Panel",page:1,terms:"GI stool diarrhea gastro stool test",groups:{
+ {id:"gi",icd10:["R19.7","R10.84"],order:"PCR PathMD - Gastrointestinal Pathogen Panel (16)",category:"Gastrointestinal",name:"Gastrointestinal Pathogen Panel",page:1,terms:"GI stool diarrhea gastro stool test",groups:{
   bacterial:giBacteria,viral:giViruses,parasitic:items("Cryptosporidium spp.|Entamoeba histolytica|Giardia lamblia")}},
- {id:"gi-plus",order:"PCR PathMD GI-17",category:"Gastrointestinal",name:"Gastrointestinal Plus Pathogen Panel",page:1,terms:"GI plus stool cyclospora diarrhea",groups:{
+ {id:"gi-plus",icd10:["R19.7","R10.84"],order:"PCR PathMD - Gastrointestinal Plus Pathogen Panel (17 - with cyclospora)",category:"Gastrointestinal",name:"Gastrointestinal Plus Pathogen Panel",page:1,terms:"GI plus stool cyclospora diarrhea",groups:{
   bacterial:giBacteria,viral:giViruses,parasitic:items("Cryptosporidium spp.|Cyclospora|Entamoeba histolytica|Giardia lamblia")}},
- {id:"wound",order:"PCR PathMD-W63 (Wound)",category:"Wound",name:"Comprehensive Wound Panel",page:2,terms:"wound wound panel resistance W63",groups:{
+ {id:"wound",icd10:["L08.9","L08.89"],order:"PCR PathMD - Comprehensive Wound Panel",category:"Wound",name:"Comprehensive Wound Panel",page:2,terms:"wound wound panel resistance W63",groups:{
   bacterial:items("Acinetobacter baumannii|Citrobacter freundii / Citrobacter braakii|Coagulase-negative Staphylococcus species (CoNS)|Enterobacter cloacae|Enterococcus faecium / Enterococcus faecalis|Escherichia coli|Klebsiella aerogenes|Klebsiella oxytoca / Klebsiella michiganensis|Klebsiella pneumoniae|Morganella morganii|Proteus mirabilis|Proteus vulgaris|Providencia rettgeri / Providencia stuartii|Pseudomonas aeruginosa|Serratia marcescens|Staphylococcus aureus|Staphylococcus saprophyticus|Streptococcus agalactiae|Streptococcus pyogenes"),
   fungal:abxFungi,viral:items("Varicella Zoster Virus (VZV)"),
   resistance:items("Beta-Lactamase ampC|Beta-Lactamase CTX-M|Beta-Lactamase IMP|Beta-Lactamase KPC|Beta-Lactamase NDM|Beta-Lactamase OXA|Beta-Lactamase SHV|Beta-Lactamase TEM|Beta-Lactamase VIM|Fluoroquinolones qnrABS|Fosfomycin fosA|Macrolides ermABC|Macrolides mefA|Methicillin/Oxacillin mecA|Sulfonamides sul|Tetracycline tetA/B/M/S|Trimethoprim dfrA1/11/5/17|Vancomycin vanA|Vancomycin vanB")}},
- {id:"uti-standard",order:"PCR PathMD - SUTI (UTI Standard)",category:"Urinary",name:"UTI Standard",page:2,terms:"SUTI standard urine urinary panel",groups:{
+ {id:"uti-standard",icd10:["N39.0","R30.0","R82.9"],order:"PCR PathMD - UTI Standard",category:"Urinary",name:"UTI Standard",page:2,terms:"SUTI standard urine urinary panel",groups:{
   bacterial:abxBacteria.filter(x=>!["Chlamydia trachomatis","Mycoplasma genitalium","Neisseria gonorrhoeae"].includes(x)),fungal:abxFungi,resistance:abxMarkers}},
- {id:"uti",order:"PCR PathMD- 53 (UTI+STI)",category:"Urinary",name:"Urinary Tract Pathogen Detection (UTI + STI)",page:2,terms:"UTI urine urinary panel bladder",groups:{
+ {id:"uti",icd10:["N39.0","R30.0","R82.9"],order:"PCR PathMD - Urinary Tract Pathogen Detection (UTI + STI)",category:"Urinary",name:"Urinary Tract Pathogen Detection (UTI + STI)",page:2,terms:"UTI urine urinary panel bladder",groups:{
   bacterial:abxBacteria,fungal:abxFungi,parasitic:items("Trichomonas vaginalis"),resistance:abxMarkers}},
- {id:"sti",order:"PCR PathMD - STI-10",category:"Sexual health",name:"STI Pathogen Detection Test",page:2,terms:"sexually transmitted infection STD",groups:{
+ {id:"sti",icd10:["Z20.2","A64","Z11.3"],order:"PCR PathMD - STI Pathogen Detection Test",category:"Sexual health",name:"STI Pathogen Detection Test",page:2,terms:"sexually transmitted infection STD",groups:{
   bacterial:items("Chlamydia trachomatis|Haemophilus ducreyi|Mycoplasma genitalium|Mycoplasma hominis|Neisseria gonorrhoeae|Treponema pallidum|Ureaplasma urealyticum"),
   viral:items("Herpes simplex virus 1 (HSV-1)|Herpes simplex virus 2 (HSV-2)"),
   parasitic:items("Trichomonas vaginalis")}},
- {id:"sti-vaginitis",order:"PCR PathMD-M-STIPANEL (Vaginitis)",category:"Sexual health",name:"STI with Vaginitis Pathogen Detection",page:2,terms:"STI vaginitis BV candida STD",groups:{
+ {id:"sti-vaginitis",icd10:["N89.8","N76.0"],order:"PCR PathMD - STI with Vaginitis Pathogen Detection",category:"Sexual health",name:"STI with Vaginitis Pathogen Detection",page:2,terms:"STI vaginitis BV candida STD",groups:{
   bacterial:items("Atopobium vaginae|Bacteroides fragilis|BVAB-2|Chlamydia trachomatis|Escherichia coli|Enterococcus spp.|Gardnerella vaginalis|Haemophilus ducreyi|Lactobacillus crispatus|Lactobacillus gasseri|Lactobacillus iners|Lactobacillus jensenii|Megasphaera type 1|Megasphaera type 2|Mobiluncus curtisii|Mobiluncus mulieris|Mycoplasma genitalium|Mycoplasma hominis|Neisseria gonorrhoeae|Prevotella bivia|Staphylococcus aureus|Streptococcus agalactiae (Group B)|Treponema pallidum|Ureaplasma urealyticum"),
   viral:items("Herpes simplex virus 1 (HSV-1)|Herpes simplex virus 2 (HSV-2)"),
   fungal:items("Candida albicans|Candida dubliniensis|Candida glabrata|Candida krusei|Candida lusitaniae|Candida parapsilosis|Candida tropicalis"),
   parasitic:items("Trichomonas vaginalis")}},
- {id:"fungal",order:"PCR PathMD-M-Fungal Panel",category:"Fungal",name:"Fungal Panel, RT-PCR",page:2,terms:"fungus yeast mold fungal skin",groups:{
+ {id:"fungal",icd10:["B49","L08.9"],order:"PCR PathMD - Fungal Panel",category:"Fungal",name:"Fungal Panel, RT-PCR",page:2,terms:"fungus yeast mold fungal skin",groups:{
   fungal:items("Alternaria spp.|Aspergillus spp.|Candida albicans|Candida glabrata|Candida krusei|Candida parapsilosis|Candida tropicalis|Cryptococcus spp.|Curvularia spp.|Epidermophyton floccosum|Fusarium spp.|Malassezia spp.|Meyerozyma guilliermondii|Microsporum canis|Sarocladium strictum|Scytalidium dimidiatum|Trichophyton anthropophilic spp.|Trichophyton zoophilic spp.|Trichosporon spp."),
   bacterial:items("Pseudomonas aeruginosa"),resistance:items("mecA (oxacillin resistance)")}},
 
@@ -64,7 +64,31 @@ const rates=[
 const categoryOptions=["All","Respiratory","Gastrointestinal","Urinary","Sexual health","Wound","Fungal"];
 const tabOptions=[["menu","Test menu"],["compare","Compare panels"],["ordering","Ordering"],["shipping","Collection & shipping"],["results","Results"],["rates","Cash-pay rates"]];
 const groupNames={bacterial:"Bacterial",viral:"Viral",fungal:"Fungal / yeast",parasitic:"Parasite / protozoal",resistance:"Resistance markers"};
-let tab="menu",category="All",query="",selectedPanelId="";
+const validTab=id=>tabOptions.some(([key])=>key===id);
+const tabParam="pathmdTab";
+function pathmdURL(){
+ try{
+  const url=new URL(window.location.href);
+  const route=decodeURIComponent(url.hash.slice(1));
+  return ["sendout/pathmd","calculators/pathmd"].includes(route)?url:null;
+ }catch(_){return null;}
+}
+function readTab(){
+ const id=pathmdURL()?.searchParams.get(tabParam);
+ return validTab(id)?id:"menu";
+}
+let tab=readTab(),category="All",query="",selectedPanelId="";
+function setTab(id){
+ if(!validTab(id))return false;
+ tab=id;
+ const url=pathmdURL();
+ if(url){
+  if(id==="menu")url.searchParams.delete(tabParam);
+  else url.searchParams.set(tabParam,id);
+  if(url.href!==window.location.href)window.history.replaceState(window.history.state,"",url.pathname+url.search+url.hash);
+ }
+ return true;
+}
 let compareIds=["gi","gi-plus"],compareDifferencesOnly=false;
 let selectedMarket="socal",selectedClinic=null;
 function setLocation(market,clinic){selectedMarket=market;selectedClinic=clinic;}
@@ -191,7 +215,7 @@ function pmdCollection(p){
   pharyngitisNote+
   paths+
   '<div class="pmd-label-instruction"><div class="pmd-label-art">'+pmdPicture("label")+'</div><div><span class="pmd-collection-step-no">REQUIRED ON EVERY TUBE</span><p>'+pmdLabels+'</p></div></div>'+
-  '<div class="pmd-collection-foot">Close the tube securely. Match the tube with the completed PathMD paper requisition and include the required transport paperwork. Follow the clinic-approved pickup procedure.</div>'+
+  '<div class="pmd-collection-foot">Close the tube securely. Match the tube to the Athena order and include any required requisition and transport paperwork. Follow the clinic-approved pickup procedure.</div>'+
   '</section>';
 }
 
@@ -246,8 +270,11 @@ function menuCards(){
   return group.length?'<section class="pmd-menu-category" data-pmd-group="'+e(c)+'"><header class="pmd-category-heading"><h4>'+e(c)+'</h4><span>'+group.length+' '+(group.length===1?'panel':'panels')+'</span></header><div class="pmd-menu-grid">'+group.map(card).join('')+'</div></section>':'';
  }).join('')+'</div>':'<div class="pmd-no-results"><strong>No matching test menus</strong><p>Try a pathogen name, panel name or category, or clear the search.</p><button type="button" data-pmd-clear>Clear search &amp; filters</button></div>');
 }
+function suggestedCodes(p){
+ return '<span class="pmd-suggested-icd"><span>Suggested ICD-10:</span> '+e(p.icd10.join(", "))+'</span>';
+}
 function orderLine(p){
- return '<div class="pmd-athena-line"><div><span class="pmd-mini-label"><span class="pmd-athena-word">ATHENA</span> ORDER SET <span class="pmd-order-coming-label">· Coming soon</span></span><strong>'+highlighted(p.order)+'</strong></div><button type="button" class="pmd-copy" data-pmd-copy="'+e(p.id)+'" aria-label="Copy '+e(p.order)+'">Copy order</button></div>';
+ return '<div class="pmd-athena-line"><div><span class="pmd-mini-label"><span class="pmd-athena-word">ATHENA</span> ORDER SET</span><strong>'+highlighted(p.order)+'</strong>'+suggestedCodes(p)+'</div><button type="button" class="pmd-copy" data-pmd-copy="'+e(p.id)+'" aria-label="Copy '+e(p.order)+'">Copy order</button></div>';
 }
 function compare(){
  const chosen=compareIds.map(id=>panels.find(p=>p.id===id)).filter(Boolean);
@@ -264,13 +291,14 @@ function compare(){
  '<div class="pmd-compare-selects">'+[0,1].map(i=>'<div class="pmd-compare-picker"><span class="pmd-compare-select-label" id="pmd-picker-label-'+i+'">Panel '+(i+1)+'</span><button type="button" class="lc-orders-market-trigger pmd-compare-trigger" data-pmd-compare="'+i+'" aria-labelledby="pmd-picker-label-'+i+' pmd-picker-value-'+i+'" aria-haspopup="listbox" aria-expanded="false"><span id="pmd-picker-value-'+i+'">'+e(chosen[i].name)+'</span><span class="lc-orders-market-chevron" aria-hidden="true"></span></button></div>').join('')+'</div></div>'+
  '<div class="pmd-compare-stats"><div><small>Shared targets</small><strong>'+shared+'</strong></div><div class="pmd-compare-stat-diff"><small>Different targets</small><strong>'+diff+'</strong></div><div><small>Total distinct targets</small><strong>'+all.length+'</strong></div></div>'+
  '<div class="pmd-compare-toolbar"><div class="pmd-compare-view" role="group" aria-label="Coverage view"><button type="button" data-pmd-compare-view="all" aria-pressed="'+!compareDifferencesOnly+'">All targets <span>'+all.length+'</span></button><button type="button" data-pmd-compare-view="differences" aria-pressed="'+compareDifferencesOnly+'">Differences only <span>'+diff+'</span></button></div><div class="pmd-compare-legend"><span><b class="pmd-covered">✓</b> Listed</span><span><b class="pmd-not-listed">–</b> Not listed</span></div></div>'+
- '<div class="pmd-compare-scroll" tabindex="0" aria-label="Panel coverage comparison"><table class="pmd-compare-table"><thead><tr><th scope="col"><span class="pmd-compare-field-label">TARGET COVERAGE</span><strong>Listed target</strong></th>'+chosen.map((p,i)=>'<th scope="col"><div class="pmd-compare-panel-head"><span class="pmd-compare-col-index">'+(i+1)+'</span><strong>'+e(p.name)+'</strong><span class="pmd-compare-panel-count">'+Object.values(p.groups).flat().length+' listed targets</span><span class="pmd-compare-order"><span class="pmd-compare-field-label"><span class="pmd-athena-word">ATHENA</span> ORDER SET <span class="pmd-order-coming-label">· Coming soon</span></span><small>'+e(p.order)+'</small></span><button type="button" class="pmd-copy" data-pmd-copy="'+e(p.id)+'">Copy order set</button></div></th>').join('')+'</tr></thead><tbody>'+(matrix||'<tr><td colspan="'+(chosen.length+1)+'" class="pmd-compare-empty">No differences in listed targets for these panels.</td></tr>')+'</tbody></table></div><p class="pmd-compare-disclaimer">This compares the supplied menu, not clinical equivalence or specimen suitability. Resistance markers are included in target counts.</p>';
+ '<div class="pmd-compare-scroll" tabindex="0" aria-label="Panel coverage comparison"><table class="pmd-compare-table"><thead><tr><th scope="col"><span class="pmd-compare-field-label">TARGET COVERAGE</span><strong>Listed target</strong></th>'+chosen.map((p,i)=>'<th scope="col"><div class="pmd-compare-panel-head"><span class="pmd-compare-col-index">'+(i+1)+'</span><strong>'+e(p.name)+'</strong><span class="pmd-compare-panel-count">'+Object.values(p.groups).flat().length+' listed targets</span><span class="pmd-compare-order"><span class="pmd-compare-field-label"><span class="pmd-athena-word">ATHENA</span> ORDER SET</span><small>'+e(p.order)+'</small>'+suggestedCodes(p)+'</span><button type="button" class="pmd-copy" data-pmd-copy="'+e(p.id)+'">Copy order set</button></div></th>').join('')+'</tr></thead><tbody>'+(matrix||'<tr><td colspan="'+(chosen.length+1)+'" class="pmd-compare-empty">No differences in listed targets for these panels.</td></tr>')+'</tbody></table></div><p class="pmd-compare-disclaimer">This compares the supplied menu, not clinical equivalence or specimen suitability. Resistance markers are included in target counts. Suggested ICD-10 codes require supporting clinical documentation and do not guarantee coverage.</p>';
 }
 function menu(){
  return '<div class="pmd-searchbar"><label for="pmd-test-search">Find a panel or pathogen</label>'+
   '<div class="pmd-search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="pmd-test-search" type="search" autocomplete="off" placeholder="Search by panel, pathogen or Athena order set…" value="'+e(query)+'"><span class="pmd-search-key">'+panels.length+' panels</span></div></div>'+
   '<div class="pmd-filter-list" aria-label="Filter PathMD test panels">'+categoryOptions.map(c=>
     '<button type="button" data-pmd-category="'+e(c)+'" aria-pressed="'+(category===c)+'" class="pmd-filter'+(category===c?' is-selected':'')+'">'+e(c)+' <span class="pmd-filter-count">'+(c==='All'?panels.length:panels.filter(p=>p.category===c).length)+'</span></button>').join("")+'</div>'+
+  '<p class="pmd-coding-note">Suggested ICD-10 codes are reference only. Use only codes supported by the member’s documented condition or reason for testing. Coverage is not guaranteed.</p>'+
   '<div id="pmd-menu-results">'+menuCards()+'</div>'+
   '<p class="pmd-reference-warning"><strong>Collection reference:</strong> Use the approved specimen container and technique shown in each panel. Confirm the container separately for fungal specimens. Confirm approved sources, collection details and handling with the current PathMD SOP. Resistance genes are not the same as phenotypic susceptibility results.</p>';
 }
@@ -280,84 +308,171 @@ function ordering(){
  const provider=selectedMarket==='socal'?'Dr. B by default':'Use the approved ordering provider for your market';
  const checklist=[['Full member name &amp; DOB','Apply the Dymo label'],['Provider name &amp; signature',provider],['Order / panel name','Select one panel per requisition'],['ICD-10 diagnosis code(s)','Use the ordering provider’s diagnosis'],['Collection date &amp; specimen source','Match the collected specimen']];
  const icon=(path)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>';
- return '<div class="pmd-section-lead pmd-ordering-lead"><h4>Order a PathMD test</h4><p>Use the current paper requisition workflow until electronic ordering is officially launched.</p></div>'+
- '<div class="pmd-order-choice-banner"><span class="pmd-order-choice-icon">'+icon('<path d="M12 20V8m0 0L5 3m7 5 7-5M5 3v5M5 3h5m9 0v5m0-5h-5"/>')+'</span><div><strong>Current ordering workflow</strong><p>Complete the PathMD paper requisition and Athena aftercare follow-up. Electronic PCR order sets are coming soon.</p></div></div>'+
+ return '<div class="pmd-section-lead pmd-ordering-lead"><h4>Order a PathMD test</h4><p>Use the corresponding PCR PathMD order set in Athena as the default ordering method.</p></div>'+
+ '<div class="pmd-order-choice-banner"><span class="pmd-order-choice-icon">'+icon('<path d="M5 12l4 4L19 6"/>')+'</span><div><strong>Order in Athena</strong><p>Results will go to the member’s chart but will not automatically match to the Athena order.</p></div></div>'+
  '<div class="pmd-order-alternatives">'+
- '<section class="pmd-ordering-card pmd-route-paper"><header class="pmd-route-head"><span class="pmd-route-symbol">'+icon('<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/>')+'</span><div><span class="pmd-mini-label">PATHMD · CURRENT WORKFLOW</span><h5>Paper requisition</h5></div></header>'+
- '<p class="pmd-route-description">Complete the PathMD requisition for the requested panel.</p>'+
+ '<section class="pmd-ordering-card pmd-route-athena"><header class="pmd-route-head"><span class="pmd-route-symbol">'+icon('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4m-3-13h6m-3-3v6"/>')+'</span><div><span class="pmd-mini-label"><span class="pmd-athena-word">ATHENA</span> · DEFAULT</span><h5>Electronic order sets</h5></div></header>'+
+ '<ol class="pmd-route-steps"><li><strong>Select the correct PathMD order set</strong><small>Use the exact Athena order set name listed in the test menu.</small></li><li><strong>Complete the order</strong><small>Verify member identifiers, requested panel, specimen source and documented diagnosis. Use suggested ICD-10 codes only when clinically supported.</small></li><li><strong>Follow up on results</strong><small>Review the report in the member’s chart; it will not automatically match to the original order.</small></li></ol>'+
+ '<div class="pmd-order-example"><span><span class="pmd-athena-word">ATHENA</span> ORDER SET EXAMPLE</span><strong>'+e(panels.find(p=>p.id==='gi-plus').order)+'</strong></div></section>'+
+ '<section class="pmd-ordering-card pmd-route-paper"><header class="pmd-route-head"><span class="pmd-route-symbol">'+icon('<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/>')+'</span><div><span class="pmd-mini-label">PATHMD · BACKUP</span><h5>Paper requisition</h5></div></header>'+
+ '<p class="pmd-route-description">Use the paper requisition if electronic ordering is unavailable or when required by the approved local workflow.</p>'+
  '<ul class="pmd-order-checklist">'+checklist.map(([name,hint])=>'<li><strong>'+name+'</strong><small>'+hint+'</small></li>').join('')+'</ul>'+
- '<div class="pmd-route-paper-note"><strong>Aftercare follow-up</strong><span>Use the existing Athena aftercare instruction to follow up on the exact panel for the requested panel.</span></div></section>'+
- '<section class="pmd-ordering-card pmd-route-athena pmd-route-upcoming"><header class="pmd-route-head"><span class="pmd-route-symbol">'+icon('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4m-3-13h6m-3-3v6"/>')+'</span><div><span class="pmd-mini-label"><span class="pmd-athena-word">ATHENA</span></span><h5>Electronic order sets</h5></div></header>'+
- '<span class="pmd-upcoming-status"><span aria-hidden="true"></span>Coming soon</span>'+
- '<p class="pmd-route-description">PCR PathMD order sets will provide an electronic ordering alternative once the new workflow is launched.</p>'+
- '<div class="pmd-order-example"><span><span class="pmd-athena-word">ATHENA</span> ORDER SET PREVIEW</span><strong>PCR PathMD GI-16</strong></div>'+
- '<div class="pmd-upcoming-note"><strong>Not active yet</strong><span>Continue using the paper requisition and Athena aftercare process until the launch is confirmed.</span></div></section></div>'+
- '<div class="pmd-order-next"><span class="pmd-order-next-icon">'+icon('<path d="M5 12h14m-5-5 5 5-5 5"/>')+'</span><div><strong>After completing the paper requisition</strong><p>Verify identifiers, label and package the specimen, and follow the approved clinic courier workflow. Include the completed paper requisition and required transport paperwork.</p></div><button type="button" class="pmd-route-link" data-pmd-tab="shipping">Collection &amp; shipping <span aria-hidden="true">→</span></button></div>';
+ '<div class="pmd-route-paper-note"><strong>Aftercare follow-up</strong><span>Ensure the requested panel is documented and followed up in Athena.</span></div></section></div>'+
+ '<div class="pmd-order-next"><span class="pmd-order-next-icon">'+icon('<path d="M5 12h14m-5-5 5 5-5 5"/>')+'</span><div><strong>After placing the order</strong><p>Verify identifiers, label and package the specimen, and include any required requisition and transport paperwork. Follow the approved clinic courier workflow.</p></div><button type="button" class="pmd-route-link" data-pmd-tab="shipping">Collection &amp; shipping <span aria-hidden="true">→</span></button></div>';
 }
-function shipping(){
- const local=selectedMarket==="socal";
+// Lightweight schematic artwork for the shipping workflow; not product photos.
+function shippingArt(kind){
+ if(kind==='collect')return pmdPicture('swab-tube');
+ if(kind==='label')return pmdPicture('label');
+ const tube='<rect x="0" y="0" width="16" height="55" rx="5" fill="#fff" stroke="#829ba9" stroke-width="1.6"/><rect x="-2" y="-5" width="20" height="12" rx="3" fill="#fff" stroke="#829ba9" stroke-width="1.6"/><rect x="2" y="20" width="12" height="16" rx="2" fill="#edf1f6"/><path d="M5 24h6m-6 4h6m-6 4h6" stroke="#8da2b2"/>';
+ const slip='<rect width="46" height="60" rx="3" fill="#fff" stroke="#9cabb9" stroke-width="1.5"/><path d="M8 12h30M8 23h30M8 29h21M8 39h30M8 45h23" stroke="#a0b0bf" stroke-width="2" stroke-linecap="round"/>';
+ const bag='<rect width="58" height="78" rx="5" fill="#e9f5f8" fill-opacity=".72" stroke="#86a9b8" stroke-width="1.6"/><path d="M3 9h52M3 13h52" stroke="#79a8b5" stroke-width="2"/>';
+ const cold='<rect width="37" height="52" rx="7" fill="#b9ddea" stroke="#6398b2" stroke-width="1.6"/><path d="M18.5 12v28M6 19l25 14M6 33l25-14" stroke="#f8fdff" stroke-width="2.5" stroke-linecap="round"/>';
+ const check='<circle r="12" fill="#e0f2e9" stroke="#95c6ae"/><path d="m-5 0 4 4 7-9" fill="none" stroke="#328166" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
+ let art='';
+ if(kind==='cold')art='<rect x="20" y="14" width="150" height="91" rx="9" fill="#e5eaf0" stroke="#93a7b4" stroke-width="2"/><rect x="26" y="21" width="138" height="77" rx="5" fill="#f9fcfd" stroke="#b7c5cf" stroke-dasharray="4 3"/><g transform="translate(37 24) scale(.85)">'+bag+'<g transform="translate(21 19) scale(.9)">'+tube+'</g></g><g transform="translate(105 34)">'+cold+'</g><path d="M89 55h12" stroke="#879cab" stroke-width="1.5" stroke-dasharray="3 2"/>';
+ else if(kind==='dry')art='<rect x="10" y="15" width="170" height="87" rx="8" fill="#fdfefe" stroke="#a1b3c2" stroke-width="1.6"/><path d="M15 24h160" stroke="#a1b3c2" stroke-width="2"/><rect x="19" y="32" width="73" height="61" rx="6" fill="#e3e8ee" stroke="#95a9b7" stroke-width="1.6"/><g transform="translate(36 37) scale(.9)">'+cold+'</g><g transform="translate(109 29) scale(.8)">'+bag+'<g transform="translate(7 14) scale(.9)">'+slip+'</g></g><g transform="translate(157 92)">'+check+'</g>';
+ else if(kind==='bag')art='<g transform="translate(45 17)">'+bag+'<g transform="translate(21 17)">'+tube+'</g></g><g transform="translate(112 31)">'+slip+'</g><g transform="translate(156 88)">'+check+'</g>';
+ else if(kind==='conditions')art='<rect x="29" y="24" width="90" height="74" rx="9" fill="#e5edf3" stroke="#9badbb" stroke-width="1.6"/><path d="M29 43h90" stroke="#a6b8c5" stroke-width="2"/><path d="M54 20v-7h40v7" fill="none" stroke="#819aa9" stroke-width="2"/><rect x="136" y="24" width="9" height="46" rx="4.5" fill="#fff" stroke="#829ba9" stroke-width="2"/><circle cx="140.5" cy="78" r="10" fill="#e6f0f5" stroke="#829ba9" stroke-width="2"/><path d="M140.5 42v34" stroke="#6398b2" stroke-width="4" stroke-linecap="round"/><g transform="translate(103 87)">'+check+'</g>';
+ else if(kind==='activation')art='<rect x="34" y="20" width="122" height="78" rx="8" fill="#fff" stroke="#95adbd" stroke-width="1.8"/><path d="M34 37h122" stroke="#b5c5d0" stroke-width="1.8"/><rect x="46" y="48" width="37" height="35" rx="5" fill="#e8f1f5"/><path d="M64.5 55v21m-10-10h20" stroke="#729caf" stroke-width="3"/><path d="M96 51h43m-43 12h32m-32 12h43" stroke="#9caebc" stroke-width="3" stroke-linecap="round"/><g transform="translate(148 88)">'+check+'</g>';
+ else if(kind==='parcel')art='<rect x="24" y="19" width="142" height="82" rx="8" fill="#fff" stroke="#9eacc0" stroke-width="2"/><path d="M29 29h132" stroke="#a0afc1" stroke-width="2"/><rect x="37" y="40" width="67" height="47" rx="5" fill="#e1e8ef" stroke="#9cadb9" stroke-width="1.5"/><g transform="translate(113 42) scale(.7)">'+slip+'</g><text x="70.5" y="63.5" text-anchor="middle" dominant-baseline="central" fill="#523883" font-size="12" font-family="Arial,sans-serif" font-weight="700">Fed<tspan fill="#ca672b">Ex</tspan></text><g transform="translate(155 88)">'+check+'</g>';
+ else if(kind==='courier'||kind==='transport')art='<rect x="25" y="39" width="91" height="49" rx="6" fill="#dce8ee" stroke="#829ba9" stroke-width="2"/><path d="M116 51h23l22 22v15h-45z" fill="#f8fbfd" stroke="#829ba9" stroke-width="2"/><path d="M128 55h9l14 16h-23z" fill="#b7d8e7"/><circle cx="53" cy="90" r="10" fill="#71899a"/><circle cx="140" cy="90" r="10" fill="#71899a"/><rect x="50" y="48" width="39" height="28" rx="3" fill="#f9fcfd" stroke="#9caebc"/><path d="M69 48v28M50 57h39" stroke="#a6b7c3"/><g transform="translate(158 33)">'+check+'</g>';
+ else art='<rect x="57" y="21" width="77" height="81" rx="7" fill="#fff" stroke="#8da4b4" stroke-width="1.8"/><rect x="79" y="15" width="34" height="13" rx="4" fill="#dfe8ee" stroke="#8da4b4"/><path d="m67 45 3 3 6-7m-9 21 3 3 6-7m-9 21 3 3 6-7" fill="none" stroke="#4e947e" stroke-width="2.4" stroke-linecap="round"/><path d="M84 45h38m-38 17h38m-38 17h27" stroke="#a7b8c4" stroke-width="2.5" stroke-linecap="round"/><g transform="translate(139 93)">'+check+'</g>';
+ return '<svg viewBox="0 0 190 118" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect width="190" height="118" rx="12" fill="#f2f7fa"/>'+art+'</svg>';
+}
+function illustratedShipping(steps,local,coldPacking){
+ const phases=[['Collection',steps.slice(0,2),['collect','label']],['Packing',steps.slice(2,4),coldPacking?['cold','dry']:['bag','conditions']],['Transport & handoff',steps.slice(4),local?['log','courier']:coldPacking?['parcel','transport','log']:['activation','transport','log']]];
+ let number=0;
+ return '<div class="pmd-shipping-phases">'+phases.map(([phase,rows,kinds],phaseIndex)=>'<section class="pmd-shipping-phase"><h5><span>0'+(phaseIndex+1)+'</span>'+e(phase)+'</h5><ol class="pmd-shipping-grid" start="'+(number+1)+'">'+rows.map(([title,body,detail],i)=>{
+  const n=++number,kind=kinds[i];
+  return '<li class="pmd-shipping-step'+(detail?' has-detail':'')+(kind==='cold'||kind==='dry'?' is-packing':'')+'" data-pmd-shipping-art="'+kind+'"><div class="pmd-shipping-step-main"><div class="pmd-shipping-art">'+shippingArt(kind)+'</div><div class="pmd-shipping-copy"><span class="pmd-shipping-number">STEP '+String(n).padStart(2,'0')+'</span><strong>'+e(title)+'</strong><p>'+e(body)+'</p></div></div>'+(detail||'')+'</li>';
+ }).join('')+'</ol></section>').join('')+'</div>';
+}
+function regionalPacking(market){
+ if(!["norcal","fl"].includes(market))return [];
+ return [
+  ["Pack the specimen with a cold pack","Place the securely closed, labeled PathMD swab tube in a sealed specimen bag. Put the bag inside the insulated PathMD transport bag with a cold pack."],
+  ["Keep the printed lab slip dry","Place the printed Athena lab slip in a separate sealed plastic bag or in the outer FedEx bag, outside the insulated bag. Keep paperwork away from the cold pack and condensation."]
+ ];
+}
+function pickupClosedNotice(text){
+ const days=text.replace(/^No pickup\s*/i,'').replace(/\s*\(clinic closed\)\.?$/i,'').replace(/\.$/,'');
+ return '<span class="pmd-pickup-closed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-12 4 6 4m0-4-6 4"/></svg><span><strong>No pickup: '+e(days)+'</strong><small>Clinic closed</small></span></span>';
+}
+function shipping(market=selectedMarket,clinic=selectedClinic,includeSchedules=true){
+ const local=market==="socal";
+ const packing=regionalPacking(market);
  const schedules=window.LAB_SENDOUT_MARKETS?.socalPickupSchedule("pathmd")||[];
- const selectedSchedules=selectedClinic?schedules.filter(row=>row[0]===selectedClinic):schedules;
- const pickupDirectory=selectedSchedules.length?'<section class="pmd-pickup-directory" aria-label="Clinic pickup schedules"><div class="pmd-pickup-dir-head"><strong>Pickup by clinic</strong><small>Use your clinic’s schedule</small></div><div class="pmd-pickup-grid">'+selectedSchedules.map(([id,name,detail])=>{
-  const match=detail.match(/^Daily(?: at |, | )?(.*?)(?:, |\. |\.$|$)(.*)$/i);
-  const time=match?match[1]:detail;
-  const location=match?match[2].replace(/^./,c=>c.toUpperCase()).replace(/\.$/,''):'';
-  return '<article class="pmd-pickup-location" data-pmd-pickup-clinic="'+e(id)+'"><div class="pmd-pickup-clinic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><strong>'+e(name)+'</strong></div><div class="pmd-pickup-time"><small>Daily</small><b>'+e(time)+'</b></div>'+(location?'<p class="pmd-pickup-handoff">'+e(location)+'</p>':'')+'</article>';
+ const selectedSchedules=clinic?schedules.filter(row=>row[0]===clinic):schedules;
+ const pickupDirectory=selectedSchedules.length?'<section class="pmd-pickup-directory" aria-label="Clinic pickup schedules"><div class="pmd-pickup-dir-head"><strong>Pickup by clinic</strong><small>Automatic pickup · No request needed</small></div><div class="pmd-pickup-grid">'+selectedSchedules.map(([id,name,detail])=>{
+  const match=detail.match(/^(Daily|Mon–Sat|Mon–Fri)(?: at |, | )?(.*?)(?:, |\. |\.$|$)(.*)$/i);
+  const days=match?match[1]:'See schedule';
+  const time=match?match[2]:detail;
+  const location=match?match[3].replace(/^./,c=>c.toUpperCase()).replace(/\.$/,''):'';
+  const [handoff,...exceptions]=location.split(/\. (?=No pickup)/i);
+  const closed=handoff.startsWith('No pickup')?handoff:exceptions.join('. ');
+  const note=handoff.startsWith('No pickup')?'':handoff;
+  return '<article class="pmd-pickup-location" data-pmd-pickup-clinic="'+e(id)+'"><div class="pmd-pickup-clinic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><strong>'+e(name)+'</strong></div><div class="pmd-pickup-time"><small>'+e(days)+'</small><b>'+e(time)+'</b></div>'+(note?(/lockbox/i.test(note)?'<div class="pmd-lockbox-callout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><span><strong>LOCKBOX</strong><span>'+e(/after 6 PM/i.test(note)?'Use the designated lockbox after 6 PM (clinic closing).':/after closing/i.test(note)?'Use the designated lockbox after closing.':'Place specimens in the designated lockbox.')+'</span></span></div>':'<p class="pmd-pickup-handoff">'+e(note)+'</p>'):'')+(closed?pickupClosedNotice(closed):'')+'</article>';
  }).join('')+'</div></section>':'<p>Confirm your clinic’s approved pickup schedule.</p>';
  const base=[
   ["Collect into a PathMD white-top tube","Use one white-top tube for approved swab-based panels; confirm the container for fungal specimens. For urine, mix the thick swab in a sterile urine cup 10 times and place the swab in the tube, without a pipette. For GI, collect stool on the thick swab and put the swab with stool into the tube. See each test menu for illustrated steps."],
   ["Label the tube","Write patient first and last name, DOB, collection date and time, specimen source, and collector initials directly on the tube. Do not cover the barcode."],
-  ["Prepare specimen bag","Secure the tube and include the completed paper requisition and required demographic documentation."],
-  ["Verify transport conditions","Confirm the temperature-control and packaging instructions for the clinic's approved PathMD service."]
+  ...(packing.length?packing:[
+   ["Prepare specimen bag","Secure the tube and include any required requisition and demographic documentation."],
+   ["Verify transport conditions","Confirm the temperature-control and packaging instructions for the clinic's approved PathMD service."]
+  ])
  ];
  const steps=local?base.concat([
-  ["Arrange local courier pickup","Use the schedule for your clinic, rather than following every location below. SoCal uses its local courier, not an assumed FedEx handoff.",pickupDirectory],
-  ["Document transfer","Log the receiving lab, specimen bag and pickup confirmation under the Lab Sendout Log."]
+  ["Complete the Lab Sendout Log","Document the receiving lab and packed specimen bag in the Lab Sendout Log before placing specimens for pickup."],
+  ["Automatic local courier pickup","No pickup request is needed. Place specimens in the designated pickup area on your clinic’s scheduled operating days. La Cienega has no weekend pickup; Manhattan Beach has no Sunday pickup.",includeSchedules?pickupDirectory:""]
+ ]):packing.length?base.concat([
+  ["Prepare the FedEx package","Place the insulated PathMD bag and protected printed lab slip inside the outer FedEx shipping bag. Seal the outer bag and attach the correct PathMD FedEx shipping label."],
+  ["Schedule FedEx pickup","Arrange pickup using the approved clinic FedEx account and confirm the pickup window. Keep the specimen at the required temperature until handoff."],
+  ["Document FedEx handoff","Record the FedEx tracking number and pickup confirmation in the Sendout Log."]
  ]):base.concat([
   ["Verify service activation","Confirm whether PathMD and the courier service are activated at this clinic."],
   ["Confirm transport procedure","Follow the local authorized shipping or pickup procedure; no pickup window is configured here."],
   ["Document handoff","Record the confirmed carrier, tracking or pickup confirmation in the Sendout Log."]
  ]);
- const optional='<details class="pmd-vendor-rates"><summary><span><strong>Vendor FedEx quick-guide reference</strong><small>Use only when FedEx shipping is the approved routing at your clinic</small></span><span class="pmd-vendor-chevron" aria-hidden="true"></span></summary>'+
-  '<div class="pmd-vendor-price-note">The supplied PathMD Quick Guide describes a silver temperature-control bag with two frozen ice packs, placed inside a labeled FedEx bag. These instructions are not a substitute for the SoCal local courier SOP.</div></details>';
+ const optional=packing.length?'<details class="pmd-vendor-rates pmd-fedex-reference"><summary><span><strong>FedEx packaging reference</strong><small>PathMD vendor quick-guide details</small></span><span class="pmd-vendor-chevron" aria-hidden="true"></span></summary>'+
+  '<div class="pmd-vendor-price-note">The supplied PathMD Quick Guide describes a silver temperature-control bag with two frozen ice packs, placed inside a labeled FedEx bag. Keep the printed lab slip outside the insulated bag and dry.</div></details>':'';
  return '<div class="pmd-critical"><strong>Critical specimen labeling</strong><p>The vendor quick guide states that specimens missing the patient first and last name or date of birth directly on the tube are automatically rejected.</p></div>'+
- '<div class="pmd-section-lead"><h4>'+(local?"Collection & local courier":"Collection & transport")+'</h4><p>Verify collection requirements and use the approved route for your clinic.</p></div>'+
- '<section class="pmd-subcard">'+sequence(steps)+'</section>'+
- '<div class="pmd-inline-note"><strong>Before sending:</strong> Confirm the current PathMD kit, specimen handling and clinic-specific transport procedure. Record the handoff.</div>'+
+ '<div class="pmd-section-lead"><h4>'+(local?"Collection & local courier":packing.length?"Collection & FedEx shipping":"Collection & transport")+'</h4><p>'+(packing.length?'Pack the specimen for FedEx shipping and protect the printed lab slip from moisture.':local?'Follow your clinic’s automatic pickup schedule. No scheduling is required.':'Verify collection requirements and use the approved route for your clinic.')+'</p></div>'+
+ '<div class="pmd-shipping-route"><span>'+e(local?'SoCal':market==='norcal'?'NorCal':market==='fl'?'Florida':'Select market')+'</span><strong>'+e(local?'Automatic local courier pickup':packing.length?'FedEx shipping · Temperature-controlled packaging':'Clinic-approved transport')+'</strong></div>'+illustratedShipping(steps,local,packing.length>0)+
+ '<div class="pmd-inline-note pmd-shipping-final"><strong>Before sending:</strong> '+(packing.length?'Check the cold pack, dry paperwork, sealed FedEx bag and shipping label. Record the tracking number and pickup confirmation.':local?'Complete the Lab Sendout Log before staging specimens for automatic pickup.':'Confirm the current PathMD kit, specimen handling and clinic-specific transport procedure. Record the handoff.')+'</div>'+
  optional;
 }
+// Reuse the same shipping renderer and panel metadata in the workflow details.
+function workflowReference(market){
+ if(!["socal","norcal","fl"].includes(market))return "";
+ return '<div class="pmd-workflow-reference"><div class="pmd-workflow-overview"><div><span class="pmd-mini-label">ORDERING · DEFAULT</span><strong>Order in Athena</strong><p>Select the corresponding PCR PathMD order set. Use paper requisitions as backup or when required.</p></div><div><span class="pmd-mini-label">RESULTS · AFTERCARE</span><strong>Results go to the member’s chart</strong><p>Results will not automatically match to the Athena order. Review and reconcile the unmatched order during aftercare.</p></div></div>'+
+ '<details class="pmd-workflow-orders"><summary>All 12 Athena order sets &amp; suggested ICD-10 codes</summary><p class="pmd-coding-note">Use only codes supported by the member’s documented condition or reason for testing. Coverage is not guaranteed.</p><div class="pmd-workflow-order-list">'+panels.map(p=>'<div><strong>'+e(p.order)+'</strong>'+suggestedCodes(p)+'</div>').join('')+'</div></details>'+
+ shipping(market,null,false)+
+ '<section class="pmd-workflow-results"><h4>Aftercare &amp; results</h4>'+resultSteps()+'</section>'+
+ '<button type="button" class="pmd-route-link pmd-workflow-full-link" data-go="sendout" data-target-tab="pathmd">Open full PathMD test menu &amp; guide <span aria-hidden="true">→</span></button></div>';
+}
+// Schematic result flow, not a depiction of the actual Athena interface.
+function resultArt(kind){
+ const text=(x,y,label,color='#385b71',size=10)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="Arial,sans-serif" font-size="'+size+'" font-weight="700" fill="'+color+'">'+label+'</text>';
+ const paper='<rect x="0" y="0" width="56" height="72" rx="6" fill="#fff" stroke="#7897ae" stroke-width="1.6"/><path d="M40 0v15h16" fill="#e5edf4" stroke="#7897ae" stroke-width="1.4"/><rect x="9" y="13" width="23" height="5" rx="2" fill="#7499b4"/><path d="M10 29h35M10 37h28M10 45h35M10 53h22" stroke="#acbfcd" stroke-width="2" stroke-linecap="round"/>';
+ const check='<circle r="10" fill="#dff2e8" stroke="#7eb89d" stroke-width="1.5"/><path d="m-4 0 3 3 6-7" fill="none" stroke="#27805d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
+ const panel='<rect width="86" height="76" rx="7" fill="#fff" stroke="#91a8bb" stroke-width="1.6"/><path d="M0 17h86" stroke="#c4d3df"/><circle cx="9" cy="9" r="2" fill="#88a8bb"/><circle cx="16" cy="9" r="2" fill="#b4c7d4"/><circle cx="23" cy="9" r="2" fill="#b4c7d4"/>';
+ let art='';
+ if(kind==='delivery')art='<g transform="translate(25 18)">'+paper+'</g>'+text(53,104,'PathMD report')+
+  '<path d="M90 52h48m-8-7 8 7-8 7" fill="none" stroke="#648fac" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+text(113,40,'FAX','#557c99',9)+
+  '<g transform="translate(151 17)">'+panel+'<rect x="12" y="29" width="62" height="34" rx="4" fill="#e9f2f8" stroke="#c0d5e3"/><path d="M21 39h41M21 46h30M21 53h36" stroke="#86a9be" stroke-width="2" stroke-linecap="round"/><g transform="translate(75 64)">'+check+'</g></g>'+text(194,107,'Athena');
+ else if(kind==='matching')art='<g transform="translate(14 15)">'+panel+'<circle cx="18" cy="34" r="7" fill="#a9bfd5"/><path d="M8 50q10-14 20 0" fill="#a9bfd5"/><path d="M36 33h38M36 42h30M12 60h62" stroke="#a0b2c6" stroke-width="2" stroke-linecap="round"/><g transform="translate(74 65)">'+check+'</g></g>'+text(57,106,'Member chart')+
+  '<path d="M102 45h30" stroke="#78a995" stroke-width="2.2" stroke-linecap="round"/><path d="m108 40-6 5 6 5" fill="none" stroke="#78a995" stroke-width="2"/>'+
+  '<g transform="translate(136 18) scale(.72)">'+paper+'</g>'+text(156,106,'Result')+
+  '<path d="M179 45h20" stroke="#b99a72" stroke-width="2" stroke-dasharray="4 4"/><rect x="202" y="25" width="62" height="60" rx="6" fill="#fffaf3" stroke="#d2b08a" stroke-width="1.5"/><path d="M212 39h40M212 47h31M212 55h36" stroke="#c4ac92" stroke-width="2" stroke-linecap="round"/><circle cx="233" cy="72" r="9" fill="#faead6" stroke="#d7b183"/><path d="m229 68 8 8m0-8-8 8" stroke="#a87542" stroke-width="2" stroke-linecap="round"/>'+text(233,106,'Unmatched order','#956b3e',9);
+ else if(kind==='review')art='<g transform="translate(30 18)">'+paper+'</g>'+text(58,106,'Result')+
+  '<g transform="translate(194 18)">'+paper+'</g>'+text(222,106,'Original order')+
+  '<path d="M94 54h92" stroke="#9fbdaf" stroke-width="2" stroke-dasharray="5 5"/><circle cx="140" cy="50" r="27" fill="#f9fdfa" stroke="#82a995" stroke-width="2.5"/><path d="m159 70 18 18" stroke="#68967f" stroke-width="7" stroke-linecap="round"/><path d="m129 50 8 8 15-17" fill="none" stroke="#3f8c68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+text(140,106,'Review &amp; reconcile','#417960',9);
+ return '<svg viewBox="0 0 280 122" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect x="1" y="1" width="278" height="120" rx="10" fill="'+(kind==='matching'?'#f0edf7':kind==='review'?'#eaf4ee':'#eaf2f8')+'"/>'+art+'</svg>';
+}
+function resultSteps(){
+ return '<div class="pmd-result-layout"><div class="pmd-aftercare-flow">'+[
+  ['delivery','RESULT DELIVERY','Automatically faxed via Athena','Final PathMD results are automatically received by fax through Athena.'],
+  ['matching','CHART MATCHING','Matched to the member’s chart, not the order','Athena matches the faxed result to the correct member chart using the member’s <strong>full name and date of birth</strong>. Ensure these identifiers are correct on the order and accompanying paperwork. The result will not automatically match to the original Athena order.'],
+  ['review','AFTERCARE FOLLOW-UP','Review and reconcile the result','Confirm the result is in the correct member’s chart and corresponds to the requested panel. Review and reconcile the unmatched order according to the clinic’s aftercare workflow.']
+ ].map(([kind,label,title,body],i)=>'<section class="pmd-aftercare-card pmd-result-'+kind+'" data-pmd-result-art="'+kind+'"><span class="pmd-result-stage"><b>0'+(i+1)+'</b>'+label+'</span><div class="pmd-result-art">'+resultArt(kind)+'</div><div class="pmd-result-copy"><h5>'+e(title)+'</h5><p>'+body+'</p></div></section>') .join('')+'</div></div>';
+}
+function interpretationReference(){
+ return '<details class="pmd-aftercare-reference pmd-interpretation" open><summary><strong>Vendor report interpretation reference</strong><span class="pmd-interpretation-chevron" aria-hidden="true">⌄</span></summary>'+
+ '<div class="pmd-interpretation-body"><h5>Antibiotic recommendations</h5><p>The vendor guide organizes antibiotic options into <strong>first-line, second-line and third-line (when applicable)</strong> recommendations.</p>'+
+ '<p class="pmd-pathogen-review"><strong>Multiple detected pathogens:</strong> Review each pathogen individually.</p>'+
+ '<div class="pmd-interpretation-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01" stroke-linecap="round"/></svg><div><strong>Decision support only, not automatic treatment orders</strong><p>Clinical decisions depend on the provider’s assessment, specimen source, allergies and any relevant susceptibility testing.</p></div></div></div></details>';
+}
 function results(){
- return '<div class="pmd-section-lead"><h4>Aftercare &amp; results</h4><p>PathMD results flow back to the patient’s chart through Athena.</p></div>'+
- '<div class="pmd-aftercare-flow">'+
-  '<section class="pmd-aftercare-card"><span class="pmd-aftercare-icon" aria-hidden="true">1</span><div><span class="pmd-mini-label">RESULT DELIVERY</span><h5>Automatically faxed via Athena</h5><p>Final PathMD results are automatically received by fax through Athena.</p></div></section>'+
-  '<section class="pmd-aftercare-card"><span class="pmd-aftercare-icon" aria-hidden="true">2</span><div><span class="pmd-mini-label">CHART MATCHING</span><h5>Matched to the patient chart</h5><p>Athena matches the faxed result to the correct patient chart using the <strong>patient’s full name and date of birth</strong>. Ensure these identifiers are correct on the order and any accompanying paperwork.</p></div></section>'+
- '</div>'+
- '<div class="pmd-aftercare-note"><strong>Aftercare follow-up:</strong> Confirm the result is attached to the correct chart and follow up on the ordered panel as directed by the provider.</div>'+
- '<details class="pmd-aftercare-reference"><summary>Vendor report interpretation reference <span aria-hidden="true">⌄</span></summary>'+
- '<div><p>The vendor guide organizes antibiotic recommendations by first-line, second-line and, when applicable, third-line options. Multiple detected pathogens should be reviewed individually.</p>'+
- '<p>These are decision-support suggestions, not automatic treatment orders. Clinical decisions depend on the provider’s assessment, specimen source, allergies and any relevant susceptibility testing.</p></div></details>';
+ return '<div class="pmd-section-lead"><h4>Aftercare &amp; results</h4><p>PathMD results go to the member’s chart but will not automatically match to the Athena order.</p></div>'+
+ resultSteps()+
+ interpretationReference();
 }
 function pricing(){
- return '<div class="pmd-cap-policy"><div><span>CLINIC CASH-PAY CAP</span><strong>$150 <small>/ test maximum</small></strong></div><p>This is the maximum shown in the retained clinic reference, not the price of every assay. Confirm the current cap, member eligibility and actual charge with the billing owner before quoting.</p></div>'+
+ return '<div class="pmd-cap-policy"><div><span>CLINIC CASH-PAY CAP</span><strong>$125 <small>/ test maximum</small></strong></div><p>This is the Sollis cash-pay maximum per PathMD test, not the price of every assay. Confirm the current cap, member eligibility and actual charge with the billing owner before quoting.</p></div>'+
  '<details class="pmd-vendor-rates"><summary><span><strong>Vendor list prices (reference only)</strong><small>2026 rate sheet · Not the clinic cash-pay rate</small></span><span class="pmd-vendor-chevron" aria-hidden="true"></span></summary>'+
- '<div class="pmd-vendor-price-note">These are vendor list prices from the uploaded schedule. Amounts over $150 are NOT the clinic rate and do not override the per-test cap.</div>'+
+ '<div class="pmd-vendor-price-note">These are vendor list prices from the uploaded schedule. Amounts over $125 are NOT the clinic rate and do not override the per-test cap.</div>'+
  '<div class="pmd-rate-list">'+rates.map(([name,price])=>'<div class="pmd-rate-row"><span>'+e(name)+'</span><strong>'+e(price)+'</strong></div>').join("")+'</div></details>'+
  '<div class="pmd-inline-note"><strong>Eligibility:</strong> The vendor schedule describes uninsured/self-pay eligibility and states payment is due at service. Confirm clinic-approved payment instructions and applicable billing terms. Do not store payment card details here.</div>';
 }
 function renderContent(){return tab==="menu"?menu():tab==="compare"?compare():tab==="ordering"?ordering():tab==="shipping"?shipping():tab==="results"?results():pricing();}
+function referenceDocumentIcon(kind){
+ const art=kind==='guide'?'<path d="M10 12h13M10 17h13M10 22h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="24" cy="26" r="6" fill="#fff" stroke="currentColor" stroke-width="1.4"/><path d="m21.5 26 1.7 1.7 3.4-3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>':kind==='menu'?'<path d="M15 12h9M15 17h9M15 22h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="9" y="10.5" width="3" height="3" rx=".6" fill="currentColor"/><rect x="9" y="15.5" width="3" height="3" rx=".6" fill="currentColor"/><rect x="9" y="20.5" width="3" height="3" rx=".6" fill="currentColor"/>':'<circle cx="17" cy="19" r="7" fill="#fff" stroke="currentColor" stroke-width="1.4"/><path d="M19.5 16.5h-4a1.5 1.5 0 0 0 0 3h3a1.5 1.5 0 0 1 0 3h-4M17 14.5v10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+ return '<span class="pmd-download-icon pmd-doc-'+kind+'" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M9 4h13l6 6v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z" fill="#fff" stroke="currentColor" stroke-width="1.5"/><path d="M22 4v6h6" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>'+art+'</svg><small>PDF</small></span>';
+}
 function render(){
  return '<section class="pmd-reference" id="pathmd-reference" aria-label="PathMD searchable laboratory reference">'+
- '<div class="pmd-reference-head"><div><h3>Test menus &amp; workflows</h3><p>Find a test, view its upcoming Athena order set, or open its pathogen and collection details.</p></div><span class="pmd-source-chip">'+panels.length+' panels</span></div>'+
+ '<div class="pmd-reference-head"><div><h3>Test menus &amp; workflows</h3><p>Find a test, view its Athena order set, or open its pathogen and collection details.</p></div><span class="pmd-source-chip">'+panels.length+' panels</span></div>'+
  '<div class="pmd-tabs" role="tablist" aria-label="PathMD reference sections">'+tabOptions.map(([id,label])=>
   '<button type="button" role="tab" id="pmd-tab-'+id+'" data-pmd-tab="'+id+'" aria-selected="'+(id===tab)+'" aria-controls="pmd-tab-panel" tabindex="'+(tab===id?'0':'-1')+'" class="pmd-tab'+(tab===id?' is-active':'')+'">'+e(label)+'</button>').join("")+'</div>'+
  '<div id="pmd-tab-panel" role="tabpanel" aria-labelledby="pmd-tab-'+tab+'" tabindex="0" class="pmd-tab-panel">'+renderContent()+'</div>'+
- '<details class="pmd-downloads"><summary class="pmd-downloads-summary"><strong>Reference documents</strong><span>3 PDF references</span><span class="pmd-expand-arrow" aria-hidden="true"></span></summary><p class="pmd-downloads-caption">Updated Sollis menu and separate Lab Central operational reference sheets.</p>'+
+ '<details class="pmd-downloads" open><summary class="pmd-downloads-summary"><strong>Reference documents</strong><span>3 PDFs</span><span class="pmd-expand-arrow" aria-hidden="true"></span></summary><p class="pmd-downloads-caption">View the current test menu, vendor guidance and Sollis cash-pay reference.</p>'+
  '<div class="pmd-download-grid">'+
- '<a target="_blank" rel="noopener noreferrer" href="assets/reference-pdfs/pathmd-order-shipping-reference.pdf"><span class="pmd-download-icon">PDF</span><span><strong>Vendor quick-guide summary</strong><small>Legacy portal &amp; FedEx reference, not the current Sollis ordering workflow</small></span><span aria-hidden="true">↗</span></a>'+
- '<a target="_blank" rel="noopener noreferrer" href="assets/reference-pdfs/pathmd-test-menu-index.pdf"><span class="pmd-download-icon">PDF</span><span><strong>Sollis Health Menu</strong><small>12 current panels · original vendor PDF</small></span><span aria-hidden="true">↗</span></a>'+
- '<a target="_blank" rel="noopener noreferrer" href="assets/reference-pdfs/pathmd-cash-pay-cap-reference.pdf"><span class="pmd-download-icon">PDF</span><span><strong>Cash-pay cap</strong><small>$150 maximum per test</small></span><span aria-hidden="true">↗</span></a>'+
+ '<a target="_blank" rel="noopener noreferrer" href="assets/reference-pdfs/pathmd-order-shipping-reference.pdf">'+referenceDocumentIcon('guide')+'<span><strong>Vendor quick-guide summary</strong><small>Legacy portal &amp; FedEx reference, not the current Sollis ordering workflow</small></span><span aria-hidden="true">↗</span></a>'+
+ '<a target="_blank" rel="noopener noreferrer" href="assets/reference-pdfs/pathmd-test-menu-index.pdf">'+referenceDocumentIcon('menu')+'<span><strong>Sollis Health Menu</strong><small>12 current panels · original vendor PDF</small></span><span aria-hidden="true">↗</span></a>'+
+ '<a target="_blank" rel="noopener noreferrer" href="assets/reference-pdfs/pathmd-cash-pay-cap-reference.pdf">'+referenceDocumentIcon('billing')+'<span><strong>Cash-pay cap</strong><small>$125 maximum per test</small></span><span aria-hidden="true">↗</span></a>'+
  '</div></details>'+
- '<div class="pmd-source-foot"><strong>Source references</strong><span>PathMD Sollis Health Menu, pages 1–2 (December 2026) · Athena order set screenshot · PathMD Portal, Paper Requisition, Shipping &amp; Results Quick Guide · 2026 Patient Cash Pay Fee Schedule</span></div>'+
+ '<div class="pmd-source-foot"><strong>Source references</strong><span>PathMD Sollis Health Menu, pages 1–2 (December 2026) · Athena order set screenshot · PathMD / Sollis Health EMR Ordering Reference (suggested ICD-10) · PathMD Portal, Paper Requisition, Shipping &amp; Results Quick Guide · 2026 Patient Cash Pay Fee Schedule</span></div>'+
  '</section>';
 }
 function refresh(focusTab=false){
@@ -436,7 +551,7 @@ document.addEventListener("click",event=>{
  if(compareView){compareDifferencesOnly=compareView.dataset.pmdCompareView==="differences";refresh();document.querySelector('[data-pmd-compare-view="'+compareView.dataset.pmdCompareView+'"]')?.focus({preventScroll:true});return;}
  const tabBtn=event.target.closest("#pathmd-reference [data-pmd-tab]");
  if(tabBtn){
-  if(tabOptions.some(x=>x[0]===tabBtn.dataset.pmdTab)){tab=tabBtn.dataset.pmdTab;refresh(true);}
+  if(setTab(tabBtn.dataset.pmdTab))refresh(true);
   return;
  }
  const filter=event.target.closest("#pathmd-reference [data-pmd-category]");
@@ -445,7 +560,7 @@ document.addEventListener("click",event=>{
 });
 window.addEventListener?.("resize",placeComparePicker);
 window.addEventListener?.("scroll",event=>{if(comparePicker&&!comparePicker.popup.contains(event.target))placeComparePicker();},true);
-window.addEventListener?.("hashchange",()=>closeComparePicker());
+window.addEventListener?.("hashchange",()=>{closeComparePicker();if(pathmdURL())tab=readTab();});
 document.addEventListener("input",event=>{
  if(event.target?.id!=="pmd-test-search")return;
  query=event.target.value;
@@ -466,18 +581,18 @@ document.addEventListener("keydown",event=>{
  if(!tabBtn||!["ArrowLeft","ArrowRight","Home","End"].includes(event.key))return;
  event.preventDefault();
  const ids=tabOptions.map(x=>x[0]),i=ids.indexOf(tabBtn.dataset.pmdTab);
- tab=event.key==="ArrowRight"?ids[(i+1)%ids.length]:event.key==="ArrowLeft"?ids[(i-1+ids.length)%ids.length]:event.key==="Home"?ids[0]:ids[ids.length-1];
+ setTab(event.key==="ArrowRight"?ids[(i+1)%ids.length]:event.key==="ArrowLeft"?ids[(i-1+ids.length)%ids.length]:event.key==="Home"?ids[0]:ids[ids.length-1]);
  refresh(true);
 });
 function searchForPathogen(term){
  selectedPanelId="";
  query=String(term||"");
  category="All";
- tab="menu";
+ setTab("menu");
 }
 function openMenu(){
  selectedPanelId="";
- tab="menu";
+ setTab("menu");
  const root=document.getElementById("pathmd-reference");
  if(root)refresh(false);
  const target=document.getElementById("pmd-test-search")||document.getElementById("pathmd-reference");
@@ -492,8 +607,8 @@ function selectPanel(id,term){
  // Preserve the originating search when it matches the PathMD menu's own index.
  // Otherwise show all menus so the selected card remains visible.
  if(query&&!searchText(chosen).includes(safeSearch(query.trim())))query="";
- tab="menu";
+ setTab("menu");
  return true;
 }
-window.LAB_PATHMD_REFERENCE={procedureForPrint:()=>ordering()+shipping()+results(),specimenIcon:pmdSpecimenIcon,panelIcon:id=>{const panel=panels.find(p=>p.id===id);return panel?panelTitleIcon(panel):"";},render,openMenu,setLocation,searchForPathogen,selectPanel,panels,prices:rates};
+window.LAB_PATHMD_REFERENCE={pickupClosedNotice,workflowReference,regionalPacking,procedureForPrint:()=>ordering()+shipping()+results(),specimenIcon:pmdSpecimenIcon,panelIcon:id=>{const panel=panels.find(p=>p.id===id);return panel?panelTitleIcon(panel):"";},render,openMenu,setLocation,searchForPathogen,selectPanel,panels,prices:rates};
 })();

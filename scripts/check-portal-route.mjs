@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+const script=readFileSync(new URL('../portal-route.js',import.meta.url),'utf8');
+function browser(path){
+ let location=new URL(path,'https://labcentral.sollishealth.com/');
+ const listeners={};
+ const entries=[location.href];let index=0;
+ const history={state:null,replaceState(_,__,url){location=new URL(url,location);entries[index]=location.href;},pushState(_,__,url){location=new URL(url,location);entries.splice(++index,Infinity,location.href);}};
+ const window={get location(){return location;},history,addEventListener(name,fn){listeners[name]=fn;}};
+ vm.runInNewContext(script,{window,URL});
+ return {window,get url(){return location;},go(hash){location.hash=hash;entries.splice(++index,Infinity,location.href);listeners.hashchange();},back(){location=new URL(entries[--index]);listeners.hashchange();},forward(){location=new URL(entries[++index]);listeners.hashchange();}};
+}
+const b=browser('/?market=norcal&route=sendout%2Fpathmd');
+assert.equal(b.url.hash,'#sendout/pathmd');
+assert.equal(b.url.searchParams.get('market'),'norcal');
+b.go('#pathfast/calibration');
+assert.equal(b.url.searchParams.get('route'),'pathfast/calibration');
+b.back();assert.equal(b.url.hash,'#sendout/pathmd');assert.equal(b.url.searchParams.get('route'),'sendout/pathmd');
+b.forward();assert.equal(b.url.searchParams.get('route'),'pathfast/calibration');
+b.window.LAB_PORTAL_ROUTE.update('#order-sets/in-house%2Fpiccolo','pushState');
+assert.equal(b.url.searchParams.get('route'),'order-sets/in-house/piccolo');
+assert.equal(browser(b.url.pathname+b.url.search).url.hash,'#order-sets/in-house%2Fpiccolo');
+b.window.LAB_PORTAL_ROUTE.update('#calculators/quest');
+assert.equal(b.url.searchParams.get('route'),'calculators/quest');
+b.go('#home');assert.equal(b.url.searchParams.has('route'),false);
+assert.equal(b.url.searchParams.get('market'),'norcal');
+assert.equal(browser('/?market=fl#sendout/pathmd').url.searchParams.get('route'),'sendout/pathmd');
+assert.equal(browser('/?market=ny&route=pathfast#sendout').url.searchParams.get('route'),'sendout');
+assert.equal(browser('/?market=socal&route=https://example.com').url.hash,'#home');
+assert.equal(browser('/?market=socal#%ZZ').url.hash,'#home');
+assert.equal(browser('/Lab-Central/?market=norcal&route=orders&other=1').url.searchParams.get('other'),'1');
+console.log('Verified query-only login restoration, legacy links, navigation, nested routes, back/forward and market preservation.');
+
+const pathmd=browser('/?market=norcal&route=sendout%2Fpathmd&pathmdTab=shipping');
+assert.equal(pathmd.url.searchParams.get('pathmdTab'),'shipping');
+pathmd.go('#pathfast/calibration');
+assert.equal(pathmd.url.searchParams.has('pathmdTab'),false);
+pathmd.back();assert.equal(pathmd.url.searchParams.get('pathmdTab'),'shipping');
+assert.equal(browser('/?market=fl&route=calculators%2Fpathmd&pathmdTab=ordering').url.searchParams.get('pathmdTab'),'ordering');

@@ -767,16 +767,11 @@
 @media(max-width:650px){.pmd-reference .pmd-compare-selects{grid-template-columns:minmax(0,1fr)}.pmd-reference .pmd-compare-stats>div{padding:2px 8px;gap:4px}.pmd-reference .pmd-compare-stats small{font-size:10px}}
 @media print{.pmd-compare-portal{display:none!important}}
 
-/* Current paper workflow and upcoming electronic ordering. */
+/* Default Athena ordering and backup paper workflow. */
 .pmd-reference .pmd-order-alternatives{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
-.pmd-reference .pmd-route-paper{border-top-color:#75a99c}
-.pmd-reference .pmd-route-upcoming{border-top-color:#b4a8c8;background:#faf9fc;border-left-color:#e5e0ec;border-right-color:#e5e0ec;border-bottom-color:#e5e0ec}
-.pmd-route-upcoming .pmd-route-symbol{background:#efedf4;color:#8b789f}
-.pmd-upcoming-status{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#78658e;background:#f0edf6;border:1px solid #e3ddec;border-radius:999px;padding:5px 9px;margin:2px 0 13px}
-.pmd-upcoming-status>span{width:6px;height:6px;background:#a18db8;border-radius:50%}
-.pmd-upcoming-note{border-top:1px solid #e8e3ee;padding-top:12px;margin-top:6px;display:grid;gap:4px;font-size:12px;color:#69798a;line-height:1.5}
-.pmd-upcoming-note strong{color:#605671;font-size:12px}
-.pmd-order-coming-label{color:#83768f;font-size:9px;letter-spacing:0;font-weight:600;text-transform:none}
+.pmd-reference .pmd-route-athena{border-top-color:#75a99c;background:#f8fcfb}
+.pmd-reference .pmd-route-athena .pmd-route-symbol{background:#e9f3f0;color:#417b6e}
+.pmd-reference .pmd-route-paper{border-top-color:#b4a8c8}
 @media(max-width:780px){.pmd-reference .pmd-order-alternatives{grid-template-columns:minmax(0,1fr);gap:12px}}
 
 /* Clinic schedules are reference options within the courier step, not steps. */
@@ -855,3 +850,172 @@
 /* Keep the cap prominent without enlarging inline prose. */
 .pmd-cap-policy > div > strong{font-size:28px}
 .pmd-cap-policy > p strong{font-size:inherit;letter-spacing:normal;line-height:inherit}
+
+
+/* Secondary clinical coding reference beneath each Athena order set. */
+.pmd-suggested-icd{display:block;font-size:11px;font-weight:500;line-height:1.5;color:#52697b;overflow-wrap:anywhere;margin-top:3px}
+.pmd-suggested-icd>span{font-weight:600;color:#64798b}
+.pmd-coding-note{font-size:11px;line-height:1.5;color:#52697b;margin:8px 0 12px}
+.pmd-compare-order .pmd-suggested-icd{margin-top:5px}
+
+/* Illustrated, market-aware PathMD transport workflow. */
+.pmd-order-alternatives .pmd-order-example{grid-template-columns:minmax(0,1fr)}
+.pmd-shipping-route{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 19px;color:#486577;font-size:12px}
+.pmd-shipping-route>span{padding:4px 9px;border:1px solid #d7e3e9;border-radius:6px;background:#edf4f7;font-size:11px;font-weight:750}
+.pmd-shipping-route>strong{font-weight:650}
+.pmd-shipping-phases{display:grid;gap:19px}
+.pmd-shipping-phase{min-width:0}
+.pmd-shipping-phase h5{display:flex;align-items:center;gap:8px;margin:0 0 9px;font-size:13px;font-weight:750;color:#35566c}
+.pmd-shipping-phase h5>span{font-size:10px;color:#6b8191;font-weight:700}
+.pmd-shipping-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.pmd-shipping-step{min-width:0;border:1px solid #dce6ed;background:#fff;border-radius:11px;padding:12px}
+.pmd-shipping-step.is-packing{border-color:#cbdde5;background:#fbfdfe}
+.pmd-shipping-step.has-detail{grid-column:1/-1}
+.pmd-shipping-step-main{display:grid;grid-template-columns:minmax(92px,132px) minmax(0,1fr);align-items:start;gap:13px}
+.pmd-shipping-art{min-width:0;border-radius:8px;overflow:hidden;background:#f2f7fa}
+.pmd-shipping-art svg{display:block;width:100%;height:auto}
+.pmd-shipping-copy{min-width:0;display:grid;gap:4px}
+.pmd-shipping-number{font-size:10px;font-weight:750;letter-spacing:.06em;color:#708396}
+.pmd-shipping-copy>strong{font-size:13px;line-height:1.35;color:#2c4d65}
+.pmd-shipping-copy>p{margin:0;color:#536d80;font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+.pmd-shipping-step.has-detail .pmd-pickup-directory{margin-top:12px}
+@container (max-width:760px){.pmd-shipping-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){.pmd-shipping-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.pmd-shipping-step{padding:10px}.pmd-shipping-step-main{grid-template-columns:88px minmax(0,1fr);gap:10px}}
+@media print{.pmd-shipping-step{break-inside:avoid}.pmd-shipping-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pmd-shipping-step-main{grid-template-columns:80px minmax(0,1fr);gap:8px}.pmd-shipping-copy>p{font-size:10px}}
+
+/* Distinct shipping phases and comfortable separation. */
+.pmd-shipping-phases{gap:24px;margin:0 0 22px}
+.pmd-shipping-phase{--phase-ink:#315f80;--phase-line:#d2e2ee;--phase-bg:#f2f7fb;--phase-card:#fcfdff;padding:13px;border:1px solid var(--phase-line);background:var(--phase-bg);border-radius:13px}
+.pmd-shipping-phase:nth-child(2){--phase-ink:#346e65;--phase-line:#cde2dc;--phase-bg:#f1f8f5;--phase-card:#fcfefd}
+.pmd-shipping-phase:nth-child(3){--phase-ink:#6b5688;--phase-line:#ded5ea;--phase-bg:#f6f3fa;--phase-card:#fdfcfe}
+.pmd-shipping-phase h5{color:var(--phase-ink);margin:0 0 12px;gap:9px;font-size:14px}
+.pmd-shipping-phase h5>span{display:grid;place-items:center;width:27px;height:25px;background:var(--phase-card);border:1px solid var(--phase-line);border-radius:6px;color:var(--phase-ink)}
+.pmd-shipping-grid{gap:13px}
+.pmd-shipping-phase .pmd-shipping-step{padding:15px;background:var(--phase-card);border-color:var(--phase-line)}
+.pmd-shipping-phase .pmd-shipping-number{color:var(--phase-ink)}
+.pmd-shipping-phase .pmd-shipping-step.is-packing{border-color:#b6d3c8}
+.pmd-shipping-final{margin-top:20px!important;margin-bottom:0!important}
+.pmd-fedex-reference{margin-top:14px!important}
+@media(max-width:600px){.pmd-shipping-phases{gap:18px}.pmd-shipping-phase{padding:9px}.pmd-shipping-phase .pmd-shipping-step{padding:11px}}
+@media print{.pmd-shipping-phase{padding:8px}.pmd-shipping-phases{gap:12px}.pmd-shipping-phase .pmd-shipping-step{padding:8px}}
+
+/* Compact, shared PathMD reference inside workflow and lab-option details. */
+.pmd-workflow-details{margin-top:18px;border:1px solid #d5e2e9;border-radius:12px;background:#fff;padding:13px}
+.pmd-workflow-details>summary{cursor:pointer;color:#315c75;font-size:13px;font-weight:750;line-height:1.5}
+.pmd-workflow-reference{container-type:inline-size;min-width:0;padding-top:14px}
+.pmd-workflow-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.pmd-workflow-overview>div{display:grid;align-content:start;gap:5px;padding:12px;border:1px solid #d5e6e1;background:#f3f9f6;border-radius:9px}
+.pmd-workflow-overview>div+div{background:#f7f4fa;border-color:#e2d9ec}
+.pmd-workflow-overview strong,.pmd-workflow-order-list strong{color:#2f5067;font-size:12px;overflow-wrap:anywhere}
+.pmd-workflow-overview p{margin:0;font-size:12px;line-height:1.5;color:#526d7f}
+.pmd-workflow-orders{border:1px solid #d9e4eb;background:#f9fbfd;padding:11px;border-radius:9px;margin-bottom:16px}
+.pmd-workflow-orders>summary{font-size:12px;font-weight:700;color:#365c76;cursor:pointer}
+.pmd-workflow-order-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pmd-workflow-order-list>div{padding:10px;background:#fff;border:1px solid #e1e8ee;border-radius:7px;min-width:0}
+.pmd-workflow-full-link{margin-top:15px}
+@container (max-width:650px){.pmd-workflow-overview,.pmd-workflow-order-list{grid-template-columns:minmax(0,1fr)}}
+@media print{.pmd-workflow-details{break-inside:auto}.pmd-workflow-full-link{display:none}}
+
+.pmd-pickup-closed{margin:7px 0 0;padding:6px 8px;border-radius:6px;background:#faf1e6;color:#805d34;font-size:11px;line-height:1.45;font-weight:650}
+
+/* Keep lockbox handoff unmistakable without obscuring the schedule. */
+.pmd-lockbox-callout{display:flex;align-items:flex-start;gap:9px;margin:8px 0 0;padding:8px 10px;border:1px solid #cbdde9;border-left:3px solid #5886a4;border-radius:7px;background:#edf5fa;color:#315975;line-height:1.4}
+.pmd-lockbox-callout>svg{width:17px;height:17px;flex:0 0 17px;margin-top:2px}
+.pmd-lockbox-callout>span{display:grid;gap:2px;min-width:0}
+.pmd-lockbox-callout>span>strong{font-size:10px;letter-spacing:.07em;font-weight:800;color:#315975}
+.pmd-lockbox-callout>span>span{font-size:12px;font-weight:650}
+.pickup-schedule-time,.pickup-schedule-exception{display:block}
+.pickup-schedule-exception{margin-top:6px;color:#805d34;font-size:.9em}
+
+/* Consistent closure notices in both schedule layouts. */
+.pmd-pickup-closed{display:flex;align-items:flex-start;gap:9px;margin:8px 0 0;padding:8px 10px;border:1px solid #ead8bd;border-left:3px solid #c18c48;border-radius:7px;background:#faf3e9;color:#805d34;line-height:1.4}
+.pmd-pickup-closed>svg{width:17px;height:17px;flex:0 0 17px;margin-top:2px}
+.pmd-pickup-closed>span{display:grid;gap:2px;min-width:0}
+.pmd-pickup-closed strong{font-size:12px;font-weight:750;color:#805d34}
+.pmd-pickup-closed small{font-size:11px;color:#805d34}
+
+/* Inline closure notes, without a card or tinted background. */
+.pmd-pickup-closed{display:flex;align-items:center;gap:6px;margin:7px 0 0;padding:0;border:0;border-radius:0;background:transparent;color:#805d34;line-height:1.4}
+.pmd-pickup-closed>svg{width:15px;height:15px;flex:0 0 15px;margin:0}
+.pmd-pickup-closed>span{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px}
+.pmd-pickup-closed strong{font-size:12px;font-weight:650}
+.pmd-pickup-closed small{font-size:11px;font-weight:400}
+.pmd-pickup-closed small::before{content:"· ";margin-right:2px}
+
+/* Illustrated results and aftercare, shared by every supported market. */
+.pmd-aftercare-flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.pmd-aftercare-flow .pmd-aftercare-card{display:grid;grid-template-columns:minmax(92px,132px) minmax(0,1fr);align-items:start;gap:14px;padding:15px;background:#f8fbfd;border:1px solid #d8e5ee;border-radius:12px;min-width:0}
+.pmd-aftercare-flow .pmd-result-matching{background:#faf8fc;border-color:#e1d9ed}
+.pmd-aftercare-flow .pmd-result-review{grid-column:1/-1;background:#f3faf6;border-color:#d5e7dd}
+.pmd-result-art{min-width:0;border-radius:8px;overflow:hidden}
+.pmd-result-art svg{display:block;width:100%;height:auto}
+.pmd-result-copy{min-width:0}
+.pmd-result-copy .pmd-mini-label{color:#536e88;font-size:10px;line-height:1.5}
+.pmd-result-matching .pmd-mini-label{color:#75628f}
+.pmd-result-review .pmd-mini-label{color:#417963}
+.pmd-aftercare-flow .pmd-result-copy h5{margin:5px 0 7px;font-size:13px;color:#2d4d65}
+.pmd-aftercare-flow .pmd-result-copy p{font-size:12px;line-height:1.6;color:#526d80;overflow-wrap:anywhere}
+.pmd-workflow-results{margin-top:22px}
+.pmd-workflow-results>h4{font-size:14px;color:#315c75;margin:0 0 12px}
+@container (max-width:720px){.pmd-aftercare-flow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){.pmd-aftercare-flow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.pmd-aftercare-flow .pmd-aftercare-card{grid-template-columns:88px minmax(0,1fr);padding:11px;gap:10px}}
+@media print{.pmd-aftercare-card{break-inside:avoid}.pmd-aftercare-flow .pmd-aftercare-card{grid-template-columns:80px minmax(0,1fr);padding:8px}}
+
+/* Balanced result stages: three equal columns, or a single orderly stack. */
+.pmd-result-layout{container-type:inline-size;min-width:0}
+.pmd-result-layout .pmd-aftercare-flow{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;align-items:stretch;gap:14px;margin-bottom:18px}
+.pmd-result-layout .pmd-aftercare-card{grid-column:auto;display:grid;grid-template-columns: minmax(104px,180px) minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;gap:10px 15px;padding:15px}
+.pmd-result-stage{grid-column:1/-1;display:flex;align-items:center;gap:8px;color:#536e88;font-size:10px;font-weight:800;letter-spacing:.075em}
+.pmd-result-stage b{display:grid;place-items:center;width:25px;height:25px;border-radius:7px;background:#e4eef5;color:#426a85;font-size:11px;letter-spacing:0}
+.pmd-result-matching .pmd-result-stage{color:#75628f}
+.pmd-result-matching .pmd-result-stage b{background:#eae3f3;color:#75628f}
+.pmd-result-review .pmd-result-stage{color:#417963}
+.pmd-result-review .pmd-result-stage b{background:#e0efe5;color:#417963}
+.pmd-result-layout .pmd-result-art{width:100%;align-self:start}
+.pmd-result-layout .pmd-result-copy h5{margin:0 0 7px;line-height:1.4;font-size:14px}
+@container (min-width:880px){
+ .pmd-result-layout .pmd-aftercare-flow{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr}
+ .pmd-result-layout .pmd-aftercare-card{grid-template-columns:minmax(0,1fr);grid-template-rows:25px auto 1fr;gap:12px;padding:16px}
+ .pmd-result-layout .pmd-result-art{max-width:320px;justify-self:center}
+}
+@container (max-width:440px){
+ .pmd-result-layout .pmd-aftercare-card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;padding:12px}
+ .pmd-result-layout .pmd-result-art{max-width:240px;justify-self:center}
+}
+@media print{.pmd-result-layout .pmd-aftercare-flow{grid-template-columns:minmax(0,1fr)}.pmd-result-layout .pmd-aftercare-card{grid-template-columns:150px minmax(0,1fr);break-inside:avoid}}
+
+/* Readable vendor interpretation guidance, open by default. */
+.pmd-interpretation{border-color:#d6e2e9;margin-top:20px}
+.pmd-interpretation summary{padding:14px 16px;font-size:13px;color:#2d4d65;background:#f2f6fa}
+.pmd-interpretation summary strong{font-weight:750}
+.pmd-interpretation-chevron{font-size:19px;line-height:1;color:#526d80}
+.pmd-interpretation>.pmd-interpretation-body{padding:16px}
+.pmd-interpretation-body h5{font-size:13px;font-weight:750;color:#2d4d65;margin:0 0 6px}
+.pmd-interpretation>.pmd-interpretation-body p{font-size:12px;color:#415b70;line-height:1.6;margin:6px 0}
+.pmd-interpretation-note{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;margin-top:14px;border-left:3px solid #ba8c51;background:#faf5ed;border-radius:7px;color:#76572f}
+.pmd-interpretation-note>svg{width:19px;height:19px;flex:none}
+.pmd-interpretation-note strong{font-size:12px;font-weight:750}
+.pmd-interpretation>.pmd-interpretation-body .pmd-interpretation-note p{color:#654f36;margin:4px 0 0}
+@media(max-width:520px){.pmd-interpretation>.pmd-interpretation-body{padding:12px}}
+
+/* Document reference shelf: distinct document artwork and readable metadata. */
+.pmd-reference .pmd-downloads{padding-block:16px 20px;background:#f7f9fc}
+.pmd-downloads-summary>strong{font-size:14px;font-weight:750;color:#2c4c65}
+.pmd-downloads-summary>span:nth-child(2){font-size:11px;color:#516b80}
+.pmd-downloads-caption{color:#526b80;font-size:12px;margin:9px 0 14px}
+.pmd-download-grid{gap:12px}
+.pmd-download-grid>a{align-items:center;gap:12px;padding:14px 12px;border-color:#dce5ed;border-radius:10px;min-height:94px;transition:border-color .15s,background .15s}
+.pmd-download-grid>a:hover{border-color:#9fb9cd;background:#f9fbfd}
+.pmd-download-grid>a:focus-visible{outline:2px solid #5e87a5;outline-offset:2px}
+.pmd-download-icon{display:grid;justify-items:center;align-content:center;gap:2px;width:48px;min-width:48px;height:62px;padding:4px;border-radius:9px;background:#eaf1f8;color:#547b9a}
+.pmd-download-icon svg{width:34px;height:34px}
+.pmd-download-grid .pmd-download-icon small{font-size:8px;letter-spacing:.09em;font-weight:800;margin:0;color:inherit;line-height:1}
+.pmd-download-icon.pmd-doc-menu{background:#e8f3ee;color:#43836d}
+.pmd-download-icon.pmd-doc-billing{background:#f4eee3;color:#957344}
+.pmd-download-grid a strong{font-size:12px;color:#2c4c65;line-height:1.4}
+.pmd-download-grid a small{font-size:11px;color:#526b80;line-height:1.5}
+.pmd-download-grid a>span:last-child{font-size:17px;align-self:center;color:#62819a}
+.pmd-source-foot{color:#526b80;line-height:1.65}
+@media(max-width:800px){.pmd-download-grid{grid-template-columns:minmax(0,1fr)}.pmd-download-grid>a{min-height:0;padding:11px}}

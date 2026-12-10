@@ -140,7 +140,7 @@ const checklists=[
  ['Sysmex_pocH_100i_Training.pdf','Sysmex pocH-100i Training Checklist','pochi cbc competency']
 ];
 const referenceDocs=[
- ['pathmd-cash-pay-cap-reference.pdf','PathMD Cash-Pay Reference','pathmd price cost 150 dollar cap'],
+ ['pathmd-cash-pay-cap-reference.pdf','PathMD Cash-Pay Reference','pathmd price cost 125 dollar cap'],
  ['pathmd-order-shipping-reference.pdf','PathMD Ordering and Shipping Reference','pathmd courier pickup instructions specimen'],
  ['pathmd-test-menu-index.pdf','PathMD Sollis Health Menu','pathmd pathogens limited respiratory molecular tests']
 ];

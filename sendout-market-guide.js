@@ -12,7 +12,7 @@ const labs={
  quest:{title:"Quest Diagnostics",eyebrow:"QUEST",desc:"Use the Quest Lab Calculator to plan collection, select tubes and determine processing and transport requirements. Match the requisition to the ordered tests.",steps:["Enter the ordered tests in the Quest Lab Calculator. Review tube counts, specimen volumes, processing and temperature requirements. Verify any unclear requirements against the current Quest directory or approved regional STAT menu.","Separate routine and STAT bags and confirm temperature and QuantiFERON handling when ordered.","Place the sealed Quest-specific bag in the approved pickup area, refrigerator or freezer as required. Use a lockbox only if applicable to the clinic, receiving lab and specimen temperature."],href:"https://testdirectory.questdiagnostics.com/test/home"},
  labcorp:{title:"Labcorp",eyebrow:"LABCORP",desc:"Use the Labcorp Lab Calculator to plan collection, select tubes and determine processing and transport requirements.",steps:["Enter the ordered tests in the Labcorp Lab Calculator. Review tube counts, specimen volumes, processing and temperature requirements, and confirm the matching order form.","Package according to temperature and priority; do not mix Labcorp specimens with another receiving lab.","Use the approved LabcorpLink pickup process or the site's scheduled courier."],href:"https://www.labcorplink.com/ui/"},
  cedars:{title:"Cedars-Sinai",eyebrow:"CEDARS",desc:"Southern California only. Cedars does not accept HMO patients. Use the Cedars Lab Calculator to look up tests and plan collection and processing.",steps:["Check Cedars acceptance and use the lab guide as a reference for the requested test and specimen source.","Choose the correct tube, swab or collection kit; confirm processing and temperature requirements.","Use the approved Cedars courier or Apollo procedure at the selected clinic."]},
- pathmd:{title:"PathMD",eyebrow:"TRIAL WORKFLOW",desc:"One approved specimen container per panel. Current ordering: paper requisition with Athena aftercare follow-up. Electronic PCR order sets are coming soon.",steps:["Use the PathMD paper requisition with the existing Athena aftercare follow-up instruction for the exact requested panel. Electronic PCR order sets are not active yet.","Complete the paper requisition: full patient name and DOB (Dymo label), provider name and signature (Dr. B by default in SoCal; use the approved ordering provider in other markets), one panel name, ICD-10 code(s), collection date and specimen source.","Use a PathMD white-top tube. For urine, mix the thick swab in a sterile urine cup 10 times and place the swab in the tube, no transfer pipette. For GI, collect a good amount of stool on the thick swab from a sterile cup and put the swab with stool into the tube.","Label the tube with patient name, DOB, collection date and time, specimen source, and collector initials. Follow the approved clinic courier workflow and document handoff. Results are faxed through Athena and matched by name and DOB."]}
+ pathmd:{title:"PathMD",eyebrow:"TRIAL WORKFLOW",desc:"One approved specimen container per panel. Default ordering: Athena PCR PathMD order sets. Results go to the member’s chart but will not automatically match to the order.",steps:["Place the corresponding PCR PathMD order set in Athena for the requested panel.","If a paper requisition is needed as backup or required locally, complete it with full patient name and DOB (Dymo label), provider name and signature (Dr. B by default in SoCal; use the approved ordering provider in other markets), one panel name, ICD-10 code(s), collection date and specimen source.","Use a PathMD white-top tube. For urine, mix the thick swab in a sterile urine cup 10 times and place the swab in the tube, no transfer pipette. For GI, collect a good amount of stool on the thick swab from a sterile cup and put the swab with stool into the tube.","Label the tube with patient name, DOB, collection date and time, specimen source, and collector initials. Follow the approved clinic courier workflow and document handoff. Results are faxed through Athena and matched to the chart by name and DOB, not automatically to the order."]}
 };
 let market=window.LAB_MARKET?.get()||"socal",site="bh",open="",focusedLab=null;
 const validSite=()=>markets[market].sites.some(x=>x[0]===site);
@@ -33,10 +33,15 @@ function selection(mode="guide"){
  return '<div class="lc-market-choice"><div class="lc-picker-lead"><strong>Choose market</strong><p>'+E(description)+'</p></div>'+
  '<div class="lc-picker-fields">'+dropdown("market","Market",markets[market].name,Object.entries(markets).map(([k,v])=>[k,v.name]))+'</div></div>';
 }
+function receivingLabSteps(l,region){
+ const steps=labs[l].steps;
+ const packing=l==="pathmd"?window.LAB_PATHMD_REFERENCE?.regionalPacking(region)||[]:[];
+ return packing.length?[...steps.slice(0,-1),...packing.map(([title,body])=>title+": "+body),"Seal the insulated bag and protected lab slip inside the outer FedEx bag. Apply the PathMD shipping label, schedule FedEx pickup and record the tracking number and confirmation in the Sendout Log.",steps.at(-1).replace("Follow the approved clinic courier workflow and document handoff. ","")]:l==="pathmd"&&region==="socal"?steps.map(t=>t.replace("Follow the approved clinic courier workflow and document handoff.","Complete the Lab Sendout Log before placing specimens in the designated pickup area for the automatic local courier; no pickup request is needed. Follow the clinic operating-day schedule.")):steps;
+}
 function receivingLabReference(l,region=market,clinic=site){
  const m=labs[l];if(!m)return null;
  const row=region==='socal'?socalPickupSchedule(l).find(r=>r[0]===clinic):null;
- return {title:m.title,description:m.desc,steps:m.steps,href:m.href||'',schedule:row?.[2]||''};
+ return {title:m.title,description:m.desc,steps:receivingLabSteps(l,region),href:m.href||'',schedule:row?.[2]||''};
 }
 function labInfo(l){
  const m=labs[l],regional=market==="socal";
@@ -48,7 +53,7 @@ function labInfo(l){
  }
  if(!regional&&(l!=="pathmd"||market==="fl"))extra='<div class="lc-site-note"><strong>Site verification required</strong><p>This market’s courier windows and activated receiving labs are not confirmed here. Use the current local SOP and vendor directory; do not assume SoCal pickup times apply.</p></div>';
  return '<details class="lc-lab-detail" '+(l===(focusedLab||markets[market].labs[0])?'open':'')+'><summary><span class="lc-lab-sign">'+E(m.eyebrow)+'</span><span class="lc-lab-heading"><strong>'+E(m.title)+'</strong>'+(window.LAB_MARKET?.marketTag?.(l)?'<span class="lc-market-tag">'+E(window.LAB_MARKET.marketTag(l))+'</span>':'')+'<small>'+E(m.desc)+'</small></span><span class="lc-lab-chevron">'+chevron+'</span></summary><div class="lc-lab-content">'+
- '<ol>'+m.steps.map(v=>'<li>'+E(v)+'</li>').join("")+'</ol>'+extra+
+ '<ol>'+receivingLabSteps(l,market).map(v=>'<li>'+E(v)+'</li>').join("")+'</ol>'+extra+
  (m.href?'<a class="lc-lab-resource" target="_blank" rel="noopener noreferrer" href="'+m.href+'">Open receiving lab directory ↗</a>':'')+
  '</div></details>';
 }
@@ -79,10 +84,10 @@ const socalSchedules={
  ["annex","La Cienega","Call Apollo for pickup."]
  ],
  pathmd:[
- ["bh","Beverly Hills Flagship","Daily at 12:30 PM, inside the lab."],
+ ["bh","Beverly Hills Flagship","Daily at 12:30 AM, inside the lab."],
  ["sm","Santa Monica","Daily at 11:30 PM, designated lockbox."],
- ["mb","Manhattan Beach","Daily, 4:30–5:30 PM. Use the designated lockbox after closing."],
- ["annex","La Cienega","Daily before closing (5 PM)."]
+ ["mb","Manhattan Beach","Mon–Sat, 4:30–5:30 PM. Use the designated lockbox after closing. No pickup Sunday (clinic closed)."],
+ ["annex","La Cienega","Mon–Fri, before 5 PM. Use the designated lockbox after 6 PM (clinic closing). No pickup Saturday or Sunday (clinic closed)."]
  ]
 };
 function socalPickupSchedule(lab){return socalSchedules[lab]||[];}
@@ -263,10 +268,15 @@ function pickupSchedulingLabs(region){
   weekday:{label:"Weekday",method:"Approved local courier",phone:"310-423-2200",phoneLabel:"Laboratory outreach",phoneSource:pickupContactSources.cedars,phoneNote:"Public laboratory outreach number. Existing internal courier number 310-423-2233 requires confirmation with Cedars or your supervisor.",steps:["Use the clinic schedule below and the approved local courier contact. Confirm the direct Cedars courier number with outreach or use Apollo at 800-873-3444 when indicated.","Confirm the pickup and specimen temperature."]},
   weekend:{label:"Weekend / additional",method:"Approved Apollo procedure",phone:"800-873-3444",phoneLabel:"Apollo courier",phoneSource:pickupContactSources.apollo,phoneNote:"Main number verified; confirm current menu option for the Sollis account.",steps:["Call Apollo at 800-873-3444 for additional or after-hours pickup; follow the approved account procedure.","Follow the clinic-specific timing below and confirm specimen temperature."]}}}
  );
- if(socal||region==="fl")labs.push(
- {id:"pathmd",name:"PathMD",sub:"Local courier · if applicable",method:"Site-specific courier",modes:{main:{method:"Verify active service and local courier",steps:[
-  "Only use at clinics with active PathMD service. Confirm approved collection and packaging.",
-  "Confirm local courier, pickup time and handoff location; request pickup if not already arranged. Do not use another laboratory's shipping process."]}}}
+ if(region==="fl")labs.push({id:"pathmd",name:"PathMD",sub:"FedEx shipping",method:"FedEx",modes:{main:{method:"Schedule FedEx pickup",steps:[
+  "Place the insulated PathMD bag and dry printed lab slip in the outer FedEx bag. Seal it and attach the PathMD shipping label.",
+  "Schedule FedEx pickup using the approved clinic account and confirm the pickup window.",
+  "Record the FedEx tracking number and pickup confirmation in the Sendout Log."]}}});
+ if(socal)labs.push(
+ {id:"pathmd",name:"PathMD",sub:"Automatic local courier",method:"Automatic pickup",modes:{main:{method:"Standing courier pickup",steps:[
+  "Complete the Lab Sendout Log before staging specimens. PathMD courier pickup is automatic on the scheduled clinic operating days. No pickup request is needed.",
+  "Place the packed specimen in the designated pickup location according to the clinic schedule below. Maintain required specimen conditions until pickup.",
+  "La Cienega: no Saturday or Sunday pickup. Manhattan Beach: no Sunday pickup."]}}}
  );
  labs.push(...kitPickupLabs(region));
  if(socal)labs.push({id:"kits",name:"Special test kits",sub:"If applicable",method:"Kit-specific carrier",modes:{main:{method:"Approved carrier procedure",steps:["Follow the specific kit's approved carrier and pickup procedure.","Request pickup if required and verify clinic address, package count, ready time, and tracking or confirmation number before handoff."]}}});

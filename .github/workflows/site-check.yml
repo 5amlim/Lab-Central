@@ -21,6 +21,12 @@ jobs:
         run: node scripts/check-search.mjs
       - name: Check troubleshooting support contacts
         run: node scripts/check-troubleshooting-support.mjs
+      - name: Check PathMD menu and workflows
+        run: node scripts/check-pathmd-menu.mjs
+      - name: Check PathMD tab persistence
+        run: node scripts/check-pathmd-tab.mjs
+      - name: Check authentication-safe portal routes
+        run: node scripts/check-portal-route.mjs
       - name: Check JavaScript syntax
         shell: bash
         run: |

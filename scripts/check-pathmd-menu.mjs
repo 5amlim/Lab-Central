@@ -7,6 +7,21 @@ const api=window.LAB_PATHMD_REFERENCE;
 const byId=Object.fromEntries(api.panels.map(p=>[p.id,p]));
 assert.equal(api.panels.length,12);
 assert.equal(new Set(api.panels.map(p=>p.order)).size,12);
+const expectedOrders={
+  "resp-plus": "PCR PathMD - Respiratory Plus Panel",
+  "strep-a": "PCR PathMD - Strep A Panel",
+  "peds-resp": "PCR PathMD - Pediatrics Respiratory Panel",
+  "resp-limited": "PCR PathMD - Limited Respiratory Panel",
+  "gi": "PCR PathMD - Gastrointestinal Pathogen Panel (16)",
+  "gi-plus": "PCR PathMD - Gastrointestinal Plus Pathogen Panel (17 - with cyclospora)",
+  "wound": "PCR PathMD - Comprehensive Wound Panel",
+  "uti-standard": "PCR PathMD - UTI Standard",
+  "uti": "PCR PathMD - Urinary Tract Pathogen Detection (UTI + STI)",
+  "sti": "PCR PathMD - STI Pathogen Detection Test",
+  "sti-vaginitis": "PCR PathMD - STI with Vaginitis Pathogen Detection",
+  "fungal": "PCR PathMD - Fungal Panel"
+};
+assert.deepEqual(Object.fromEntries(api.panels.map(p=>[p.id,p.order])),expectedOrders);
 const defaultMenu=api.render();
 assert.equal((defaultMenu.match(/<article class="pmd-menu-card/g)||[]).length,12);
 assert.equal((defaultMenu.match(/<section class="pmd-panel-target-section"/g)||[]).length,12);
@@ -74,3 +89,204 @@ assert.ok(!api.render().includes('Panel 3'));
 click('data-pmd-compare-view',{pmdCompareView:'differences'});
 assert.ok(api.render().includes('data-pmd-compare-view="differences" aria-pressed="true"'));
 console.log('Verified 12 exact order-set searches, updated targets and comparison presets/selection.');
+
+const workflow=api.procedureForPrint();
+assert.match(workflow,/ATHENA<\/span> · DEFAULT/);
+assert.match(workflow,/PATHMD · BACKUP/);
+assert.ok(workflow.indexOf('Electronic order sets')<workflow.indexOf('Paper requisition'));
+assert.match(workflow,/will not automatically match to the Athena order/);
+assert.doesNotMatch(workflow,/Coming soon|Not active yet/i);
+assert.doesNotMatch(defaultMenu,/Coming soon|upcoming Athena order set/i);
+console.log('Verified Athena-first ordering, backup paper workflow and unmatched-result warning.');
+
+const expectedICD={
+  "resp-plus": [
+    "R05.1",
+    "J06.9"
+  ],
+  "peds-resp": [
+    "R05.1",
+    "J06.9"
+  ],
+  "resp-limited": [
+    "R05.1",
+    "J06.9"
+  ],
+  "gi": [
+    "R19.7",
+    "R10.84"
+  ],
+  "gi-plus": [
+    "R19.7",
+    "R10.84"
+  ],
+  "strep-a": [
+    "J02.9",
+    "J02.8"
+  ],
+  "wound": [
+    "L08.9",
+    "L08.89"
+  ],
+  "fungal": [
+    "B49",
+    "L08.9"
+  ],
+  "uti": [
+    "N39.0",
+    "R30.0",
+    "R82.9"
+  ],
+  "uti-standard": [
+    "N39.0",
+    "R30.0",
+    "R82.9"
+  ],
+  "sti": [
+    "Z20.2",
+    "A64",
+    "Z11.3"
+  ],
+  "sti-vaginitis": [
+    "N89.8",
+    "N76.0"
+  ]
+};
+assert.deepEqual(Object.fromEntries(api.panels.map(p=>[p.id,p.icd10])),expectedICD);
+assert.equal((defaultMenu.match(/class="pmd-suggested-icd"/g)||[]).length,12);
+assert.match(defaultMenu,/Use only codes supported by the member’s documented condition/);
+assert.match(defaultMenu,/Coverage is not guaranteed/);
+console.log("Verified all 12 suggested ICD-10 mappings and coding disclaimer.");
+
+for(const market of ['norcal','fl']){
+ api.setLocation(market,null);
+ const guide=api.procedureForPrint();
+ assert.match(guide,/insulated PathMD transport bag with a cold pack/);
+ assert.match(guide,/printed Athena lab slip in a separate sealed plastic bag or in the outer FedEx bag/);
+ assert.doesNotMatch(guide,/Verify transport conditions/);
+ assert.equal(api.regionalPacking(market).length,2);
+}
+for(const market of ['socal','ny',null]){
+ api.setLocation(market,null);
+ assert.equal(api.regionalPacking(market).length,0);
+ assert.doesNotMatch(api.procedureForPrint(),/Keep the printed lab slip dry/);
+}
+api.setLocation('socal',null);
+assert.match(api.procedureForPrint(),/Automatic local courier pickup/);
+assert.match(api.procedureForPrint(),/Verify transport conditions/);
+console.log('Verified NorCal and Florida packaging only; SoCal local courier unchanged.');
+
+for(const market of ['socal','norcal','fl']){
+ api.setLocation(market,null);
+ const rendered=api.procedureForPrint();
+ const example=rendered.match(/<div class="pmd-order-example">[\s\S]*?<\/div>/)[0];
+ assert.ok(example.includes(byId['gi-plus'].order));
+ assert.doesNotMatch(example,/data-pmd-copy|Copy order/);
+ assert.equal((rendered.match(/class="pmd-shipping-phase"/g)||[]).length,3);
+ assert.equal((rendered.match(/data-pmd-shipping-art=/g)||[]).length,market==='socal'?6:7);
+ assert.equal(rendered.includes('data-pmd-shipping-art="cold"'),market!=='socal');
+ assert.equal(rendered.includes('data-pmd-shipping-art="dry"'),market!=='socal');
+ assert.equal(rendered.includes('data-pmd-shipping-art="courier"'),market==='socal');
+}
+console.log('Verified GI-17 example without copy button and illustrated shipping layouts for all supported markets.');
+for(const market of ['norcal','fl']){
+ api.setLocation(market,null);
+ const guide=api.procedureForPrint();
+ assert.match(guide,/Collection & FedEx shipping/);
+ assert.match(guide,/Prepare the FedEx package/);
+ assert.match(guide,/Schedule FedEx pickup/);
+ assert.match(guide,/Document FedEx handoff/);
+ assert.doesNotMatch(guide,/Use only when FedEx shipping is the approved routing|Verify service activation|Confirm transport procedure/);
+}
+api.setLocation('socal',null);
+assert.match(api.procedureForPrint(),/Automatic local courier pickup/);
+assert.doesNotMatch(api.procedureForPrint(),/Schedule FedEx pickup|FedEx packaging reference/);
+console.log('Verified explicit FedEx instructions in NorCal and Florida only.');
+
+for(const market of ['socal','norcal','fl']){
+ const ref=api.workflowReference(market);
+ assert.match(ref,/Order in Athena/);
+ assert.match(ref,/Results will not automatically match/);
+ assert.equal((ref.match(/class="pmd-suggested-icd"/g)||[]).length,12);
+ assert.equal(ref.includes('Schedule FedEx pickup'),market!=='socal');
+ assert.equal(ref.includes('Automatic local courier pickup'),market==='socal');
+}
+assert.equal(api.workflowReference('ny'),'');
+console.log('Verified workflow details share all 12 orders, codes and market-specific transport.');
+
+api.setLocation('socal',null);
+assert.match(api.procedureForPrint(),/No pickup request is needed/);
+assert.match(api.workflowReference('socal'),/La Cienega has no weekend pickup; Manhattan Beach has no Sunday pickup/);
+assert.doesNotMatch(api.workflowReference('socal'),/Arrange local courier pickup/);
+
+api.setLocation('socal',null);
+for(const markup of [api.procedureForPrint(),api.workflowReference('socal')]){
+ assert.match(markup,/STEP 05<\/span><strong>Complete the Lab Sendout Log/);
+ assert.match(markup,/STEP 06<\/span><strong>Automatic local courier pickup/);
+ assert.doesNotMatch(markup,/Document transfer|pickup confirmation under the Lab Sendout Log/);
+}
+console.log('Verified SoCal Sendout Log precedes automatic courier pickup.');
+
+for(const days of ['Sunday','Saturday or Sunday']){
+ const notice=api.pickupClosedNotice('No pickup '+days+' (clinic closed).');
+ assert.match(notice,/class="pmd-pickup-closed"/);
+ assert.ok(notice.includes('No pickup: '+days));
+ assert.match(notice,/<small>Clinic closed<\/small>/);
+}
+console.log('Verified shared closure notice formatting for both clinics.');
+
+const previousMarkets=window.LAB_SENDOUT_MARKETS;
+window.LAB_SENDOUT_MARKETS={socalPickupSchedule:()=>[['annex','La Cienega','Mon–Fri, before 5 PM. Use the designated lockbox after 6 PM (clinic closing). No pickup Saturday or Sunday (clinic closed).']]};
+api.setLocation('socal',null);
+const lcSchedule=api.procedureForPrint();
+assert.match(lcSchedule,/Use the designated lockbox after 6 PM/);
+assert.match(lcSchedule,/No pickup: Saturday or Sunday/);
+assert.match(lcSchedule,/before 5 PM/);
+window.LAB_SENDOUT_MARKETS=previousMarkets;
+console.log('Verified La Cienega lockbox and weekend closure.');
+
+for(const market of ['socal','norcal','fl']){
+ api.setLocation(market,null);
+ for(const markup of [api.procedureForPrint(),api.workflowReference(market)]){
+  for(const kind of ['delivery','matching','review'])assert.match(markup,new RegExp('data-pmd-result-art="'+kind+'"'));
+  assert.match(markup,/will not automatically match to the original Athena order/);
+  assert.match(markup,/Review and reconcile the unmatched order/);
+ }
+}
+console.log('Verified illustrated result delivery, chart matching and aftercare in all supported markets.');
+
+assert.doesNotMatch(api.render(),/\$150/);
+const pricingButton={dataset:{pmdTab:'rates'}};
+handlers.click({target:{closest(selector){return selector.includes('[data-pmd-tab]')?pricingButton:null}}});
+const pricingMarkup=api.render();
+assert.match(pricingMarkup,/\$125 <small>\/ test maximum/);
+assert.match(pricingMarkup,/Amounts over \$125/);
+assert.match(pricingMarkup,/\$125 maximum per test/);
+assert.doesNotMatch(pricingMarkup,/\$150/);
+assert.match(pricingMarkup,/\$450/);
+console.log('Verified $125 cash-pay cap; original vendor list prices retained.');
+
+for(const market of ['socal','norcal','fl']){
+ api.setLocation(market,null);
+ const result=api.procedureForPrint();
+ assert.match(result,/class="pmd-result-layout"/);
+ assert.equal((result.match(/class="pmd-result-stage"/g)||[]).length,3);
+ assert.match(result,/Unmatched order/);
+ assert.match(result,/Review &amp; reconcile/);
+}
+console.log('Verified balanced three-stage result layout and labeled workflow illustrations.');
+
+const interpretation=api.procedureForPrint();
+assert.match(interpretation,/class="pmd-aftercare-reference pmd-interpretation" open/);
+assert.match(interpretation,/first-line/i);
+assert.match(interpretation,/second-line/i);
+assert.match(interpretation,/third-line \(when applicable\)/i);
+assert.doesNotMatch(interpretation,/class="pmd-therapy-lines"/);
+assert.match(interpretation,/Review each pathogen individually/);
+assert.match(interpretation,/Decision support only, not automatic treatment orders/);
+console.log('Verified visible, structured vendor report interpretation guidance.');
+
+assert.match(api.render(),/class="pmd-downloads" open/);
+for(const kind of ['guide','menu','billing'])assert.match(api.render(),new RegExp('pmd-doc-'+kind));
+assert.match(api.render(),/\$125 maximum per test/);
+console.log('Verified expanded reference documents with distinct PDF icons.');
