@@ -75,7 +75,7 @@
 .ae-step-title{max-width:850px}
 .ae-step-title h3{font-size:15px;margin-top:1px}
 .ae-step-title p{font-size:12px}
-.ae-ehr-preview{position:relative;margin:0 auto;width:100%;max-width:920px;overflow:hidden;border:1px solid #bfb8cb;border-radius:11px;box-shadow:0 3px 12px #30263c14;background:#e5e3e9;font-family:Arial,Helvetica,sans-serif;color:#282b36;font-size:11px}
+.ae-ehr-preview{position:relative;isolation:isolate;margin:0 auto;width:100%;max-width:920px;overflow:hidden;border:1px solid #bfb8cb;border-radius:11px;box-shadow:0 3px 12px #30263c14;background:#e5e3e9;font-family:Arial,Helvetica,sans-serif;color:#282b36;font-size:11px}
 .ae-ehr-topbar{display:flex;align-items:center;gap:24px;min-height:31px;padding:7px 12px;background:#735595;color:white}
 .ae-ehr-topbar strong{font-size:14px;color:white;font-weight:800;white-space:nowrap}
 .ae-ehr-topnav{font-size:10px;font-weight:650;color:#f7f0ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

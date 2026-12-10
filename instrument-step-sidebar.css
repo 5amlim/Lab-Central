@@ -383,3 +383,8 @@
   grid-column:1/-1;margin:0!important;min-width:0;max-width:100%;
  }
 }
+
+/* Keep positioned artwork and step-local controls behind the floating navigator. */
+@media screen {
+ .instrument-step-layout.is-narrow .instrument-step-content {isolation:isolate}
+}
