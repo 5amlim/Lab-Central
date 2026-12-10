@@ -178,7 +178,7 @@ function molecularMatches(query=molecularQuery){
  const smart=window.LAB_SMART_SEARCH;
  const matches=(text,fuzzy=false)=>normHTRX(text).includes(q)||Boolean(smart?.matches(text,raw,{fuzzy}));
  const htrxTextFor=p=>htrxText(p);
- const pathmdTextFor=p=>[p.name,p.category,p.terms,...Object.values(p.groups||{}).flat()].join(" ");
+ const pathmdTextFor=p=>[p.name,p.order,p.category,p.terms,...Object.values(p.groups||{}).flat()].join(" ");
  const exactHtrx=availableLabs().includes("htrx")?htrxRecords.filter(p=>matches(htrxTextFor(p))):[];
  const exactPathmd=(window.LAB_PATHMD_REFERENCE?.panels||[]).filter(p=>matches(pathmdTextFor(p)));
  // Consider near spellings only when no panel matches exactly. Do not expand
@@ -197,7 +197,7 @@ function molecularMatches(query=molecularQuery){
    text:[p.name,p.code,p.specimen,p.aliases].join(" ")
   })),
   ...pathmd.map(p=>({
-   lab:"pathmd",labName:"PathMD",id:p.id,name:p.name,code:"",
+   lab:"pathmd",labName:"PathMD",id:p.id,name:p.name,code:p.order||"",
    targets:Object.values(p.groups).flat(),groups:p.groups,
    specimen:"PathMD white-top tube; swab collection depends on specimen source",
    text:[p.name,p.category,p.terms].join(" ")

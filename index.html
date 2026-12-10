@@ -202,7 +202,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 <link rel="stylesheet" href="api-submission.css?v=20261104" media="all">
 <link rel="stylesheet" href="lab-calculators-guide.css?v=20261202-relaymed-topic-rails" media="all">
   <link rel="stylesheet" href="cedars-test-directory.css?v=20261204-gallery-photos" media="all">
-<link rel="stylesheet" href="pathmd-reference.css?v=20261204-shared-workspace" media="all">
+<link rel="stylesheet" href="pathmd-reference.css?v=20261209-pathmd-visible-targets" media="all">
   <link rel="stylesheet" href="qc-guide.css?v=20261125-sysmex-mock-barcodes" media="all">
   <link rel="stylesheet" href="biofire-visual.css?v=20261125-spotfire-manual-ui" media="all">
   <link rel="stylesheet" href="biofire-polished-steps.css?v=20261104" media="all">
@@ -728,8 +728,8 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="api-submission.js?v=20261204-shared-reference"></script>
 <script src="cedars-test-data.js?v=20261109-cedars-v1"></script>
   <script src="cedars-test-directory.js?v=20261204-gallery-photos"></script>
-  <script src="lab-calculators-guide.js?v=20261204-cedars-cleanup"></script>
-<script src="pathmd-reference.js?v=20261204-shared-workspace"></script>
+  <script src="lab-calculators-guide.js?v=20261209-pathmd-menu"></script>
+<script src="pathmd-reference.js?v=20261209-pathmd-visible-targets"></script>
 <script src="operations-guides.js?v=20261209-handout-print"></script>
 <script src="socal-daily-checklist.js?v=20261208-lab-personnel"></script>
 <script src="training-competency.js?v=20261208-qc-cap-ny"></script>
@@ -775,7 +775,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="analyzer-icons.js?v=20261104"></script>
 <script src="sidebar-icons.js?v=20261104"></script>
 <script src="lab-smart-search.js?v=20261130-pathmd-lockbox"></script>
-<script src="lab-search.js?v=20261208-temperature-humidity-references"></script>
+<script src="lab-search.js?v=20261209-pathmd-menu"></script>
 <script src="poc-kit-guide.js?v=20261208-ny-test-availability"></script>
 <script>
 (()=>{
@@ -4332,7 +4332,7 @@ function renderPathmdGuide(labTabs=''){
  const handout=(id,label)=>'<a href="collection-handouts.html?guide=pathmd-'+id+suffix+'&amp;v=20261204-cedars-ua-culture" target="_blank" rel="noopener noreferrer">'+svg('file-text')+'<span>'+label+'</span><span aria-hidden="true">↗</span></a>';
  const finder=market?window.LAB_CALCULATORS_GUIDE?.molecularFinder()||'':'';
  el('mainContent').innerHTML='<div class="lc-lab-page pmd-guide-page" data-lab-hub="pathmd">'+(labTabs?'<div class="pmd-guide-lab-tabs">'+labTabs+'</div>':'')+
- '<header class="pmd-guide-hero"><div class="lc-lab-page-head">'+labTile('pathmd','package')+'<div><span class="lc-lab-page-kicker">MOLECULAR SENDOUT GUIDE</span><h1 class="page-h1">PathMD</h1><p>Test menus, collection, ordering and clinic-approved transport.</p></div></div><div class="pmd-guide-facts"><span>'+svg('map-pin')+safeHtml(marketLabel)+'</span><span>'+svg('test-tube-2')+'15 test panels</span><span>'+svg('clipboard-check')+'Confirm clinic activation</span></div></header>'+prompt+
+ '<header class="pmd-guide-hero"><div class="lc-lab-page-head">'+labTile('pathmd','package')+'<div><span class="lc-lab-page-kicker">MOLECULAR SENDOUT GUIDE</span><h1 class="page-h1">PathMD</h1><p>Test menus, collection, ordering and clinic-approved transport.</p></div></div><div class="pmd-guide-facts"><span>'+svg('map-pin')+safeHtml(marketLabel)+'</span><span>'+svg('test-tube-2')+'12 test panels</span><span>'+svg('clipboard-check')+'Confirm clinic activation</span></div></header>'+prompt+
  window.LAB_PATHMD_REFERENCE.render()+
  '<section class="pmd-guide-resources" aria-label="Patient handouts and sendout resources"><div><h2>Patient handouts</h2><p>Print the instructions for the ordered specimen.</p></div><div class="pmd-guide-resource-links">'+handout('stool','Stool collection')+handout('urine','Urine collection')+'<button type="button" data-go="sendout" data-target-tab="labs/pathmd">'+svg('package')+'<span>Sendout resources</span><span aria-hidden="true">›</span></button></div></section>'+
  (finder?'<details class="pmd-advanced-finder"><summary>Advanced molecular search</summary>'+finder+'</details>':'')+'</div>';

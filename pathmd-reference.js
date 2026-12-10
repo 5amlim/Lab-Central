@@ -1,5 +1,5 @@
 /* PathMD reference, sourced from the uploaded November 2026 vendor documents.
- * Test menu: PathMD Molecular Test Menu Guide (3 pages).
+ * Test menu: Sollis Health Menu (2 pages), December 9, 2026; Athena order sets supplied separately.
  * Operations: PathMD Portal, Paper Requisition, Shipping & Results Quick Guide.
  * Rates: 2026 Patient Cash Pay Fee Schedule. Site validation is still required.
  */
@@ -15,46 +15,44 @@ const abxBacteria=items("Acinetobacter baumannii|Chlamydia trachomatis|Citrobact
 const abxFungi=items("Candida albicans|Candida dubliniensis/lusitaniae/tropicalis (group)|Candida glabrata|Candida krusei|Candida parapsilosis");
 const abxMarkers=items("Beta lactamase ampC|Beta lactamase CTX-M group 1|Beta lactamase CTX-M group 2|Beta lactamase SHV|Beta lactamase TEM|Carbapenem OXA-48|Carbapenem blaNDM/blaKPC|Fluoroquinolone gyrA|Fluoroquinolone parC|Fluoroquinolone qnrA|Fluoroquinolone qnrB|Fosfomycin fosA|Methicillin mecA|Sulfonamide sul|Tetracycline tetM/tetB/tetO|Trimethoprim dfrA|Vancomycin vanA|Vancomycin vanB");
 const panels=[
- {id:"resp-plus",category:"Respiratory",name:"Respiratory Plus Panel",page:1,terms:"upper respiratory comprehensive respiratory plus",groups:{
+ {id:"resp-plus",order:"PCR PathMD RespPlus",category:"Respiratory",name:"Respiratory Plus Panel",page:1,terms:"upper respiratory comprehensive respiratory plus",groups:{
   bacterial:items("Acinetobacter baumannii|Bordetella pertussis|Chlamydophila pneumoniae|Enterobacter cloacae|Haemophilus influenzae|Klebsiella aerogenes|Klebsiella pneumoniae|Legionella pneumophila|Moraxella catarrhalis|Mycoplasma pneumoniae|Proteus mirabilis|Pseudomonas aeruginosa|Staphylococcus aureus|Staphylococcus epidermidis|Streptococcus pneumoniae|Streptococcus pyogenes (Group A)"),
   viral:respExtended,resistance:items("Methicillin/Oxacillin mecA")}},
- {id:"resp-lite",category:"Respiratory",name:"Respiratory Lite Panel",page:1,terms:"small flu covid strep sore throat",groups:{
-  bacterial:items("Haemophilus influenzae|Moraxella catarrhalis|Mycoplasma pneumoniae|Streptococcus pyogenes (Group A)"),
-  viral:items("Influenza A|Influenza B|RSV|SARS-CoV-2 (COVID-19)")}},
- {id:"covid-flu-rsv",category:"Respiratory",name:"COVID / Flu / RSV",page:1,terms:"5 plex 5-plex influenza covid flu viral",groups:{
-  viral:items("SARS-CoV-2|Influenza A virus RNA|Influenza B virus RNA|Respiratory syncytial virus (RSV) RNA")}},
- {id:"strep-a",category:"Respiratory",name:"Streptococcus pyogenes (Group A Strep) Panel",page:1,terms:"strep a group a GAS sore throat",groups:{
-  bacterial:items("Streptococcus pyogenes (Group A Strep)")}},
- {id:"peds-resp",category:"Respiratory",name:"Pediatrics Respiratory Panel",page:1,terms:"pediatric children paediatric",groups:{
+
+
+ {id:"strep-a",order:"PCR PathMD- Strep A",category:"Respiratory",name:"Group A Strep (Streptococcus pyogenes) Panel",page:1,terms:"strep a group a GAS sore throat",groups:{
+  bacterial:items("Streptococcus pyogenes (Group A)")}},
+ {id:"peds-resp",order:"PCR PathMD-RespPlusPM (Peds Resp Panel)",category:"Respiratory",name:"Pediatrics Respiratory Panel",page:1,terms:"pediatric children paediatric",groups:{
   bacterial:items("Bordetella pertussis|Chlamydophila pneumoniae|Legionella pneumophila|Mycoplasma pneumoniae"),
   viral:items("Adenovirus|Coronavirus 229E|Coronavirus HKU1|Coronavirus NL63|Coronavirus OC43|Epstein-Barr virus (EBV, mononucleosis)|Enterovirus|Human metapneumovirus A|Human metapneumovirus B|Influenza A|Influenza B|Parainfluenza 1|Parainfluenza 2|Parainfluenza 3|Parainfluenza 4|Rhinovirus|RSV|SARS-CoV-2 (COVID-19)")}},
- {id:"resp-limited",category:"Respiratory",name:"Limited Respiratory Panel",page:1,terms:"limited respiratory pharyngitis sore throat tonsillar tonsil swab oropharyngeal throat",groups:{
+ {id:"resp-limited",order:"PCR PathMD LimitResp",category:"Respiratory",name:"Limited Respiratory Panel",page:1,terms:"limited respiratory pharyngitis sore throat tonsillar tonsil swab oropharyngeal throat",groups:{
   bacterial:items("Bordetella pertussis|Chlamydophila pneumoniae|Mycoplasma pneumoniae|Streptococcus pneumoniae|Streptococcus pyogenes (Group A)"),viral:respCore}},
- {id:"gi",category:"Gastrointestinal",name:"Gastrointestinal Pathogen Panel",page:1,terms:"GI stool diarrhea gastro stool test",groups:{
+ {id:"gi",order:"PCR PathMD GI-16",category:"Gastrointestinal",name:"Gastrointestinal Pathogen Panel",page:1,terms:"GI stool diarrhea gastro stool test",groups:{
   bacterial:giBacteria,viral:giViruses,parasitic:items("Cryptosporidium spp.|Entamoeba histolytica|Giardia lamblia")}},
- {id:"gi-plus",category:"Gastrointestinal",name:"Gastrointestinal Plus Pathogen Panel",page:1,terms:"GI plus stool cyclospora diarrhea",groups:{
+ {id:"gi-plus",order:"PCR PathMD GI-17",category:"Gastrointestinal",name:"Gastrointestinal Plus Pathogen Panel",page:1,terms:"GI plus stool cyclospora diarrhea",groups:{
   bacterial:giBacteria,viral:giViruses,parasitic:items("Cryptosporidium spp.|Cyclospora|Entamoeba histolytica|Giardia lamblia")}},
- {id:"wound",category:"Wound",name:"Wound Pathogen Detection with ABX",page:2,terms:"wound wound panel resistance",groups:{
+ {id:"wound",order:"PCR PathMD-W63 (Wound)",category:"Wound",name:"Comprehensive Wound Panel",page:2,terms:"wound wound panel resistance W63",groups:{
+  bacterial:items("Acinetobacter baumannii|Citrobacter freundii / Citrobacter braakii|Coagulase-negative Staphylococcus species (CoNS)|Enterobacter cloacae|Enterococcus faecium / Enterococcus faecalis|Escherichia coli|Klebsiella aerogenes|Klebsiella oxytoca / Klebsiella michiganensis|Klebsiella pneumoniae|Morganella morganii|Proteus mirabilis|Proteus vulgaris|Providencia rettgeri / Providencia stuartii|Pseudomonas aeruginosa|Serratia marcescens|Staphylococcus aureus|Staphylococcus saprophyticus|Streptococcus agalactiae|Streptococcus pyogenes"),
+  fungal:abxFungi,viral:items("Varicella Zoster Virus (VZV)"),
+  resistance:items("Beta-Lactamase ampC|Beta-Lactamase CTX-M|Beta-Lactamase IMP|Beta-Lactamase KPC|Beta-Lactamase NDM|Beta-Lactamase OXA|Beta-Lactamase SHV|Beta-Lactamase TEM|Beta-Lactamase VIM|Fluoroquinolones qnrABS|Fosfomycin fosA|Macrolides ermABC|Macrolides mefA|Methicillin/Oxacillin mecA|Sulfonamides sul|Tetracycline tetA/B/M/S|Trimethoprim dfrA1/11/5/17|Vancomycin vanA|Vancomycin vanB")}},
+ {id:"uti-standard",order:"PCR PathMD - SUTI (UTI Standard)",category:"Urinary",name:"UTI Standard",page:2,terms:"SUTI standard urine urinary panel",groups:{
+  bacterial:abxBacteria.filter(x=>!["Chlamydia trachomatis","Mycoplasma genitalium","Neisseria gonorrhoeae"].includes(x)),fungal:abxFungi,resistance:abxMarkers}},
+ {id:"uti",order:"PCR PathMD- 53 (UTI+STI)",category:"Urinary",name:"Urinary Tract Pathogen Detection (UTI + STI)",page:2,terms:"UTI urine urinary panel bladder",groups:{
   bacterial:abxBacteria,fungal:abxFungi,parasitic:items("Trichomonas vaginalis"),resistance:abxMarkers}},
- {id:"uti",category:"Urinary",name:"Urinary Tract Pathogen Detection with ABX",page:2,terms:"UTI urine urinary panel bladder",groups:{
-  bacterial:abxBacteria,fungal:abxFungi,parasitic:items("Trichomonas vaginalis"),resistance:abxMarkers}},
- {id:"sti",category:"Sexual health",name:"STI Pathogen Detection Test",page:2,terms:"sexually transmitted infection STD",groups:{
+ {id:"sti",order:"PCR PathMD - STI-10",category:"Sexual health",name:"STI Pathogen Detection Test",page:2,terms:"sexually transmitted infection STD",groups:{
   bacterial:items("Chlamydia trachomatis|Haemophilus ducreyi|Mycoplasma genitalium|Mycoplasma hominis|Neisseria gonorrhoeae|Treponema pallidum|Ureaplasma urealyticum"),
   viral:items("Herpes simplex virus 1 (HSV-1)|Herpes simplex virus 2 (HSV-2)"),
   parasitic:items("Trichomonas vaginalis")}},
- {id:"sti-vaginitis",category:"Sexual health",name:"STI with Vaginitis Pathogen Detection",page:2,terms:"STI vaginitis BV candida STD",groups:{
+ {id:"sti-vaginitis",order:"PCR PathMD-M-STIPANEL (Vaginitis)",category:"Sexual health",name:"STI with Vaginitis Pathogen Detection",page:2,terms:"STI vaginitis BV candida STD",groups:{
   bacterial:items("Atopobium vaginae|Bacteroides fragilis|BVAB-2|Chlamydia trachomatis|Escherichia coli|Enterococcus spp.|Gardnerella vaginalis|Haemophilus ducreyi|Lactobacillus crispatus|Lactobacillus gasseri|Lactobacillus iners|Lactobacillus jensenii|Megasphaera type 1|Megasphaera type 2|Mobiluncus curtisii|Mobiluncus mulieris|Mycoplasma genitalium|Mycoplasma hominis|Neisseria gonorrhoeae|Prevotella bivia|Staphylococcus aureus|Streptococcus agalactiae (Group B)|Treponema pallidum|Ureaplasma urealyticum"),
   viral:items("Herpes simplex virus 1 (HSV-1)|Herpes simplex virus 2 (HSV-2)"),
   fungal:items("Candida albicans|Candida dubliniensis|Candida glabrata|Candida krusei|Candida lusitaniae|Candida parapsilosis|Candida tropicalis"),
   parasitic:items("Trichomonas vaginalis")}},
- {id:"fungal",category:"Fungal",name:"Fungal Panel, RT-PCR",page:2,terms:"fungus yeast mold fungal skin",groups:{
+ {id:"fungal",order:"PCR PathMD-M-Fungal Panel",category:"Fungal",name:"Fungal Panel, RT-PCR",page:2,terms:"fungus yeast mold fungal skin",groups:{
   fungal:items("Alternaria spp.|Aspergillus spp.|Candida albicans|Candida glabrata|Candida krusei|Candida parapsilosis|Candida tropicalis|Cryptococcus spp.|Curvularia spp.|Epidermophyton floccosum|Fusarium spp.|Malassezia spp.|Meyerozyma guilliermondii|Microsporum canis|Sarocladium strictum|Scytalidium dimidiatum|Trichophyton anthropophilic spp.|Trichophyton zoophilic spp.|Trichosporon spp."),
   bacterial:items("Pseudomonas aeruginosa"),resistance:items("mecA (oxacillin resistance)")}},
- {id:"pre-op",category:"Other",name:"Pre-Procedure / Pre-Surgery Pathogen Detection with ABX",page:3,terms:"preoperative surgery presurgery pre-procedure",groups:{
-  bacterial:abxBacteria,fungal:abxFungi,parasitic:items("Trichomonas vaginalis"),resistance:abxMarkers}},
- {id:"prostatitis",category:"Urinary",name:"Prostatitis Pathogen Detection with ABX",page:3,terms:"prostate male genital urinary",groups:{
-  bacterial:items("Acinetobacter baumannii|Chlamydia trachomatis|Citrobacter freundii|Enterobacter cloacae|Enterococcus faecium/faecalis|Escherichia coli|Gardnerella vaginalis|Haemophilus ducreyi|Klebsiella aerogenes|Klebsiella oxytoca|Klebsiella pneumoniae|Morganella morganii|Mycoplasma genitalium|Mycoplasma hominis|Neisseria gonorrhoeae|Proteus mirabilis|Proteus vulgaris|Pseudomonas aeruginosa|Serratia marcescens|Staphylococcus aureus|Staphylococcus saprophyticus|Streptococcus agalactiae|Treponema pallidum|Ureaplasma urealyticum"),
-  viral:items("Herpes simplex virus 1 (HSV-1)|Herpes simplex virus 2 (HSV-2)"),fungal:abxFungi,parasitic:items("Trichomonas vaginalis"),resistance:abxMarkers}}
+
+
 ];
 const rates=[
  ["Strep A","$35"],["5 Plex (COVID, RSV, Flu A/B)","$137"],["COVID Plus","$195"],
@@ -63,16 +61,17 @@ const rates=[
  ["Pre-procedure Panel","$450"],["Wound Panel","$450"],["Prostatitis Panel","$450"],
  ["Urinalysis","$10"]
 ];
-const categoryOptions=["All","Respiratory","Gastrointestinal","Urinary","Sexual health","Wound","Fungal","Other"];
-const tabOptions=[["menu","Test menu"],["ordering","Ordering"],["shipping","Collection & shipping"],["results","Results"],["rates","Cash-pay rates"]];
+const categoryOptions=["All","Respiratory","Gastrointestinal","Urinary","Sexual health","Wound","Fungal"];
+const tabOptions=[["menu","Test menu"],["compare","Compare panels"],["ordering","Ordering"],["shipping","Collection & shipping"],["results","Results"],["rates","Cash-pay rates"]];
 const groupNames={bacterial:"Bacterial",viral:"Viral",fungal:"Fungal / yeast",parasitic:"Parasite / protozoal",resistance:"Resistance markers"};
 let tab="menu",category="All",query="",selectedPanelId="";
+let compareIds=["gi","gi-plus"];
 let selectedMarket="socal",selectedClinic=null;
 function setLocation(market,clinic){selectedMarket=market;selectedClinic=clinic;}
 
 function safeSearch(s){return String(s).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/\be\.?\s*coli\b/g,"escherichia coli").replace(/\bstrep a\b/g,"streptococcus pyogenes");}
 function searchText(p){
- return safeSearch([p.name,p.category,p.terms,...Object.values(p.groups).flat()].join(" "));
+ return safeSearch([p.name,p.order,p.category,p.terms,...Object.values(p.groups).flat()].join(" "));
 }
 function filtered(){
  const needle=safeSearch(query.trim());
@@ -114,7 +113,7 @@ function pmdPicture(kind){
 const pmdLabels='<strong>Label the tube itself:</strong> patient first and last name, DOB, collection <strong>date and time</strong>, <strong>specimen source</strong> and <strong>collector initials</strong>. Keep the barcode readable.';
 function pmdCollectionMode(p){
  if(p.id==="gi"||p.id==="gi-plus")return "stool";
- if(p.id==="uti"||p.id==="prostatitis")return "urine";
+ if(p.id==="uti"||p.id==="uti-standard")return "urine";
  if(p.id==="sti"||p.id==="sti-vaginitis")return "urine-or-swab";
  return "swab";
 }
@@ -161,31 +160,44 @@ function pmdCollection(p){
 }
 
 function pmdTargetSection(p){
- const targetCount=Object.values(p.groups).reduce((sum,items)=>sum+items.length,0);
  return '<section class="pmd-panel-target-section" aria-label="Pathogens and markers in '+e(p.name)+'">'+
-  '<header class="pmd-panel-target-header"><div><span class="pmd-mini-label">TEST MENU</span><h4>Pathogens &amp; markers</h4><p>Organisms and resistance markers included in this panel</p></div>'+
-  '<span class="pmd-panel-target-count">'+targetCount+' targets</span></header>'+
   '<div class="pmd-panel-target-list">'+groupHtml(p.groups)+'</div></section>';
 }
 function menuCards(){
  const arr=filtered();
  const card=p=>{
   const count=Object.values(p.groups).reduce((sum,items)=>sum+items.length,0);
-  const open=selectedPanelId?selectedPanelId===p.id:query.trim().length>1&&arr.length===1;
   const specimen={urine:'Urine',stool:'Stool','urine-or-swab':'Urine or site swab',swab:'Site swab'}[pmdCollectionMode(p)];
-  const collectionLabel='Confirm approved specimen source';
-  return '<details class="pmd-menu-card'+(selectedPanelId===p.id?' is-targeted':'')+'" data-pmd-panel-id="'+e(p.id)+'" '+(open?'open':'')+'><summary><span class="pmd-panel-heading"><strong>'+highlighted(p.name)+'</strong><small>'+count+' listed '+(count===1?'target':'targets')+'</small></span><span class="pmd-specimen-chip" title="'+collectionLabel+'">'+e(specimen)+'</span><span class="pmd-expand-arrow" aria-hidden="true"></span></summary>'+
-   '<div class="pmd-menu-body">'+pmdTargetSection(p)+pmdCollection(p)+'<small class="pmd-menu-source">Vendor menu guide · page '+p.page+'</small></div></details>';
+  return '<article class="pmd-menu-card'+(selectedPanelId===p.id?' is-targeted':'')+'" data-pmd-panel-id="'+e(p.id)+'">'+
+   '<header class="pmd-panel-card-head"><div class="pmd-panel-heading"><h5>'+highlighted(p.name)+'</h5><small>'+count+' listed '+(count===1?'target':'targets')+'</small></div></header>'+
+   orderLine(p)+pmdTargetSection(p)+
+   '<details class="pmd-specimen-details"><summary><span class="pmd-specimen-summary-text"><strong>Specimen requirements &amp; collection</strong><small>'+e(specimen)+' · White-top tube</small></span><span class="pmd-expand-arrow" aria-hidden="true"></span></summary><div class="pmd-specimen-content">'+pmdCollection(p)+'</div></details></article>';
  };
- return '<div class="pmd-results-count" id="pmd-result-count"><strong>'+arr.length+'</strong> of '+panels.length+' menus'+(query?' matching “'+e(query)+'”':'')+'</div>'+
+ return '<div class="pmd-results-count" id="pmd-result-count"><strong>'+arr.length+'</strong> of '+panels.length+' panels'+(query?' matching “'+e(query)+'”':'')+'</div>'+
  (arr.length?'<div class="pmd-menu-categories">'+categoryOptions.filter(c=>c!=='All').map(c=>{
   const group=arr.filter(p=>p.category===c);
   return group.length?'<section class="pmd-menu-category" data-pmd-group="'+e(c)+'"><header class="pmd-category-heading"><h4>'+e(c)+'</h4><span>'+group.length+' '+(group.length===1?'panel':'panels')+'</span></header><div class="pmd-menu-grid">'+group.map(card).join('')+'</div></section>':'';
  }).join('')+'</div>':'<div class="pmd-no-results"><strong>No matching test menus</strong><p>Try a pathogen name, panel name or category, or clear the search.</p><button type="button" data-pmd-clear>Clear search &amp; filters</button></div>');
 }
+function orderLine(p){
+ return '<div class="pmd-athena-line"><div><span class="pmd-mini-label">ATHENA ORDER SET</span><strong>'+highlighted(p.order)+'</strong></div><button type="button" class="pmd-copy" data-pmd-copy="'+e(p.id)+'" aria-label="Copy '+e(p.order)+'">Copy</button></div>';
+}
+function compare(){
+ const chosen=compareIds.map(id=>panels.find(p=>p.id===id)).filter(Boolean);
+ const groupKeys=Object.keys(groupNames);
+ const row=(label,values)=>'<tr><th scope="row">'+e(label)+'</th>'+values.map(v=>'<td>'+ (v?'<span class="pmd-covered" aria-label="Listed">✓</span>':'<span class="pmd-not-listed" aria-label="Not listed">–</span>')+'</td>').join('')+'</tr>';
+ const matrix=groupKeys.map(k=>{
+  const names=[...new Set(chosen.flatMap(p=>p.groups[k]||[]))].sort((a,b)=>a.localeCompare(b));
+  return names.length?'<tr class="pmd-compare-group"><th colspan="'+(chosen.length+1)+'">'+e(groupNames[k])+'</th></tr>'+names.map(n=>row(n,chosen.map(p=>(p.groups[k]||[]).includes(n)))).join(''):'';
+ }).join('');
+ return '<div class="pmd-compare-intro"><h4>Compare panel coverage</h4><p>Select two or three panels to see listed targets side by side. A dash means not listed in the supplied menu. Grouped targets are compared as written; this is not a clinical equivalence or specimen suitability determination.</p></div>'+
+ '<div class="pmd-compare-presets"><button type="button" data-pmd-preset="resp-plus,peds-resp,resp-limited">Respiratory</button><button type="button" data-pmd-preset="gi,gi-plus">GI</button><button type="button" data-pmd-preset="uti-standard,uti">UTI</button><button type="button" data-pmd-preset="sti,sti-vaginitis">STI</button></div>'+
+ '<div class="pmd-compare-selects">'+[0,1,2].map(i=>'<label>Panel '+(i+1)+(i===2?' (optional)':'')+'<select data-pmd-compare="'+i+'">'+(i===2?'<option value="">None</option>':'')+panels.map(p=>'<option value="'+e(p.id)+'" '+(compareIds[i]===p.id?'selected':'')+' '+(compareIds.includes(p.id)&&compareIds[i]!==p.id?'disabled':'')+'>'+e(p.name)+'</option>').join('')+'</select></label>').join('')+'</div>'+
+ '<div class="pmd-compare-scroll" tabindex="0" aria-label="Panel coverage comparison"><table class="pmd-compare-table"><thead><tr><th scope="col">Listed target</th>'+chosen.map(p=>'<th scope="col">'+e(p.name)+'<small>'+e(p.order)+'</small><button type="button" class="pmd-copy" data-pmd-copy="'+e(p.id)+'">Copy order set</button></th>').join('')+'</tr></thead><tbody>'+matrix+'</tbody></table></div>';
+}
 function menu(){
- return '<div class="pmd-searchbar"><label for="pmd-test-search">Search test menus &amp; pathogens</label>'+
-  '<div class="pmd-search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="pmd-test-search" type="search" autocomplete="off" placeholder="e.g. RSV, Candida, UTI, mecA, GI..." value="'+e(query)+'"><span class="pmd-search-key">15 menus</span></div></div>'+
+ return '<div class="pmd-searchbar"><label for="pmd-test-search">Search panels, pathogens or Athena order sets</label>'+
+  '<div class="pmd-search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="pmd-test-search" type="search" autocomplete="off" placeholder="e.g. RSV, Candida, GI-17, RespPlus, mecA" value="'+e(query)+'"><span class="pmd-search-key">'+panels.length+' panels</span></div></div>'+
   '<div class="pmd-filter-list" aria-label="Filter PathMD test panels">'+categoryOptions.map(c=>
     '<button type="button" data-pmd-category="'+e(c)+'" aria-pressed="'+(category===c)+'" class="pmd-filter'+(category===c?' is-selected':'')+'">'+e(c)+' <span class="pmd-filter-count">'+(c==='All'?panels.length:panels.filter(p=>p.category===c).length)+'</span></button>').join("")+'</div>'+
   '<div id="pmd-menu-results">'+menuCards()+'</div>'+
@@ -194,13 +206,13 @@ function menu(){
 const sequence=(arr)=>'<ol class="pmd-steps">'+arr.map(([heading,body],i)=>
  '<li><span class="pmd-step-number">'+String(i+1).padStart(2,"0")+'</span><div><strong>'+e(heading)+'</strong><p>'+e(body)+'</p></div></li>').join('')+'</ol>';
 function ordering(){
- return '<div class="pmd-section-lead"><h4>Submit a PathMD sample</h4><p>Current Sollis workflow: submit an Athena aftercare order, then complete a paper requisition for the specimen.</p></div>'+
- '<div class="pmd-current-flow"><span class="pmd-current-label">CURRENT WORKFLOW</span><strong>Athena aftercare order + paper requisition</strong><span>2 steps</span></div>'+
+ return '<div class="pmd-section-lead"><h4>Submit a PathMD sample</h4><p>Find the exact PCR PathMD order set in Athena under Diagnoses &amp; Orders. Retain the existing aftercare and paper requisition workflow until any change is confirmed.</p></div>'+
+ '<div class="pmd-current-flow"><span class="pmd-current-label">CURRENT WORKFLOW</span><strong>Athena PCR order set + aftercare + paper requisition</strong><span>2 steps</span></div>'+
  '<div class="pmd-ordering-grid">'+
-  '<section class="pmd-ordering-card"><div class="pmd-order-card-top"><span class="pmd-order-step">01</span><div><span class="pmd-mini-label">ATHENA</span><h5>Place an aftercare order</h5></div></div>'+
-   '<p>In the patient chart, submit an <strong>Aftercare</strong> order to follow up on the requested PathMD panel.</p>'+
-   '<div class="pmd-order-example"><span>AFTERCARE ORDER</span><strong>Follow up on &ldquo;[Panel Name]&rdquo;</strong></div>'+
-   '<p class="pmd-order-hint">Use the ordered panel name so the follow-up instruction clearly identifies the test.</p>'+
+  '<section class="pmd-ordering-card"><div class="pmd-order-card-top"><span class="pmd-order-step">01</span><div><span class="pmd-mini-label">ATHENA</span><h5>Select the PathMD order set</h5></div></div>'+
+   '<p>In Diagnoses &amp; Orders, search <strong>PathMD</strong> and select the matching PCR order set. Use the Lab Central Test menu tab to find its exact name. Confirm its contents before signing. Maintain the current aftercare follow-up instructions.</p>'+
+   '<div class="pmd-order-example"><span>ATHENA ORDER SET EXAMPLE</span><strong>PCR PathMD GI-16</strong></div>'+
+   '<p class="pmd-order-hint">Existing aftercare instruction: Follow up on the ordered panel.</p>'+
   '</section>'+
   '<section class="pmd-ordering-card"><div class="pmd-order-card-top"><span class="pmd-order-step">02</span><div><span class="pmd-mini-label">PATHMD</span><h5>Complete the paper requisition</h5></div></div>'+
    '<ul class="pmd-order-checklist">'+
@@ -258,20 +270,20 @@ function pricing(){
  '<div class="pmd-rate-list">'+rates.map(([name,price])=>'<div class="pmd-rate-row"><span>'+e(name)+'</span><strong>'+e(price)+'</strong></div>').join("")+'</div></details>'+
  '<div class="pmd-inline-note"><strong>Eligibility:</strong> The vendor schedule describes uninsured/self-pay eligibility and states payment is due at service. Confirm clinic-approved payment instructions and applicable billing terms. Do not store payment card details here.</div>';
 }
-function renderContent(){return tab==="menu"?menu():tab==="ordering"?ordering():tab==="shipping"?shipping():tab==="results"?results():pricing();}
+function renderContent(){return tab==="menu"?menu():tab==="compare"?compare():tab==="ordering"?ordering():tab==="shipping"?shipping():tab==="results"?results():pricing();}
 function render(){
  return '<section class="pmd-reference" id="pathmd-reference" aria-label="PathMD searchable laboratory reference">'+
- '<div class="pmd-reference-head"><div><h3>Test menus &amp; workflows</h3><p>Search by panel or pathogen, or browse by specimen and clinical category.</p></div><span class="pmd-source-chip">'+panels.length+' panels</span></div>'+
+ '<div class="pmd-reference-head"><div><h3>Test menus &amp; workflows</h3><p>12 current Sollis panels. Search by pathogen or Athena order set. Expand specimen instructions when needed.</p></div><span class="pmd-source-chip">'+panels.length+' panels</span></div>'+
  '<div class="pmd-tabs" role="tablist" aria-label="PathMD reference sections">'+tabOptions.map(([id,label])=>
   '<button type="button" role="tab" id="pmd-tab-'+id+'" data-pmd-tab="'+id+'" aria-selected="'+(id===tab)+'" aria-controls="pmd-tab-panel" tabindex="'+(tab===id?'0':'-1')+'" class="pmd-tab'+(tab===id?' is-active':'')+'">'+e(label)+'</button>').join("")+'</div>'+
  '<div id="pmd-tab-panel" role="tabpanel" aria-labelledby="pmd-tab-'+tab+'" tabindex="0" class="pmd-tab-panel">'+renderContent()+'</div>'+
- '<details class="pmd-downloads"><summary class="pmd-downloads-summary"><strong>Reference documents</strong><span>3 PDF summaries</span><span class="pmd-expand-arrow" aria-hidden="true"></span></summary><p class="pmd-downloads-caption">Shortened Lab Central reference sheets, not the original PathMD documents.</p>'+
+ '<details class="pmd-downloads"><summary class="pmd-downloads-summary"><strong>Reference documents</strong><span>3 PDF references</span><span class="pmd-expand-arrow" aria-hidden="true"></span></summary><p class="pmd-downloads-caption">Updated Sollis menu and separate Lab Central operational reference sheets.</p>'+
  '<div class="pmd-download-grid">'+
  '<a target="_blank" rel="noopener noreferrer" href="assets/reference-pdfs/pathmd-order-shipping-reference.pdf"><span class="pmd-download-icon">PDF</span><span><strong>Vendor quick-guide summary</strong><small>Legacy portal &amp; FedEx reference, not the current Sollis ordering workflow</small></span><span aria-hidden="true">↗</span></a>'+
- '<a target="_blank" rel="noopener noreferrer" href="assets/reference-pdfs/pathmd-test-menu-index.pdf"><span class="pmd-download-icon">PDF</span><span><strong>Molecular menu index</strong><small>15 panels by clinical category</small></span><span aria-hidden="true">↗</span></a>'+
+ '<a target="_blank" rel="noopener noreferrer" href="assets/reference-pdfs/pathmd-test-menu-index.pdf"><span class="pmd-download-icon">PDF</span><span><strong>Sollis Health Menu</strong><small>12 current panels · original vendor PDF</small></span><span aria-hidden="true">↗</span></a>'+
  '<a target="_blank" rel="noopener noreferrer" href="assets/reference-pdfs/pathmd-cash-pay-cap-reference.pdf"><span class="pmd-download-icon">PDF</span><span><strong>Cash-pay cap</strong><small>$150 maximum per test</small></span><span aria-hidden="true">↗</span></a>'+
  '</div></details>'+
- '<div class="pmd-source-foot"><strong>Source references</strong><span>PathMD Molecular Test Menu Guide, pages 1–3 · PathMD Portal, Paper Requisition, Shipping &amp; Results Quick Guide · 2026 Patient Cash Pay Fee Schedule</span></div>'+
+ '<div class="pmd-source-foot"><strong>Source references</strong><span>PathMD Sollis Health Menu, pages 1–2 (December 2026) · Athena order set screenshot · PathMD Portal, Paper Requisition, Shipping &amp; Results Quick Guide · 2026 Patient Cash Pay Fee Schedule</span></div>'+
  '</section>';
 }
 function refresh(focusTab=false){
@@ -281,6 +293,18 @@ function refresh(focusTab=false){
  if(focusTab)document.querySelector(".pmd-tab.is-active")?.focus({preventScroll:true});
 }
 document.addEventListener("click",event=>{
+ const copy=event.target.closest("#pathmd-reference [data-pmd-copy]");
+ if(copy){
+  const p=panels.find(p=>p.id===copy.dataset.pmdCopy);
+  if(p){
+   const original=copy.textContent;
+   const fallback=()=>{const t=document.createElement("textarea");t.value=p.order;t.style.position="fixed";t.style.opacity="0";document.body.append(t);t.select();let ok=false;try{ok=document.execCommand("copy");}catch(_){}t.remove();return ok;};
+   const done=ok=>{copy.textContent=ok?"Copied":"Select text to copy";setTimeout(()=>{if(copy.isConnected)copy.textContent=original;},1800);};
+   if(navigator.clipboard?.writeText)navigator.clipboard.writeText(p.order).then(()=>done(true),()=>done(fallback()));else done(fallback());
+  }return;
+ }
+ const preset=event.target.closest("#pathmd-reference [data-pmd-preset]");
+ if(preset){compareIds=preset.dataset.pmdPreset.split(",");refresh();return;}
  const tabBtn=event.target.closest("#pathmd-reference [data-pmd-tab]");
  if(tabBtn){
   if(tabOptions.some(x=>x[0]===tabBtn.dataset.pmdTab)){tab=tabBtn.dataset.pmdTab;refresh(true);}
@@ -289,6 +313,15 @@ document.addEventListener("click",event=>{
  const filter=event.target.closest("#pathmd-reference [data-pmd-category]");
  if(filter){selectedPanelId="";category=filter.dataset.pmdCategory;refresh();document.querySelector('[data-pmd-category="'+CSS.escape(category)+'"]')?.focus({preventScroll:true});return;}
  if(event.target.closest("#pathmd-reference [data-pmd-clear]")){selectedPanelId="";query="";category="All";refresh();document.querySelector("#pmd-test-search")?.focus({preventScroll:true});}
+});
+document.addEventListener("change",event=>{
+ const select=event.target.closest?.("#pathmd-reference [data-pmd-compare]");
+ if(!select)return;
+ const i=Number(select.dataset.pmdCompare);
+ compareIds[i]=select.value;
+ compareIds=compareIds.filter(Boolean);
+ refresh();
+ document.querySelector('[data-pmd-compare="'+i+'"]')?.focus({preventScroll:true});
 });
 document.addEventListener("input",event=>{
  if(event.target?.id!=="pmd-test-search")return;

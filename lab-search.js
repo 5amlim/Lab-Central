@@ -142,7 +142,7 @@ const checklists=[
 const referenceDocs=[
  ['pathmd-cash-pay-cap-reference.pdf','PathMD Cash-Pay Reference','pathmd price cost 150 dollar cap'],
  ['pathmd-order-shipping-reference.pdf','PathMD Ordering and Shipping Reference','pathmd courier pickup instructions specimen'],
- ['pathmd-test-menu-index.pdf','PathMD Test Menu Index','pathmd pathogens limited respiratory molecular tests']
+ ['pathmd-test-menu-index.pdf','PathMD Sollis Health Menu','pathmd pathogens limited respiratory molecular tests']
 ];
 let cached=null, cachedRestricted={};
  const allowsHiv=market=>!['ny','fl'].includes(market);
