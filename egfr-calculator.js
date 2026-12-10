@@ -207,6 +207,7 @@
         '<div class="egfr-category-line"><strong class="egfr-category-title">'+esc(category[0])+' · '+esc(category[2])+'</strong>'+
         '<div class="egfr-category-range">'+esc(category[1])+' mL/min/1.73 m²</div></div>'+
         '<p>'+esc(category[3])+'</p>';
+      result.dispatchEvent(new CustomEvent("labcentral:calculation-complete",{bubbles:true}));
     }
     form.addEventListener("submit", calculateFromForm);
     form.addEventListener("reset", function () {

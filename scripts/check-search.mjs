@@ -165,9 +165,9 @@ assert.equal(nearPiccoloSuggestions[0]?.title,'Piccolo Xpress',
 assert.notEqual(quickSuggest('pathfas troponin',{panelResults:[]})[0]?.title,'PATHFAST',
  'Specific multiword assay searches should not be replaced by a generic analyzer guide');
 const labelMarkup=index.slice(index.indexOf('function renderSearchSuggestion('),index.indexOf('function refreshSearchSuggestions('));
-assert.ok(labelMarkup.includes("data-kind=")&&labelMarkup.includes("search-suggestion-kind")&&
- labelMarkup.includes("Equipment")&&labelMarkup.includes("Document"),
- 'Search dropdown must render category labels for informative colors');
+assert.ok(labelMarkup.includes("data-kind=")&&!labelMarkup.includes("search-suggestion-kind")&&
+ index.includes("search-test-type")&&index.includes("In-house testing")&&index.includes("Sendout testing"),
+ 'Search dropdown must retain type styling and section headings without redundant per-result tags');
 const categorizedCss=readFileSync(resolve(root,'lab-search.css'),'utf8');
 for(const kind of ['equipment','inhouse','sendout','tool','document','quality','workflow'])
  assert.ok(categorizedCss.includes('[data-kind="'+kind+'"]'),'Missing search category styling: '+kind);

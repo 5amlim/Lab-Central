@@ -304,3 +304,163 @@
 .search-lab-submenu.is-inline .search-suggestion{min-height:60px;grid-template-columns:30px minmax(0,1fr) 14px;gap:6px}
 .search-lab-submenu.is-inline .search-suggestion-icon{width:30px;height:30px}
 @media(prefers-reduced-motion:reduce){.search-suggestion{transition:none}}
+
+/* Typeahead categories: compact, relevance-ordered expandable sections. */
+.search-suggestion-options{gap:4px}
+.search-result-group{min-width:0;border:1px solid #e3e9ed;border-radius:9px;background:#fff;overflow:hidden}
+.search-group-toggle{display:flex;align-items:center;gap:7px;width:100%;min-height:37px;padding:7px 8px;text-align:left;font:inherit;color:#35546a;background:#f8fafb;border:0;cursor:pointer}
+.search-group-toggle:hover,.search-group-toggle[aria-selected="true"]{background:#eaf3f5}
+.search-group-toggle[aria-expanded="true"]{background:#f0f5f7;border-bottom:1px solid #e3e9ed}
+.search-group-toggle strong{flex:1;font-size:12px;font-weight:750;line-height:1.3}
+.search-group-icon{display:grid;place-items:center;flex:0 0 23px;height:23px;border-radius:6px;background:#e9eff3;color:#658398}
+.search-group-icon svg{width:15px;height:15px}
+.search-result-group[data-search-group="tests"] .search-group-icon{background:#e3f1ec;color:#347665}
+.search-group-count{font-size:10px;font-weight:650;color:#718594;font-variant-numeric:tabular-nums}
+.search-group-chevron{width:7px;height:7px;flex:none;border-right:1.5px solid #7c929f;border-bottom:1.5px solid #7c929f;transform:rotate(45deg);margin:0 3px 3px;transition:transform .15s}
+.search-group-toggle[aria-expanded="true"] .search-group-chevron{transform:rotate(225deg);margin-bottom:0}
+.search-group-items{display:grid;gap:4px;padding:4px}
+.search-group-items[hidden],.search-group-item[hidden]{display:none!important}
+.search-group-items .search-suggestion{grid-template-columns:26px minmax(0,1fr) 12px;gap:7px;padding:7px 6px;min-height:48px;border-left-width:2px;box-shadow:none}
+.search-group-items .search-suggestion-icon{width:26px;height:26px;border-radius:6px}
+.search-group-items .search-suggestion-icon svg{width:16px;height:16px}
+.search-group-items .search-suggestion-body{gap:2px}
+.search-group-items .search-suggestion-body strong{font-size:12px;line-height:1.3}
+.search-group-items .search-suggestion-kind{font-size:9px;padding:2px 4px}
+.search-group-items .search-suggestion-description{font-size:10px;line-height:1.3}
+.search-group-more{display:flex;align-items:center;gap:5px;justify-content:space-between;width:100%;padding:7px 6px;background:#f7fafb;border:0;border-radius:6px;color:#396a7d;font:inherit;font-size:10px;font-weight:700;text-align:left;cursor:pointer}
+.search-group-more small{font-weight:500;color:#718594;margin-right:auto}
+.search-group-more:hover,.search-group-more[aria-selected="true"]{background:#e7f1f3}
+.search-group-toggle:focus-visible,.search-group-more:focus-visible{outline:2px solid #62a9a7;outline-offset:-2px}
+@media(prefers-reduced-motion:reduce){.search-group-chevron{transition:none}}
+
+/* Quiet phase-style labels within the expanded test suggestion group. */
+.search-test-type{display:flex;align-items:center;gap:5px;padding:8px 5px 5px;color:#687b89;font-size:9px;font-weight:750;letter-spacing:.085em;line-height:1.4;text-transform:uppercase}
+.search-test-type svg{width:12px;height:12px;flex:0 0 12px;color:inherit}
+.search-group-item:first-child>.search-test-type{padding-top:4px}
+.search-group-item:not(:first-child)>.search-test-type{margin-top:3px;border-top:1px solid #edf1f3}
+
+/* A single vendor identity in the flyout header; tests are compact text rows. */
+.search-lab-submenu-heading{justify-content:flex-start;gap:7px;padding:7px 8px}
+.search-lab-submenu-heading .search-suggestion-icon{flex:0 0 24px;width:24px;height:24px;border-radius:5px}
+.search-lab-submenu-heading .search-suggestion-icon svg{width:15px;height:15px}
+.search-lab-submenu-heading strong{color:#35546a}
+.search-lab-submenu-heading .search-lab-match-count{margin-left:auto;text-align:right;line-height:1.3}
+.search-lab-submenu .search-suggestion[data-search-child],
+.search-lab-submenu.is-inline .search-suggestion[data-search-child]{grid-template-columns:minmax(0,1fr) 12px;gap:7px;min-height:43px;padding:7px 9px;margin:0;border:1px solid transparent;border-bottom-color:#edf1f3;border-radius:5px;box-shadow:none;background:#fff}
+.search-lab-submenu .search-suggestion[data-search-child] .search-suggestion-body{gap:3px}
+.search-lab-submenu .search-suggestion[data-search-child] strong{font-size:12px;font-weight:700;line-height:1.35}
+.search-lab-submenu .search-suggestion[data-search-child] .search-suggestion-description{font-size:10px;line-height:1.35}
+.search-lab-submenu .search-suggestion[data-search-child]:last-child{border-bottom-color:transparent}
+.search-lab-submenu .search-suggestion[data-search-child]:is(:hover,:focus-visible,[aria-selected="true"]){background:var(--lab-tint);border-color:var(--lab-accent)}
+
+/* Emphasize the analyzer without introducing another badge. */
+.search-suggestion[data-kind="inhouse"] .search-instrument-name{font-weight:750;font-size:11px;color:#355f70}
+
+/* Compact codes and a non-interactive, anchored coverage preview. */
+.search-test-code{display:inline-block;vertical-align:baseline;padding:2px 5px;margin-right:5px;border:1px solid #d8e4eb;border-radius:4px;background:#eff4f7;color:#34556c;font-size:10px;line-height:1.25;font-weight:750;letter-spacing:.025em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.search-test-specimen{color:#617785}
+.search-coverage-preview{position:fixed;z-index:1005;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid #d6e3e8;border-radius:11px;box-shadow:0 10px 30px #19394c22;pointer-events:auto;color:#34566a}
+.search-coverage-header{flex:none;display:flex;align-items:center;gap:7px;padding:10px 12px;background:#f3f7f8;border-bottom:1px solid #e2eaee}
+.search-coverage-header svg{width:15px;height:15px;color:#5d8591}
+.search-coverage-header strong{font-size:12px}
+.search-coverage-header>span{margin-left:auto;color:#6c8290;font-size:10px}
+.search-coverage-body{padding:10px 12px;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.search-coverage-group+.search-coverage-group{margin-top:10px;padding-top:8px;border-top:1px solid #edf1f3}
+.search-coverage-group h4{margin:0 0 5px;color:#627987;font-size:9px;text-transform:uppercase;letter-spacing:.07em}
+.search-coverage-targets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;margin:0;padding:0 0 0 13px;list-style:disc}
+.search-coverage-targets>li{font-size:10.5px;line-height:1.4;padding-left:1px;overflow-wrap:anywhere}
+.search-coverage-targets>li::marker{color:#82a2ad;font-size:9px}
+.search-coverage-name{font-size:12px;font-weight:650;margin:0 0 6px}
+.search-coverage-note{font-size:10px;line-height:1.5;color:#687e8b;margin:0}
+@media print{.search-coverage-preview{display:none!important}}
+
+.search-coverage-preview.is-narrow .search-coverage-targets{grid-template-columns:minmax(0,1fr)}
+.search-coverage-targets:has(>li:only-child){grid-template-columns:minmax(0,1fr)}
+
+
+/* Compact versions of the same assay marks shown on instrument overviews. */
+.search-group-items .search-suggestion.search-suggestion-has-assay{grid-template-columns:36px minmax(0,1fr) 12px;min-height:51px;gap:7px}
+.search-assay-art{display:grid;place-items:center;width:36px;height:36px;min-width:0;flex:none}
+.search-assay-art .ac-disc{width:34px;height:34px;border-width:2px;box-shadow:inset 0 0 0 3px #f8fafb,inset 0 0 0 7px var(--disc-color),0 1px 3px #ccd7df}
+.search-assay-art .ac-disc-hole{width:7px;height:7px;top:50%;left:50%;transform:translate(-50%,-50%);border-width:1px}
+.search-assay-art .ac-disc>span{display:none}
+.search-assay-art .ac-spotfire-mark{width:36px;height:36px;flex-basis:36px;padding:3px;border-radius:8px}
+.search-assay-art .ac-spotfire-mark-face{border-radius:5px}
+.search-assay-art .ac-spotfire-mark b{font-size:18px}
+.search-assay-art .ac-spotfire-mark-mini b{font-size:15px}
+.search-assay-art .ac-spotfire-mark small{font-size:6px;margin-top:1px;color:#4a879b}
+.search-assay-art .ac-gip-mark b{font-size:12px}
+.search-assay-art .ac-card-index{width:34px;height:34px;border-radius:8px;font-size:12px;line-height:1}
+.search-assay-art.ac-kit-coded .ac-card-index{background:var(--ac-kit-tint);color:var(--ac-kit-deep);border:1px solid color-mix(in srgb,var(--ac-strip) 27%,transparent)}
+.search-assay-art[data-assay-device="pathfast"] .ac-card-index{background:var(--pf-pale);color:var(--pf-deep);border:1px solid var(--pf-outline)}
+
+/* Unified results: clear identity, quiet metadata, complete bullet lists. */
+.lab-search-sources .lab-search-source-header{background:#f7fafb;border-bottom-color:#e2eaee;padding:13px 16px}
+.lab-search-sources .lab-search-source-items{background:#fff;padding:10px;gap:8px}
+.lab-search-sources .lab-search-source-mark.has-source-logo{background:white;border:1px solid #dce6eb;padding:5px;box-sizing:border-box}
+.lab-search-source-mark.has-source-logo img{width:100%;height:100%;object-fit:contain}
+.lab-search-source-mark>svg{width:21px;height:21px}
+.lab-search-sources .lab-search-source-count{border-radius:6px;background:transparent;color:#647f8e;font-weight:650;padding:4px 6px}
+.lab-search-sources .lab-search-source-heading h3{font-size:16px}
+.lab-search-sources .lab-panel-search-result{box-shadow:none;border-left-width:2px}
+.lab-search-sources .lab-panel-search-result .lab-panel-search-top{padding:13px 15px;gap:12px}
+.lab-search-panel-identity{display:flex;align-items:flex-start;gap:11px;flex:1;min-width:0}
+.lab-search-panel-copy{min-width:0;flex:1}
+.lab-search-panel-identity>.search-assay-art,.lab-search-molecular-mark{flex:none;width:38px;height:38px;display:grid;place-items:center}
+.lab-search-panel-identity>.search-assay-art>svg{width:22px;height:22px;color:#56838c}
+.lab-search-molecular-mark .pmd-title-icon{width:36px;height:36px;display:grid;place-items:center;border:1px solid #e5deed;border-radius:8px;background:#f4eff9;color:#80669e}
+.lab-search-molecular-mark svg{width:21px;height:21px}
+.lab-search-sources .lab-search-refined .lab-panel-search-top h3,.lab-search-sources .gs-orderable-test h3{font-size:15px;font-weight:780;color:#24465a;overflow-wrap:anywhere}
+.lab-search-order-reference{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:10px;color:#788897;margin-top:5px}
+.lab-search-order-reference b{color:#7953a5;font-weight:750}
+.lab-search-order-reference strong{font-size:11px;font-weight:650;color:#546b7c;overflow-wrap:anywhere}
+.lab-search-sources .lab-search-refined .lab-panel-target-hits.lab-search-matched-list{display:block;margin:0 15px 10px;padding:9px 11px;background:#f7fafb;border:1px solid #e7eef1;border-radius:7px}
+.lab-search-matched-list>strong,.lab-panel-target-group>h4{display:flex;align-items:center;gap:7px;margin:0 0 6px;font-size:10px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:#627b89}
+.lab-search-matched-list>strong>span,.lab-panel-target-group>h4>span{font-size:10px;font-weight:600;color:#81929d;letter-spacing:0}
+.lab-search-target-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 22px;list-style:disc;padding:0 0 0 15px;margin:0}
+.lab-search-target-list.is-single{grid-template-columns:minmax(0,1fr)}
+.lab-search-target-list>li{font-size:12px;line-height:1.45;overflow-wrap:anywhere;color:#3b596d;padding-left:1px;min-width:0}
+.lab-search-target-list>li::marker{color:#83a7ae;font-size:10px}
+.lab-search-target-list .ac-calculation{display:block;margin-top:5px}
+.lab-search-sources .lab-search-refined .lab-panel-target-groups{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:13px 15px 16px}
+.lab-search-refined .lab-panel-target-group+.lab-panel-target-group{padding-top:11px;border-top:1px solid #eaf0f3}
+.lab-search-sources .lab-search-refined .lab-panel-all-targets>summary{justify-content:space-between;text-align:left;gap:10px;padding:10px 15px;font-size:11px;font-weight:680;color:#486c80;background:#fcfdfd}
+.lab-search-refined .lab-panel-target-summary-action{display:flex;align-items:center;gap:9px;flex-shrink:0;color:#65808f}
+.lab-search-sources .lab-search-refined .lab-panel-athena{box-shadow:none;transform:none}
+.lab-search-sources .gs-orderable-test .lab-panel-search-top h3{margin:0 0 7px}
+.lab-search-sources .gs-orderable-test .gs-test-verification{color:#667e8e;background:#fafcfd;font-size:10.5px}
+@media(max-width:600px){.lab-search-sources .lab-panel-search-result .lab-panel-search-top{padding:11px;gap:9px}.lab-search-target-list{grid-template-columns:minmax(0,1fr);gap:4px}.lab-search-sources .lab-search-refined .lab-panel-target-hits.lab-search-matched-list{margin:0 11px 9px}.lab-search-sources .lab-search-refined .lab-panel-all-targets>summary{padding:10px 11px;flex-wrap:wrap}.lab-search-sources .lab-search-refined .lab-panel-target-groups{padding:11px}.lab-search-sources .lab-search-source-items{padding:8px}}
+
+
+/* Stronger legibility at the existing type sizes, in previews and full results. */
+.search-coverage-preview{color:#294657}
+.search-coverage-header strong{color:#243f51;font-weight:750}
+.search-coverage-header>span{color:#536b7a;font-weight:600}
+.search-coverage-group h4,.lab-search-matched-list>strong,.lab-panel-target-group>h4{color:#465f6e;font-weight:780}
+.search-coverage-targets>li,.lab-search-target-list>li{color:#294657;font-weight:550}
+.search-coverage-targets>li::marker,.lab-search-target-list>li::marker{color:#527e89}
+.lab-search-matched-list>strong>span,.lab-panel-target-group>h4>span{color:#536b7a;font-weight:650}
+
+/* PathMD uses the same visual emphasis as in-house instrument names. */
+.search-suggestion[data-lab="pathmd"]{--suggestion-accent:#8a70ad;--suggestion-soft:#f5f1fa;--suggestion-text:#6b508f}
+.search-suggestion[data-lab="pathmd"] .search-pathmd-name{font-weight:750;font-size:11px;color:#6b508f}
+
+/* Illustrated resource cards: one compact visual at the leading edge. */
+.gs-result.has-result-art{display:grid;grid-template-columns:46px minmax(0,1fr);align-items:start;gap:11px;min-height:108px;padding:13px 15px}
+.gs-result-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0;align-self:stretch}
+.gs-result-copy .gs-result-type{margin-bottom:4px}
+.gs-result-copy small{margin:4px 0 9px}
+.gs-result-art{width:46px;height:46px;box-sizing:border-box;display:grid;place-items:center;border:1px solid #dce6eb;border-radius:9px;background:#eff5f7;color:#547c90;overflow:hidden}
+.gs-result-art>svg{width:23px;height:23px}
+.gs-result-art--device{background:#f6f8fa;padding:3px}
+.gs-result-art--device .card-device-art{display:grid;place-items:center;width:100%;height:100%;min-width:0;min-height:0}
+.gs-result-art--device .home-device-svg{width:100%;height:100%;max-height:38px;display:block}
+.gs-result-art--brand{background:#fff;padding:6px}
+.gs-result-art--brand img{width:100%;height:100%;object-fit:contain}
+.gs-result-art--clinical{color:#a25c6b;background:#f9eff1;border-color:#efdee3}
+.gs-result-art--athena{background:#f1edf8;color:#7953a5;border-color:#e4daef}
+.gs-result-athena{font-size:22px;font-weight:750}
+.gs-result-art--tool{color:#4d788c;background:#eff5f8}
+.gs-result-art--workflow,.gs-result-art--quality{color:#4c7e72;background:#eef6f3;border-color:#dcebe5}
+.gs-result-art--document{color:#6b7795;background:#f1f3f8}
+@media(max-width:480px){.gs-result.has-result-art{grid-template-columns:40px minmax(0,1fr);gap:9px;padding:11px;min-height:94px}.gs-result-art{width:40px;height:40px}.gs-result-art--device .home-device-svg{max-height:32px}}

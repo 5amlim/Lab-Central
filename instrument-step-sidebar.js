@@ -159,7 +159,12 @@ function syncRailProgress(nav,index,total,phases){
   header.classList.add("lc-rail-progress-head");
  }
  const current=Math.max(0,index+1);
- const valueText="Step "+current+" of "+total;
+ const phase=phaseAt(phases,index);
+ const label=phase?.label||"Step position";
+ const phaseCaption=meter.querySelector(".lc-rail-progress-caption span");
+ if(phaseCaption.textContent!==label)phaseCaption.textContent=label;
+ if(phaseCaption.title!==label)phaseCaption.title=label;
+ const valueText="Step "+current+" of "+total+(phase?" · "+phase.label:"");
  if(meter.getAttribute("aria-valuemax")!==String(total))meter.setAttribute("aria-valuemax",String(total));
  if(meter.getAttribute("aria-valuenow")!==String(current))meter.setAttribute("aria-valuenow",String(current));
  if(meter.getAttribute("aria-valuetext")!==valueText)meter.setAttribute("aria-valuetext",valueText);

@@ -20,7 +20,7 @@ const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>
 // Actual manufacturer figures cropped from the supplied PDF and published as
 // local static assets by the source-extraction workflow. Clicking zooms to the
 // unchanged original illustration. BioThreat is hardware-only, not clinical IFU.
-const photo=(file,alt)=>'<a class="bf-source-image" href="assets/biofire/'+esc(file)+'" target="_blank" rel="noopener" title="Open full-size manufacturer illustration">'+
+const photo=(file,alt)=>'<a class="bf-source-image" href="assets/biofire/'+esc(file)+'" data-image-zoom title="Zoom manufacturer illustration">'+
  '<img src="assets/biofire/'+esc(file)+'" alt="'+esc(alt)+'" loading="lazy" decoding="async"></a>';
 const direct=(num,file,alt)=>photo("handling/"+num+"-"+file+".png",alt);
 const pair=(a,b)=>'<div class="bf-photos-pair">'+a+b+'</div>';

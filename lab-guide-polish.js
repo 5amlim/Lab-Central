@@ -6,7 +6,7 @@ const E=s=>String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g
 const origin="https://manuals.plus/biofire/423745-pouch-loading-station-with-filmarray-system-manual";
 const photo=n=>"https://manuals.plus/wp-content/uploads/2022/01/BIOFIRE-423745-Pouch-Loading-Station-with-FilmArray-System-fig-"+n+".jpg";
 const fig=(title,art,note,cls="")=>'<figure class="lc-visual '+cls+'"><div class="lc-visual-label">'+E(title)+'</div><div class="lc-visual-body">'+art+'</div><figcaption>'+E(note)+'</figcaption></figure>';
-const manual=(n,alt)=>'<a class="lc-manual-photo" href="'+photo(n)+'" target="_blank" rel="noopener noreferrer" title="Open original BIOFIRE reference image"><img loading="lazy" src="'+photo(n)+'" alt="'+E(alt)+'"><span class="lc-photo-reference">Original loading-station reference ↗</span></a>';
+const manual=(n,alt)=>'<a class="lc-manual-photo" href="'+photo(n)+'" data-image-zoom title="Zoom BIOFIRE reference image"><img loading="lazy" src="'+photo(n)+'" alt="'+E(alt)+'"><span class="lc-photo-reference">Zoom loading-station reference ⊕</span></a>';
 const tile=(html)=>'<div class="lc-figure-grid">'+html+'</div>';
 const ref='<p class="lc-manual-credit">Reference: <a target="_blank" rel="noopener noreferrer" href="'+origin+'">BIOFIRE loading-station illustrated guide</a>. Example figures are from a COVID-19 FilmArray guide. Follow the ordered GI / SPOTFIRE panel IFU for sample volumes, materials and software prompts.</p>';
 const svg=(body,alt,view="0 0 600 310")=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+view+'" role="img" aria-label="'+E(alt)+'">'+body+'</svg>';

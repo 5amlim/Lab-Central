@@ -65,7 +65,7 @@ const categoryOptions=["All","Respiratory","Gastrointestinal","Urinary","Sexual 
 const tabOptions=[["menu","Test menu"],["compare","Compare panels"],["ordering","Ordering"],["shipping","Collection & shipping"],["results","Results"],["rates","Cash-pay rates"]];
 const groupNames={bacterial:"Bacterial",viral:"Viral",fungal:"Fungal / yeast",parasitic:"Parasite / protozoal",resistance:"Resistance markers"};
 let tab="menu",category="All",query="",selectedPanelId="";
-let compareIds=["gi","gi-plus"];
+let compareIds=["gi","gi-plus"],compareDifferencesOnly=false;
 let selectedMarket="socal",selectedClinic=null;
 function setLocation(market,clinic){selectedMarket=market;selectedClinic=clinic;}
 
@@ -86,8 +86,8 @@ function highlighted(text){
 }
 function groupHtml(groups){
  return Object.entries(groups).map(([kind,values])=>
-  '<section class="pmd-analyte-group pmd-analyte-'+e(kind)+'"><h5>'+e(groupNames[kind])+' <small>'+values.length+'</small></h5><div class="pmd-targets">'+
-   values.map(value=>'<span class="pmd-target">'+highlighted(value)+'</span>').join("")+'</div></section>').join('');
+  '<section class="pmd-analyte-group pmd-analyte-'+e(kind)+'"><h5>'+e(groupNames[kind])+' <small>'+values.length+'</small></h5><ul class="pmd-targets'+(values.length>=12?' pmd-targets-long':values.length>=6?' pmd-targets-medium':'')+'">'+
+   values.map(value=>'<li class="pmd-target">'+highlighted(value)+'</li>').join("")+'</ul></section>').join('');
 }
 
 /* Visual collection instructions reused on every PathMD panel. */
@@ -100,7 +100,7 @@ function pmdPicture(kind){
  const swab='<path d="M43 22L101 74" stroke="#b8a38a" stroke-width="5" stroke-linecap="round"/><ellipse cx="105" cy="78" rx="7" ry="10" transform="rotate(-41 105 78)" fill="#fff" stroke="#9cafbf" stroke-width="2"/>';
  let art='';
  if(kind==="urine-cup")art=urine+'<path d="M87 16v13" stroke="#c6a64b" stroke-width="3" stroke-linecap="round"/><path d="M82 23l5 6 5-6" fill="none" stroke="#c6a64b" stroke-width="2"/>';
- else if(kind==="urine-mix")art=urine+'<path d="M83 22l17 63" stroke="#b8a38a" stroke-width="5" stroke-linecap="round"/><ellipse cx="101" cy="87" rx="6" ry="8" fill="#fff" stroke="#abc0c9" stroke-width="1.5"/><path d="M110 52q19 11 2 27" stroke="#739fa8" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M117 78l-6 2 1-7" fill="#739fa8"/><rect x="124" y="11" width="52" height="25" rx="12" fill="#e6f3f1" stroke="#b6dcd4"/><text x="150" y="28" text-anchor="middle" fill="#24776b" font-family="Arial,sans-serif" font-size="13" font-weight="bold">× 10</text>';
+ else if(kind==="urine-mix")art=urine+'<g class="lc-demo-mix"><path d="M83 22l17 63" stroke="#b8a38a" stroke-width="5" stroke-linecap="round"/><ellipse cx="101" cy="87" rx="6" ry="8" fill="#fff" stroke="#abc0c9" stroke-width="1.5"/></g><path d="M110 52q19 11 2 27" stroke="#739fa8" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M117 78l-6 2 1-7" fill="#739fa8"/><rect x="124" y="11" width="52" height="25" rx="12" fill="#e6f3f1" stroke="#b6dcd4"/><text x="150" y="28" text-anchor="middle" fill="#24776b" font-family="Arial,sans-serif" font-size="13" font-weight="bold">× 10</text>';
  else if(kind==="stool-cup")art=stool+'<path d="M85 16v12" stroke="#9c7b5d" stroke-width="2.5" stroke-linecap="round"/><path d="M80 23l5 6 5-6" fill="none" stroke="#9c7b5d" stroke-width="2"/>';
  else if(kind==="stool-swab")art=stool+'<path d="M55 17l55 63" stroke="#b8a38a" stroke-width="5" stroke-linecap="round"/><ellipse cx="111" cy="82" rx="8" ry="11" transform="rotate(-40 111 82)" fill="#987359" stroke="#785741" stroke-width="1.6"/><circle cx="119" cy="78" r="3" fill="#b18b6d"/>';
  else if(kind==="collect-swab")art=swab+'<path d="M123 39c10 5 16 14 18 23m-13-30c14 7 23 20 25 33" stroke="#8cb6af" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="154" cy="26" r="7" fill="#e1f2ee"/><path d="M154 22v8m-4-4h8" stroke="#538e82" stroke-width="2"/>';
@@ -111,6 +111,41 @@ function pmdPicture(kind){
  return bg+art+'</svg>';
 }
 const pmdLabels='<strong>Label the tube itself:</strong> patient first and last name, DOB, collection <strong>date and time</strong>, <strong>specimen source</strong> and <strong>collector initials</strong>. Keep the barcode readable.';
+// Source labels reflect the existing Sollis instructions. Verify anatomical sites not specified by the supplied menu.
+function pmdSpecimenSource(p){
+ const sources={
+  'resp-plus':{label:'Respiratory swab',verify:true},
+  'peds-resp':{label:'Respiratory swab',verify:true},
+  'resp-limited':{label:'Tonsillar / oropharyngeal swab',verify:false},
+  'strep-a':{label:'Throat swab',verify:true},
+  'gi':{label:'Stool',verify:false},
+  'gi-plus':{label:'Stool',verify:false},
+  'uti-standard':{label:'Urine',verify:false},
+  'uti':{label:'Urine',verify:false},
+  'sti':{label:'Urine or genital swab',verify:true},
+  'sti-vaginitis':{label:'Vaginal swab',verify:true},
+  'wound':{label:'Wound swab',verify:true,siteNote:true},
+  'fungal':{label:'Wound swab / nail clipping',verify:true,siteNote:true,variableTube:true}
+ };
+ return sources[p.id]||{label:'Check ordered specimen source',verify:true};
+}
+// Compact specimen pictograms, based on the existing approved source labels.
+function pmdSpecimenIcon(kind){
+ const art={
+  swab:'<path d="m5 19 12-12" stroke="#9ca8b2" stroke-width="1.8"/><rect x="14" y="2" width="5.5" height="8.5" rx="2.75" transform="rotate(45 16.75 6.25)" fill="#fff" stroke="#7289a2" stroke-width="1.3"/><path d="m4 20 3-3" stroke="#7289a2" stroke-width="2"/>',
+  urine:'<rect x="4" y="5" width="16" height="4" rx="1.5" fill="#fff" stroke="#8296aa" stroke-width="1.3"/><path d="M5.5 9h13l-1.4 11H6.9Z" fill="#fff" stroke="#8296aa" stroke-width="1.3"/><path d="M7 14h10l-.7 5H7.7Z" fill="#e9c65d"/><path d="M8 12h3" stroke="#a9b6c1" stroke-width="1"/>',
+  stool:'<rect x="4" y="5" width="16" height="4" rx="1.5" fill="#fff" stroke="#8296aa" stroke-width="1.3"/><path d="M5.5 9h13l-1.4 11H6.9Z" fill="#fff" stroke="#8296aa" stroke-width="1.3"/><path d="M8 18c-1-2 1-3 2-3-1-2 2-4 4-2 2 0 4 3 2 5Z" fill="#a17a5c" stroke="#886548" stroke-width=".7"/>',
+  nail:'<path d="M7 19c-1-4-2-7-1-11a6 6 0 0 1 12 1c0 4-1 7-3 10Z" fill="#e4c7ae" stroke="#9d8c82" stroke-width="1.2"/><path d="M8 8a4 4 0 0 1 8 0v4H8Z" fill="#fff7ef" stroke="#bba89b" stroke-width="1"/>',
+  tube:'<rect x="8" y="6" width="8" height="15" rx="3.5" fill="#fff" stroke="#8296aa" stroke-width="1.3"/><path d="M9.3 14h5.4v3.7a2.7 2.7 0 0 1-5.4 0Z" fill="#b8d9d3"/><rect x="7" y="3" width="10" height="5" rx="1.4" fill="#fff" stroke="#8296aa" stroke-width="1.3"/><path d="M10 4.5v2m4-2v2" stroke="#c4ced7" stroke-width="1"/>'
+ };
+ return '<svg class="pmd-specimen-mini-icon" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+art[kind]+'</svg>';
+}
+function pmdSpecimenSummary(p,source){
+ const kind=p.id==='gi'||p.id==='gi-plus'?'stool':p.id==='uti'||p.id==='uti-standard'?'urine':'swab';
+ const icons=p.id==='sti'?['urine','swab']:p.id==='fungal'?['swab','nail']:[kind];
+ const part=(label,art)=>'<span class="pmd-specimen-mini-part">'+art.map(pmdSpecimenIcon).join('')+'<span>'+e(label)+'</span></span>';
+ return '<span class="pmd-specimen-mini-row">'+part(source.label,icons)+(source.verify?'<span class="pmd-specimen-mini-note">Confirm site</span>':'')+(!source.variableTube?part('White-top tube',['tube']):'')+'</span>';
+}
 function pmdCollectionMode(p){
  if(p.id==="gi"||p.id==="gi-plus")return "stool";
  if(p.id==="uti"||p.id==="uti-standard")return "urine";
@@ -135,27 +170,28 @@ function pmdCollectionSteps(mode){
 }
 function pmdStepCards(mode){
  return '<div class="pmd-collection-steps">'+pmdCollectionSteps(mode).map(([title,description,picture],index)=>
-  '<div class="pmd-collection-step"><div class="pmd-step-picture">'+pmdPicture(picture)+'</div><div class="pmd-collection-step-copy"><span class="pmd-collection-step-no">STEP '+String(index+1).padStart(2,"0")+'</span><strong>'+e(title)+'</strong><p>'+e(description)+'</p></div></div>').join('')+'</div>';
+  '<div class="pmd-collection-step"><div class="pmd-step-picture">'+pmdPicture(picture)+(picture==='urine-mix'?'<button type="button" class="lc-demo-replay" data-lc-demo aria-label="Replay illustrative swab mixing demonstration"><span aria-hidden="true">↻</span> Replay mixing</button>':'')+'</div><div class="pmd-collection-step-copy"><span class="pmd-collection-step-no">STEP '+String(index+1).padStart(2,"0")+'</span><strong>'+e(title)+'</strong><p>'+e(description)+'</p></div></div>').join('')+'</div>';
 }
 function pmdCollection(p){
  const mode=pmdCollectionMode(p);
- const note=mode==="urine"?"URINE · THICK SWAB × 10":mode==="stool"?"STOOL · THICK SWAB":mode==="urine-or-swab"?"URINE OR SITE SWAB":"APPROVED SITE SWAB";
+ const source=pmdSpecimenSource(p);
+ const note=mode==="urine"?"URINE · THICK SWAB × 10":mode==="stool"?"STOOL · THICK SWAB":mode==="urine-or-swab"?"URINE OR SITE SWAB":source.label.toUpperCase();
  const pharyngitisNote=p.id==="resp-limited"?
   '<aside class="pmd-pharyngitis-note" aria-label="Pharyngitis and tonsillar swab collection">'+
   '<strong>PHARYNGITIS / TONSILLAR SWAB</strong>'+
   '<p>A tonsillar (oropharyngeal) swab can be used for this panel. Swab the tonsillar pillars and posterior pharynx, avoiding contact with the tongue, teeth and cheeks. Place the collected swab in the PathMD white-top tube.</p></aside>':'';
- const paths=mode==="urine-or-swab"?
+ const paths=source.variableTube?'<p class="pmd-collection-intro">PathMD lists wound swabs and nail clippings for fungal testing. Confirm the appropriate container and handling with PathMD before collecting; white-top swab instructions are not nail-clipping instructions.</p>':mode==="urine-or-swab"?
   '<div class="pmd-collection-path"><h5>Urine specimen</h5><p>When urine is the approved specimen source for the ordered panel:</p>'+pmdStepCards("urine")+'</div>'+
   '<div class="pmd-collection-path"><h5>Swab specimen</h5><p>When a site-specific swab is the approved specimen source:</p>'+pmdStepCards("swab")+'</div>':
   pmdStepCards(mode);
  return '<section class="pmd-collection" aria-label="Specimen collection instructions for '+e(p.name)+'">'+
   '<div class="pmd-collection-heading"><div><span class="pmd-mini-label">SPECIMEN COLLECTION</span><h4>How to collect</h4></div>'+
-  '<div class="pmd-collection-tags"><span>1 WHITE-TOP TUBE</span><span>'+note+'</span></div></div>'+
-  '<p class="pmd-collection-intro">Use one PathMD white-top transport tube for this panel. Confirm the ordered specimen source is approved before collection.</p>'+
+  '<div class="pmd-collection-tags"><span>'+(source.variableTube?'CONFIRM CONTAINER':'1 WHITE-TOP TUBE')+'</span><span>'+e(note)+'</span></div></div>'+
+  '<p class="pmd-collection-intro">'+(source.variableTube?'Confirm the specimen-specific container.':'Use one PathMD white-top transport tube for the approved swab or specimen.')+' <strong>Source: '+e(source.label)+'.</strong> '+(source.verify?'Confirm the exact approved collection site in the Athena order or with PathMD before collecting.':'Confirm the ordered specimen source is approved before collection.')+(source.siteNote?' Enter the collection site in Note to Lab.':'')+'</p>'+
   pharyngitisNote+
   paths+
   '<div class="pmd-label-instruction"><div class="pmd-label-art">'+pmdPicture("label")+'</div><div><span class="pmd-collection-step-no">REQUIRED ON EVERY TUBE</span><p>'+pmdLabels+'</p></div></div>'+
-  '<div class="pmd-collection-foot">Close the tube securely. Match the tube with the completed paper requisition and follow the clinic-approved PathMD pickup procedure.</div>'+
+  '<div class="pmd-collection-foot">Close the tube securely. Match the tube with the completed PathMD paper requisition and include the required transport paperwork. Follow the clinic-approved pickup procedure.</div>'+
   '</section>';
 }
 
@@ -163,15 +199,46 @@ function pmdTargetSection(p){
  return '<section class="pmd-panel-target-section" aria-label="Pathogens and markers in '+e(p.name)+'">'+
   '<div class="pmd-panel-target-list">'+groupHtml(p.groups)+'</div></section>';
 }
+// Small category-specific line icons distinguish panels without implying a specimen type.
+function panelTitleIcon(p){
+ const paths={
+  'Respiratory':'<path d="M12 3v9m0-5L9 10m3-3 3 3M9 6C6 6 3 11 3 15c0 3 2 5 5 5 2 0 3-1 3-3v-5M15 6c3 0 6 5 6 9 0 3-2 5-5 5-2 0-3-1-3-3v-5"/>',
+  'Gastrointestinal':'<path d="M10 3v5c0 2 2 3 4 2 2-2 6-1 6 3 0 5-4 8-8 8-3 0-5-2-5-5 0-2-1-3-3-3m9-10v4"/>',
+  'Urinary':'<path d="M8 3C5 3 3 6 3 10s2 6 5 5c2-1 2-3 1-5-1-2 0-4 1-5M16 3c3 0 5 3 5 7s-2 6-5 5c-2-1-2-3-1-5 1-2 0-4-1-5M9 13c2 1 2 3 2 5m4-5c-2 1-2 3-2 5M10 18h4v2a2 2 0 0 1-4 0z"/>',
+  'Sexual health':'<path d="M12 20s-8-5-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11Z"/><path d="M9 13h6m-3-3v6"/>',
+  'Wound':'<rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="m9 9 6 6m-8-2 6-6m0 10 6-6"/>',
+  'Fungal':'<path d="M3 12a9 9 0 0 1 18 0H3Zm6 0v6a3 3 0 0 0 6 0v-6M7 8h.01M12 6h.01M17 8h.01"/>'
+ };
+ const specific={
+  'strep-a':'<circle cx="12" cy="12" r="7"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2M9 10h.01m6 4h.01m-3-2h.01"/>',
+  'peds-resp':'<circle cx="12" cy="12" r="8"/><path d="M12 4c-2 2-2 4 0 5m-3 3h.01m6 0h.01m-6 3c2 2 4 2 6 0"/>'
+ };
+ return '<span class="pmd-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+(specific[p.id]||paths[p.category]||'<path d="M8 3h8m-7 0v15a3 3 0 0 0 6 0V3M9 12h6"/>')+'</svg></span>';
+}
+function pmdTargetPreview(p){
+ const targets=Object.values(p.groups).flat();
+ const preferred=p.category==='Respiratory'?['Adenovirus','Influenza A','Influenza B','RSV','SARS-CoV-2 (COVID-19)']:p.category==='Gastrointestinal'?['Campylobacter spp.','Salmonella spp.','Norovirus GI/GII','Giardia lamblia']:p.category==='Urinary'?['Escherichia coli','Klebsiella pneumoniae','Enterococcus faecium/faecalis','Proteus mirabilis']:p.category==='Sexual health'?['Chlamydia trachomatis','Neisseria gonorrhoeae','Trichomonas vaginalis','Herpes simplex virus 1 (HSV-1)']:[];
+ const hits=query.trim()?targets.filter(t=>safeSearch(t).includes(safeSearch(query.trim()))):[];
+ const ordered=[...new Set([...hits,...preferred.filter(t=>targets.includes(t)),...targets])];
+ const shown=ordered.slice(0,4),remaining=targets.length-shown.length;
+ return '<span class="pmd-target-preview" aria-label="Selected targets; open View for full list">'+shown.map(t=>'<span class="pmd-preview-chip">'+highlighted(t)+'</span>').join('')+(remaining>0?'<span class="pmd-preview-more">+'+remaining+' more</span>':'')+'</span>';
+}
 function menuCards(){
  const arr=filtered();
  const card=p=>{
   const count=Object.values(p.groups).reduce((sum,items)=>sum+items.length,0);
-  const specimen={urine:'Urine',stool:'Stool','urine-or-swab':'Urine or site swab',swab:'Site swab'}[pmdCollectionMode(p)];
+  const source=pmdSpecimenSource(p);
+  const expanded=selectedPanelId===p.id||query.trim().length>1;
+  const coverageIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5M8 11h6m-3-3v6"/></svg>';
+  const collectionIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8m-7 0v13a3 3 0 0 0 6 0V3M9 11h6m-6 3h3"/></svg>';
+  const groupCounts=Object.entries(p.groups).map(([kind,values])=>'<span class="pmd-count-'+e(kind)+'">'+e(groupNames[kind])+' '+values.length+'</span>').join('');
   return '<article class="pmd-menu-card'+(selectedPanelId===p.id?' is-targeted':'')+'" data-pmd-panel-id="'+e(p.id)+'">'+
-   '<header class="pmd-panel-card-head"><div class="pmd-panel-heading"><h5>'+highlighted(p.name)+'</h5><small>'+count+' listed '+(count===1?'target':'targets')+'</small></div></header>'+
-   orderLine(p)+pmdTargetSection(p)+
-   '<details class="pmd-specimen-details"><summary><span class="pmd-specimen-summary-text"><strong>Specimen requirements &amp; collection</strong><small>'+e(specimen)+' · White-top tube</small></span><span class="pmd-expand-arrow" aria-hidden="true"></span></summary><div class="pmd-specimen-content">'+pmdCollection(p)+'</div></details></article>';
+   '<header class="pmd-panel-card-head"><div class="pmd-panel-identity">'+panelTitleIcon(p)+'<div class="pmd-panel-heading"><h5>'+highlighted(p.name)+'</h5><small>'+count+' listed '+(count===1?'target':'targets')+'</small></div></div>'+orderLine(p)+'</header>'+
+   '<div class="pmd-panel-actions pmd-fixed-actions">'+
+   '<button type="button" class="pmd-detail-toggle pmd-coverage-toggle" data-pmd-detail="coverage" aria-expanded="'+expanded+'" aria-controls="pmd-coverage-'+e(p.id)+'"><span class="pmd-action-icon">'+coverageIcon+'</span><span class="pmd-specimen-summary-text"><strong>Pathogens &amp; resistance markers</strong><span class="pmd-coverage-counts">'+groupCounts+'</span>'+pmdTargetPreview(p)+'</span><span class="pmd-action-cta"><span class="pmd-action-view">View</span><span class="pmd-action-hide">Hide</span><span class="pmd-expand-arrow" aria-hidden="true"></span></span></button>'+
+   '<button type="button" class="pmd-detail-toggle pmd-specimen-toggle" data-pmd-detail="specimen" aria-expanded="false" aria-controls="pmd-specimen-'+e(p.id)+'"><span class="pmd-action-icon">'+collectionIcon+'</span><span class="pmd-specimen-summary-text"><strong>Specimen &amp; collection</strong>'+pmdSpecimenSummary(p,source)+'</span><span class="pmd-action-cta"><span class="pmd-action-view">View</span><span class="pmd-action-hide">Hide</span><span class="pmd-expand-arrow" aria-hidden="true"></span></span></button></div>'+
+   '<div class="pmd-full-detail pmd-coverage-details" id="pmd-coverage-'+e(p.id)+'"'+(expanded?'':' hidden')+'>'+pmdTargetSection(p)+'</div>'+
+   '<div class="pmd-full-detail pmd-specimen-details" id="pmd-specimen-'+e(p.id)+'" hidden><div class="pmd-specimen-content">'+pmdCollection(p)+'</div></div></article>';
  };
  return '<div class="pmd-results-count" id="pmd-result-count"><strong>'+arr.length+'</strong> of '+panels.length+' panels'+(query?' matching “'+e(query)+'”':'')+'</div>'+
  (arr.length?'<div class="pmd-menu-categories">'+categoryOptions.filter(c=>c!=='All').map(c=>{
@@ -180,64 +247,71 @@ function menuCards(){
  }).join('')+'</div>':'<div class="pmd-no-results"><strong>No matching test menus</strong><p>Try a pathogen name, panel name or category, or clear the search.</p><button type="button" data-pmd-clear>Clear search &amp; filters</button></div>');
 }
 function orderLine(p){
- return '<div class="pmd-athena-line"><div><span class="pmd-mini-label">ATHENA ORDER SET</span><strong>'+highlighted(p.order)+'</strong></div><button type="button" class="pmd-copy" data-pmd-copy="'+e(p.id)+'" aria-label="Copy '+e(p.order)+'">Copy</button></div>';
+ return '<div class="pmd-athena-line"><div><span class="pmd-mini-label"><span class="pmd-athena-word">ATHENA</span> ORDER SET <span class="pmd-order-coming-label">· Coming soon</span></span><strong>'+highlighted(p.order)+'</strong></div><button type="button" class="pmd-copy" data-pmd-copy="'+e(p.id)+'" aria-label="Copy '+e(p.order)+'">Copy order</button></div>';
 }
 function compare(){
  const chosen=compareIds.map(id=>panels.find(p=>p.id===id)).filter(Boolean);
- const groupKeys=Object.keys(groupNames);
- const row=(label,values)=>'<tr><th scope="row">'+e(label)+'</th>'+values.map(v=>'<td>'+ (v?'<span class="pmd-covered" aria-label="Listed">✓</span>':'<span class="pmd-not-listed" aria-label="Not listed">–</span>')+'</td>').join('')+'</tr>';
- const matrix=groupKeys.map(k=>{
-  const names=[...new Set(chosen.flatMap(p=>p.groups[k]||[]))].sort((a,b)=>a.localeCompare(b));
-  return names.length?'<tr class="pmd-compare-group"><th colspan="'+(chosen.length+1)+'">'+e(groupNames[k])+'</th></tr>'+names.map(n=>row(n,chosen.map(p=>(p.groups[k]||[]).includes(n)))).join(''):'';
+ const groups=Object.keys(groupNames).map(k=>({kind:k,rows:[...new Set(chosen.flatMap(p=>p.groups[k]||[]))].sort((a,b)=>a.localeCompare(b)).map(name=>({name,values:chosen.map(p=>(p.groups[k]||[]).includes(name))}))}));
+ const all=groups.flatMap(g=>g.rows),shared=all.filter(r=>r.values.every(Boolean)).length,diff=all.length-shared;
+ const row=r=>'<tr'+(r.values.every(Boolean)?'':' class="pmd-compare-difference"')+'><th scope="row">'+e(r.name)+'</th>'+r.values.map(v=>'<td>'+(v?'<span class="pmd-covered" aria-label="Listed">✓</span>':'<span class="pmd-not-listed" aria-label="Not listed">–</span>')+'</td>').join('')+'</tr>';
+ const matrix=groups.map(g=>{
+  const rows=compareDifferencesOnly?g.rows.filter(r=>!r.values.every(Boolean)):g.rows;
+  return rows.length?'<tr class="pmd-compare-group pmd-compare-group-'+e(g.kind)+'"><th colspan="'+(chosen.length+1)+'"><span>'+e(groupNames[g.kind])+'</span><small>'+rows.length+' '+(rows.length===1?'target':'targets')+'</small></th></tr>'+rows.map(row).join(''):'';
  }).join('');
- return '<div class="pmd-compare-intro"><h4>Compare panel coverage</h4><p>Select two or three panels to see listed targets side by side. A dash means not listed in the supplied menu. Grouped targets are compared as written; this is not a clinical equivalence or specimen suitability determination.</p></div>'+
- '<div class="pmd-compare-presets"><button type="button" data-pmd-preset="resp-plus,peds-resp,resp-limited">Respiratory</button><button type="button" data-pmd-preset="gi,gi-plus">GI</button><button type="button" data-pmd-preset="uti-standard,uti">UTI</button><button type="button" data-pmd-preset="sti,sti-vaginitis">STI</button></div>'+
- '<div class="pmd-compare-selects">'+[0,1,2].map(i=>'<label>Panel '+(i+1)+(i===2?' (optional)':'')+'<select data-pmd-compare="'+i+'">'+(i===2?'<option value="">None</option>':'')+panels.map(p=>'<option value="'+e(p.id)+'" '+(compareIds[i]===p.id?'selected':'')+' '+(compareIds.includes(p.id)&&compareIds[i]!==p.id?'disabled':'')+'>'+e(p.name)+'</option>').join('')+'</select></label>').join('')+'</div>'+
- '<div class="pmd-compare-scroll" tabindex="0" aria-label="Panel coverage comparison"><table class="pmd-compare-table"><thead><tr><th scope="col">Listed target</th>'+chosen.map(p=>'<th scope="col">'+e(p.name)+'<small>'+e(p.order)+'</small><button type="button" class="pmd-copy" data-pmd-copy="'+e(p.id)+'">Copy order set</button></th>').join('')+'</tr></thead><tbody>'+matrix+'</tbody></table></div>';
+ const presets=[['resp-plus,resp-limited','Respiratory'],['gi,gi-plus','GI'],['uti-standard,uti','UTI'],['sti,sti-vaginitis','STI']];
+ return '<div class="pmd-compare-intro"><div><h4>Compare panel coverage</h4><p>Compare listed targets across two panels. Grouped targets are compared exactly as listed.</p></div></div>'+
+ '<div class="pmd-compare-setup"><div class="pmd-compare-presets"><span class="pmd-compare-field-label">Quick comparisons</span>'+presets.map(([ids,label])=>'<button type="button" data-pmd-preset="'+ids+'" aria-pressed="'+(compareIds.join(',')===ids)+'">'+label+'</button>').join('')+'</div>'+
+ '<div class="pmd-compare-selects">'+[0,1].map(i=>'<div class="pmd-compare-picker"><span class="pmd-compare-select-label" id="pmd-picker-label-'+i+'">Panel '+(i+1)+'</span><button type="button" class="lc-orders-market-trigger pmd-compare-trigger" data-pmd-compare="'+i+'" aria-labelledby="pmd-picker-label-'+i+' pmd-picker-value-'+i+'" aria-haspopup="listbox" aria-expanded="false"><span id="pmd-picker-value-'+i+'">'+e(chosen[i].name)+'</span><span class="lc-orders-market-chevron" aria-hidden="true"></span></button></div>').join('')+'</div></div>'+
+ '<div class="pmd-compare-stats"><div><small>Shared targets</small><strong>'+shared+'</strong></div><div class="pmd-compare-stat-diff"><small>Different targets</small><strong>'+diff+'</strong></div><div><small>Total distinct targets</small><strong>'+all.length+'</strong></div></div>'+
+ '<div class="pmd-compare-toolbar"><div class="pmd-compare-view" role="group" aria-label="Coverage view"><button type="button" data-pmd-compare-view="all" aria-pressed="'+!compareDifferencesOnly+'">All targets <span>'+all.length+'</span></button><button type="button" data-pmd-compare-view="differences" aria-pressed="'+compareDifferencesOnly+'">Differences only <span>'+diff+'</span></button></div><div class="pmd-compare-legend"><span><b class="pmd-covered">✓</b> Listed</span><span><b class="pmd-not-listed">–</b> Not listed</span></div></div>'+
+ '<div class="pmd-compare-scroll" tabindex="0" aria-label="Panel coverage comparison"><table class="pmd-compare-table"><thead><tr><th scope="col"><span class="pmd-compare-field-label">TARGET COVERAGE</span><strong>Listed target</strong></th>'+chosen.map((p,i)=>'<th scope="col"><div class="pmd-compare-panel-head"><span class="pmd-compare-col-index">'+(i+1)+'</span><strong>'+e(p.name)+'</strong><span class="pmd-compare-panel-count">'+Object.values(p.groups).flat().length+' listed targets</span><span class="pmd-compare-order"><span class="pmd-compare-field-label"><span class="pmd-athena-word">ATHENA</span> ORDER SET <span class="pmd-order-coming-label">· Coming soon</span></span><small>'+e(p.order)+'</small></span><button type="button" class="pmd-copy" data-pmd-copy="'+e(p.id)+'">Copy order set</button></div></th>').join('')+'</tr></thead><tbody>'+(matrix||'<tr><td colspan="'+(chosen.length+1)+'" class="pmd-compare-empty">No differences in listed targets for these panels.</td></tr>')+'</tbody></table></div><p class="pmd-compare-disclaimer">This compares the supplied menu, not clinical equivalence or specimen suitability. Resistance markers are included in target counts.</p>';
 }
 function menu(){
- return '<div class="pmd-searchbar"><label for="pmd-test-search">Search panels, pathogens or Athena order sets</label>'+
-  '<div class="pmd-search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="pmd-test-search" type="search" autocomplete="off" placeholder="e.g. RSV, Candida, GI-17, RespPlus, mecA" value="'+e(query)+'"><span class="pmd-search-key">'+panels.length+' panels</span></div></div>'+
+ return '<div class="pmd-searchbar"><label for="pmd-test-search">Find a panel or pathogen</label>'+
+  '<div class="pmd-search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="pmd-test-search" type="search" autocomplete="off" placeholder="Search by panel, pathogen or Athena order set…" value="'+e(query)+'"><span class="pmd-search-key">'+panels.length+' panels</span></div></div>'+
   '<div class="pmd-filter-list" aria-label="Filter PathMD test panels">'+categoryOptions.map(c=>
     '<button type="button" data-pmd-category="'+e(c)+'" aria-pressed="'+(category===c)+'" class="pmd-filter'+(category===c?' is-selected':'')+'">'+e(c)+' <span class="pmd-filter-count">'+(c==='All'?panels.length:panels.filter(p=>p.category===c).length)+'</span></button>').join("")+'</div>'+
   '<div id="pmd-menu-results">'+menuCards()+'</div>'+
-  '<p class="pmd-reference-warning"><strong>Collection reference:</strong> Use one white-top PathMD tube per panel, with the specimen-source technique shown inside each menu. Confirm approved sources, collection details and handling with the current PathMD SOP. Resistance genes are not the same as phenotypic susceptibility results.</p>';
+  '<p class="pmd-reference-warning"><strong>Collection reference:</strong> Use the approved specimen container and technique shown in each panel. Confirm the container separately for fungal specimens. Confirm approved sources, collection details and handling with the current PathMD SOP. Resistance genes are not the same as phenotypic susceptibility results.</p>';
 }
-const sequence=(arr)=>'<ol class="pmd-steps">'+arr.map(([heading,body],i)=>
- '<li><span class="pmd-step-number">'+String(i+1).padStart(2,"0")+'</span><div><strong>'+e(heading)+'</strong><p>'+e(body)+'</p></div></li>').join('')+'</ol>';
+const sequence=(arr)=>'<ol class="pmd-steps">'+arr.map(([heading,body,detail],i)=>
+ '<li><span class="pmd-step-number">'+String(i+1).padStart(2,"0")+'</span><div><strong>'+e(heading)+'</strong><p>'+e(body)+'</p>'+(detail||'')+'</div></li>').join('')+'</ol>';
 function ordering(){
- return '<div class="pmd-section-lead"><h4>Submit a PathMD sample</h4><p>Find the exact PCR PathMD order set in Athena under Diagnoses &amp; Orders. Retain the existing aftercare and paper requisition workflow until any change is confirmed.</p></div>'+
- '<div class="pmd-current-flow"><span class="pmd-current-label">CURRENT WORKFLOW</span><strong>Athena PCR order set + aftercare + paper requisition</strong><span>2 steps</span></div>'+
- '<div class="pmd-ordering-grid">'+
-  '<section class="pmd-ordering-card"><div class="pmd-order-card-top"><span class="pmd-order-step">01</span><div><span class="pmd-mini-label">ATHENA</span><h5>Select the PathMD order set</h5></div></div>'+
-   '<p>In Diagnoses &amp; Orders, search <strong>PathMD</strong> and select the matching PCR order set. Use the Lab Central Test menu tab to find its exact name. Confirm its contents before signing. Maintain the current aftercare follow-up instructions.</p>'+
-   '<div class="pmd-order-example"><span>ATHENA ORDER SET EXAMPLE</span><strong>PCR PathMD GI-16</strong></div>'+
-   '<p class="pmd-order-hint">Existing aftercare instruction: Follow up on the ordered panel.</p>'+
-  '</section>'+
-  '<section class="pmd-ordering-card"><div class="pmd-order-card-top"><span class="pmd-order-step">02</span><div><span class="pmd-mini-label">PATHMD</span><h5>Complete the paper requisition</h5></div></div>'+
-   '<ul class="pmd-order-checklist">'+
-    '<li><strong>Full patient name &amp; DOB</strong><small>Apply the Dymo label</small></li>'+
-    '<li><strong>Provider name &amp; signature</strong><small>'+(selectedMarket==='fl'?'Use the approved Florida ordering provider':'Dr. B by default')+'</small></li>'+
-    '<li><strong>Order / panel name</strong><small>Select one test menu only</small></li>'+
-    '<li><strong>ICD-10 diagnosis code(s)</strong></li>'+
-    '<li><strong>Date of collection &amp; specimen source</strong></li>'+
-   '</ul>'+
-  '</section></div>'+
- '<p class="pmd-order-footer">After completing both steps, follow the approved PathMD specimen labeling, packaging and clinic courier workflow under <strong>Collection &amp; shipping</strong>.</p>';
+ const provider=selectedMarket==='socal'?'Dr. B by default':'Use the approved ordering provider for your market';
+ const checklist=[['Full member name &amp; DOB','Apply the Dymo label'],['Provider name &amp; signature',provider],['Order / panel name','Select one panel per requisition'],['ICD-10 diagnosis code(s)','Use the ordering provider’s diagnosis'],['Collection date &amp; specimen source','Match the collected specimen']];
+ const icon=(path)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>';
+ return '<div class="pmd-section-lead pmd-ordering-lead"><h4>Order a PathMD test</h4><p>Use the current paper requisition workflow until electronic ordering is officially launched.</p></div>'+
+ '<div class="pmd-order-choice-banner"><span class="pmd-order-choice-icon">'+icon('<path d="M12 20V8m0 0L5 3m7 5 7-5M5 3v5M5 3h5m9 0v5m0-5h-5"/>')+'</span><div><strong>Current ordering workflow</strong><p>Complete the PathMD paper requisition and Athena aftercare follow-up. Electronic PCR order sets are coming soon.</p></div></div>'+
+ '<div class="pmd-order-alternatives">'+
+ '<section class="pmd-ordering-card pmd-route-paper"><header class="pmd-route-head"><span class="pmd-route-symbol">'+icon('<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/>')+'</span><div><span class="pmd-mini-label">PATHMD · CURRENT WORKFLOW</span><h5>Paper requisition</h5></div></header>'+
+ '<p class="pmd-route-description">Complete the PathMD requisition for the requested panel.</p>'+
+ '<ul class="pmd-order-checklist">'+checklist.map(([name,hint])=>'<li><strong>'+name+'</strong><small>'+hint+'</small></li>').join('')+'</ul>'+
+ '<div class="pmd-route-paper-note"><strong>Aftercare follow-up</strong><span>Use the existing Athena aftercare instruction to follow up on the exact panel for the requested panel.</span></div></section>'+
+ '<section class="pmd-ordering-card pmd-route-athena pmd-route-upcoming"><header class="pmd-route-head"><span class="pmd-route-symbol">'+icon('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4m-3-13h6m-3-3v6"/>')+'</span><div><span class="pmd-mini-label"><span class="pmd-athena-word">ATHENA</span></span><h5>Electronic order sets</h5></div></header>'+
+ '<span class="pmd-upcoming-status"><span aria-hidden="true"></span>Coming soon</span>'+
+ '<p class="pmd-route-description">PCR PathMD order sets will provide an electronic ordering alternative once the new workflow is launched.</p>'+
+ '<div class="pmd-order-example"><span><span class="pmd-athena-word">ATHENA</span> ORDER SET PREVIEW</span><strong>PCR PathMD GI-16</strong></div>'+
+ '<div class="pmd-upcoming-note"><strong>Not active yet</strong><span>Continue using the paper requisition and Athena aftercare process until the launch is confirmed.</span></div></section></div>'+
+ '<div class="pmd-order-next"><span class="pmd-order-next-icon">'+icon('<path d="M5 12h14m-5-5 5 5-5 5"/>')+'</span><div><strong>After completing the paper requisition</strong><p>Verify identifiers, label and package the specimen, and follow the approved clinic courier workflow. Include the completed paper requisition and required transport paperwork.</p></div><button type="button" class="pmd-route-link" data-pmd-tab="shipping">Collection &amp; shipping <span aria-hidden="true">→</span></button></div>';
 }
 function shipping(){
  const local=selectedMarket==="socal";
  const schedules=window.LAB_SENDOUT_MARKETS?.socalPickupSchedule("pathmd")||[];
- const pickupSteps=selectedClinic?[["Confirm clinic pickup",window.LAB_SENDOUT_MARKETS?.socalPickupText("pathmd",selectedClinic)||"Confirm the clinic’s approved pickup schedule."]]:schedules.map(row=>[row[1]+" pickup",row[2]]);
+ const selectedSchedules=selectedClinic?schedules.filter(row=>row[0]===selectedClinic):schedules;
+ const pickupDirectory=selectedSchedules.length?'<section class="pmd-pickup-directory" aria-label="Clinic pickup schedules"><div class="pmd-pickup-dir-head"><strong>Pickup by clinic</strong><small>Use your clinic’s schedule</small></div><div class="pmd-pickup-grid">'+selectedSchedules.map(([id,name,detail])=>{
+  const match=detail.match(/^Daily(?: at |, | )?(.*?)(?:, |\. |\.$|$)(.*)$/i);
+  const time=match?match[1]:detail;
+  const location=match?match[2].replace(/^./,c=>c.toUpperCase()).replace(/\.$/,''):'';
+  return '<article class="pmd-pickup-location" data-pmd-pickup-clinic="'+e(id)+'"><div class="pmd-pickup-clinic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><strong>'+e(name)+'</strong></div><div class="pmd-pickup-time"><small>Daily</small><b>'+e(time)+'</b></div>'+(location?'<p class="pmd-pickup-handoff">'+e(location)+'</p>':'')+'</article>';
+ }).join('')+'</div></section>':'<p>Confirm your clinic’s approved pickup schedule.</p>';
  const base=[
-  ["Collect into a PathMD white-top tube","Use one white-top tube for the ordered panel. For urine, mix the thick swab in a sterile urine cup 10 times and place the swab in the tube, without a pipette. For GI, collect stool on the thick swab and put the swab with stool into the tube. See each test menu for illustrated steps."],
+  ["Collect into a PathMD white-top tube","Use one white-top tube for approved swab-based panels; confirm the container for fungal specimens. For urine, mix the thick swab in a sterile urine cup 10 times and place the swab in the tube, without a pipette. For GI, collect stool on the thick swab and put the swab with stool into the tube. See each test menu for illustrated steps."],
   ["Label the tube","Write patient first and last name, DOB, collection date and time, specimen source, and collector initials directly on the tube. Do not cover the barcode."],
-  ["Prepare specimen bag","Secure the tube and include the approved requisition and demographic documentation."],
+  ["Prepare specimen bag","Secure the tube and include the completed paper requisition and required demographic documentation."],
   ["Verify transport conditions","Confirm the temperature-control and packaging instructions for the clinic's approved PathMD service."]
  ];
  const steps=local?base.concat([
-  ["Use the local courier","SoCal PathMD specimens use the clinic's local courier pickup, not an assumed FedEx handoff."],
-  ...(pickupSteps.length?pickupSteps:[["Confirm clinic pickup","Confirm the clinic’s approved pickup schedule."]]),
+  ["Arrange local courier pickup","Use the schedule for your clinic, rather than following every location below. SoCal uses its local courier, not an assumed FedEx handoff.",pickupDirectory],
   ["Document transfer","Log the receiving lab, specimen bag and pickup confirmation under the Lab Sendout Log."]
  ]):base.concat([
   ["Verify service activation","Confirm whether PathMD and the courier service are activated at this clinic."],
@@ -256,7 +330,7 @@ function results(){
  return '<div class="pmd-section-lead"><h4>Aftercare &amp; results</h4><p>PathMD results flow back to the patient’s chart through Athena.</p></div>'+
  '<div class="pmd-aftercare-flow">'+
   '<section class="pmd-aftercare-card"><span class="pmd-aftercare-icon" aria-hidden="true">1</span><div><span class="pmd-mini-label">RESULT DELIVERY</span><h5>Automatically faxed via Athena</h5><p>Final PathMD results are automatically received by fax through Athena.</p></div></section>'+
-  '<section class="pmd-aftercare-card"><span class="pmd-aftercare-icon" aria-hidden="true">2</span><div><span class="pmd-mini-label">CHART MATCHING</span><h5>Matched to the patient chart</h5><p>Athena matches the faxed result to the correct patient chart using the <strong>patient’s full name and date of birth</strong>. Ensure these identifiers are correct on the requisition.</p></div></section>'+
+  '<section class="pmd-aftercare-card"><span class="pmd-aftercare-icon" aria-hidden="true">2</span><div><span class="pmd-mini-label">CHART MATCHING</span><h5>Matched to the patient chart</h5><p>Athena matches the faxed result to the correct patient chart using the <strong>patient’s full name and date of birth</strong>. Ensure these identifiers are correct on the order and any accompanying paperwork.</p></div></section>'+
  '</div>'+
  '<div class="pmd-aftercare-note"><strong>Aftercare follow-up:</strong> Confirm the result is attached to the correct chart and follow up on the ordered panel as directed by the provider.</div>'+
  '<details class="pmd-aftercare-reference"><summary>Vendor report interpretation reference <span aria-hidden="true">⌄</span></summary>'+
@@ -264,8 +338,8 @@ function results(){
  '<p>These are decision-support suggestions, not automatic treatment orders. Clinical decisions depend on the provider’s assessment, specimen source, allergies and any relevant susceptibility testing.</p></div></details>';
 }
 function pricing(){
- return '<div class="pmd-cap-policy"><div><span>CLINIC CASH-PAY CAP</span><strong>$150 <small>/ test maximum</small></strong></div><p>The current Sollis PathMD cash-pay charge is capped at <strong>$150 per test</strong>. This is a maximum, not the price of every individual assay. Confirm the actual charge and patient eligibility with the billing owner before quoting.</p></div>'+
- '<details class="pmd-vendor-rates"><summary><span><strong>2026 vendor rate sheet</strong><small>Historical vendor list prices, not the Sollis cash-pay rate</small></span><span class="pmd-vendor-chevron" aria-hidden="true"></span></summary>'+
+ return '<div class="pmd-cap-policy"><div><span>CLINIC CASH-PAY CAP</span><strong>$150 <small>/ test maximum</small></strong></div><p>This is the maximum shown in the retained clinic reference, not the price of every assay. Confirm the current cap, member eligibility and actual charge with the billing owner before quoting.</p></div>'+
+ '<details class="pmd-vendor-rates"><summary><span><strong>Vendor list prices (reference only)</strong><small>2026 rate sheet · Not the clinic cash-pay rate</small></span><span class="pmd-vendor-chevron" aria-hidden="true"></span></summary>'+
  '<div class="pmd-vendor-price-note">These are vendor list prices from the uploaded schedule. Amounts over $150 are NOT the clinic rate and do not override the per-test cap.</div>'+
  '<div class="pmd-rate-list">'+rates.map(([name,price])=>'<div class="pmd-rate-row"><span>'+e(name)+'</span><strong>'+e(price)+'</strong></div>').join("")+'</div></details>'+
  '<div class="pmd-inline-note"><strong>Eligibility:</strong> The vendor schedule describes uninsured/self-pay eligibility and states payment is due at service. Confirm clinic-approved payment instructions and applicable billing terms. Do not store payment card details here.</div>';
@@ -273,7 +347,7 @@ function pricing(){
 function renderContent(){return tab==="menu"?menu():tab==="compare"?compare():tab==="ordering"?ordering():tab==="shipping"?shipping():tab==="results"?results():pricing();}
 function render(){
  return '<section class="pmd-reference" id="pathmd-reference" aria-label="PathMD searchable laboratory reference">'+
- '<div class="pmd-reference-head"><div><h3>Test menus &amp; workflows</h3><p>12 current Sollis panels. Search by pathogen or Athena order set. Expand specimen instructions when needed.</p></div><span class="pmd-source-chip">'+panels.length+' panels</span></div>'+
+ '<div class="pmd-reference-head"><div><h3>Test menus &amp; workflows</h3><p>Find a test, view its upcoming Athena order set, or open its pathogen and collection details.</p></div><span class="pmd-source-chip">'+panels.length+' panels</span></div>'+
  '<div class="pmd-tabs" role="tablist" aria-label="PathMD reference sections">'+tabOptions.map(([id,label])=>
   '<button type="button" role="tab" id="pmd-tab-'+id+'" data-pmd-tab="'+id+'" aria-selected="'+(id===tab)+'" aria-controls="pmd-tab-panel" tabindex="'+(tab===id?'0':'-1')+'" class="pmd-tab'+(tab===id?' is-active':'')+'">'+e(label)+'</button>').join("")+'</div>'+
  '<div id="pmd-tab-panel" role="tabpanel" aria-labelledby="pmd-tab-'+tab+'" tabindex="0" class="pmd-tab-panel">'+renderContent()+'</div>'+
@@ -287,24 +361,79 @@ function render(){
  '</section>';
 }
 function refresh(focusTab=false){
+ closeComparePicker();
  const old=document.getElementById("pathmd-reference");
  if(!old)return;
  old.outerHTML=render();
  if(focusTab)document.querySelector(".pmd-tab.is-active")?.focus({preventScroll:true});
 }
+let comparePicker=null;
+function closeComparePicker(restore=false){
+ if(!comparePicker)return;
+ const {trigger,popup}=comparePicker;comparePicker=null;
+ trigger.setAttribute("aria-expanded","false");trigger.removeAttribute("aria-controls");
+ if(typeof popup.hidePopover==="function"&&popup.matches(":popover-open"))popup.hidePopover();
+ popup.remove();
+ if(restore&&trigger.isConnected)trigger.focus({preventScroll:true});
+}
+function placeComparePicker(){
+ if(!comparePicker)return;
+ const {trigger,popup}=comparePicker;
+ if(!trigger.isConnected){closeComparePicker();return;}
+ const r=trigger.getBoundingClientRect(),vw=document.documentElement.clientWidth,vh=window.innerHeight;
+ if(r.bottom<0||r.top>vh){closeComparePicker();return;}
+ const width=Math.min(Math.max(r.width,265),vw-24),down=vh-r.bottom-18,up=r.top-18,above=down<180&&up>down;
+ const height=Math.max(80,Math.min(360,above?up:down));
+ Object.assign(popup.style,{width:width+"px",left:Math.max(12,Math.min(r.left,vw-width-12))+"px",maxHeight:height+"px",top:above?"auto":(r.bottom+6)+"px",bottom:above?(vh-r.top+6)+"px":"auto"});
+}
+function openComparePicker(trigger){
+ if(comparePicker?.trigger===trigger){closeComparePicker(true);return;}
+ closeComparePicker();
+ const index=Number(trigger.dataset.pmdCompare);
+ const popup=document.createElement("div");
+ popup.id="pmd-compare-portal";popup.className="pmd-compare-portal";popup.setAttribute("role","listbox");popup.setAttribute("aria-label","Choose panel "+(index+1));
+ if(typeof popup.showPopover==="function")popup.setAttribute("popover","manual");
+ popup.innerHTML=categoryOptions.filter(c=>c!=="All").map(c=>'<div role="group" aria-label="'+e(c)+'"><div class="pmd-portal-group">'+e(c)+'</div>'+panels.filter(p=>p.category===c).map(p=>'<button type="button" role="option" class="lc-orders-market-option pmd-portal-option" data-pmd-compare-choice="'+e(p.id)+'" aria-selected="'+(p.id===compareIds[index])+'"'+(p.id===compareIds[1-index]?' disabled aria-disabled="true"':'')+'><span>'+e(p.name)+'</span>'+(p.id===compareIds[index]?'<span class="pmd-portal-check" aria-hidden="true">✓</span>':p.id===compareIds[1-index]?'<small>Other panel</small>':'')+'</button>').join('')+'</div>').join('');
+ document.body.append(popup);comparePicker={trigger,popup,index};trigger.setAttribute("aria-expanded","true");trigger.setAttribute("aria-controls",popup.id);
+ if(typeof popup.showPopover==="function")popup.showPopover();
+ placeComparePicker();popup.querySelector('[aria-selected="true"]')?.focus({preventScroll:true});
+}
 document.addEventListener("click",event=>{
+ const choice=event.target.closest("[data-pmd-compare-choice]");
+ if(choice&&comparePicker){
+  if(choice.disabled)return;
+  const {index}=comparePicker;compareIds[index]=choice.dataset.pmdCompareChoice;closeComparePicker();refresh();document.querySelector('[data-pmd-compare="'+index+'"]')?.focus({preventScroll:true});return;
+ }
+ const trigger=event.target.closest("#pathmd-reference [data-pmd-compare]");
+ if(trigger){openComparePicker(trigger);return;}
+ if(comparePicker&&!comparePicker.popup.contains(event.target))closeComparePicker();
+ const detail=event.target.closest("#pathmd-reference [data-pmd-detail]");
+ if(detail){
+  const target=document.getElementById(detail.getAttribute("aria-controls"));
+  if(target){const open=detail.getAttribute("aria-expanded")!=="true";detail.setAttribute("aria-expanded",String(open));target.hidden=!open;}
+  return;
+ }
  const copy=event.target.closest("#pathmd-reference [data-pmd-copy]");
  if(copy){
   const p=panels.find(p=>p.id===copy.dataset.pmdCopy);
   if(p){
-   const original=copy.textContent;
+   const original=copy.dataset.originalLabel||(copy.dataset.originalLabel=copy.textContent);
    const fallback=()=>{const t=document.createElement("textarea");t.value=p.order;t.style.position="fixed";t.style.opacity="0";document.body.append(t);t.select();let ok=false;try{ok=document.execCommand("copy");}catch(_){}t.remove();return ok;};
-   const done=ok=>{copy.textContent=ok?"Copied":"Select text to copy";setTimeout(()=>{if(copy.isConnected)copy.textContent=original;},1800);};
+   const done=ok=>{
+    if(!copy.isConnected)return;
+    clearTimeout(copy._copyReset);
+    copy.textContent=ok?"✓ Copied":"Select text to copy";
+    copy.classList.toggle("lc-copy-confirmed",ok);
+    if(ok)copy.dispatchEvent(new CustomEvent("labcentral:copy-confirmed",{bubbles:true}));
+    copy._copyReset=setTimeout(()=>{if(copy.isConnected){copy.textContent=original;copy.classList.remove("lc-copy-confirmed");}},1800);
+   };
    if(navigator.clipboard?.writeText)navigator.clipboard.writeText(p.order).then(()=>done(true),()=>done(fallback()));else done(fallback());
   }return;
  }
  const preset=event.target.closest("#pathmd-reference [data-pmd-preset]");
- if(preset){compareIds=preset.dataset.pmdPreset.split(",");refresh();return;}
+ if(preset){compareIds=preset.dataset.pmdPreset.split(",").slice(0,2);refresh();document.querySelector('[data-pmd-preset="'+preset.dataset.pmdPreset+'"]')?.focus({preventScroll:true});return;}
+ const compareView=event.target.closest("#pathmd-reference [data-pmd-compare-view]");
+ if(compareView){compareDifferencesOnly=compareView.dataset.pmdCompareView==="differences";refresh();document.querySelector('[data-pmd-compare-view="'+compareView.dataset.pmdCompareView+'"]')?.focus({preventScroll:true});return;}
  const tabBtn=event.target.closest("#pathmd-reference [data-pmd-tab]");
  if(tabBtn){
   if(tabOptions.some(x=>x[0]===tabBtn.dataset.pmdTab)){tab=tabBtn.dataset.pmdTab;refresh(true);}
@@ -314,15 +443,9 @@ document.addEventListener("click",event=>{
  if(filter){selectedPanelId="";category=filter.dataset.pmdCategory;refresh();document.querySelector('[data-pmd-category="'+CSS.escape(category)+'"]')?.focus({preventScroll:true});return;}
  if(event.target.closest("#pathmd-reference [data-pmd-clear]")){selectedPanelId="";query="";category="All";refresh();document.querySelector("#pmd-test-search")?.focus({preventScroll:true});}
 });
-document.addEventListener("change",event=>{
- const select=event.target.closest?.("#pathmd-reference [data-pmd-compare]");
- if(!select)return;
- const i=Number(select.dataset.pmdCompare);
- compareIds[i]=select.value;
- compareIds=compareIds.filter(Boolean);
- refresh();
- document.querySelector('[data-pmd-compare="'+i+'"]')?.focus({preventScroll:true});
-});
+window.addEventListener?.("resize",placeComparePicker);
+window.addEventListener?.("scroll",event=>{if(comparePicker&&!comparePicker.popup.contains(event.target))placeComparePicker();},true);
+window.addEventListener?.("hashchange",()=>closeComparePicker());
 document.addEventListener("input",event=>{
  if(event.target?.id!=="pmd-test-search")return;
  query=event.target.value;
@@ -331,6 +454,14 @@ document.addEventListener("input",event=>{
  if(results)results.innerHTML=menuCards();
 });
 document.addEventListener("keydown",event=>{
+ if(comparePicker){
+  if(event.key==="Escape"){event.preventDefault();closeComparePicker(true);return;}
+  if(event.key==="Tab"){closeComparePicker(true);return;}
+  if(["ArrowDown","ArrowUp","Home","End"].includes(event.key)){
+   event.preventDefault();const opts=[...comparePicker.popup.querySelectorAll("button:not(:disabled)")],i=opts.indexOf(document.activeElement);
+   opts[event.key==="Home"?0:event.key==="End"?opts.length-1:event.key==="ArrowDown"?(i+1)%opts.length:(i-1+opts.length)%opts.length]?.focus();return;
+  }
+ }
  const tabBtn=event.target.closest("#pathmd-reference .pmd-tab");
  if(!tabBtn||!["ArrowLeft","ArrowRight","Home","End"].includes(event.key))return;
  event.preventDefault();
@@ -364,5 +495,5 @@ function selectPanel(id,term){
  tab="menu";
  return true;
 }
-window.LAB_PATHMD_REFERENCE={procedureForPrint:()=>ordering()+shipping()+results(),render,openMenu,setLocation,searchForPathogen,selectPanel,panels,prices:rates};
+window.LAB_PATHMD_REFERENCE={procedureForPrint:()=>ordering()+shipping()+results(),specimenIcon:pmdSpecimenIcon,panelIcon:id=>{const panel=panels.find(p=>p.id===id);return panel?panelTitleIcon(panel):"";},render,openMenu,setLocation,searchForPathogen,selectPanel,panels,prices:rates};
 })();

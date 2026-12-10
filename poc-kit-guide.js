@@ -109,7 +109,7 @@ const figures=[
  ['flu-entry','Review the flu example','Influenza A/B w/ IQC form showing the separate Flu A and Flu B fields, Internal Control, Specimen source, and Send']
 ];
 function relaymedGuide(instructions,images) {
- const figure=([file,caption,alt])=>'<figure><a href="assets/relaymed-manual/'+file+'.webp" target="_blank" rel="noopener"><img src="assets/relaymed-manual/'+file+'.webp" alt="'+esc(alt)+'"></a><figcaption>'+esc(caption)+'</figcaption></figure>';
+ const figure=([file,caption,alt])=>'<figure><a href="assets/relaymed-manual/'+file+'.webp" data-image-zoom><img src="assets/relaymed-manual/'+file+'.webp" alt="'+esc(alt)+'"></a><figcaption>'+esc(caption)+'</figcaption></figure>';
  const body='<div class="poc-relay-body"><div class="poc-relay-steps">'+instructions.map(([heading,copy],i)=>{
   const examples=images[i]||[];
   return '<article class="poc-relay-step"><div class="poc-relay-step-heading"><span class="poc-relay-step-no" aria-hidden="true">'+(i+1)+'</span><div><h3>'+esc(heading)+'</h3><p>'+esc(copy)+'</p></div></div>'+
@@ -197,7 +197,7 @@ function pamphletMarkup(kit){
  const count=pageCounts[key];
  const previews=Array.from({length:count},(_,i)=>{
   const path='assets/poc-pamphlets/'+key+'-'+(i+1)+'.png';
-  return '<figure class="poc-pamphlet-page"><a href="'+path+'" target="_blank" rel="noopener noreferrer" aria-label="Enlarge '+esc(kit.name)+' procedure card, page '+(i+1)+'"><img src="'+path+'" loading="lazy" decoding="async" alt="'+esc(kit.name)+' illustrated procedure card, page '+(i+1)+'"></a><figcaption><span>Page '+(i+1)+' of '+count+'</span><a href="'+path+'" target="_blank" rel="noopener noreferrer">Enlarge ↗</a></figcaption></figure>';
+  return '<figure class="poc-pamphlet-page"><a href="'+path+'" data-image-zoom aria-label="Enlarge '+esc(kit.name)+' procedure card, page '+(i+1)+'"><img src="'+path+'" loading="lazy" decoding="async" alt="'+esc(kit.name)+' illustrated procedure card, page '+(i+1)+'"></a><figcaption><span>Page '+(i+1)+' of '+count+'</span><a href="'+path+'" data-image-zoom>Zoom ⊕</a></figcaption></figure>';
  }).join('');
  return '<details class="poc-guide-card poc-pamphlet" data-poc-pamphlet><summary>'+
   '<span class="poc-pamphlet-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg></span>'+

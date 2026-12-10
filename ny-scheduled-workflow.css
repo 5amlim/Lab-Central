@@ -107,3 +107,6 @@
 .ny-scheduled-timeline>.ny-flow-stage:not(:last-of-type)::before{content:"";position:absolute;top:36px;bottom:-54px;left:-37px;width:2px;background:#cbd6df;border-radius:2px;pointer-events:none;z-index:0}
 .ny-scheduled-timeline>.ny-flow-stage .req-intake-number{z-index:1}
 @media(max-width:650px){.ny-scheduled-timeline>.ny-flow-stage:not(:last-of-type)::before{top:32px;bottom:-50px;left:-31px}}
+
+/* NY outside Rx calculator prerequisite */
+.ny-scheduled-timeline .ny-calc-card{margin-top:14px}.ny-scheduled-timeline .ny-calc-body{padding:12px 15px}.ny-scheduled-timeline .ny-calc-body .ny-check-list{margin:0 0 12px}.ny-scheduled-timeline .ny-calc-link{width:100%;box-sizing:border-box;text-align:left;justify-content:space-between}.ny-scheduled-timeline .ny-calc-link small{display:block;margin-top:3px}.ny-scheduled-timeline .ny-team-note strong{color:inherit}

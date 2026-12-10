@@ -130,15 +130,15 @@ function pathway(){
  '<div class="pcr-heading"><div><span class="pcr-eyebrow">PATHFAST / PROVIDER REFERENCE</span><h2>Chest pain pathways · hs-Troponin I</h2>'+
  '<p class="pcr-static-intro">Static visual references for the 0/1-hour standard pathway and provider-authorized 0/2-hour fallback. These images are not an interactive decision tool.</p></div><span class="pcr-role-label provider">Provider</span></div>'+
  '<div class="pcr-static-review" role="note"><strong>Clinical protocol check</strong> Confirm current PATHFAST assay-specific criteria with medical leadership before applying thresholds. Review ECG, symptoms, HEART score, symptom onset, serial values and actual draw times together. Troponin elevation alone does not diagnose myocardial infarction.</div>'+
- '<article class="pcr-static-panel pcr-pathway-standard"><div class="pcr-static-panel-head"><div class="pcr-pathway-identity"><span class="pcr-pathway-number" aria-label="0/1 hour"><b>0/1</b><small>HOUR</small></span><div><h3>0/1-hour chest pain pathway</h3><p>Routine first choice · baseline and 1-hour repeat</p></div></div><span class="pcr-static-pill">STANDARD PATHWAY</span><a class="pcr-static-open" data-pathway-zoom href="assets/pathfast-pathways/hs-tni-01-sollis-20261204.jpg" target="_blank" rel="noopener noreferrer" aria-label="Zoom 0/1-hour pathway">Zoom chart ↗</a></div>'+
- '<div class="pcr-static-chart-wrap"><a class="pcr-chart-zoom-link" data-pathway-zoom href="assets/pathfast-pathways/hs-tni-01-sollis-20261204.jpg" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Sollis 0/1-hour hs-Troponin I chest pain flowchart showing rule-out, repeat testing, observation and transfer"><img src="assets/pathfast-pathways/hs-tni-01-sollis-20261204.jpg" alt="Sollis 0/1-hour hs-Troponin I chest pain flowchart showing rule-out, repeat testing, observation and transfer" loading="lazy"></a><p class="pcr-static-chart-tip">Click or tap the chart to zoom. On smaller screens, swipe horizontally to view the image.</p></div>'+
+ '<article class="pcr-static-panel pcr-pathway-standard"><div class="pcr-static-panel-head"><div class="pcr-pathway-identity"><span class="pcr-pathway-number" aria-label="0/1 hour"><b>0/1</b><small>HOUR</small></span><div><h3>0/1-hour chest pain pathway</h3><p>Routine first choice · baseline and 1-hour repeat</p></div></div><span class="pcr-static-pill">STANDARD PATHWAY</span><a class="pcr-static-open" data-pathway-zoom href="assets/pathfast-pathways/hs-tni-01-sollis-20261204.jpg" data-image-zoom aria-label="Zoom 0/1-hour pathway">Zoom chart ⊕</a></div>'+
+ '<div class="pcr-static-chart-wrap"><a class="pcr-chart-zoom-link" data-pathway-zoom href="assets/pathfast-pathways/hs-tni-01-sollis-20261204.jpg" data-image-zoom aria-label="Enlarge Sollis 0/1-hour hs-Troponin I chest pain flowchart showing rule-out, repeat testing, observation and transfer"><img src="assets/pathfast-pathways/hs-tni-01-sollis-20261204.jpg" alt="Sollis 0/1-hour hs-Troponin I chest pain flowchart showing rule-out, repeat testing, observation and transfer" loading="lazy"></a><p class="pcr-static-chart-tip">Click or tap the chart to zoom. On smaller screens, swipe horizontally to view the image.</p></div>'+
  '<div class="pcr-static-notes"><div class="pcr-static-notes-label"><strong>Key notes</strong><span>0/1-HOUR COLLECTION</span></div><ul>'+
  '<li>Use the <b>0/1-hour pathway by default</b>. Start the clock at the actual baseline collection time, not the analyzer result time.</li>'+
  '<li>Target the repeat draw at <b>60 minutes from baseline (±10 minutes)</b>. If more than <b>75 minutes</b> have elapsed, use the provider-authorized 0/2-hour fallback.</li>'+
  '<li>Interpret the <b>1-hour delta</b> and both troponin concentrations together with symptoms, ECG and clinical risk.</li>'+
  '</ul></div></article>'+
- '<article class="pcr-static-panel pcr-pathway-fallback"><div class="pcr-static-panel-head"><div class="pcr-pathway-identity"><span class="pcr-pathway-number" aria-label="0/2 hour"><b>0/2</b><small>HOUR</small></span><div><h3>0/2-hour chest pain pathway</h3><p>Fallback only when the approved 1-hour window is missed</p></div></div><span class="pcr-static-pill fallback">PROVIDER AUTHORIZATION</span><a class="pcr-static-open" data-pathway-zoom href="assets/pathfast-pathways/hs-tni-02-cutoff-4-1.svg?v=20261204-total-criteria" target="_blank" rel="noopener noreferrer" aria-label="Zoom 0/2-hour pathway">Zoom chart ↗</a></div>'+
- '<div class="pcr-static-chart-wrap"><a class="pcr-chart-zoom-link" data-pathway-zoom href="assets/pathfast-pathways/hs-tni-02-cutoff-4-1.svg?v=20261204-total-criteria" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Sollis 0/2-hour hs-Troponin I chest pain flowchart showing 2-hour repeat, rule-out, observation and transfer"><img src="assets/pathfast-pathways/hs-tni-02-cutoff-4-1.svg?v=20261204-total-criteria" alt="Sollis 0/2-hour hs-Troponin I chest pain flowchart showing 2-hour repeat, rule-out, observation and transfer" loading="lazy"></a><p class="pcr-static-chart-tip">Click or tap the chart to zoom. On smaller screens, swipe horizontally to view the image.</p></div>'+
+ '<article class="pcr-static-panel pcr-pathway-fallback"><div class="pcr-static-panel-head"><div class="pcr-pathway-identity"><span class="pcr-pathway-number" aria-label="0/2 hour"><b>0/2</b><small>HOUR</small></span><div><h3>0/2-hour chest pain pathway</h3><p>Fallback only when the approved 1-hour window is missed</p></div></div><span class="pcr-static-pill fallback">PROVIDER AUTHORIZATION</span><a class="pcr-static-open" data-pathway-zoom href="assets/pathfast-pathways/hs-tni-02-cutoff-4-1.svg?v=20261204-total-criteria" data-image-zoom aria-label="Zoom 0/2-hour pathway">Zoom chart ⊕</a></div>'+
+ '<div class="pcr-static-chart-wrap"><a class="pcr-chart-zoom-link" data-pathway-zoom href="assets/pathfast-pathways/hs-tni-02-cutoff-4-1.svg?v=20261204-total-criteria" data-image-zoom aria-label="Enlarge Sollis 0/2-hour hs-Troponin I chest pain flowchart showing 2-hour repeat, rule-out, observation and transfer"><img src="assets/pathfast-pathways/hs-tni-02-cutoff-4-1.svg?v=20261204-total-criteria" alt="Sollis 0/2-hour hs-Troponin I chest pain flowchart showing 2-hour repeat, rule-out, observation and transfer" loading="lazy"></a><p class="pcr-static-chart-tip">Click or tap the chart to zoom. On smaller screens, swipe horizontally to view the image.</p></div>'+
  '<div class="pcr-static-notes"><div class="pcr-static-notes-label"><strong>Key notes</strong><span>0/2-HOUR COLLECTION</span></div><ul>'+
  '<li>Use only after the <b>1-hour collection window is missed</b> and the treating provider authorizes the 0/2-hour fallback.</li>'+
  '<li>Target <b>120 minutes from baseline</b>, with a <b>110–135-minute</b> collection window where approved. Do not restart timing from the missed 1-hour draw.</li>'+
@@ -148,32 +148,6 @@ function pathway(){
  '</section>';
 }
 if(typeof window!=='undefined'&&typeof window.addEventListener==='function'&&typeof document!=='undefined'){
- document.addEventListener('click',event=>{
-  const link=event.target.closest?.('[data-pathway-zoom]');if(!link||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-  if(typeof HTMLDialogElement==='undefined'||typeof HTMLDialogElement.prototype.showModal!=='function')return;
-  event.preventDefault();
-  const panel=link.closest('.pcr-static-panel'),source=panel?.querySelector('.pcr-static-chart-wrap img');if(!source)return;
-  let dialog=document.getElementById('pcrPathwayZoom');
-  if(!dialog){
-   dialog=document.createElement('dialog');dialog.id='pcrPathwayZoom';dialog.className='pcr-pathway-zoom';dialog.setAttribute('aria-labelledby','pcrPathwayZoomTitle');
-   dialog.innerHTML='<header><h2 id="pcrPathwayZoomTitle">Chest pain pathway</h2><div class="pcr-zoom-controls"><button type="button" data-pcr-zoom="out" aria-label="Zoom out">−</button><button type="button" data-pcr-zoom="fit">Fit</button><button type="button" data-pcr-zoom="in" aria-label="Zoom in">+</button><a target="_blank" rel="noopener noreferrer">Open original ↗</a><button type="button" data-pcr-zoom="close" aria-label="Close chart">×</button></div></header><div class="pcr-zoom-scroll" tabindex="0" aria-label="Scrollable enlarged pathway"><img alt=""></div>';
-   document.body.append(dialog);
-   dialog.addEventListener('click',e=>{
-    if(e.target===dialog){dialog.close();return;}
-    const action=e.target.closest('[data-pcr-zoom]')?.dataset.pcrZoom;if(!action)return;
-    if(action==='close'){dialog.close();return;}
-    const image=dialog.querySelector('img'),old=Number(image.dataset.zoom||100);
-    const next=action==='fit'?100:Math.max(100,Math.min(400,old+(action==='in'?50:-50)));
-    image.dataset.zoom=String(next);image.style.width=next+'%';
-   });
-   dialog.addEventListener('close',()=>{dialog._returnFocus?.focus({preventScroll:true});});
-  }
-  dialog._returnFocus=link;
-  dialog.querySelector('h2').textContent=panel.querySelector('h3').textContent;
-  const image=dialog.querySelector('img');image.src=source.src;image.alt=source.alt;image.dataset.zoom='100';image.style.width='100%';
-  dialog.querySelector('header a').href=source.src;dialog.showModal();
-  const scroll=dialog.querySelector('.pcr-zoom-scroll');scroll.scrollTop=0;scroll.scrollLeft=0;
- });
  let printState=[];
  window.addEventListener('beforeprint',function(){printState=Array.from(document.querySelectorAll('.pcr-reference-accordion, .pcr-review-detail')).map(function(node){return {node:node,open:node.open};});printState.forEach(function(item){item.node.open=true;});});
  window.addEventListener('afterprint',function(){printState.forEach(function(item){item.node.open=item.open;});printState=[];});

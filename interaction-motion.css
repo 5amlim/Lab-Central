@@ -206,3 +206,52 @@
  #mainContent :is(.guide-mode-switch,.pfux-view-toggle,.ptg-controls,.pfux-cal-mode-switch)[data-lc-mode-slide="left"]::before{animation:lc-mode-slide-left 220ms cubic-bezier(.2,.75,.3,1)}
 }
 @media print{.pfux-cal-mode-switch{display:none!important}}
+
+/* Illustrations tell a small, finite story: document, lines, then checkmark.
+   These are decorative empty-state references, not live clinical statuses. */
+@keyframes lc-art-paper{from{opacity:.45;translate:0 5px}to{opacity:1;translate:0 0}}
+@keyframes lc-art-line{from{opacity:.25;scale:.82 1}to{opacity:1;scale:1 1}}
+@keyframes lc-art-check{from{stroke-dashoffset:30}to{stroke-dashoffset:0}}
+@keyframes lc-art-stamp{from{opacity:.5;scale:.85}to{opacity:1;scale:1}}
+@keyframes lc-route-travel{0%{translate:-3px 0;opacity:.65}100%{translate:0 0;opacity:1}}
+@media screen and (prefers-reduced-motion:no-preference){
+ :is(.ao-empty-art,.qv-empty-illustration) svg>rect:nth-child(1){animation:lc-art-paper 420ms ease-out both}
+ :is(.ao-empty-art,.qv-empty-illustration) svg>rect:nth-child(2){animation:lc-art-paper 420ms 90ms ease-out both}
+ :is(.ao-empty-art,.qv-empty-illustration) svg>rect:nth-child(3),
+ :is(.ao-empty-art,.qv-empty-illustration) svg>path:nth-child(4){transform-box:fill-box;transform-origin:left center;animation:lc-art-line 420ms 180ms ease-out both}
+ :is(.ao-empty-art,.qv-empty-illustration) svg>circle{transform-box:fill-box;transform-origin:center;animation:lc-art-stamp 300ms 450ms cubic-bezier(.2,.75,.3,1) both}
+ :is(.ao-empty-art,.qv-empty-illustration) svg>path:last-child{stroke-dasharray:30;animation:lc-art-check 300ms 600ms ease-out both}
+ .nc-pickup-empty-art>span:last-child{animation:lc-route-travel 450ms 100ms ease-out both}
+ .pmd-compare-portal{animation:lc-menu-enter 170ms cubic-bezier(.2,.75,.3,1)}
+ :is(.pmd-resource-card,.pmd-download-grid a,.ao-rail-choice,.poc-kit-selector button,.search-group-toggle,.search-group-more,.pmd-compare-trigger){
+  transition:background-color 160ms ease,border-color 160ms ease,color 160ms ease,box-shadow 160ms ease;
+ }
+ @media(hover:hover) and (pointer:fine){
+  .pmd-resource-card .pmd-resource-art{transition:translate 180ms ease}
+  .pmd-resource-card:hover .pmd-resource-art{translate:0 -2px}
+  :is(.ao-rail-choice,.poc-kit-selector button) svg{transition:color 160ms ease}
+ }
+ .pmd-resource-card:active{filter:brightness(.97)}
+ .search-group-chevron,.pmd-compare-trigger .lc-orders-market-chevron{transition:transform 180ms ease}
+}
+
+/* Navigation and confirmed actions: stable surfaces, small purposeful motion. */
+@keyframes lc-nav-accent-arrive{from{translate:0 var(--lc-nav-from);opacity:.45}to{translate:0 0;opacity:1}}
+@keyframes lc-mix-demo{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+@media screen and (prefers-reduced-motion:no-preference){
+ #sidebarNav .nav-link.lc-nav-arrive{position:relative}
+ #sidebarNav .nav-link.lc-nav-arrive::after{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:3px;background:#347e91;pointer-events:none;animation:lc-nav-accent-arrive 220ms cubic-bezier(.2,.75,.3,1)}
+ #mainContent .lc-rail-progress-segment i,#mainContent .lc-float-progress i,.guide-progress>span{transition:width 240ms cubic-bezier(.2,.75,.3,1)}
+ .lc-demo-mix{transform-box:view-box;transform-origin:101px 87px}
+ .lc-demo-mix.lc-demo-playing{animation:lc-mix-demo .35s ease-in-out 10}
+}
+.pmd-copy.lc-copy-confirmed{background:#edf6f2;color:#2b725d;border-color:#b8d8cc}
+.lc-demo-replay{display:flex;gap:5px;align-items:center;margin:5px auto 0;background:#fff;border:1px solid #d6e4eb;border-radius:6px;padding:5px 8px;font-size:10px;font-weight:650;color:#456d80}
+.lc-demo-replay:hover{background:#edf5f8}
+@media(prefers-reduced-motion:reduce){.lc-demo-replay{display:none!important}}
+
+/* Briefly emphasize the already-illustrated scanner beam, never the result. */
+@keyframes lc-scan-emphasis{0%,100%{opacity:1}45%{opacity:.3}65%{opacity:1}}
+@media screen and (prefers-reduced-motion:no-preference){
+ .lc-scanner-beam{animation:lc-scan-emphasis .8s ease-in-out 2}
+}

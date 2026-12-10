@@ -256,7 +256,9 @@ function baseIndex(ctx){
    const isHtrx=/(?:htrx|healthtrackrx)/i.test(g.id+' '+g.title);
    if(isHtrx)return;
    const markets=null;
-   add(out,{category,title:sec.title+' · '+(g.title||g.id),description:'Open '+(g.title||g.id)+' section',keywords:sec.title+' '+sec.subtitle+' '+g.id+' '+text,href:'#'+sec.id+'/'+g.id,archived,markets});
+   const originalTitle=g.title||g.id;
+   const displayTitle=sec.id==='triage'&&/^Running Patient Samples/i.test(originalTitle)?'Patient samples':originalTitle;
+   add(out,{category,title:sec.title+' · '+displayTitle,description:'Open '+displayTitle+' section',keywords:sec.title+' '+sec.subtitle+' '+g.id+' '+originalTitle+' '+text,href:'#'+sec.id+'/'+g.id,archived,markets});
   });
   if(category==='In-house testing'&&!archived){
    if(window.LAB_TROUBLESHOOTING?.ids?.includes(sec.id))
@@ -417,14 +419,15 @@ function directDestination(q,records,ctx){
  // Exact full titles of indexed resources deserve the same direct navigation treatment.
  return records.find(item=>item.kind!=='sendout-test'&&!item.approximate&&norm(item.title)===query)||null;
 }
-function itemCard(x){
+function itemCard(x,artFor){
  const route=x.href.charAt(0)==='#';
- const label='<span class="gs-result-type">'+E(x.category)+(x.archived?' · Archived':'')+'</span><strong>'+E(x.title)+'</strong>'+(x.marketLabel?'<span class="lc-market-tag">'+E(x.marketLabel)+'</span>':'')+(x.approximate?'<span class="gs-approx-match">Possible spelling match</span>':'')+'<small>'+E(x.description||'Open reference')+'</small><span class="gs-result-open">'+(route?'Open section':'Open document')+' <span aria-hidden="true">→</span></span>';
+ const art=typeof artFor==='function'?artFor(x):'';
+ const label=(art||'')+'<span class="gs-result-copy"><span class="gs-result-type">'+E(x.category)+(x.archived?' · Archived':'')+'</span><strong>'+E(x.title)+'</strong>'+(x.marketLabel?'<span class="lc-market-tag">'+E(x.marketLabel)+'</span>':'')+(x.approximate?'<span class="gs-approx-match">Possible spelling match</span>':'')+'<small>'+E(x.description||'Open reference')+'</small><span class="gs-result-open">'+(route?'Open section':'Open document')+' <span aria-hidden="true">→</span></span></span>';
  if(route){
   const bits=x.href.slice(1).split('/');
-  return '<button type="button" class="gs-result" data-go="'+E(bits[0])+'"'+(bits.length>1?' data-target-tab="'+E(bits.slice(1).join('/'))+'"':'')+'>'+label+'</button>';
+  return '<button type="button" class="gs-result'+(art?' has-result-art':'')+'" data-go="'+E(bits[0])+'"'+(bits.length>1?' data-target-tab="'+E(bits.slice(1).join('/'))+'"':'')+'>'+label+'</button>';
  }
- return '<a class="gs-result" href="'+E(x.href)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>';
+ return '<a class="gs-result'+(art?' has-result-art':'')+'" href="'+E(x.href)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>';
 }
 // A single orderable sendout test uses the same panel card structure as
 // in-house assay/pathogen results. The source heading lives above the cards.
@@ -440,7 +443,6 @@ function sendoutTestCard(x){
   :'Find code '+code+' in the calculator to confirm specimen requirements.';
  return '<article class="lab-panel-search-result lab-panel-sendout-result gs-orderable-test">'+
   '<div class="lab-panel-search-top"><div class="gs-test-title">'+
-   '<small>'+E(lab)+' <span class="lab-panel-sendout-kind">SENDOUT TEST</span></small>'+
    '<h3>'+E(name)+'</h3>'+(x.approximate?'<span class="gs-approx-match">Possible spelling match · check name and code</span>':'')+
    (code?'<div class="gs-test-code"><span>Test code</span><strong>'+E(code)+'</strong></div>':'')+
    '</div><a class="lab-panel-open" href="'+E(x.href)+'" target="_blank" rel="noopener noreferrer"'+
@@ -457,7 +459,7 @@ const SENDOUT_SOURCES=[
  {id:'quest',name:'Quest',description:'Quest Diagnostics · Test codes and specimen references'},
  {id:'labcorp',name:'Labcorp',description:'Labcorp · Test codes and specimen references'},
  {id:'cedars',name:'Cedars-Sinai',description:'Cedars · Curated local sendout test menu'},
- {id:'pathmd',name:'PathMD',description:'Molecular sendout panels and pathogen targets'}
+ {id:'pathmd',name:'PathMD',description:'Molecular sendout panels and organism / resistance targets'}
 ];
 function renderSendoutSources(tests,sendouts,q,arg){
  const out=[];
@@ -513,7 +515,7 @@ function render(arg){
  const showFeatured=featured&&(filter==='All'||filter===featured.category);
  if(showFeatured){
   html+='<section class="gs-group gs-top-result" aria-label="Top search result"><div class="gs-group-heading"><h2>Top match</h2></div>'+
-   '<div class="gs-results">'+itemCard(featured)+'</div></section>';
+   '<div class="gs-results">'+itemCard(featured,arg.resultArt)+'</div></section>';
  }
  // Show the direct result once, without changing aggregate category counts.
  let display=visible.map(group=>{
@@ -546,7 +548,7 @@ function render(arg){
    group.relatedOnly&&group.category==='Sendout testing'?'Related sendout guides':group.category;
   html+='<section class="gs-group" aria-label="'+E(heading)+' search results"><div class="gs-group-heading"><h2>'+E(heading)+'</h2><span>'+group.count+' '+(group.count===1?'result':'results')+'</span></div>';
   if(group.category==='In-house testing'&&panels.length&&!group.relatedOnly){
-   html+='<div class="gs-assay-results gs-assay-first"><p class="gs-assay-caption">Matching in-house testing options</p><div class="lab-search-sources">'+arg.labSearchResultGroup('inhouse','In-house panels','Assay and pathogen matches',panels.map(arg.searchPanelCard).join(''),panels.length)+'</div></div>';
+   html+='<div class="gs-assay-results gs-assay-first"><p class="gs-assay-caption">Matching in-house testing options</p><div class="lab-search-sources">'+arg.labSearchResultGroup('inhouse','In-house panels','Available in-house testing options',panels.map(arg.searchPanelCard).join(''),panels.length)+'</div></div>';
   }
   const tests=group.category==='Sendout testing'&&!group.relatedOnly?group.rows.filter(x=>x.kind==='sendout-test'):[];
   const molecular=group.relatedOnly?[]:sendouts;
@@ -557,7 +559,7 @@ function render(arg){
   if(related.length){
    if(!group.relatedOnly&&((group.category==='In-house testing'&&panels.length)||(group.category==='Sendout testing'&&(sendouts.length||tests.length))))
     html+='<p class="gs-assay-caption">Related guides and references</p>';
-   html+='<div class="gs-results">'+related.map(itemCard).join('')+'</div>';
+   html+='<div class="gs-results">'+related.map(item=>itemCard(item,arg.resultArt)).join('')+'</div>';
   }
   html+='</section>';
  });
@@ -586,6 +588,17 @@ function suggestionNameScore(query,labels){
   if((' '+name+' ').includes(' '+q+' '))return 710;
   return 0;
  }));
+}
+function suggestionGroup(entry){
+ const href=entry.href||'',kind=entry.suggestionKind;
+ if(entry.action==='lab-group'||entry.action==='sendout-panel'||['sendout','inhouse','kit'].includes(kind)||entry.category==='Sendout testing'||/^(?:#order-sets|#poc(?:\/|$))/.test(href)||/Athena (?:in-house|sendout) order directory| · Athena orders$/i.test(entry.title))return 'tests';
+ if(/^lab-templates\.html|^collection-handouts\.html|^assets\/training-checklists\//.test(href))return 'templates';
+ if(kind==='equipment')return href.includes('/')?'workflows':'equipment';
+ if(entry.category==='Documents')return 'documents';
+ if(entry.category==='Tools')return 'tools';
+ if(entry.category==='Quality & compliance'||entry.category==='Workflows')return 'workflows';
+ if(entry.category==='In-house testing')return 'tests';
+ return 'other';
 }
 function suggestions(query,ctx){
  const SUGGESTION_LIMIT=6;
@@ -627,7 +640,7 @@ function suggestions(query,ctx){
    /^#poc\/(?:flu|rsv|strep|sars|adeno)$/.test(item.href)?'inhouse':
    item.category==='In-house testing'?'equipment':undefined,
   action:'open',
-  href:item.href,lab:item.lab,code:item.code,marketLabel:item.marketLabel,approximate:Boolean(item.approximate)
+  href:item.href,lab:item.lab,code:item.code,testName:item.testName,specimen:item.specimen,marketLabel:item.marketLabel,approximate:Boolean(item.approximate)
  });
  if(featured&&!isGrouped(featured))add(resource(featured),recordPriority(featured,0));
  // A bare receiving-lab name means navigation, not a flood of test names.
@@ -650,7 +663,7 @@ function suggestions(query,ctx){
      if(item.kind==='sendout-test'||item.approximate)continue;
      if(['Tools','Workflows','Documents','Quality & compliance'].includes(item.category))add(resource(item));
    }
-   return results.slice(0,SUGGESTION_LIMIT).map(({priority,...item})=>item);
+   return (ctx.groupedSuggestions?results:results.slice(0,SUGGESTION_LIMIT)).map(({priority,...item})=>({...item,group:suggestionGroup(item)}));
  }
  {
   for(const match of panels){
@@ -662,13 +675,13 @@ function suggestions(query,ctx){
    const namedEquipment=featured?.href==='#'+match.section.id||[match.section.id,match.section.title,...(EQUIPMENT_ALIASES[match.section.id]||[])].some(label=>norm(label)===q);
    const priority=Math.max(namedEquipment?1000:0,nameScore,targetScore?targetScore-95:0,Math.min(300,Math.max(0,match.score||0)))+
     (resourceIntent?-250:105)-(match.approximate?1200:0)-(match.section.archived?850:0);
-   add({title:match.panel.title,category:'In-house testing',detail:match.section.title+' · Test panel',
+   add({title:match.panel.title,category:'In-house testing',instrument:match.section.title,assayDevice:match.section.id,assayTitle:match.panel.title,coverage:match.panel.groups,detail:match.section.title+' · Test panel',
     action:'open',href:'#'+match.section.id+(tab?'/'+tab:''),approximate:Boolean(match.approximate)},priority);
   }
   for(const match of sendouts){
    if(!match?.name)continue;
    add({title:match.name,category:'Sendout testing',detail:(match.labName||'Sendout')+' · Molecular panel',
-    action:'sendout-panel',lab:match.lab,panelId:match.id||'',query:match.name,
+    action:'sendout-panel',lab:match.lab,panelId:match.id||'',query:match.name,coverage:match.groups,
     approximate:Boolean(match.approximate)},(suggestionNameScore(query,[match.name])||210)+(resourceIntent?-250:75)-(match.approximate?1200:0));
   }
  }
@@ -688,7 +701,7 @@ function suggestions(query,ctx){
  // Keep every matching external catalog accessible in the compact popup.
  const groups=results.filter(item=>item.action==='lab-group');
  const top=results.filter(item=>item.action!=='lab-group').sort((a,b)=>b.priority-a.priority).slice(0,SUGGESTION_LIMIT-groups.length);
- return top.concat(groups).sort((a,b)=>b.priority-a.priority).map(({priority,...item})=>item);
+ return (ctx.groupedSuggestions?results:top.concat(groups)).sort((a,b)=>b.priority-a.priority).map(({priority,...item})=>({...item,group:suggestionGroup(item)}));
 }
 window.LAB_SITE_SEARCH={render,find,suggestions,categories:CATEGORIES,resourceCount:templates.length+checklists.length+referenceDocs.length,ensureExternalCatalog};
 })();

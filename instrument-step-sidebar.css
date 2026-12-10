@@ -336,7 +336,8 @@
   display:flex;align-items:center;justify-content:space-between;gap:6px;
   color:#627b86;font-size:10px;font-weight:650;line-height:1.4;margin-bottom:6px;
  }
- #mainContent .lc-rail-progress-caption b{color:var(--rail-progress-ink);font-weight:800;font-variant-numeric:tabular-nums}
+ #mainContent .lc-rail-progress-caption>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#416771;font-weight:750}
+ #mainContent .lc-rail-progress-caption b{flex:none;white-space:nowrap;color:var(--rail-progress-ink);font-weight:800;font-variant-numeric:tabular-nums}
  #mainContent .lc-rail-progress-track{display:flex;gap:3px;height:5px;width:100%;min-width:0}
  #mainContent .lc-rail-progress-segment{display:block;min-width:0;overflow:hidden;border-radius:4px;background:var(--step-soft,#e6eef2)}
  #mainContent .lc-rail-progress-segment i{display:block;height:100%;border-radius:4px;background:var(--rail-progress-ink);transition:width .16s ease}

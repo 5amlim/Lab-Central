@@ -203,13 +203,49 @@ function spotfireMark(c){
  return '<span class="ac-spotfire-mark'+(c.spotfireMini?' ac-spotfire-mark-mini':'')+'" role="img" aria-label="'+esc(label)+' panel">'+
   '<span class="ac-spotfire-mark-face"><b>'+esc(c.spotfireMark)+'</b>'+(c.spotfireMini?'<small>MINI</small>':'')+'</span></span>';
 }
+// Shared marks: overview and compact search results use the same catalog data.
+function panelMark(id,c,idx){
+ return id==='piccolo'?disc(c):id==='spotfire'&&c.spotfireMark?spotfireMark(c):id==='torch'?'<span class="ac-spotfire-mark ac-gip-mark" role="img" aria-label="GIP panel"><span class="ac-spotfire-mark-face"><b>GIP</b></span></span>':'<span class="ac-card-index">'+(id==='sysmex'?'CBC':String(idx+1).padStart(2,'0'))+'</span>';
+}
+function searchMark(id,title){
+ const list=availableTests(id),c=list.find(p=>p.title===title);
+ if(!c||id==='poc')return '';
+ const index=tests[id].indexOf(c);
+ const palette=c.color?' style="--ac-strip:'+esc(c.color)+';--ac-kit-tint:'+esc(c.tint||'#eef5f8')+';--ac-kit-deep:'+esc(c.deep||c.color)+'"':'';
+ return '<span class="search-assay-art'+(c.boxColor?' ac-kit-coded':'')+'" data-assay-device="'+esc(id)+'" data-assay-index="'+index+'"'+palette+' aria-hidden="true">'+panelMark(id,c,list.indexOf(c))+'</span>';
+}
+// Display terminology follows the catalog's actual result/target type.
+function coverageLabel(id,groups={}){
+ const names=Object.keys(groups).filter(k=>Array.isArray(groups[k])&&groups[k].length);
+ if(!names.length)return {heading:'Test coverage',unit:'entries'};
+ if(['pathmd','htrx','spotfire','torch'].includes(id)){
+  const resistance=names.some(k=>/resistance/i.test(k));
+  return {heading:resistance?'Organism & resistance targets':'Organism targets',unit:'targets'};
+ }
+ if(['sofia','poc'].includes(id))return {heading:'Detection targets',unit:'targets'};
+ if(id==='piccolo')return names.some(k=>/calculated/i.test(k))?{heading:'Analytes & calculated results',unit:'entries'}:{heading:'Measured analytes',unit:'analytes'};
+ if(id==='sysmex')return {heading:'Hematology parameters',unit:'parameters'};
+ if(id==='clinitek')return names.some(k=>/pregnancy/i.test(k))?{heading:'Pregnancy marker',unit:'markers'}:{heading:'Urinalysis parameters',unit:'parameters'};
+ if(['pathfast','triage'].includes(id)){const n=names.reduce((sum,k)=>sum+groups[k].length,0);return {heading:n===1?'Biomarker':'Biomarkers',unit:'markers'};}
+ if(id==='febridx')return {heading:'Host-response markers',unit:'markers'};
+ if(id==='hiv')return {heading:'Antigen & antibody targets',unit:'targets'};
+ if(id==='mono')return {heading:'Antibody target',unit:'targets'};
+ if(id==='drug-screen')return {heading:'Drug classes & compounds',unit:'entries'};
+ if(id==='coagsense')return {heading:'Coagulation results',unit:'results'};
+ if(id==='hemocue')return {heading:'Measured analyte',unit:'analytes'};
+ return {heading:'Listed test components',unit:'entries'};
+}
+function coverageCount(count,unit){
+ const singular={entries:'entry',targets:'target',analytes:'analyte',parameters:'parameter',markers:'marker',results:'result'};
+ return count+' listed '+(count===1?(singular[unit]||unit):unit);
+}
 function oneCard(c,idx,withDisc,id){
  const groups=Object.entries(c.groups).map(([name,arr])=>'<div class="ac-group'+(id==='piccolo'&&/calculated/i.test(name)?' ac-calculated-results':'')+'"><h4>'+esc(name)+'</h4><ul>'+arr.map(item=>'<li>'+formatPanelTarget(id,c,item)+'</li>').join('')+'</ul></div>').join('');
 
  const count=Object.values(c.groups).reduce((n,a)=>n+a.length,0);
  return '<article class="ac-card'+(c.boxColor?' ac-kit-coded':'')+'" data-assay-card data-assay-device="'+esc(id)+'" data-assay-index="'+tests[id].indexOf(c)+'" style="'+(c.color?'--ac-strip:'+c.color+';--ac-kit-tint:'+(c.tint||'#eef5f8')+';--ac-kit-deep:'+(c.deep||c.color):'')+'">'+
-  '<button type="button" class="ac-card-head" data-assay-open aria-haspopup="dialog" aria-label="Open procedures for '+esc(c.title)+'">'+(withDisc?disc(c):id==='spotfire'&&c.spotfireMark?spotfireMark(c):id==='torch'?'<span class="ac-spotfire-mark ac-gip-mark" role="img" aria-label="GIP panel"><span class="ac-spotfire-mark-face"><b>GIP</b></span></span>':'<span class="ac-card-index">'+(id==='sysmex'?'CBC':String(idx+1).padStart(2,'0'))+'</span>')+
-  '<span class="ac-card-summary"><strong>'+esc(c.title)+'</strong><small>'+(c.countLabel||count+' listed analytes / targets')+(withDisc?' · '+esc(c.short):'')+(c.boxColor?' · '+esc(c.boxColor):'')+'</small>'+(c.specimen?'<span class="ac-specimen-note">'+esc(c.specimen)+'</span>':'')+(c.marketNote?'<span class="ac-market-note">'+esc(c.marketNote)+'</span>':'')+'</span>'+complexity(c.complexity)+'<span class="ac-action-arrow" aria-hidden="true">›</span></button>'+
+  '<button type="button" class="ac-card-head" data-assay-open aria-haspopup="dialog" aria-label="Open procedures for '+esc(c.title)+'">'+panelMark(id,c,idx)+
+  '<span class="ac-card-summary"><strong>'+esc(c.title)+'</strong><small>'+(c.countLabel||coverageCount(count,coverageLabel(id,c.groups).unit))+(withDisc?' · '+esc(c.short):'')+(c.boxColor?' · '+esc(c.boxColor):'')+'</small>'+(c.specimen?'<span class="ac-specimen-note">'+esc(c.specimen)+'</span>':'')+(c.marketNote?'<span class="ac-market-note">'+esc(c.marketNote)+'</span>':'')+'</span>'+complexity(c.complexity)+'<span class="ac-action-arrow" aria-hidden="true">›</span></button>'+
   '<div class="ac-card-body">'+(c.specimenNote?'<p class="ac-card-note">'+esc(c.specimenNote)+'</p>':'')+groups+(c.note?'<p class="ac-card-note">'+esc(c.note)+'</p>':'')+(c.source?'<a class="ac-source-link" href="'+esc(c.source)+'" target="_blank" rel="noopener noreferrer">Manufacturer panel details ↗</a>':'')+'</div></article>';
 }
 function availableTests(id){
@@ -221,7 +257,7 @@ function render(section){
  if(!tests[id])return '';
  const list=availableTests(id);
  const isDisc=id==='piccolo';
- const heading=isDisc?'Available Piccolo reagent discs':id==='torch'?'Gastrointestinal panel targets':id==='hiv'?'Abbott Determine HIV-1/2 Ag/Ab Combo':id==='mono'?'McKesson Consult Mononucleosis':'Available tests and detected analytes';
+ const heading=isDisc?'Available Piccolo reagent discs':id==='torch'?'Gastrointestinal panel targets':id==='hiv'?'Abbott Determine HIV-1/2 Ag/Ab Combo':id==='mono'?'McKesson Consult Mononucleosis':'Available tests and results';
  const subtitle=isDisc?'Six approved chemistry discs. Accent colors follow the corresponding reagent pouch labeling. Measured and calculated results are separated.':'Select an assay below to review its full analyte or pathogen menu. Categories and complexity labels are assay-specific.';
  let notes='';
  if(id==='spotfire')notes='Match the swab to the ordered menu. Respiratory and throat specimens are not interchangeable. Anterior nasal swabs require the R/ST Mini kit (REF 424537). Confirm the current U.S. IFU and site SOP. Mini sore throat testing is available in all markets; full sore throat testing is New York only.';
@@ -235,5 +271,5 @@ function render(section){
 function qcMenu(selected){return '<div class="cl-qc-switch" role="group" aria-label="Select Siemens quality-control procedure"><div class="cl-qc-intro"><span class="ac-eyebrow">MONTHLY QUALITY CONTROL</span><h2>Choose the QC method</h2><p>Use the correct material and test-table orientation for each assay.</p></div><div class="cl-qc-switch-buttons">'+
   '<button type="button" data-clinitek-qc="ua-qc" aria-pressed="'+(selected==='ua-qc')+'" class="'+(selected==='ua-qc'?'is-active':'')+'"><strong>Urinalysis strip QC</strong><small>Quantimetrix controls</small><span class="ac-chevron" aria-hidden="true"></span></button>'+
   '<button type="button" data-clinitek-qc="hcg-qc" aria-pressed="'+(selected==='hcg-qc')+'" class="'+(selected==='hcg-qc'?'is-active':'')+'"><strong>Human chorionic gonadotropin QC</strong><small>CLINITEST cassette controls</small><span class="ac-chevron" aria-hidden="true"></span></button></div></div>';}
-window.LAB_ASSAY_CATALOG={render,qcMenu,tests,availableTests,shortLabel,formatTarget,formatPanelTarget,piccoloTargetStatus};
+window.LAB_ASSAY_CATALOG={render,qcMenu,searchMark,coverageLabel,coverageCount,tests,availableTests,shortLabel,formatTarget,formatPanelTarget,piccoloTargetStatus};
 })();

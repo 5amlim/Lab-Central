@@ -367,6 +367,8 @@
     const isMode = button.matches('[data-guide-mode],[data-pcr-rn-mode],[data-ptg-mode],[data-pf-view]');
     const isBranch = button.matches('[data-sollis-patient], [data-orders-market-option]');
     const oldStep = main.querySelector('#guideStageDetails .guide-card-index')?.textContent;
+    const oldStepIndex=Number(main.querySelector('[data-guide-step][aria-current="step"]')?.dataset.guideStep);
+    const targetStepIndex=Number(button.dataset.guideStep);
     const controls = (button.getAttribute('aria-controls') || '').split(/\s+/).filter(Boolean);
     const opening = button.getAttribute('aria-expanded') === 'false';
     requestAnimationFrame(() => {
@@ -374,8 +376,8 @@
         const card = main.querySelector('#guideStageDetails .guide-card');
         const newStep = card?.querySelector('.guide-card-index')?.textContent;
         if (card && newStep !== oldStep) {
-          reveal(card.querySelector('.guide-card-title'));
-          for (const child of [...card.children].filter(el => !el.matches('.guide-card-head'))) reveal(child);
+          const direction=Number.isFinite(oldStepIndex)&&targetStepIndex<oldStepIndex?-1:1;
+          animate(card,[{opacity:.96,translate:(direction*5)+'px 0'},{opacity:1,translate:'0 0'}],190);
         }
       } else if (customInstrumentStep) {
         const card = [...main.querySelectorAll('.instrument-step-content :is(.pcr-rn-step,.pf-workflow-step,.ptg-focused-stage .ptg-stage)')].find(el => !el.hidden && el.getClientRects().length);
@@ -395,4 +397,71 @@
       }
     });
   }, true);
+
+  // Local selection changes that do not navigate through the main router.
+  // Only animate an actual replacement or a newly opened section.
+  document.addEventListener('click',event=>{
+    const button=event.target.closest?.('button:not(:disabled):not([aria-disabled="true"])');
+    if(!button||reduced.matches||printing.matches)return;
+    const searchToggle=button.matches('[data-search-group-toggle]');
+    const searchMore=button.matches('[data-search-group-more]');
+    const searchGroup=button.closest('.search-result-group');
+    const oldVisible=searchGroup?[...searchGroup.querySelectorAll('.search-group-item:not([hidden])')]:[];
+    const opening=button.getAttribute('aria-expanded')==='false';
+    const athenaChoice=button.matches('[data-ao-directory-choice]');
+    const oldAthena=main.querySelector('#ao-workspace-detail')?.firstElementChild;
+    const pmdTab=button.matches('[data-pmd-tab]');
+    const oldPmd=main.querySelector('.pmd-tab-panel')?.firstElementChild;
+    const pmdFilter=button.matches('[data-pmd-compare-view],[data-pmd-preset],[data-pmd-compare-choice],[data-pmd-category]');
+    const oldComparison=main.querySelector('.pmd-compare-table');
+    const oldMenu=main.querySelector('#pmd-menu-results')?.firstElementChild;
+    if(!(searchToggle||searchMore||athenaChoice||pmdTab||pmdFilter))return;
+    requestAnimationFrame(()=>{
+      if(searchToggle&&opening&&button.getAttribute('aria-expanded')==='true'){
+        reveal(document.getElementById(button.getAttribute('aria-controls')));
+      }else if(searchMore&&searchGroup?.isConnected){
+        [...searchGroup.querySelectorAll('.search-group-item:not([hidden])')].filter(row=>!oldVisible.includes(row)).slice(0,4).forEach(reveal);
+      }
+      if(athenaChoice){
+        const current=main.querySelector('#ao-workspace-detail')?.firstElementChild;
+        if(current&&current!==oldAthena)reveal(current);
+      }
+      if(pmdTab){
+        const current=main.querySelector('.pmd-tab-panel')?.firstElementChild;
+        if(current&&current!==oldPmd)reveal(current);
+      }else if(pmdFilter){
+        const table=main.querySelector('.pmd-compare-table');
+        const menu=main.querySelector('#pmd-menu-results')?.firstElementChild;
+        if(table&&table!==oldComparison)fade(table.querySelector('thead'));
+        if(menu&&menu!==oldMenu)reveal(menu);
+      }
+    });
+  },true);
+  document.addEventListener('change',event=>{
+    const target=event.target;
+    if(!target.matches?.('[data-pflot-ref-check]'))return;
+    requestAnimationFrame(()=>{
+      if(target.checked&&target.isConnected)positive(target);
+    });
+  },true);
+
+  // Copy feedback only follows a reported clipboard success.
+  document.addEventListener('labcentral:copy-confirmed',event=>positive(event.target));
+  document.addEventListener('labcentral:calculation-complete',event=>{
+    const result=event.target;
+    if(result?.dataset.state==='valid'){
+      fade(result.querySelector('#egfr-result-number'));
+      reveal(document.getElementById('egfr-interpretation'));
+    }
+  });
+  // Explicit replay, not a clinical countdown or continuously looping tutorial.
+  document.addEventListener('click',event=>{
+    const replay=event.target.closest?.('[data-lc-demo]');
+    if(!replay||reduced.matches||printing.matches)return;
+    const scene=replay.closest('.pmd-step-picture')?.querySelector('.lc-demo-mix');
+    if(!scene)return;
+    scene.classList.remove('lc-demo-playing');
+    void scene.getBoundingClientRect();
+    scene.classList.add('lc-demo-playing');
+  });
 })();

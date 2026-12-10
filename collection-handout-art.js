@@ -138,11 +138,11 @@ function picture(kind,guide=''){
   vials:()=>stoolKit(false),
   'vials-fill':()=>stoolKit(true),
   urine:()=>shadow()+cup(),
-  mix:()=>shadow()+cup()+swab(74,88,-25)+arrow+text(122,39,'×10',13,'#176d62'),
+  mix:()=>shadow()+cup()+'<g class="lc-handout-mix">'+swab(74,88,-25)+'</g>'+arrow+text(122,39,'×10',13,'#176d62'),
   'cedars-transfer-gray':()=>transfer('gray'),
   'cedars-transfer-ua':()=>transfer('ua'),
   'cedars-mix-gray':()=>drawTube('gray',{filled:true})+arrow,
-  'cedars-invert-ua':()=>drawTube('ua',{filled:true})+arrow+text(121,39,'8–10×',10,'#176d62'),
+  'cedars-invert-ua':()=>'<g class="lc-handout-invert">'+drawTube('ua',{filled:true})+'</g>'+arrow+text(121,39,'8–10×',10,'#176d62'),
   label:()=>guide==='dropoff'?shadow()+cup({closed:true,label:true}):shadow()+drawTube(guideTube(guide),{filled:true})+
     '<path d="M78 78q24-3 47-13v25q-18 9-47 14z" fill="#fff" stroke="#8ea5ac"/><path d="M92 82l27-8m-27 14 26-8" stroke="#768f9e" stroke-width="1.2"/>'+check,
   bag:()=>bag(guide,false),

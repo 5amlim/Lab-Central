@@ -152,7 +152,7 @@
 @media print{.lab-panel-athena{break-inside:avoid}}
 
 /* SPOTFIRE pouch-style panel marks replace sequence numbers only on its cards. */
-.assay-catalog .ac-spotfire-mark{
+:is(.assay-catalog,.search-assay-art) .ac-spotfire-mark{
  box-sizing:border-box;
  flex:0 0 49px;
  width:49px;
@@ -164,7 +164,7 @@
  border:1px solid #86bed1;
  border-radius:12px;
 }
-.assay-catalog .ac-spotfire-mark-face{
+:is(.assay-catalog,.search-assay-art) .ac-spotfire-mark-face{
  box-sizing:border-box;
  width:100%;
  height:100%;
@@ -179,14 +179,14 @@
  color:#62a5bb;
  line-height:1;
 }
-.assay-catalog .ac-spotfire-mark b{
+:is(.assay-catalog,.search-assay-art) .ac-spotfire-mark b{
  font-size:26px;
  font-weight:900;
  line-height:1;
  letter-spacing:-.045em;
 }
-.assay-catalog .ac-spotfire-mark-mini b{font-size:23px}
-.assay-catalog .ac-spotfire-mark small{
+:is(.assay-catalog,.search-assay-art) .ac-spotfire-mark-mini b{font-size:23px}
+:is(.assay-catalog,.search-assay-art) .ac-spotfire-mark small{
  margin-top:2px;
  padding:0;
  font-size:7px;
@@ -196,7 +196,7 @@
  color:#70b1c3;
 }
 @media print{
- .assay-catalog .ac-spotfire-mark,.assay-catalog .ac-spotfire-mark-face{
+ :is(.assay-catalog,.search-assay-art) .ac-spotfire-mark,:is(.assay-catalog,.search-assay-art) .ac-spotfire-mark-face{
   print-color-adjust:exact;-webkit-print-color-adjust:exact;
  }
 }
@@ -660,19 +660,22 @@
 
 
 /* PATHFAST assay accent cards */
-.assay-catalog .ac-grid--pathfast > .ac-card:nth-child(1) {
+.assay-catalog .ac-grid--pathfast > .ac-card:nth-child(1),
+.search-assay-art[data-assay-device="pathfast"][data-assay-index="0"] {
   --pf-accent:#658fb7;
   --pf-pale:#edf4fb;
   --pf-deep:#426c94;
   --pf-outline:#cddfec;
 }
-.assay-catalog .ac-grid--pathfast > .ac-card:nth-child(2) {
+.assay-catalog .ac-grid--pathfast > .ac-card:nth-child(2),
+.search-assay-art[data-assay-device="pathfast"][data-assay-index="1"] {
   --pf-accent:#62aaa0;
   --pf-pale:#edf8f5;
   --pf-deep:#347e76;
   --pf-outline:#c9e5dd;
 }
-.assay-catalog .ac-grid--pathfast > .ac-card:nth-child(3) {
+.assay-catalog .ac-grid--pathfast > .ac-card:nth-child(3),
+.search-assay-art[data-assay-device="pathfast"][data-assay-index="2"] {
   --pf-accent:#c9a05d;
   --pf-pale:#fff8eb;
   --pf-deep:#966d32;
@@ -708,9 +711,9 @@
 .hiv-clia-context{display:block;margin:6px 0 0;max-width:780px;color:#6a8493;font-size:11px;line-height:1.55;font-weight:500}
 
 /* TORCH GIP shares SPOTFIRE's two-layer pouch mark, with a muted green palette. */
-.assay-catalog .ac-gip-mark{background:#b5d6c1;border-color:#a5c7b1}
-.assay-catalog .ac-gip-mark .ac-spotfire-mark-face{background:#f2f8f4;border-color:#d8e9de;color:#447b5d}
-.assay-catalog .ac-gip-mark b{font-size:17px;letter-spacing:-.025em}
+:is(.assay-catalog,.search-assay-art) .ac-gip-mark{background:#b5d6c1;border-color:#a5c7b1}
+:is(.assay-catalog,.search-assay-art) .ac-gip-mark .ac-spotfire-mark-face{background:#f2f8f4;border-color:#d8e9de;color:#447b5d}
+:is(.assay-catalog,.search-assay-art) .ac-gip-mark b{font-size:17px;letter-spacing:-.025em}
 
 /* Always-visible assay details and right-side workflow chooser. */
 .assay-catalog .ac-card{cursor:pointer;transition:border-color .18s,box-shadow .18s}
@@ -747,3 +750,9 @@
 /* SPOTFIRE specimen requirements */
 .assay-catalog .ac-specimen-note{display:block;width:fit-content;max-width:100%;margin-top:6px;padding:4px 8px;border:1px solid #c6dcd9;border-radius:6px;background:#edf6f4;color:#275f59;font-size:11px;font-weight:750;line-height:1.4;white-space:normal}
 .ac-drawer-note small{display:block;margin-top:4px;line-height:1.5}
+
+/* Search destination: focus the exact panel without opening its workflow drawer. */
+.assay-catalog .ac-card.ac-search-destination{outline:2px solid #86b7bd;outline-offset:3px}
+@keyframes ac-search-arrival{0%,35%{outline-color:#4a969f;box-shadow:0 0 0 5px #69aab51f}100%{outline-color:transparent;box-shadow:none}}
+@media screen and (prefers-reduced-motion:no-preference){.assay-catalog .ac-card.ac-search-destination{animation:ac-search-arrival 2.4s ease-out both}}
+@media print{.assay-catalog .ac-card.ac-search-destination{outline:none;animation:none}}

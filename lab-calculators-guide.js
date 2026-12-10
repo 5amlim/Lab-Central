@@ -78,9 +78,9 @@ const labData={
  ["Choose the approved kit","Confirm panel eligibility and the specimen source."],
  ["Verify identifiers","Check requisition, label and collection date/time."],
  ["Arrange the shipment","Confirm HTRX-specific manifest, shipping label and site courier."]]},
- pathmd:{tag:"PATHMD",title:"PathMD",kind:"Molecular sendout guide · Trial",desc:"Athena aftercare, paper requisition, molecular collection and local sendout guidance.",steps:[
- ["Place Athena aftercare order","Follow up on the exact PathMD panel name."],
- ["Complete paper requisition","Dymo patient name and DOB; provider name and signature (Dr. B by default); one panel, ICD-10, date and specimen source."],
+ pathmd:{tag:"PATHMD",title:"PathMD",kind:"Molecular sendout guide · Trial",desc:"Current paper requisition and Athena aftercare workflow, molecular collection and local sendout guidance. Electronic PCR order sets coming soon.",steps:[
+ ["Use the current paper workflow","Submit the Athena aftercare follow-up instruction for the exact requested panel. Electronic PCR order sets are coming soon."],
+ ["Complete the paper requisition","Dymo member name and DOB; approved ordering provider name and signature; one panel, ICD-10, collection date and specimen source."],
  ["Package and document","Follow the clinic courier procedure. Results fax through Athena and match by name and DOB."]]}
 };
 function availableLabs(){return labOrder[activeMarket]||labOrder.socal;}

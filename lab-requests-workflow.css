@@ -952,3 +952,37 @@
   .sendout-wide .workflow-main .nc-pickup-body {grid-template-columns:minmax(0,1fr)}
  }
 }
+
+
+/* NY sendout workflow held until the final version is approved. */
+.sendout-wide .workflow-filters .workflow-filter-options>button.workflow-market-pending,
+.sendout-wide .workflow-filters .workflow-filter-options>button.workflow-market-pending[aria-pressed="true"],
+.sendout-wide .workflow-filters .workflow-filter-options>button.workflow-market-pending:hover{position:relative;overflow:hidden;background:linear-gradient(120deg,#f2f4f5,#e9edf0)!important;border:1px dashed #c8d1d8!important;color:#53616e!important;box-shadow:none!important;cursor:pointer;opacity:1}
+.workflow-pending-label{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0}
+.workflow-pending-label strong{font-size:inherit;font-weight:700}
+.workflow-pending-label small{display:flex;align-items:center;justify-content:center;gap:5px;font-size:10px;font-weight:600;color:#65737e;line-height:1.35}
+.ny-pending-dot{position:relative;display:inline-block;flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:#8999a6}
+.ny-pending-dot::after{content:"";position:absolute;inset:-3px;border:1px solid #8999a6;border-radius:50%;animation:ny-pending-pulse 2.4s ease-out 2}
+.ny-workflow-pending{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden;gap:5px;padding:40px 24px 36px;margin-top:22px;border:1px solid #d9e2e7;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#edf3f6 0%,#fafbfc 54%,#fff 100%);color:#526373;box-shadow:0 3px 12px #243c4c08;animation:ny-pending-arrive .38s ease-out both}
+.ny-pending-visual{width:160px;height:120px;flex:none;margin-bottom:7px}
+.ny-pending-visual svg{display:block;width:100%;height:100%;overflow:visible}
+.ny-pending-document{animation:ny-pending-float 2.8s ease-in-out 2;transform-box:fill-box;transform-origin:center}
+.ny-pending-clock{animation:ny-pending-clock-in .65s .12s cubic-bezier(.2,.8,.2,1) both;transform-box:fill-box;transform-origin:center}
+.ny-pending-copy{max-width:520px;min-width:0}
+.ny-pending-status{display:inline-flex;align-items:center;gap:7px;border:1px solid #dbe3e8;border-radius:999px;background:#eef2f4;padding:5px 10px;color:#5c6e7b;font-size:11px;font-weight:700}
+.ny-workflow-pending h2{font-size:22px;font-weight:750;letter-spacing:-.025em;color:#304657;margin:14px 0 7px}
+.ny-workflow-pending p{font-size:14px;line-height:1.6;margin:0;color:#657582}
+.ny-pending-guidance{display:flex;align-items:flex-start;gap:9px;margin:22px auto 0;text-align:left;background:#f1f4f6;border:1px solid #e2e8eb;border-radius:10px;padding:12px 14px;font-size:12px;line-height:1.5;color:#526675}
+.ny-pending-guidance svg{flex:0 0 18px;margin-top:1px;color:#718a98}
+@keyframes ny-pending-pulse{0%{transform:scale(.7);opacity:.7}70%,100%{transform:scale(1.65);opacity:0}}
+@keyframes ny-pending-arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ny-pending-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes ny-pending-clock-in{from{opacity:0;transform:scale(.85) translateY(3px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@media(max-width:480px){.ny-workflow-pending{padding:25px 15px 22px;margin-top:14px;border-radius:13px}.ny-pending-visual{width:136px;height:102px}.ny-workflow-pending h2{font-size:19px}.ny-workflow-pending p{font-size:13px}.ny-pending-guidance{margin-top:16px;padding:10px}}
+@media(prefers-reduced-motion:reduce){.ny-workflow-pending,.ny-pending-dot::after,.ny-pending-document,.ny-pending-clock{animation:none!important}.ny-pending-dot::after{display:none}}
+@media print{.ny-workflow-pending,.ny-pending-dot::after,.ny-pending-document,.ny-pending-clock{animation:none!important}}
+
+/* Pending NY is selectable, but its draft procedure is still withheld. */
+.sendout-wide .workflow-filters .workflow-filter-options>button.workflow-market-pending:hover{border-color:#94a6b3!important;background:#e7edf1!important}
+.sendout-wide .workflow-filters .workflow-filter-options>button.workflow-market-pending[aria-pressed="true"]{border:1px solid #94a6b3!important;box-shadow:inset 0 0 0 1px #aab9c3!important;background:#e2e9ee!important}
+.sendout-wide .workflow-filters .workflow-filter-options>button.workflow-market-pending:focus-visible{outline:2px solid #64889d;outline-offset:3px}

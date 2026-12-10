@@ -12,7 +12,7 @@ const labs={
  quest:{title:"Quest Diagnostics",eyebrow:"QUEST",desc:"Use the Quest Lab Calculator to plan collection, select tubes and determine processing and transport requirements. Match the requisition to the ordered tests.",steps:["Enter the ordered tests in the Quest Lab Calculator. Review tube counts, specimen volumes, processing and temperature requirements. Verify any unclear requirements against the current Quest directory or approved regional STAT menu.","Separate routine and STAT bags and confirm temperature and QuantiFERON handling when ordered.","Place the sealed Quest-specific bag in the approved pickup area, refrigerator or freezer as required. Use a lockbox only if applicable to the clinic, receiving lab and specimen temperature."],href:"https://testdirectory.questdiagnostics.com/test/home"},
  labcorp:{title:"Labcorp",eyebrow:"LABCORP",desc:"Use the Labcorp Lab Calculator to plan collection, select tubes and determine processing and transport requirements.",steps:["Enter the ordered tests in the Labcorp Lab Calculator. Review tube counts, specimen volumes, processing and temperature requirements, and confirm the matching order form.","Package according to temperature and priority; do not mix Labcorp specimens with another receiving lab.","Use the approved LabcorpLink pickup process or the site's scheduled courier."],href:"https://www.labcorplink.com/ui/"},
  cedars:{title:"Cedars-Sinai",eyebrow:"CEDARS",desc:"Southern California only. Cedars does not accept HMO patients. Use the Cedars Lab Calculator to look up tests and plan collection and processing.",steps:["Check Cedars acceptance and use the lab guide as a reference for the requested test and specimen source.","Choose the correct tube, swab or collection kit; confirm processing and temperature requirements.","Use the approved Cedars courier or Apollo procedure at the selected clinic."]},
- pathmd:{title:"PathMD",eyebrow:"TRIAL WORKFLOW",desc:"One white-top PathMD tube per ordered panel, plus Athena aftercare order and paper requisition.",steps:["In Athena, submit an Aftercare order to follow up on the exact PathMD panel name.","Complete the paper requisition: full patient name and DOB (Dymo label), provider name and signature (Dr. B by default in SoCal; use the approved ordering provider in other markets), one panel name, ICD-10 code(s), collection date and specimen source.","Use a PathMD white-top tube. For urine, mix the thick swab in a sterile urine cup 10 times and place the swab in the tube, no transfer pipette. For GI, collect a good amount of stool on the thick swab from a sterile cup and put the swab with stool into the tube.","Label the tube with patient name, DOB, collection date and time, specimen source, and collector initials. Follow the approved clinic courier workflow and document handoff. Results are faxed through Athena and matched by name and DOB."]}
+ pathmd:{title:"PathMD",eyebrow:"TRIAL WORKFLOW",desc:"One approved specimen container per panel. Current ordering: paper requisition with Athena aftercare follow-up. Electronic PCR order sets are coming soon.",steps:["Use the PathMD paper requisition with the existing Athena aftercare follow-up instruction for the exact requested panel. Electronic PCR order sets are not active yet.","Complete the paper requisition: full patient name and DOB (Dymo label), provider name and signature (Dr. B by default in SoCal; use the approved ordering provider in other markets), one panel name, ICD-10 code(s), collection date and specimen source.","Use a PathMD white-top tube. For urine, mix the thick swab in a sterile urine cup 10 times and place the swab in the tube, no transfer pipette. For GI, collect a good amount of stool on the thick swab from a sterile cup and put the swab with stool into the tube.","Label the tube with patient name, DOB, collection date and time, specimen source, and collector initials. Follow the approved clinic courier workflow and document handoff. Results are faxed through Athena and matched by name and DOB."]}
 };
 let market=window.LAB_MARKET?.get()||"socal",site="bh",open="",focusedLab=null;
 const validSite=()=>markets[market].sites.some(x=>x[0]===site);
@@ -121,7 +121,7 @@ function kitPickupLabs(region){const notify=region==='norcal'?' Notify lab perso
    'Select Schedule pickup and save the confirmation.'],cues:{1:['Today’s pickups','VIEW MY PICKUPS','SCHEDULE A PICKUP'],2:['1. Pickup Address','Contact name: approved clinic contact','Pickup address: selected clinic'],7:['FedEx pickup','Schedule pickup']},
    after:'Record the tracking number and pickup confirmation in the Sendout Log.'+notify,
    timing:'Recommended collection: Monday through Friday. Request FedEx pickup before 12:00 PM local time and confirm same-day shipment before drawing. Check the clinic-specific cutoff, particularly on Fridays and before holidays. Avoid routine weekend draws. If shipment is delayed after collection, keep the kit at room temperature and contact GRAIL (833-694-2553); do not refrigerate or freeze.'},
-  phone:{label:'Phone',method:'Call FedEx',phone:'800-463-3339',
+  phone:{label:'Phone',method:'Call FedEx',phone:'800-463-3339',phoneLabel:'FedEx pickup',phoneSource:pickupContactSources.fedex,
    ready:['Prepaid label and tracking number','Clinic address, contact name and phone','Package count, weight and service on label','Ready time, closing time and pickup location'],
    steps:['Call FedEx and say “Schedule a pickup.”','Provide the prepaid label tracking number and clinic details. Confirm any pickup charges before accepting.','Confirm the pickup window and request a confirmation number.'],
    script:'Hi, this is Sollis Health. I need a pickup for a prepaid FedEx shipment containing a lab specimen. I have the tracking number ready. Our clinic is at [address], the package is ready at [time], and we close at [time]. Pickup is at [location]. Can you confirm the pickup window and give me a confirmation number?',
@@ -176,7 +176,7 @@ function specialtyTesting(selectedKit,logoTile){
  const methodNames={online:'FedEx online',phone:'Call FedEx',main:'USPS online'};
  const images=g.images.map(([file,alt,title,credit,url])=>{
   const path='assets/specialty-kits/'+file;
-  return '<figure class="specialty-kit-figure"><a href="'+path+'" target="_blank" rel="noopener" aria-label="View full-size '+esc(title)+'">'+
+  return '<figure class="specialty-kit-figure"><a href="'+path+'" data-image-zoom aria-label="Zoom '+esc(title)+'">'+
    '<img src="'+path+'" alt="'+esc(alt)+'"></a><figcaption><strong>'+esc(title)+'</strong> <a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(credit)+'</a></figcaption></figure>';
  }).join('');
  const methodPanel=(l,key,m)=>{
@@ -219,36 +219,49 @@ document.addEventListener("click",e=>{
  section.querySelectorAll("[data-specialty-method]").forEach(t=>t.setAttribute("aria-pressed",String(t===button)));
  section.querySelectorAll("[data-specialty-method-panel]").forEach(p=>p.hidden=p.dataset.specialtyMethodPanel!==key);
 });
+// Publicly listed regional support contacts; not confirmed Sollis-account dispatch lines.
+const pickupContactSources={
+ quest:'https://www.questdiagnostics.com/contact-us/schedule-specimen-pickup-by-courier',
+ labcorp:'https://www.labcorp.com/providers/resources/lab-certifications-accreditations',
+ cedars:'https://www.cedars-sinai.org/med-pros/laboratory-services-outreach-program.html',
+ apollo:'https://www.apollomedicallogistics.com/contact-form',
+ fedex:'https://www.fedex.com/en-us/shipping/schedule-manage-pickups.html'
+};
+function labcorpPickupContact(region){
+ const c={socal:['800-859-7001','California client services'],norcal:['800-859-7001','California client services'],fl:['800-877-5227','Florida regional support'],ny:['800-745-0233','Northeast regional support']}[region];
+ return c?{phone:c[0],phoneLabel:c[1],phoneSource:pickupContactSources.labcorp,phoneNote:'Public regional contact, not a confirmed clinic-specific dispatch line. Ask for Logistics / specimen pickup and verify routing for your clinic account.'}:{};
+}
 function pickupSchedulingLabs(region){
  if(!["socal","fl","ny"].includes(region))return [];
  const socal=region==="socal";
+ const contact=labcorpPickupContact(region);
  const labs=[
  {id:"quest",name:"Quest Diagnostics",sub:"Routine and STAT pickups",method:"Online or phone",modes:{
-  routine:{label:"Routine",method:"Online or phone",phone:"866-697-8378",url:"https://physician.quanum.questdiagnostics.com/home",steps:[
+  routine:{label:"Routine",method:"Online or phone",phone:"866-697-8378",phoneLabel:"Specimen pickup dispatch",phoneSource:pickupContactSources.quest,url:"https://physician.quanum.questdiagnostics.com/home",steps:[
    "Confirm the clinic's standing Quest pickup and staffed handoff time. Do not submit a duplicate request.",
-   "If pickup is not confirmed, call 866-697-8378 or sign in to Quanum using the approved clinic account.",
+   "If pickup is not confirmed, call 866-697-8378 and say “specimen pickup” to reach dispatch, or sign in to Quanum using the approved clinic account.",
    "Select Specimen Pickup, then start a new request.",
    "Select the specimen temperature and correct pickup location.",
    "Confirm the staffed closing time, submit and record confirmation."]},
-  stat:{label:"STAT",method:"Phone call",phone:"866-697-8378",steps:[
-   "Call Quest at 866-697-8378 to request a STAT courier.",
+  stat:{label:"STAT",method:"Phone call",phone:"866-697-8378",phoneLabel:"Specimen pickup dispatch",phoneSource:pickupContactSources.quest,steps:[
+   "Call Quest at 866-697-8378, say “specimen pickup” and request STAT service; confirm local availability.",
    "Provide the correct clinic account, pickup address, phone number and specimen temperature.",
    "Confirm the pickup number and ETA. Keep STAT bags separate from routine pickup."]}}},
  {id:"labcorp",name:"Labcorp",sub:"Routine and STAT pickups",method:"Online or phone",modes:{
-  routine:{label:"Routine",method:"Online or phone",phone:"800-859-7001",url:"https://link.labcorp.com/dashboard",steps:[
+  routine:{label:"Routine",method:"Online or phone",...contact,url:"https://link.labcorp.com/dashboard",steps:[
    "Confirm the standing courier if one is established; do not request duplicate pickup.",
-   "If pickup is not confirmed, call 800-859-7001 or sign in to Labcorp Link with the approved clinic account.",
+   "If pickup is not confirmed, use Labcorp Link with the approved clinic account or call "+contact.phone+" and ask for specimen pickup / Logistics.",
    "Select Specimen Pickup, verify the clinic and request details, then click Submit Request. Alternatively, use the approved local dispatch contact.",
    "Record the pickup confirmation."]},
-  stat:{label:"STAT",method:"Phone call",phone:"800-859-7001",steps:[
-   "Call 800-859-7001 to request a dedicated STAT courier; confirm local STAT availability.",
+  stat:{label:"STAT",method:"Phone call",...contact,steps:[
+   "Call "+contact.phone+" and ask for Logistics to arrange a STAT courier; confirm routing and STAT availability for your clinic.",
    "Provide the clinic account, pickup address, specimen temperature and contact details.",
    "Confirm ETA and pickup confirmation; do not rely on routine pickup."]}}}
  ];
  if(socal)labs.push(
  {id:"cedars",name:"Cedars-Sinai",sub:"Weekday and weekend courier",method:"Local courier or Apollo",modes:{
-  weekday:{label:"Weekday",method:"Approved local courier",phone:"310-423-2233",steps:["Use the clinic schedule below. Call Cedars at 310-423-2233 or Apollo at 800-873-3444, option 2, as indicated.","Confirm the pickup and specimen temperature."]},
-  weekend:{label:"Weekend / additional",method:"Approved Apollo procedure",phone:"800-873-3444",steps:["Call Apollo at 800-873-3444, option 2, for additional or after-hours pickup.","Follow the clinic-specific timing below and confirm specimen temperature."]}}}
+  weekday:{label:"Weekday",method:"Approved local courier",phone:"310-423-2200",phoneLabel:"Laboratory outreach",phoneSource:pickupContactSources.cedars,phoneNote:"Public laboratory outreach number. Existing internal courier number 310-423-2233 requires confirmation with Cedars or your supervisor.",steps:["Use the clinic schedule below and the approved local courier contact. Confirm the direct Cedars courier number with outreach or use Apollo at 800-873-3444 when indicated.","Confirm the pickup and specimen temperature."]},
+  weekend:{label:"Weekend / additional",method:"Approved Apollo procedure",phone:"800-873-3444",phoneLabel:"Apollo courier",phoneSource:pickupContactSources.apollo,phoneNote:"Main number verified; confirm current menu option for the Sollis account.",steps:["Call Apollo at 800-873-3444 for additional or after-hours pickup; follow the approved account procedure.","Follow the clinic-specific timing below and confirm specimen temperature."]}}}
  );
  if(socal||region==="fl")labs.push(
  {id:"pathmd",name:"PathMD",sub:"Local courier · if applicable",method:"Site-specific courier",modes:{main:{method:"Verify active service and local courier",steps:[
@@ -260,7 +273,7 @@ function pickupSchedulingLabs(region){
  return labs;
 }
 function pickupModeText(m){
- return [m.phone?'Call '+m.phone+'.':'',m.ready?.length?'Have ready: '+m.ready.join('; ')+'.':'',m.steps.join(' '),m.script?'Call script: '+m.script:'',m.after||'',m.timing||''].filter(Boolean).join(' ');
+ return [m.phone?(m.phoneLabel||'Phone')+': '+m.phone+'.':'',m.phoneNote||'',m.ready?.length?'Have ready: '+m.ready.join('; ')+'.':'',m.steps.join(' '),m.script?'Call script: '+m.script:'',m.after||'',m.timing||''].filter(Boolean).join(' ');
 }
 function pickupSchedulingPoints(region){
  const available=pickupSchedulingLabs(region);
@@ -333,5 +346,5 @@ document.addEventListener('labcentral:marketchange',event=>{
  open='';
  focusedLab=null;
 });
-window.LAB_SENDOUT_MARKETS={render,select,receivingLabReference,getSelection:()=>({market,site,sites:markets[market].sites}),specialtyTesting,pickupConfirmation,pickupSchedulingPoints,pickupSchedulingHtml,pickupSchedulingLabs,pickupSchedulingLead,kitPickupLabs,clinicPickupSchedule,socalPickupSchedule,socalPickupText,pickupModeText,pickupOwner};
+window.LAB_SENDOUT_MARKETS={render,select,receivingLabReference,getSelection:()=>({market,site,sites:markets[market].sites}),specialtyTesting,pickupConfirmation,pickupSchedulingPoints,pickupSchedulingHtml,pickupSchedulingLabs,pickupSchedulingLead,kitPickupLabs,clinicPickupSchedule,socalPickupSchedule,socalPickupText,pickupModeText,pickupOwner,labcorpPickupContact,pickupContactSources};
 })();
