@@ -1019,3 +1019,5 @@
 .pmd-download-grid a>span:last-child{font-size:17px;align-self:center;color:#62819a}
 .pmd-source-foot{color:#526b80;line-height:1.65}
 @media(max-width:800px){.pmd-download-grid{grid-template-columns:minmax(0,1fr)}.pmd-download-grid>a{min-height:0;padding:11px}}
+
+.pmd-fedex-phone{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;margin-top:9px;color:#52627d;font-size:11px;font-weight:650}.pmd-fedex-phone a{font-size:14px;font-weight:750;color:#315f80;text-decoration:underline;text-underline-offset:3px}

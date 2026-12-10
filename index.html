@@ -207,7 +207,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 <link rel="stylesheet" href="api-submission.css?v=20261104" media="all">
 <link rel="stylesheet" href="lab-calculators-guide.css?v=20261202-relaymed-topic-rails" media="all">
   <link rel="stylesheet" href="cedars-test-directory.css?v=20261204-gallery-photos" media="all">
-<link rel="stylesheet" href="pathmd-reference.css?v=20261210-compact-interpretation" media="all">
+<link rel="stylesheet" href="pathmd-reference.css?v=20261210-norcal-fedex-phone" media="all">
   <link rel="stylesheet" href="qc-guide.css?v=20261125-sysmex-mock-barcodes" media="all">
   <link rel="stylesheet" href="biofire-visual.css?v=20261125-spotfire-manual-ui" media="all">
   <link rel="stylesheet" href="biofire-polished-steps.css?v=20261104" media="all">
@@ -734,8 +734,8 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="api-submission.js?v=20261204-shared-reference"></script>
 <script src="cedars-test-data.js?v=20261109-cedars-v1"></script>
   <script src="cedars-test-directory.js?v=20261204-gallery-photos"></script>
-  <script src="lab-calculators-guide.js?v=20261210-regional-packing"></script>
-<script src="pathmd-reference.js?v=20261210-fedex-logo-centered"></script>
+  <script src="lab-calculators-guide.js?v=20261210-norcal-fedex-phone"></script>
+<script src="pathmd-reference.js?v=20261210-norcal-fedex-phone"></script>
 <script src="operations-guides.js?v=20261209-handout-print"></script>
 <script src="socal-daily-checklist.js?v=20261208-lab-personnel"></script>
 <script src="training-competency.js?v=20261208-qc-cap-ny"></script>
@@ -769,7 +769,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="biofire-step-refinement.js?v=20261104"></script>
 <script src="biofire-polished-steps.js?v=20261104"></script>
 <script src="biofire-reference-polish.js?v=20261209-release-audit"></script>
-<script src="sendout-market-guide.js?v=20261210-results-art"></script>
+<script src="sendout-market-guide.js?v=20261210-norcal-fedex-phone"></script>
 <script src="assay-catalog.js?v=20261209-release-audit"></script>
 <script src="instrument-troubleshooting.js?v=20261202-step-numbers"></script>
 <script src="triage-meterpro-visual.js?v=20261204-render-options"></script>
@@ -3415,8 +3415,8 @@ const norcalPickupLabs=[
    'Place specimen bags in the designated drop-off bin.']}}},
  {id:'labcorp',name:'Labcorp',sub:'Routine pickups',method:'Online or phone',modes:{
   main:{method:'Online or phone',...window.LAB_SENDOUT_MARKETS.labcorpPickupContact('norcal'),url:'https://link.labcorp.com/dashboard',steps:['Call 800-859-7001 and ask for specimen pickup / Logistics, or sign in to Labcorp Link using the approved clinic account.','Click Specimen Pickup.','Verify the pickup location and details, then click Submit Request.']}}},
- {id:'pathmd',name:'PathMD',sub:'FedEx shipping',method:'FedEx',modes:{
-  main:{method:'Schedule FedEx pickup',steps:['Place the insulated PathMD bag and dry printed lab slip in the outer FedEx bag. Seal it and attach the PathMD shipping label.','Schedule FedEx pickup using the approved clinic account and confirm the pickup window.','Record the FedEx tracking number and pickup confirmation in the Sendout Log.']}}},
+ {id:'pathmd',name:'PathMD',sub:'FedEx shipping · Phone pickup required',method:'Call FedEx',modes:{
+  main:{method:'Call FedEx to schedule pickup',phone:'800-463-3339',phoneLabel:'FedEx pickup',phoneSource:'https://www.fedex.com/en-us/shipping/schedule-manage-pickups.html',ready:['PathMD shipping label and tracking number','Clinic address and contact details','Package count, ready time and closing time'],steps:['Place the insulated PathMD bag and dry printed lab slip in the outer FedEx bag. Seal it and attach the PathMD shipping label.','Call 800-463-3339 and say “Schedule a pickup.” Provide the shipment and clinic details, and confirm the pickup window.','Record the FedEx tracking number and pickup confirmation in the Sendout Log.']}}},
  ...window.LAB_SENDOUT_MARKETS.kitPickupLabs('norcal')
 ];
 const regionalPickupSelections=Object.fromEntries(['socal','norcal','fl','ny'].map(region=>[region,{lab:null,modes:{quest:'routine',cpmc:'routine',labcorp:'routine',cedars:'weekday'}}]));

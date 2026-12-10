@@ -345,7 +345,7 @@ function illustratedShipping(steps,local,coldPacking){
  let number=0;
  return '<div class="pmd-shipping-phases">'+phases.map(([phase,rows,kinds],phaseIndex)=>'<section class="pmd-shipping-phase"><h5><span>0'+(phaseIndex+1)+'</span>'+e(phase)+'</h5><ol class="pmd-shipping-grid" start="'+(number+1)+'">'+rows.map(([title,body,detail],i)=>{
   const n=++number,kind=kinds[i];
-  return '<li class="pmd-shipping-step'+(detail?' has-detail':'')+(kind==='cold'||kind==='dry'?' is-packing':'')+'" data-pmd-shipping-art="'+kind+'"><div class="pmd-shipping-step-main"><div class="pmd-shipping-art">'+shippingArt(kind)+'</div><div class="pmd-shipping-copy"><span class="pmd-shipping-number">STEP '+String(n).padStart(2,'0')+'</span><strong>'+e(title)+'</strong><p>'+e(body)+'</p></div></div>'+(detail||'')+'</li>';
+  return '<li class="pmd-shipping-step'+(detail&&kind!=='transport'?' has-detail':'')+(kind==='cold'||kind==='dry'?' is-packing':'')+'" data-pmd-shipping-art="'+kind+'"><div class="pmd-shipping-step-main"><div class="pmd-shipping-art">'+shippingArt(kind)+'</div><div class="pmd-shipping-copy"><span class="pmd-shipping-number">STEP '+String(n).padStart(2,'0')+'</span><strong>'+e(title)+'</strong><p>'+e(body)+'</p>'+(kind==='transport'?(detail||''):'')+'</div></div>'+(kind==='transport'?'':(detail||''))+'</li>';
  }).join('')+'</ol></section>').join('')+'</div>';
 }
 function regionalPacking(market){
@@ -387,7 +387,7 @@ function shipping(market=selectedMarket,clinic=selectedClinic,includeSchedules=t
   ["Automatic local courier pickup","No pickup request is needed. Place specimens in the designated pickup area on your clinic’s scheduled operating days. La Cienega has no weekend pickup; Manhattan Beach has no Sunday pickup.",includeSchedules?pickupDirectory:""]
  ]):packing.length?base.concat([
   ["Prepare the FedEx package","Place the insulated PathMD bag and protected printed lab slip inside the outer FedEx shipping bag. Seal the outer bag and attach the correct PathMD FedEx shipping label."],
-  ["Schedule FedEx pickup","Arrange pickup using the approved clinic FedEx account and confirm the pickup window. Keep the specimen at the required temperature until handoff."],
+  ["Schedule FedEx pickup",market==="norcal"?"Call FedEx and say ‘Schedule a pickup.’ Have the shipping label or tracking number, clinic address, package count, ready time and closing time available. Confirm the pickup window and keep the specimen at the required temperature until handoff.":"Arrange pickup using the approved clinic FedEx account and confirm the pickup window. Keep the specimen at the required temperature until handoff.",market==="norcal"?'<div class="pmd-fedex-phone"><span>Phone pickup required</span><a href="tel:+18004633339">800-463-3339</a></div>':""],
   ["Document FedEx handoff","Record the FedEx tracking number and pickup confirmation in the Sendout Log."]
  ]):base.concat([
   ["Verify service activation","Confirm whether PathMD and the courier service are activated at this clinic."],
@@ -398,7 +398,7 @@ function shipping(market=selectedMarket,clinic=selectedClinic,includeSchedules=t
   '<div class="pmd-vendor-price-note">The supplied PathMD Quick Guide describes a silver temperature-control bag with two frozen ice packs, placed inside a labeled FedEx bag. Keep the printed lab slip outside the insulated bag and dry.</div></details>':'';
  return '<div class="pmd-critical"><strong>Critical specimen labeling</strong><p>The vendor quick guide states that specimens missing the patient first and last name or date of birth directly on the tube are automatically rejected.</p></div>'+
  '<div class="pmd-section-lead"><h4>'+(local?"Collection & local courier":packing.length?"Collection & FedEx shipping":"Collection & transport")+'</h4><p>'+(packing.length?'Pack the specimen for FedEx shipping and protect the printed lab slip from moisture.':local?'Follow your clinic’s automatic pickup schedule. No scheduling is required.':'Verify collection requirements and use the approved route for your clinic.')+'</p></div>'+
- '<div class="pmd-shipping-route"><span>'+e(local?'SoCal':market==='norcal'?'NorCal':market==='fl'?'Florida':'Select market')+'</span><strong>'+e(local?'Automatic local courier pickup':packing.length?'FedEx shipping · Temperature-controlled packaging':'Clinic-approved transport')+'</strong></div>'+illustratedShipping(steps,local,packing.length>0)+
+ '<div class="pmd-shipping-route"><span>'+e(local?'SoCal':market==='norcal'?'NorCal':market==='fl'?'Florida':'Select market')+'</span><strong>'+e(local?'Automatic local courier pickup':packing.length?(market==='norcal'?'FedEx shipping · Phone pickup required':'FedEx shipping · Temperature-controlled packaging'):'Clinic-approved transport')+'</strong></div>'+illustratedShipping(steps,local,packing.length>0)+
  '<div class="pmd-inline-note pmd-shipping-final"><strong>Before sending:</strong> '+(packing.length?'Check the cold pack, dry paperwork, sealed FedEx bag and shipping label. Record the tracking number and pickup confirmation.':local?'Complete the Lab Sendout Log before staging specimens for automatic pickup.':'Confirm the current PathMD kit, specimen handling and clinic-specific transport procedure. Record the handoff.')+'</div>'+
  optional;
 }

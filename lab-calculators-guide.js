@@ -45,7 +45,7 @@ function molecular(){
    '<div class="calculator-brand-title"><span class="calc2-molecule-icon">'+moleculeIcon()+'</span><h2>'+E(v.name)+'</h2></div>'+
    '<p>'+E(v.desc)+'</p>'+
    '<div class="calc2-clinic-note"><strong>'+E(m.name)+'</strong><span>Verify approved panels, specimen media and courier arrangements.</span></div>'+
-   '<details class="calc2-guide-details"><summary>Collection &amp; sendout checkpoints <span class="calc2-detail-chevron" aria-hidden="true"></span></summary><ol>'+[...v.tips,...(window.LAB_PATHMD_REFERENCE?.regionalPacking(m.id)||[]).map(([title,body])=>title+': '+body)].map(t=>'<li>'+E(t)+'</li>').join('')+'</ol></details>'+
+   '<details class="calc2-guide-details"><summary>Collection &amp; sendout checkpoints <span class="calc2-detail-chevron" aria-hidden="true"></span></summary><ol>'+[...v.tips,...(window.LAB_PATHMD_REFERENCE?.regionalPacking(m.id)||[]).map(([title,body])=>title+': '+body),...(v.id==="pathmd"&&m.id==="norcal"?["Call FedEx at 800-463-3339 to schedule pickup. Confirm the pickup window and record the confirmation."]:[])].map(t=>'<li>'+E(t)+'</li>').join('')+'</ol></details>'+
    '<button type="button" class="calculator-go calc2-molecular-go" data-calc2-sendout="'+E(v.id)+'">Open '+E(v.name)+' sendout guide <span aria-hidden="true">↗</span></button>'+
   '</article>').join('')+'</div>'+
   '<p class="calc2-molecular-warning">Availability is not confirmed by this directory. Never substitute collection kits, specimens or courier instructions between molecular laboratories.</p>'+

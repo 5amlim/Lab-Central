@@ -290,3 +290,12 @@ assert.match(api.render(),/class="pmd-downloads" open/);
 for(const kind of ['guide','menu','billing'])assert.match(api.render(),new RegExp('pmd-doc-'+kind));
 assert.match(api.render(),/\$125 maximum per test/);
 console.log('Verified expanded reference documents with distinct PDF icons.');
+
+for(const market of ['norcal','fl','socal']){
+ api.setLocation(market,null);
+ for(const markup of [api.procedureForPrint(),api.workflowReference(market)]){
+  assert.equal(markup.includes('tel:+18004633339'),market==='norcal');
+  assert.equal(markup.includes('Phone pickup required'),market==='norcal');
+ }
+}
+console.log('Verified NorCal-only FedEx phone pickup instructions.');
