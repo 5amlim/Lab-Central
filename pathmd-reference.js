@@ -450,7 +450,7 @@ function results(){
 }
 function pricing(){
  return '<div class="pmd-cap-policy"><div><span>CLINIC CASH-PAY CAP</span><strong>$125 <small>/ test maximum</small></strong></div><p>This is the Sollis cash-pay maximum per PathMD test, not the price of every assay. Confirm the current cap, member eligibility and actual charge with the billing owner before quoting.</p></div>'+
- '<details class="pmd-vendor-rates"><summary><span><strong>Vendor list prices (reference only)</strong><small>2026 rate sheet · Not the clinic cash-pay rate</small></span><span class="pmd-vendor-chevron" aria-hidden="true"></span></summary>'+
+ '<details class="pmd-vendor-rates" open><summary><span><strong>Vendor list prices (reference only)</strong><small>2026 rate sheet · Not the clinic cash-pay rate</small></span><span class="pmd-vendor-chevron" aria-hidden="true"></span></summary>'+
  '<div class="pmd-vendor-price-note">These are vendor list prices from the uploaded schedule. Amounts over $125 are NOT the clinic rate and do not override the per-test cap.</div>'+
  '<div class="pmd-rate-list">'+rates.map(([name,price])=>'<div class="pmd-rate-row"><span>'+e(name)+'</span><strong>'+e(price)+'</strong></div>').join("")+'</div></details>'+
  '<div class="pmd-inline-note"><strong>Eligibility:</strong> The vendor schedule describes uninsured/self-pay eligibility and states payment is due at service. Confirm clinic-approved payment instructions and applicable billing terms. Do not store payment card details here.</div>';

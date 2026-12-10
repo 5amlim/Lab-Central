@@ -261,6 +261,7 @@ handlers.click({target:{closest(selector){return selector.includes('[data-pmd-ta
 const pricingMarkup=api.render();
 assert.match(pricingMarkup,/\$125 <small>\/ test maximum/);
 assert.match(pricingMarkup,/Amounts over \$125/);
+assert.match(pricingMarkup,/class="pmd-vendor-rates" open/);
 assert.match(pricingMarkup,/\$125 maximum per test/);
 assert.doesNotMatch(pricingMarkup,/\$150/);
 assert.match(pricingMarkup,/\$450/);
