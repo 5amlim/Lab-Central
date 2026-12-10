@@ -36,7 +36,7 @@ function molecular(){
  if(activeMarket==="ny")return '';
  const {market:m}=current();
  const entries=[
-  {id:"pathmd",name:"PathMD",tag:"PATHMD",title:"Molecular testing guide",tone:"pathmd",desc:"White-top tube collection, illustrated panel instructions and courier routing. Site activation may still be pending.",tips:["Use one PathMD white-top tube for the ordered panel and confirm the approved specimen source.","For urine, mix the thick swab in a sterile cup 10 times; for GI, collect stool on the thick swab. No transfer pipette for urine.","Label tubes with patient identifiers, date and time, specimen source, and collector initials."]}
+  {id:"pathmd",name:"PathMD",tag:"PATHMD",title:"Molecular testing guide",tone:"pathmd",desc:"Specimen-specific containers, illustrated panel instructions and courier routing. Site activation may still be pending.",tips:["Use a PathMD white-top tube for swab-based panels. For fungal nail clippings, use a sterile specimen cup. Confirm the approved specimen source.","For urine, mix the thick swab in a sterile cup 10 times; for GI, collect stool on the thick swab. No transfer pipette for urine.","Label specimen containers with patient identifiers, date and time, specimen source, and collector initials."]}
  ].filter(v=>availableLabs().includes(v.id));
  return '<section class="calc2-molecular-section" aria-labelledby="calc2-molecular-heading">'+
   '<div class="calc2-section-heading"><div><span class="calc-guide-eyebrow">SPECIALTY SENDOUTS</span><h2 id="calc2-molecular-heading">Molecular testing</h2><p>'+entries.map(v=>E(v.name)).join(" and ")+' references for '+E(m.name)+'. Check clinic-specific activation before use.</p></div><span class="calc2-category-tag">'+entries.length+' guide'+(entries.length===1?"":"s")+'</span></div>'+
@@ -199,7 +199,7 @@ function molecularMatches(query=molecularQuery){
   ...pathmd.map(p=>({
    lab:"pathmd",labName:"PathMD",id:p.id,name:p.name,code:p.order||"",
    targets:Object.values(p.groups).flat(),groups:p.groups,
-   specimen:"PathMD white-top tube; swab collection depends on specimen source",
+   specimen:p.id==="fungal"?"Nail clipping: sterile cup; wound swab: PathMD white-top tube":"PathMD white-top tube; swab collection depends on specimen source",
    text:[p.name,p.category,p.terms].join(" ")
   }))
  ];

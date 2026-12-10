@@ -48,7 +48,7 @@ const panels=[
   viral:items("Herpes simplex virus 1 (HSV-1)|Herpes simplex virus 2 (HSV-2)"),
   fungal:items("Candida albicans|Candida dubliniensis|Candida glabrata|Candida krusei|Candida lusitaniae|Candida parapsilosis|Candida tropicalis"),
   parasitic:items("Trichomonas vaginalis")}},
- {id:"fungal",icd10:["B49","L08.9"],order:"PCR PathMD - Fungal Panel",category:"Fungal",name:"Fungal Panel, RT-PCR",page:2,terms:"fungus yeast mold fungal skin",groups:{
+ {id:"fungal",icd10:["B49","L08.9"],order:"PCR PathMD - Fungal Panel",category:"Fungal",name:"Fungal Panel, RT-PCR",page:2,terms:"fungus yeast mold fungal skin nail clipping sterile cup",groups:{
   fungal:items("Alternaria spp.|Aspergillus spp.|Candida albicans|Candida glabrata|Candida krusei|Candida parapsilosis|Candida tropicalis|Cryptococcus spp.|Curvularia spp.|Epidermophyton floccosum|Fusarium spp.|Malassezia spp.|Meyerozyma guilliermondii|Microsporum canis|Sarocladium strictum|Scytalidium dimidiatum|Trichophyton anthropophilic spp.|Trichophyton zoophilic spp.|Trichosporon spp."),
   bacterial:items("Pseudomonas aeruginosa"),resistance:items("mecA (oxacillin resistance)")}},
 
@@ -125,6 +125,7 @@ function pmdPicture(kind){
  let art='';
  if(kind==="urine-cup")art=urine+'<path d="M87 16v13" stroke="#c6a64b" stroke-width="3" stroke-linecap="round"/><path d="M82 23l5 6 5-6" fill="none" stroke="#c6a64b" stroke-width="2"/>';
  else if(kind==="urine-mix")art=urine+'<g class="lc-demo-mix"><path d="M83 22l17 63" stroke="#b8a38a" stroke-width="5" stroke-linecap="round"/><ellipse cx="101" cy="87" rx="6" ry="8" fill="#fff" stroke="#abc0c9" stroke-width="1.5"/></g><path d="M110 52q19 11 2 27" stroke="#739fa8" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M117 78l-6 2 1-7" fill="#739fa8"/><rect x="124" y="11" width="52" height="25" rx="12" fill="#e6f3f1" stroke="#b6dcd4"/><text x="150" y="28" text-anchor="middle" fill="#24776b" font-family="Arial,sans-serif" font-size="13" font-weight="bold">× 10</text>';
+ else if(kind==="nail-cup")art=cup+'<path d="M72 83q8 5 15-2l3 4q-8 9-18 3zM100 85q8 5 17-3l2 4q-10 9-19 3zM86 73q7 4 14-2l2 4q-7 8-16 3z" fill="#e9d7bb" stroke="#a5937b" stroke-width="1.3"/><rect x="47" y="25" width="96" height="13" rx="4" fill="#eaf0f4" stroke="#9eb5c4" stroke-width="2"/><path d="M55 29v5m10-5v5m10-5v5m10-5v5m10-5v5m10-5v5m10-5v5m10-5v5m10-5v5" stroke="#b0c0cc"/>';
  else if(kind==="stool-cup")art=stool+'<path d="M85 16v12" stroke="#9c7b5d" stroke-width="2.5" stroke-linecap="round"/><path d="M80 23l5 6 5-6" fill="none" stroke="#9c7b5d" stroke-width="2"/>';
  else if(kind==="stool-swab")art=stool+'<path d="M55 17l55 63" stroke="#b8a38a" stroke-width="5" stroke-linecap="round"/><ellipse cx="111" cy="82" rx="8" ry="11" transform="rotate(-40 111 82)" fill="#987359" stroke="#785741" stroke-width="1.6"/><circle cx="119" cy="78" r="3" fill="#b18b6d"/>';
  else if(kind==="collect-swab")art=swab+'<path d="M123 39c10 5 16 14 18 23m-13-30c14 7 23 20 25 33" stroke="#8cb6af" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="154" cy="26" r="7" fill="#e1f2ee"/><path d="M154 22v8m-4-4h8" stroke="#538e82" stroke-width="2"/>';
@@ -160,6 +161,7 @@ function pmdSpecimenIcon(kind){
   urine:'<rect x="4" y="5" width="16" height="4" rx="1.5" fill="#fff" stroke="#8296aa" stroke-width="1.3"/><path d="M5.5 9h13l-1.4 11H6.9Z" fill="#fff" stroke="#8296aa" stroke-width="1.3"/><path d="M7 14h10l-.7 5H7.7Z" fill="#e9c65d"/><path d="M8 12h3" stroke="#a9b6c1" stroke-width="1"/>',
   stool:'<rect x="4" y="5" width="16" height="4" rx="1.5" fill="#fff" stroke="#8296aa" stroke-width="1.3"/><path d="M5.5 9h13l-1.4 11H6.9Z" fill="#fff" stroke="#8296aa" stroke-width="1.3"/><path d="M8 18c-1-2 1-3 2-3-1-2 2-4 4-2 2 0 4 3 2 5Z" fill="#a17a5c" stroke="#886548" stroke-width=".7"/>',
   nail:'<path d="M7 19c-1-4-2-7-1-11a6 6 0 0 1 12 1c0 4-1 7-3 10Z" fill="#e4c7ae" stroke="#9d8c82" stroke-width="1.2"/><path d="M8 8a4 4 0 0 1 8 0v4H8Z" fill="#fff7ef" stroke="#bba89b" stroke-width="1"/>',
+  cup:'<rect x="4" y="5" width="16" height="4" rx="1.5" fill="#edf2f6" stroke="#8296aa" stroke-width="1.3"/><path d="M5.5 9h13l-1.4 11H6.9Z" fill="#fff" stroke="#8296aa" stroke-width="1.3"/><path d="M8 17q2 2 4-1m1 2q2 1 3-2" stroke="#b5a084" stroke-width="1.4"/>',
   tube:'<rect x="8" y="6" width="8" height="15" rx="3.5" fill="#fff" stroke="#8296aa" stroke-width="1.3"/><path d="M9.3 14h5.4v3.7a2.7 2.7 0 0 1-5.4 0Z" fill="#b8d9d3"/><rect x="7" y="3" width="10" height="5" rx="1.4" fill="#fff" stroke="#8296aa" stroke-width="1.3"/><path d="M10 4.5v2m4-2v2" stroke="#c4ced7" stroke-width="1"/>'
  };
  return '<svg class="pmd-specimen-mini-icon" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+art[kind]+'</svg>';
@@ -168,7 +170,7 @@ function pmdSpecimenSummary(p,source){
  const kind=p.id==='gi'||p.id==='gi-plus'?'stool':p.id==='uti'||p.id==='uti-standard'?'urine':'swab';
  const icons=p.id==='sti'?['urine','swab']:p.id==='fungal'?['swab','nail']:[kind];
  const part=(label,art)=>'<span class="pmd-specimen-mini-part">'+art.map(pmdSpecimenIcon).join('')+'<span>'+e(label)+'</span></span>';
- return '<span class="pmd-specimen-mini-row">'+part(source.label,icons)+(source.verify?'<span class="pmd-specimen-mini-note">Confirm site</span>':'')+(!source.variableTube?part('White-top tube',['tube']):'')+'</span>';
+ return '<span class="pmd-specimen-mini-row">'+part(source.label,icons)+(source.verify?'<span class="pmd-specimen-mini-note">Confirm site</span>':'')+(source.variableTube?part('Swab: white-top tube',['tube'])+part('Nail clipping: sterile cup',['cup']):part('White-top tube',['tube']))+'</span>';
 }
 function pmdCollectionMode(p){
  if(p.id==="gi"||p.id==="gi-plus")return "stool";
@@ -204,18 +206,18 @@ function pmdCollection(p){
   '<aside class="pmd-pharyngitis-note" aria-label="Pharyngitis and tonsillar swab collection">'+
   '<strong>PHARYNGITIS / TONSILLAR SWAB</strong>'+
   '<p>A tonsillar (oropharyngeal) swab can be used for this panel. Swab the tonsillar pillars and posterior pharynx, avoiding contact with the tongue, teeth and cheeks. Place the collected swab in the PathMD white-top tube.</p></aside>':'';
- const paths=source.variableTube?'<p class="pmd-collection-intro">PathMD lists wound swabs and nail clippings for fungal testing. Confirm the appropriate container and handling with PathMD before collecting; white-top swab instructions are not nail-clipping instructions.</p>':mode==="urine-or-swab"?
+ const paths=source.variableTube?'<div class="pmd-collection-path"><h5>Nail clipping · Sterile specimen cup</h5><div class="pmd-collection-steps"><div class="pmd-collection-step"><div class="pmd-step-picture">'+pmdPicture('nail-cup')+'</div><div class="pmd-collection-step-copy"><strong>Place nail clippings directly into a sterile cup</strong><p>Close the cup securely and label the container. Do not place nail clippings in the white-top swab tube. Confirm specimen-specific transport conditions with PathMD.</p></div></div></div></div><div class="pmd-collection-path"><h5>Wound swab · White-top tube</h5>'+pmdStepCards("swab")+'</div>':mode==="urine-or-swab"?
   '<div class="pmd-collection-path"><h5>Urine specimen</h5><p>When urine is the approved specimen source for the ordered panel:</p>'+pmdStepCards("urine")+'</div>'+
   '<div class="pmd-collection-path"><h5>Swab specimen</h5><p>When a site-specific swab is the approved specimen source:</p>'+pmdStepCards("swab")+'</div>':
   pmdStepCards(mode);
  return '<section class="pmd-collection" aria-label="Specimen collection instructions for '+e(p.name)+'">'+
   '<div class="pmd-collection-heading"><div><span class="pmd-mini-label">SPECIMEN COLLECTION</span><h4>How to collect</h4></div>'+
-  '<div class="pmd-collection-tags"><span>'+(source.variableTube?'CONFIRM CONTAINER':'1 WHITE-TOP TUBE')+'</span><span>'+e(note)+'</span></div></div>'+
-  '<p class="pmd-collection-intro">'+(source.variableTube?'Confirm the specimen-specific container.':'Use one PathMD white-top transport tube for the approved swab or specimen.')+' <strong>Source: '+e(source.label)+'.</strong> '+(source.verify?'Confirm the exact approved collection site in the Athena order or with PathMD before collecting.':'Confirm the ordered specimen source is approved before collection.')+(source.siteNote?' Enter the collection site in Note to Lab.':'')+'</p>'+
+  '<div class="pmd-collection-tags"><span>'+(source.variableTube?'STERILE CUP / WHITE-TOP TUBE':'1 WHITE-TOP TUBE')+'</span><span>'+e(note)+'</span></div></div>'+
+  '<p class="pmd-collection-intro">'+(source.variableTube?'Use a sterile cup for nail clippings or the white-top tube for wound swabs.':'Use one PathMD white-top transport tube for the approved swab or specimen.')+' <strong>Source: '+e(source.label)+'.</strong> '+(source.verify?'Confirm the exact approved collection site in the Athena order or with PathMD before collecting.':'Confirm the ordered specimen source is approved before collection.')+(source.siteNote?' Enter the collection site in Note to Lab.':'')+'</p>'+
   pharyngitisNote+
   paths+
-  '<div class="pmd-label-instruction"><div class="pmd-label-art">'+pmdPicture("label")+'</div><div><span class="pmd-collection-step-no">REQUIRED ON EVERY TUBE</span><p>'+pmdLabels+'</p></div></div>'+
-  '<div class="pmd-collection-foot">Close the tube securely. Match the tube to the Athena order and include any required requisition and transport paperwork. Follow the clinic-approved pickup procedure.</div>'+
+  '<div class="pmd-label-instruction"><div class="pmd-label-art">'+pmdPicture("label")+'</div><div><span class="pmd-collection-step-no">'+(source.variableTube?'REQUIRED ON EVERY CONTAINER':'REQUIRED ON EVERY TUBE')+'</span><p>'+(source.variableTube?pmdLabels.replace('Label the tube itself:','Label the specimen container itself:'):pmdLabels)+'</p></div></div>'+
+  '<div class="pmd-collection-foot">Close the '+(source.variableTube?'container':'tube')+' securely. Match the specimen to the Athena order and include any required requisition and transport paperwork. Follow the clinic-approved pickup procedure.</div>'+
   '</section>';
 }
 
@@ -351,7 +353,7 @@ function illustratedShipping(steps,local,coldPacking){
 function regionalPacking(market){
  if(!["norcal","fl"].includes(market))return [];
  return [
-  ["Pack the specimen with a cold pack","Place the securely closed, labeled PathMD swab tube in a sealed specimen bag. Put the bag inside the insulated PathMD transport bag with a cold pack."],
+  ["Pack the specimen with a cold pack","Place the securely closed, labeled PathMD swab tube in a sealed specimen bag. Put the bag inside the insulated PathMD transport bag with a cold pack. For nail clippings in a sterile cup, confirm specimen-specific transport conditions with PathMD."],
   ["Keep the printed lab slip dry","Place the printed Athena lab slip in a separate sealed plastic bag or in the outer FedEx bag, outside the insulated bag. Keep paperwork away from the cold pack and condensation."]
  ];
 }
@@ -375,10 +377,10 @@ function shipping(market=selectedMarket,clinic=selectedClinic,includeSchedules=t
   return '<article class="pmd-pickup-location" data-pmd-pickup-clinic="'+e(id)+'"><div class="pmd-pickup-clinic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><strong>'+e(name)+'</strong></div><div class="pmd-pickup-time"><small>'+e(days)+'</small><b>'+e(time)+'</b></div>'+(note?(/lockbox/i.test(note)?'<div class="pmd-lockbox-callout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><span><strong>LOCKBOX</strong><span>'+e(/after 6 PM/i.test(note)?'Use the designated lockbox after 6 PM (clinic closing).':/after closing/i.test(note)?'Use the designated lockbox after closing.':'Place specimens in the designated lockbox.')+'</span></span></div>':'<p class="pmd-pickup-handoff">'+e(note)+'</p>'):'')+(closed?pickupClosedNotice(closed):'')+'</article>';
  }).join('')+'</div></section>':'<p>Confirm your clinic’s approved pickup schedule.</p>';
  const base=[
-  ["Collect into a PathMD white-top tube","Use one white-top tube for approved swab-based panels; confirm the container for fungal specimens. For urine, mix the thick swab in a sterile urine cup 10 times and place the swab in the tube, without a pipette. For GI, collect stool on the thick swab and put the swab with stool into the tube. See each test menu for illustrated steps."],
-  ["Label the tube","Write patient first and last name, DOB, collection date and time, specimen source, and collector initials directly on the tube. Do not cover the barcode."],
+  ["Collect into the correct specimen container","Use one white-top tube for approved swab-based panels. Place nail clippings for the fungal panel directly into a sterile cup. For urine, mix the thick swab in a sterile urine cup 10 times and place the swab in the tube, without a pipette. For GI, collect stool on the thick swab and put the swab with stool into the tube. See each test menu for illustrated steps."],
+  ["Label the specimen container","Write patient first and last name, DOB, collection date and time, specimen source, and collector initials directly on the tube or sterile cup. Do not cover the barcode."],
   ...(packing.length?packing:[
-   ["Prepare specimen bag","Secure the tube and include any required requisition and demographic documentation."],
+   ["Prepare specimen bag","Secure the specimen container and include any required requisition and demographic documentation."],
    ["Verify transport conditions","Confirm the temperature-control and packaging instructions for the clinic's approved PathMD service."]
   ])
  ];
@@ -396,7 +398,7 @@ function shipping(market=selectedMarket,clinic=selectedClinic,includeSchedules=t
  ]);
  const optional=packing.length?'<details class="pmd-vendor-rates pmd-fedex-reference"><summary><span><strong>FedEx packaging reference</strong><small>PathMD vendor quick-guide details</small></span><span class="pmd-vendor-chevron" aria-hidden="true"></span></summary>'+
   '<div class="pmd-vendor-price-note">The supplied PathMD Quick Guide describes a silver temperature-control bag with two frozen ice packs, placed inside a labeled FedEx bag. Keep the printed lab slip outside the insulated bag and dry.</div></details>':'';
- return '<div class="pmd-critical"><strong>Critical specimen labeling</strong><p>The vendor quick guide states that specimens missing the patient first and last name or date of birth directly on the tube are automatically rejected.</p></div>'+
+ return '<div class="pmd-critical"><strong>Critical specimen labeling</strong><p>The vendor quick guide states that specimens missing the patient first and last name or date of birth directly on the tube are automatically rejected. Label sterile cups directly as well.</p></div>'+
  '<div class="pmd-section-lead"><h4>'+(local?"Collection & local courier":packing.length?"Collection & FedEx shipping":"Collection & transport")+'</h4><p>'+(packing.length?'Pack the specimen for FedEx shipping and protect the printed lab slip from moisture.':local?'Follow your clinic’s automatic pickup schedule. No scheduling is required.':'Verify collection requirements and use the approved route for your clinic.')+'</p></div>'+
  '<div class="pmd-shipping-route"><span>'+e(local?'SoCal':market==='norcal'?'NorCal':market==='fl'?'Florida':'Select market')+'</span><strong>'+e(local?'Automatic local courier pickup':packing.length?(market==='norcal'?'FedEx shipping · Phone pickup required':'FedEx shipping · Temperature-controlled packaging'):'Clinic-approved transport')+'</strong></div>'+illustratedShipping(steps,local,packing.length>0)+
  '<div class="pmd-inline-note pmd-shipping-final"><strong>Before sending:</strong> '+(packing.length?'Check the cold pack, dry paperwork, sealed FedEx bag and shipping label. Record the tracking number and pickup confirmation.':local?'Complete the Lab Sendout Log before staging specimens for automatic pickup.':'Confirm the current PathMD kit, specimen handling and clinic-specific transport procedure. Record the handoff.')+'</div>'+

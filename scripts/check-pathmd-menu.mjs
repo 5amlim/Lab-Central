@@ -300,3 +300,12 @@ for(const market of ['norcal','fl','socal']){
  }
 }
 console.log('Verified NorCal-only FedEx phone pickup instructions.');
+
+assert.match(defaultMenu,/Nail clipping: sterile cup/);
+assert.match(defaultMenu,/Place nail clippings directly into a sterile cup/);
+assert.match(defaultMenu,/Do not place nail clippings in the white-top swab tube/);
+for(const market of ['socal','norcal','fl']){
+ api.setLocation(market,null);
+ for(const markup of [api.procedureForPrint(),api.workflowReference(market)])assert.match(markup,/Place nail clippings for the fungal panel directly into a sterile cup/);
+}
+console.log('Verified fungal nail clipping sterile-cup guidance across markets.');
