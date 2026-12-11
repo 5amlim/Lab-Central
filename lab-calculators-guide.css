@@ -817,3 +817,10 @@
 .calc2-tabs .calc2-tab.is-selected{background:var(--tab-soft);border-color:var(--tab-accent)}
 @media(max-width:620px){.calc2-tabs{gap:6px;padding:7px}.calc2-tab-group{flex:1 1 135px;padding:6px}.calc2-tab-group[data-lab-count="2"]{flex:2 1 270px}.calc2-tab-group-label{font-size:9px}.calc2-tabs .calc2-tab{padding:7px}}
 @media(max-width:420px){.calc2-tab-group[data-lab-count="2"]{flex-basis:100%}.calc2-tab-group[data-lab-count="1"]{flex-basis:calc(50% - 4px)}}
+
+/* Match the main page header's visual language at the section-heading scale. */
+.calc2-tab-heading{margin:20px 0 12px;align-items:flex-end}
+.calc2-tab-heading .calc-guide-eyebrow{display:block;color:#18867e;font-size:10px;font-weight:800;letter-spacing:.16em;line-height:1.4;margin-bottom:5px}
+.calc2-tab-heading h2{color:#22354a;font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1.25;margin:0 0 4px}
+.calc2-tab-heading p{font-size:12px;color:#71808e;line-height:1.5;margin:0}
+@media(max-width:520px){.calc2-tab-heading{align-items:flex-start;flex-direction:row;gap:10px}.calc2-tab-heading h2{font-size:19px}.calc2-tab-heading p{font-size:11.5px}}
