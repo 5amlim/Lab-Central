@@ -9,7 +9,7 @@ const kits={
   title:'Influenza A+B',name:'QuickVue Influenza A+B',ref:'20183',icon:'test-tube-2',
   specimen:'Nasal or nasopharyngeal swab',read:'10 minutes',storage:'15–30 °C',target:'Influenza A and B antigen, reported separately',
   insert:'https://maxanim.com/content/quidel/quickvue-influenzaa-b-test-package-insert.pdf',product:quidel+'influenza-a-b-test',
-  relay:'Influenza A/B w/ IQC',
+  relay:'Rapid Influenza A & B w/ IQC',
   run:[
    ['Collect and prepare','Use the swab and specimen type approved for the kit. Use the swab procedure for swabs. The insert lists separate instructions for nasal wash and aspirate specimens.'],
    ['Extract the swab','Use the kit reagent tube. Rotate and press the swab against the tube at least three times, let it extract for one minute, then express liquid while withdrawing the swab.'],
@@ -102,22 +102,72 @@ function ordersMarkup(orders){
   return '<section class="athena-order-group" aria-label="'+esc(label)+'"><h3 class="athena-order-group-title">'+esc(label)+' <span>('+entries.length+')</span></h3><div class="athena-order-rows">'+entries.map(order=>'<div class="athena-order-row"><span class="athena-order-name">'+esc(order.name)+'</span>'+(order.code?'<small>Athena order code: '+esc(order.code)+'</small>':'')+(order.note?'<small>'+esc(order.note)+'</small>':'')+'</div>').join('')+'</div></section>';
  }).join('')+'</div>';
 }
-const figures=[
- ['dashboard','Open Dashboard','Relaymed navigation with Dashboard selected'],
- ['manual-tests','Find Manual Tests','Manual Tests card before a patient ID is entered'],
- ['patient-id','Enter a patient ID','Manual Tests card with the demonstration ID 000000 and Enter results enabled'],
- ['flu-entry','Review the flu example','Influenza A/B w/ IQC form showing the separate Flu A and Flu B fields, Internal Control, Specimen source, and Send']
-];
-function relaymedGuide(instructions,images) {
- const figure=([file,caption,alt])=>'<figure><a href="assets/relaymed-manual/'+file+'.webp" data-image-zoom><img src="assets/relaymed-manual/'+file+'.webp" alt="'+esc(alt)+'"></a><figcaption>'+esc(caption)+'</figcaption></figure>';
- const body='<div class="poc-relay-body"><div class="poc-relay-steps">'+instructions.map(([heading,copy],i)=>{
-  const examples=images[i]||[];
-  return '<article class="poc-relay-step"><div class="poc-relay-step-heading"><span class="poc-relay-step-no" aria-hidden="true">'+(i+1)+'</span><div><h3>'+esc(heading)+'</h3><p>'+esc(copy)+'</p></div></div>'+
-   (examples.length?'<div class="poc-relay-figures'+(examples.some(([file])=>file==='flu-entry')?' poc-relay-result-example':'')+'">'+examples.map(figure).join('')+'</div>':'')+'</article>';
- }).join('')+'</div><div class="poc-action-row">'+external('https://portal.myrelaymed.com/','Open my.relaymed')+external('https://relaymed.com/features/manual-test-entry/','Relaymed manual entry reference')+'</div></div>';
- return '<section class="poc-guide-card poc-relay poc-relay-standalone"><header class="poc-relay-header">'+pocBrand('relaymed')+'<h2>Enter results</h2><p>Dashboard → Manual Tests</p></header>'+body+'</section>';
+// Portal labels transcribed from the supplied December 2026 screen captures.
+const relaymedNames={
+ glucose:'Blood Glucose w/ IQC',ua:'Clinitek Multistix 10SG',febridx:'FebriDx',
+ occult:'Fecal Occult w/ IQC',hemocue:'Hemoglobin','drug-screen':'McKesson 14 Panel Drug Screen',
+ mono:'Mono Spot w/ IQC',flu:'Rapid Influenza A & B w/ IQC',rsv:'Rapid RSV',
+ sars:'Rapid SARS Antigen Test w/ IQC',strep:'Strep A w/ IQC',hcg:'Urine HCG w/ IQC'
+};
+const relaymedMenu=Object.values(relaymedNames);
+// Result-field order and input types transcribed from the supplied test-specific forms.
+const rmControl=['Internal Control *','down'];
+const rmDropdown=label=>[label+' *','down'];
+const rmForms={
+ ua:{fields:[...['Glucose','Bilirubin','Ketone','Ketone','Specific Gravity','Blood','pH','Protein','Urobilinogen','Nitrate','Leukocytes'].map(rmDropdown),['Color *',''],['Clarity *','']],note:'The portal shows two Ketone fields and a field labeled Nitrate. Confirm these mappings with the lab team before manual submission.'},
+ hcg:{fields:[rmControl,rmDropdown('Urine HCG')],note:'Enter Internal Control first, then the observed Urine HCG result.'},
+ strep:{fields:[rmDropdown('Strep A'),rmControl],note:'Enter the Strep A result and Internal Control separately.'},
+ sars:{fields:[rmDropdown('Result'),rmControl],note:'Enter Result and Internal Control separately.'},
+ rsv:{fields:[rmDropdown('Rapid RSV')],note:'This screen has a Rapid RSV result field and no separate Internal Control field. Perform and document controls according to the approved SOP.'},
+ flu:{fields:[rmDropdown('Flu A'),rmDropdown('Flu B'),rmControl],note:'Enter Flu A and Flu B independently, then Internal Control.'},
+ occult:{fields:[rmDropdown('Fecal Occult'),rmControl],note:'Enter Fecal Occult and Internal Control separately.'},
+ hemocue:{fields:[['Hemoglobin in Blood (gm/dl) *','']],note:'Enter the actual numeric hemoglobin value in g/dL. There is no separate Internal Control field on this screen.'},
+ mono:{fields:[rmControl,rmDropdown('Mono Spot')],note:'Internal Control appears first, followed by Mono Spot.'},
+ 'drug-screen':{fields:['Amphetamine','Barbiturates','Benzodiazepines','Buprenorphine','Cocaine','Ecstasy','Marijuana','Methamphetamine','Methadone','Opiates / Morphine','Oxycodone','PCP','Propoxyphene','Tricyclic Anti-Depressants'].map(rmDropdown),note:'Enter all 14 individual results. Match each field to the corresponding strip or analyte; do not assume the same result for every drug.'},
+ glucose:{fields:[['Blood Glucose (Mg/dL) *',''],rmControl],note:'Enter the actual numeric blood glucose value in mg/dL and Internal Control.',locationBlank:true},
+ febridx:{fields:['CRP (Gray)','MxA (Red)','Control (Blue)','Interpretation'].map(rmDropdown),note:'Record all three observed lines and the interpretation according to the approved FebriDx procedure.',locationBlank:true}
+};
+const rmIcon=(name)=>({search:'⌕',edit:'✎',down:'▾',up:'▴',date:'▦',time:'◷',add:'+',document:'▤'}[name]||'');
+function rmField(label,value='',icon='',active=false){
+ return '<div class="rm-field'+(active?' rm-focus':'')+'"><span class="rm-field-label">'+esc(label)+'</span><span class="rm-field-value">'+esc(value)+(icon?'<i aria-hidden="true">'+rmIcon(icon)+'</i>':'')+'</span></div>';
+}
+function rmDashboard(filled){
+ const card=(title,body,active=false)=>'<div class="rm-dashboard-card'+(active?' rm-focus':'')+'"><strong>'+title+'</strong>'+body+'</div>';
+ return '<div class="rm-screen rm-dashboard"><div class="rm-screen-top"><b class="rm-wordmark">my.<span>relaymed.</span></b><span>◉ &nbsp; ? &nbsp; <b>Training operator</b></span></div><div class="rm-dashboard-body"><div class="rm-sidebar"><b>▦ &nbsp; Dashboard</b><span>△ &nbsp; Action Required</span><span>◉ &nbsp; Manual Review</span><span>◈ &nbsp; Compliance</span><span>▤ &nbsp; Saved Tests</span><span>☷ &nbsp; Settings</span></div><div class="rm-dashboard-grid">'+card('Action Required','<div class="rm-dash-status rm-red">Issues to review</div><span class="rm-btn">View</span>')+card('Manual Review','<div class="rm-dash-status rm-amber">Tests to review</div><span class="rm-btn">View</span>')+card('Compliance','<div class="rm-dash-status">Quality controls</div><span class="rm-btn">View</span>')+card('Manual Tests',rmField('Patient ID',filled?'0000000':'','',true)+'<div class="rm-dash-actions"><span class="rm-btn '+(filled?'rm-focus':'rm-disabled')+'">Enter results</span><span class="rm-outline">▤ +</span></div>',true)+card('Saved Tests','<div class="rm-dash-status">Recently sent tests</div><span class="rm-btn">View</span>')+'<div class="rm-dashboard-settings"><strong>Settings</strong><small>DEVICE CONNECTIVITY &nbsp; · &nbsp; EHR</small><span>Relaymed Link &nbsp; · &nbsp; EHR connection</span><span>Devices &nbsp; · &nbsp; EHR Mapping</span><span>Locations</span></div></div></div></div>';
+}
+function rmModalTop(warning=true,locationBlank=false){
+ return '<h4>Enter results</h4><div class="rm-patient">Patient ID <b>0000000</b> <span aria-hidden="true">✎</span></div>'+(warning?'<div class="rm-warning">⚠ &nbsp; We can&#39;t find this patient in your EHR. Check the ID or continue.</div>':'')+'<div class="rm-location-fields">'+(locationBlank?rmEmptyField('Location *','down'):rmField('Location *','Beverly Hills Flagship','down'))+rmField('Operator *','Training operator')+'</div>';
+}
+function rmEmptyField(label,icon=''){
+ return '<div class="rm-field rm-empty-field" data-rm-field="'+esc(label)+'" data-rm-type="'+(icon?'dropdown':'text')+'"><span>'+esc(label)+'</span>'+(icon?'<i aria-hidden="true">'+rmIcon(icon)+'</i>':'')+'</div>';
+}
+function rmTestFields(dropdown=false,id='sars'){
+ const chosen=relaymedNames[id],form=rmForms[id];
+ if(!dropdown&&!form)return '<div class="rm-unverified-form"><strong>Test-specific screen not yet documented</strong><p>'+(chosen?esc(chosen)+' is listed in the supplied dropdown.':'This test name was not shown in the supplied dropdown.')+' The result fields have not been verified. Use the actual Relaymed screen and approved mapping; do not use a different test as a substitute.</p></div>';
+ const testValue=dropdown?'':chosen;
+ return '<div class="rm-test-box" data-rm-test="'+esc(id)+'"><h5>'+esc(dropdown?'New test':chosen)+'<span>⌃</span></h5><div class="rm-test-fields"><div class="rm-test-select">'+rmField('Test *',testValue,'down',true)+(dropdown?'<div class="rm-menu">'+relaymedMenu.map(t=>'<div'+(t===chosen?' class="rm-menu-match"':'')+'>'+esc(t)+'</div>').join('')+'</div>':'')+'</div>'+rmField('Test date *','12/10/2026','date')+rmField('Test time *','07:59 PM','time')+'</div>'+(dropdown?'':'<div class="rm-result-fields rm-specific-fields">'+form.fields.map(([label,icon])=>rmEmptyField(label,icon)).join('')+'</div><div class="rm-source">'+rmEmptyField('Specimen source')+'</div>')+'</div>';
+}
+function rmActions(){
+ return '<div class="rm-actions"><span class="rm-outline">＋ &nbsp; Add another test</span><div><span class="rm-outline">Cancel</span><span class="rm-btn rm-focus">Send (1)</span></div></div>';
+}
+function rmVisual(kind,id){
+ if(kind==='blank'||kind==='filled')return rmDashboard(kind==='filled');
+ if(kind==='review')return '<div class="rm-screen rm-dialog">'+rmModalTop()+'</div>';
+ if(kind==='select')return '<div class="rm-screen rm-dialog rm-select-dialog">'+rmModalTop()+rmTestFields(true,id)+'</div>';
+ if(kind==='result')return '<div class="rm-screen rm-dialog rm-specific-dialog">'+(rmForms[id]?rmModalTop(true,Boolean(rmForms[id].locationBlank)):'')+rmTestFields(false,id)+(rmForms[id]?rmActions():'')+'</div>';
+ if(kind==='send')return '<div class="rm-screen rm-dialog">'+rmActions()+'</div>';
+ return '<div class="rm-screen rm-verify-flow" aria-label="Result verification diagram"><div class="rm-verify-node"><div class="rm-verify-brand">'+pocBrand('relaymed')+'<b>Relaymed</b></div><div class="rm-verify-mini"><span class="rm-verify-mini-title">Saved Tests</span><span>Find the submitted test</span><strong>'+esc(relaymedNames[id]||'Selected test')+'</strong><div class="rm-verify-mini-line"><i></i><i></i></div></div><small>Check whether the result was sent.</small></div><span class="rm-verify-arrow" aria-hidden="true">→</span><div class="rm-verify-node"><div class="rm-verify-brand">'+pocBrand('athena')+'</div><div class="rm-verify-mini rm-verify-chart"><span class="rm-verify-mini-title">Member chart</span><div><span>Patient identifiers</span><b>✓</b></div><div><span>Correct lab order</span><b>✓</b></div><div><span>Result and units</span><b>✓</b></div><div><span>Test date / time</span><b>✓</b></div></div><small>Compare with the original test result.</small></div><div class="rm-verify-exception"><strong>Result missing or incorrect?</strong><p>Check Action Required and Manual Review in Relaymed. Resolve any error before submitting again; contact the lab supervisor if the issue persists.</p></div></div>';
+}
+function relaymedGuide(instructions,id) {
+ const body='<div class="poc-relay-body"><div class="rm-step-list">'+instructions.map(([heading,bullets,examples],i)=>'<article class="rm-step" id="rm-step-'+(i+1)+'"><div class="rm-step-copy"><span class="poc-relay-step-no">'+(i+1)+'</span><div><h3>'+esc(heading)+'</h3><ul>'+bullets.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div></div><div class="rm-step-visuals'+(examples.length>1?' rm-pair':'')+'">'+examples.map(([kind,caption])=>'<figure>'+rmVisual(kind,id)+'<figcaption>'+esc(caption)+'</figcaption></figure>').join('')+'</div></article>').join('')+'</div></div>';
+ return '<section class="poc-guide-card poc-relay poc-relay-standalone"><header class="poc-relay-header"><div>'+pocBrand('relaymed')+'<h2>Enter results</h2><p>Dashboard → Manual Tests</p></div>'+external('https://portal.myrelaymed.com/','Open my.relaymed ↗')+'</header><p class="rm-demo-note">Illustrations recreate the supplied portal screens. Example ID, date, operator and result are for training only. Field options may vary by test and location.</p>'+body+'<div class="poc-action-row">'+external('https://relaymed.com/features/manual-test-entry/','Relaymed manual entry reference')+'</div></section>';
 }
 const relaymedTests = {
+ glucose:{name:'Blood glucose',entry:'Confirm the approved Athena order and copy the verified value and units from the actual test.'},
+ ua:{name:'Urinalysis dipstick',guide:'#clinitek',entry:'Use manual entry only when authorized. Record each observed strip parameter; do not duplicate an interfaced result.'},
+ occult:{name:'Fecal occult blood',entry:'Confirm the approved Athena order, method and control findings before reporting.'},
+ hcg:{name:'Urine pregnancy test',guide:'#clinitek',entry:'Use manual entry only when authorized; match the actual qualitative urine hCG result and control.'},
+
  ...Object.fromEntries(Object.entries(kits).map(([id,kit])=>[id,{
   name:kit.name, entry:(kit.relay?'In Relaymed, use '+kit.relay+' if it matches your clinic’s approved mapping. ':'')+kit.entry, guide:id==='mono'?'#mono/patient-testing':'#poc/'+id
  }])),
@@ -141,24 +191,44 @@ const relaymedTests = {
 function relaymedShortcut(test){
  return '<div class="poc-kit-page poc-action-row relaymed-guide-shortcut"><a class="poc-action" href="#relaymed/'+esc(test)+'">Open Relaymed Manual Entry</a></div>';
 }
+// The overview deliberately has no selected test. Deep links still open their test.
+const rmGroups=[
+ ['Rapid antigen & infectious disease',['sars','flu','rsv','strep','mono','adeno','hiv']],
+ ['Urine testing',['ua','hcg','drug-screen']],
+ ['Blood & other tests',['hemocue','glucose','febridx','occult']]
+];
+function rmEmptyState(){
+ return '<section class="rm-empty-state" aria-labelledby="rm-empty-title"><div class="rm-empty-art" aria-hidden="true"><svg viewBox="0 0 320 210" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="165" cy="105" r="86" fill="#edf5f5"/><circle cx="165" cy="105" r="101" stroke="#deebed" stroke-dasharray="4 7"/><g class="rm-empty-order"><rect x="33" y="36" width="143" height="128" rx="12" fill="white" stroke="#d6e5e8" stroke-width="1.5"/><rect x="45" y="48" width="119" height="24" rx="6" fill="#e8f2ef"/><path d="m56 59 4 4 8-8" stroke="#44877a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="78" y="57" width="65" height="6" rx="3" fill="#86b3a7"/><rect x="47" y="85" width="101" height="7" rx="3.5" fill="#dce7eb"/><rect x="47" y="101" width="82" height="7" rx="3.5" fill="#dce7eb"/><rect x="47" y="120" width="109" height="29" rx="6" fill="#f5f9fa" stroke="#dce7eb"/><rect x="56" y="130" width="77" height="7" rx="3.5" fill="#b1c8cd"/></g><g class="rm-empty-screen"><rect x="144" y="76" width="145" height="112" rx="12" fill="white" stroke="#d8cce4" stroke-width="1.5"/><rect x="156" y="88" width="121" height="23" rx="5" fill="#f1eaf6"/><circle cx="167" cy="99.5" r="4" fill="#9367aa"/><rect x="179" y="96" width="75" height="7" rx="3.5" fill="#b69ac5"/><rect x="156" y="122" width="56" height="21" rx="4" stroke="#c9b7d7"/><rect x="219" y="122" width="58" height="21" rx="4" stroke="#c9b7d7"/><rect x="156" y="153" width="74" height="7" rx="3.5" fill="#e2d7eb"/><rect x="236" y="153" width="41" height="22" rx="5" fill="#5d2875"/><path d="m248 164 4 4 11-11" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g class="rm-empty-spark"><path d="M239 32v18m-9-9h18M26 173v12m-6-6h12" stroke="#6ea69c" stroke-width="2" stroke-linecap="round"/></g></svg></div><span class="rm-empty-kicker">MANUAL RESULT ENTRY</span><h2 id="rm-empty-title">Choose a test to get started</h2><p>Select a test from the list to view its Athena order, exact Relaymed test name, and illustrated step-by-step instructions.</p><div class="rm-empty-hint"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>Choose a test</span></div></section>';
+}
 function manualEntry(tab,{allowsTest,orderSets}){
  const available=Object.entries(relaymedTests).filter(([id])=>allowsTest(id));
  const test=available.find(([id])=>id===tab)?.[1];
- const ordersFor=id=>Object.hasOwn(kits,id)?orderSets('poc').filter(order=>order.kit===id):orderSets(id);
- const orderCard=id=>'<div class="relaymed-athena-orders"><div class="poc-branded-title">'+pocBrand('athena')+'<h3>Athena orders</h3></div>'+ordersMarkup(ordersFor(id))+'</div>';
- const guidance=test?'<section class="poc-guide-card relaymed-test-note"><h2>'+esc(test.name)+'</h2><p>'+esc(test.entry)+'</p>'+orderCard(tab)+'<a class="poc-action" href="'+test.guide+'">Open test guide</a></section>':'';
- const orderDirectory=!test?'<section class="poc-guide-card relaymed-order-directory"><div class="poc-branded-title">'+pocBrand('athena')+'<h2>Athena orders by test</h2></div><div class="relaymed-order-grid">'+available.map(([id,details])=>'<article><h3>'+esc(details.name)+'</h3>'+ordersMarkup(ordersFor(id))+'</article>').join('')+'</div></section>':'';
+ const exampleId=test?tab:null;
+ const exampleForm=rmForms[exampleId];
+ const ordersFor=id=>['ua','hcg'].includes(id)?orderSets('clinitek').filter(order=>id==='ua'?/^urinalysis/i.test(order.name):/^beta-HCG/i.test(order.name)):Object.hasOwn(kits,id)?orderSets('poc').filter(order=>order.kit===id):orderSets(id);
+ const compactOrders=id=>{
+  const orders=ordersFor(id);
+  return orders.length?orders.map(order=>'<div class="rm-order-line"><span>'+esc(order.name)+'</span>'+(order.code?'<small>Code '+esc(order.code)+'</small>':'')+'</div>').join(''):'<span class="rm-order-pending">Athena order not confirmed</span>';
+ };
+ const mapping=id=>'<span class="rm-mapping-label'+(relaymedNames[id]?'':' rm-mapping-pending')+'">'+esc(relaymedNames[id]||'Relaymed name not confirmed')+'</span>';
+ const guidance=test?'<section class="poc-guide-card rm-selected-reference"><header><div><span class="rm-selected-kicker">SELECTED TEST</span><h2>'+esc(test.name)+'</h2></div>'+(test.guide?'<a class="poc-action" href="'+esc(test.guide)+'">Open test guide</a>':'')+'</header><div class="rm-order-pair"><div><div class="rm-pair-label">'+pocBrand('athena')+'<span>Athena order</span></div>'+compactOrders(tab)+'</div><span class="rm-pair-arrow" aria-hidden="true">→</span><div><div class="rm-pair-label">'+pocBrand('relaymed')+'<span>Select in Relaymed</span></div>'+mapping(tab)+'</div></div><p class="rm-reference-note">'+esc(test.entry)+' Confirm the active clinic mapping before sending.</p></section>':'';
+ const sidebar='<aside class="rm-test-sidebar" aria-label="Relaymed tests"><header><div><span class="rm-selected-kicker">TEST DIRECTORY</span><h2>Choose a test</h2></div><span class="rm-sidebar-count">'+available.length+'</span></header><nav aria-label="Manual result tests">'+rmGroups.map(([label,ids])=>{
+  const entries=ids.map(id=>available.find(([key])=>key===id)).filter(Boolean);
+  if(!entries.length)return '';
+  return '<section class="rm-sidebar-group"><h3>'+esc(label)+'</h3>'+entries.map(([id,details])=>'<a href="#relaymed/'+esc(id)+'" data-relaymed-test="'+esc(id)+'"'+(test&&tab===id?' aria-current="page"':'')+'><span class="rm-test-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8m-6 0v10l-5 6a1 1 0 0 0 1 2h12a1 1 0 0 0 1-2l-5-6V3M8 16h8"/></svg></span><span class="rm-test-nav-label"><strong>'+esc(details.name)+'</strong>'+(!rmForms[id]?'<small>Mapping to confirm</small>':'')+'</span><span class="rm-nav-arrow" aria-hidden="true">›</span></a>').join('')+'</section>';
+ }).join('')+'</nav>'+(test?'<a class="rm-clear-test" href="#relaymed" data-relaymed-test="overview">Clear selection <span aria-hidden="true">×</span></a>':'')+'</aside>';
  const instructions=[
-  ['Verify the patient and order','Use two patient identifiers and confirm the Athena order. Open the Relaymed Dashboard and find Manual Tests.'],
-  ['Open the patient’s entry form','Enter the Patient ID, select Enter results and confirm the patient match. If the patient or order is missing, verify the ID and site before sending anything.'],
-  ['Enter the observed result','Confirm location, operator and test date and time. Choose the clinic’s approved test mapping. Enter the observed result and complete any required control, specimen or unit fields. If the mapping is missing, check with the lab team.'],
-  ['Send once and verify in Athena','Review the patient, test and result, then select Send. Verify that the result posted to the intended Athena order. If it is missing or incorrect, check the Relaymed status and follow the clinic’s correction process before re-entering.']
+  ['Find Manual Tests',['Verify two patient identifiers and the intended Athena order.','From Dashboard, locate the Manual Tests card.'],[['blank','Patient ID blank: Enter results is disabled.']]],
+  ['Enter the patient ID',['Enter the correct Athena patient ID (MRN).','Select Enter results.'],[['filled','Example only: 0000000 is not a real patient ID.']]],
+  ['Confirm patient, location and operator',['Check the patient ID and identity against Athena.','If the EHR cannot find the patient, stop and resolve the mismatch before sending.','Verify Location and Operator.'],[['review','The warning is shown here because a demonstration ID was used.']]],
+  ['Select the matching test',['Open the Test dropdown.','Compare the exact test label with the Athena order shown above.','Do not use an approximate or different assay mapping.'],[['select',relaymedNames[exampleId]?'Current manual-entry options in portal order. Highlighted: '+relaymedNames[exampleId]+'.':'Current manual-entry options in portal order. This test was not visible in the supplied list.']]],
+  ['Complete the result fields',['Enter the actual Test date and Test time.','Enter the observed result, internal control and specimen source as applicable.','Resolve invalid controls before reporting a patient result.',exampleForm?exampleForm.note:'The exact result fields are not yet documented. Confirm the actual screen.'],[['result',exampleForm?(test?'Test-specific screen: ':'Overview example: ')+relaymedNames[exampleId]+'. Blank results are intentional.':'No verified test-specific result screen available.']]],
+  ['Review and send',['Use Add another test only for another verified test on the same patient.','Review all entries, then select Send once.'],[['send','Send (1) indicates one test entry.']]],
+  ['Confirm the result in Athena',['Open the member’s chart in Athena and locate the matching lab order.','Compare the reported result, units (if applicable), and test date/time with the original result.','If the result is missing, check Saved Tests, Action Required and Manual Review in Relaymed. If incorrect or unresolved, notify the lab supervisor before resending.'],[['verify','Illustrated verification checklist.']]]
  ];
  return '<div class="poc-kit-page relaymed-manual-page"><button type="button" class="back-link" data-go="home">‹ &nbsp;Back to all references</button>'+
-  '<h1 class="page-h1">Relaymed Manual Entry</h1>'+
-  '<div class="relaymed-test-filter"><span id="relaymed-test-label">Choose a test</span><details class="relaymed-test-picker"><summary id="relaymed-test" aria-labelledby="relaymed-test-label relaymed-test-value"'+(!test?' data-selection-prompt':'')+'><span id="relaymed-test-value">'+esc(test?.name||'All tests')+'</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="relaymed-test-options" aria-label="Available tests">'+
-  [['overview',{name:'All tests'}],...available].map(([id,details])=>'<button type="button" data-relaymed-test="'+esc(id)+'" aria-pressed="'+(id===(test?tab:'overview'))+'">'+esc(details.name)+(id===(test?tab:'overview')?'<span aria-hidden="true">✓</span>':'')+'</button>').join('')+
-  '</div></details></div>'+guidance+relaymedGuide(instructions,[[figures[0]],figures.slice(1,3),tab==='flu'?[figures[3]]:[]])+orderDirectory+
+  '<div class="eyebrow">RESULT REPORTING</div><h1 class="page-h1">Relaymed Manual Entry</h1><p class="lede">Enter manual results and match the correct Athena order.</p><div class="rm-reporting-note"><span class="rm-reporting-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-12V5l-8-3-8 3v5c0 8 8 12 8 12z"/><path d="m9 12 2 2 4-4"/></svg></span><div><strong>Electronic public health reporting</strong><p>Relaymed automatically sends eligible reportable results to state or local public health agencies when electronic laboratory reporting (ELR) is enabled. Verify submission status and follow site-specific reporting requirements.</p></div><a href="https://relaymed.com/features/state-reporting/" target="_blank" rel="noopener noreferrer">Learn more ↗</a></div>'+
+  '<div class="rm-workspace">'+sidebar+'<section class="rm-workspace-content" id="rm-workspace-content" aria-label="Selected test instructions" tabindex="-1">'+(test?guidance+relaymedGuide(instructions,exampleId):rmEmptyState())+'</section></div>'+
   '</div>';
 }
 const procedureCards={

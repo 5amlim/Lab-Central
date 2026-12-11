@@ -211,3 +211,37 @@
 .ae-ehr-print-btn{display:inline-flex;align-items:center;justify-content:center;min-width:85px;padding:9px 17px;border:1px solid #b8c6d1;border-radius:6px;background:#f5f8fb;color:#284860;font-size:11px;font-weight:800;line-height:1.25;box-shadow:0 1px 3px #29384b14;white-space:nowrap}
 .ae-ehr-print-btn.ae-ehr-target{color:#155f48!important}
 @media(max-width:460px){.ae-ehr-modal-footer-print{flex-wrap:wrap}.ae-ehr-print-btn{margin-left:auto}}
+
+/* Compact document-type previews, separate from the detailed Athena screen guides. */
+.ae-doc-cards-illustrated .ae-doc-card{gap:12px;padding:16px;grid-template-rows:auto auto 1fr auto}
+.ae-doc-card-heading{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:15px}
+.ae-doc-card-heading h3{margin:4px 0 6px;font-size:16px;line-height:1.35}
+.ae-doc-kicker{display:block;color:#5b7d8e;font-size:9px;font-weight:800;letter-spacing:.08em}
+.ae-doc-card-heading p,.ae-doc-detail{font-size:12px;line-height:1.6;color:#536b7e}
+.ae-doc-card .ae-doc-detail{padding:10px 11px;background:#f7fafb;border-radius:7px;border:1px solid #e5edf1}
+.ae-doc-secondary .ae-doc-extra{align-content:start;padding:16px;gap:12px;background:#fff}
+.ae-doc-art{position:relative;min-width:0;width:112px;height:126px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#edf5f7,#f7fafb);border:1px solid #e1ecef;overflow:hidden;color:#547b87}
+.ae-doc-art-calculator{background:linear-gradient(145deg,#f1edf8,#faf8fd);border-color:#e8e0f1}
+.ae-doc-paper{width:78px;min-height:98px;padding:9px 7px;background:#fff;border:1px solid #d7e3e9;border-radius:5px;box-shadow:0 3px 9px #395d7314;position:relative}
+.ae-paper-head{display:flex;align-items:center;gap:3px;color:#314d60;font-size:7px;line-height:1.3}
+.ae-paper-fold{position:absolute;right:0;top:0;border-left:8px solid transparent;border-top:8px solid #e4edf1}
+.ae-paper-meta{color:#8597a0;font-size:6px;margin-top:5px}
+.ae-paper-lines{display:grid;gap:4px;margin:7px 0}
+.ae-paper-lines i{height:3px;border-radius:3px;background:#dbe6eb;width:100%}
+.ae-paper-lines i:nth-child(2){width:76%}.ae-paper-lines i:nth-child(3){width:87%}
+.ae-paper-checks{color:#5c8276;font-size:6.5px;line-height:1.6}
+.ae-paper-tag{display:block;color:#664487;background:#f1eaf7;border-radius:3px;padding:4px 2px;font-size:5.8px;line-height:1.2;font-weight:800;text-align:center;margin-top:6px}
+.ae-art-upload{position:absolute;right:6px;bottom:6px;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#dceee8;color:#357b6e;border:2px solid #fff}
+.ae-art-upload svg{width:15px;height:15px}
+.ae-paper-tubes{display:flex;justify-content:center;gap:7px;margin:7px 0}
+.ae-paper-tubes i{width:10px;height:22px;background:#eaf2f3;border:1px solid #b9ccd3;border-top:6px solid var(--cap);border-radius:2px 2px 5px 5px}
+.ae-doc-art-fax,.ae-doc-art-notes{height:104px}
+.ae-fax-device{position:absolute;left:7px;bottom:19px;z-index:1;background:#dce7ed;border:1px solid #c8d8e0;border-radius:5px;width:42px;padding:6px;color:#547487;font-size:7px;text-align:center}
+.ae-fax-slot{background:#708d9e;height:5px;border-radius:2px}.ae-fax-keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:5px 0}.ae-fax-keypad i{height:3px;background:#a0b4c0;border-radius:1px}
+.ae-doc-art-fax .ae-doc-paper{transform:scale(.64);position:absolute;right:-9px;top:0}
+.ae-art-arrow{position:absolute;left:42px;top:18px;font-weight:800;color:#418579}
+.ae-doc-art-notes .ae-doc-paper{position:absolute;min-height:0;width:67px;transform:scale(.82);top:8px;left:0}
+.ae-doc-art-notes .ae-doc-paper+ .ae-doc-paper{top:30px;left:39px}
+.ae-doc-art-notes .ae-paper-tag{font-size:8px}
+@media(max-width:480px){.ae-doc-card-heading{grid-template-columns:86px minmax(0,1fr);gap:11px}.ae-doc-art{width:86px;height:106px}.ae-doc-art>.ae-doc-paper{transform:scale(.87)}.ae-doc-art-fax .ae-doc-paper{transform:scale(.58);right:-16px}.ae-doc-art-notes .ae-doc-paper{transform:scale(.7);left:-7px}.ae-doc-art-notes .ae-doc-paper+ .ae-doc-paper{left:21px}}
+@media print{.ae-doc-cards-illustrated .ae-doc-card,.ae-doc-secondary .ae-doc-extra{break-inside:avoid}}

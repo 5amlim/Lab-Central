@@ -318,7 +318,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 <link rel="stylesheet" href="market-context.css?v=20261204-compact-lab-handouts" media="all">
 <link rel="stylesheet" href="lab-search.css?v=20261210-coverage-glow" media="all">
 <script src="market-context.js?v=20261208-ny-test-availability"></script>
-<link rel="stylesheet" href="athena-ehr-guides.css?v=20261210-stack-fix" media="all">
+<link rel="stylesheet" href="athena-ehr-guides.css?v=20261210-doc-art" media="all">
 <link rel="stylesheet" href="guide-howto-navigation.css?v=20261204-compact-pathfast" media="all">
   <link rel="stylesheet" href="interaction-motion.css?v=20261209-release-audit" media="screen">
   <link rel="stylesheet" href="sysmex-insight-visual.css?v=20261208-mobile">
@@ -549,7 +549,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 @media print{html.lc-sidebar-collapsed .workspace{margin:0!important}}
 </style>
 <link rel="stylesheet" href="lab-requests-workflow.css?v=20261209-release-audit">
-<link rel="stylesheet" href="poc-kit-guide.css?v=20261208-procedure-icon">
+<link rel="stylesheet" href="poc-kit-guide.css?v=20261210-relaymed-rail-clearance">
 <link rel="stylesheet" href="sendout-reference-theme.css?v=20261208-mobile-float">
 <link rel="stylesheet" href="instrument-step-sidebar.css?v=20261210-stack-fix">
 <link rel="stylesheet" href="image-zoom.css?v=20261209-release-audit" media="all">
@@ -782,7 +782,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="sidebar-icons.js?v=20261104"></script>
 <script src="lab-smart-search.js?v=20261130-pathmd-lockbox"></script>
 <script src="lab-search.js?v=20261210-cash-pay-125"></script>
-<script src="poc-kit-guide.js?v=20261209-release-audit"></script>
+<script src="poc-kit-guide.js?v=20261210-relaymed-send-focus"></script>
 <script>
 (()=>{
 'use strict';
@@ -3865,6 +3865,16 @@ function toggleAthenaDocumentGuide(kind){
  panel.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
+// Document-type illustrations use sample fields only; no member information.
+function athenaDocIllustration(kind){
+ const doc=(title,content,tag)=>'<div class="ae-doc-paper"><div class="ae-paper-head"><span class="ae-paper-fold"></span><strong>'+title+'</strong></div>'+content+(tag?'<span class="ae-paper-tag">'+tag+'</span>':'')+'</div>';
+ const lines='<div class="ae-paper-lines"><i></i><i></i><i></i></div>';
+ const req=doc('Lab requisition','<div class="ae-paper-meta">Outside provider</div>'+lines+'<div class="ae-paper-checks">☑ Requested tests<br>☑ Member details</div>','LAB REQUISITION');
+ const calc=doc('Lab Calculator','<div class="ae-paper-meta">Collection summary</div><div class="ae-paper-tubes"><i style="--cap:#d6ad42"></i><i style="--cap:#8f6eb6"></i><i style="--cap:#60a48d"></i></div>'+lines,'LAB FLOWSHEET');
+ if(kind==='requisition'||kind==='calculator')return '<div class="ae-doc-art ae-doc-art-'+kind+'" aria-hidden="true">'+(kind==='requisition'?req:calc)+'<span class="ae-art-upload">'+svg('upload')+'</span></div>';
+ if(kind==='fax')return '<div class="ae-doc-art ae-doc-art-fax" aria-hidden="true"><div class="ae-fax-device"><div class="ae-fax-slot"></div><div class="ae-fax-keypad"><i></i><i></i><i></i><i></i><i></i><i></i></div><span>FAX</span></div><span class="ae-art-arrow">→</span>'+req+'</div>';
+ return '<div class="ae-doc-art ae-doc-art-notes" aria-hidden="true">'+doc('Requisition 1',lines,'(1 of 2)')+doc('Requisition 2',lines,'(2 of 2)')+'</div>';
+}
 function renderAthenaEhrGuides(tab){
  const active=tab==="documents"?"documents":"labels";
  el("currentCrumb").textContent="Athena EHR Guides";
@@ -3886,16 +3896,16 @@ function renderAthenaEhrGuides(tab){
   h+="<div class='ae-checks'><span>✓ Match two patient identifiers</span><span>✓ Confirm the label is legible</span><span>✓ Add collection details required by the receiving lab/SOP</span><span>✓ Label the correct container</span></div>";
   h+="<p class='source-footnote'>Patient labels identify the specimen; they do not replace a laboratory-specific requisition, specimen source, collection date/time or other required identifiers when applicable. Do not print from the wrong patient chart.</p>";
  }else{
-  h+="<header class='ae-intro'><div><strong>ATHENA DOCUMENT MANAGEMENT</strong><h2>Upload and classify lab documents</h2><p>Use the established Sollis workflow and the existing illustrated Athena steps. File each document in the correct patient chart, then confirm its class and label.</p></div><span class='ae-chip'>CLINICAL DOCUMENT</span></header>";
-  h+="<div class='ae-doc-cards'>";
-  h+="<section class='ae-doc-card'><h3>Lab requisition</h3><p>Outside lab request received by email, text or another source. An incoming fax already in Athena should be reclassified, not uploaded again.</p><div class='ae-class'><span>Clinical Document</span><i>›</i><b>LAB REQUISITION</b></div><p><strong>Internal Note required:</strong> (1 of 1), or the correct document number out of the total. Reconcile the numbering if new requisitions arrive.</p>"+athenaDocumentGuideTrigger("requisition")+"</section>";
-  h+="<section class='ae-doc-card'><h3>Lab Calculator PDF</h3><p>Save the final Quest, Labcorp or Cedars collection calculator as a PDF after verifying the tests and specimen requirements. Upload before collection per the existing Sollis workflow.</p><div class='ae-class'><span>Clinical Document</span><i>›</i><b>LAB FLOWSHEET</b></div><p><strong>Do not select:</strong> LAB REQUISITION for the calculator. Use the precise LAB FLOWSHEET document label.</p>"+athenaDocumentGuideTrigger("calculator")+"</section>";
+  h+="<header class='ae-intro'><div><strong>ATHENA DOCUMENT MANAGEMENT</strong><h2>Upload and classify lab documents</h2><p>Choose the document type below. Upload new PDFs or reclassify existing faxes in the correct member chart.</p></div><span class='ae-chip'>CLINICAL DOCUMENT</span></header>";
+  h+="<div class='ae-doc-cards ae-doc-cards-illustrated'>";
+  h+="<section class='ae-doc-card'><div class='ae-doc-card-heading'>"+athenaDocIllustration("requisition")+"<div><span class='ae-doc-kicker'>OUTSIDE LAB ORDERS</span><h3>Lab requisition</h3><p>Upload a requisition received outside Athena, such as by email or text.</p></div></div><div class='ae-class'><span>Clinical Document</span><i>›</i><b>LAB REQUISITION</b></div><p class='ae-doc-detail'><strong>Internal Note:</strong> Enter (1 of 1) for one requisition, or number each document out of the total.</p>"+athenaDocumentGuideTrigger("requisition")+"</section>";
+  h+="<section class='ae-doc-card'><div class='ae-doc-card-heading'>"+athenaDocIllustration("calculator")+"<div><span class='ae-doc-kicker'>COLLECTION PLANNING</span><h3>Lab Calculator PDF</h3><p>Verify tests and specimen requirements, then save the final calculator as a PDF.</p></div></div><div class='ae-class'><span>Clinical Document</span><i>›</i><b>LAB FLOWSHEET</b></div><p class='ae-doc-detail'><strong>Before collection:</strong> Upload the PDF under LAB FLOWSHEET, not LAB REQUISITION.</p>"+athenaDocumentGuideTrigger("calculator")+"</section>";
   h+="</div>";
   h+="<section class='ae-doc-wide' id='ae-document-expanded' hidden aria-label='Expanded Athena document upload steps'></section>";
-  h+="<section class='ae-doc-extra'><h3>Received by fax?</h3><p>Verify that the automatically uploaded requisition is in the correct chart. Open it and change its classification to <strong>Clinical Document</strong>, then select <strong>LAB REQUISITION</strong>. Do not create a duplicate upload.</p>"+athenaUploadGuide("requisition",true)+"</section>";
-  h+="<section class='ae-doc-extra'><h3>Multiple or updated requisitions</h3><p>Each current requisition needs its own Internal Note. If another requisition arrives later, update the totals on the existing ones as well.</p>"+athenaInternalNoteGuide()+requisitionVersionNotice()+"</section>";
+  h+="<div class='ae-doc-cards ae-doc-secondary'><section class='ae-doc-extra'><div class='ae-doc-card-heading'>"+athenaDocIllustration("fax")+"<div><span class='ae-doc-kicker'>EXISTING DOCUMENT</span><h3>Received by fax?</h3><p>Open the fax in the correct member chart. Reclassify it as <strong>Clinical Document → LAB REQUISITION</strong>. Add the Internal Note and save. Do not upload it again.</p></div></div>"+athenaUploadGuide("requisition",true)+"</section>";
+  h+="<section class='ae-doc-extra'><div class='ae-doc-card-heading'>"+athenaDocIllustration("notes")+"<div><span class='ae-doc-kicker'>REQUISITION NUMBERING</span><h3>Multiple or updated requisitions</h3><p>Give each current requisition its own Internal Note. For two requisitions, use <strong>(1 of 2)</strong> and <strong>(2 of 2)</strong>. Update all existing totals when another arrives.</p></div></div>"+athenaInternalNoteGuide()+requisitionVersionNotice()+"</section></div>";
   h+="<div class='ae-links'><button type='button' class='ae-link' data-go='orders'>Open sendout workflows</button><button type='button' class='ae-link' data-go='calculators'>Open Lab Calculators</button><button type='button' class='ae-link' data-go='order-sets'>Athena Order Sets</button></div>";
-  h+="<p class='source-footnote'>Use the existing document upload steps for Add document → file upload → Reclassify document → Clinical Document → select the specific label → Save. Verify the saved document appears in the intended patient chart.</p>";
+  h+="<p class='source-footnote'>After saving, confirm the document is in the correct member chart with the required label and, for requisitions, the correct Internal Note.</p>";
  }
  el("mainContent").innerHTML=h+"</div>";
 }
@@ -4780,17 +4790,21 @@ function render(){
  else if(route.id==='relaymed'){
   el('currentCrumb').textContent='Relaymed Manual Entry';
   el('mainContent').innerHTML=window.LAB_POC_KITS.manualEntry(route.tab,{allowsTest:id=>window.LAB_MARKET?.allowsSection?.(id)!==false,orderSets:id=>orderSetsFor({id})});
-  const picker=el('relaymed-test').closest('details');
-  picker.addEventListener('click',event=>{
-   const choice=event.target.closest('[data-relaymed-test]');if(!choice)return;
+  const testSidebar=el('mainContent').querySelector('.rm-test-sidebar');
+  testSidebar?.addEventListener('click',event=>{
+   const choice=event.target.closest('[data-relaymed-test]');if(!choice||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   event.preventDefault();
    const tab=choice.dataset.relaymedTest;
-   picker.open=false;
-   if(urlFor('relaymed',tab)!==location.hash)window.addEventListener('hashchange',()=>el('relaymed-test')?.focus({preventScroll:true}),{once:true});
+   const focusSelection=()=>{
+    const active=el('mainContent').querySelector('.rm-test-sidebar [aria-current="page"]');
+    if(window.matchMedia('(max-width: 760px)').matches&&tab!=='overview'){
+     const panel=el('rm-workspace-content');panel?.focus({preventScroll:true});panel?.scrollIntoView({block:'start',behavior:'instant'});
+    }else (active||el('mainContent').querySelector('.rm-test-sidebar a'))?.focus({preventScroll:true});
+   };
+   if(urlFor('relaymed',tab)!==location.hash)window.addEventListener('hashchange',focusSelection,{once:true});
    navigate('relaymed',tab);
-   el('relaymed-test')?.focus({preventScroll:true});
+   if(urlFor('relaymed',tab)===location.hash&&choice.isConnected)choice.focus({preventScroll:true});
   });
-  picker.addEventListener('keydown',event=>{if(event.key==='Escape'&&picker.open){event.preventDefault();picker.open=false;el('relaymed-test').focus();}});
-  picker.addEventListener('focusout',event=>{if(event.relatedTarget&&!picker.contains(event.relatedTarget))picker.open=false;});
  }
  else if(sec)sectionRender(sec,route.tab);
  else if(route.id==='lab-container-gallery')renderContainerGallery(route.tab);
@@ -4816,7 +4830,7 @@ function rememberHandoutReturn(event){
 }
 document.addEventListener('click',rememberHandoutReturn,true);
 document.addEventListener('auxclick',rememberHandoutReturn,true);
-document.addEventListener('click',event=>{const picker=document.querySelector('.relaymed-test-picker[open]');if(picker&&!picker.contains(event.target))picker.open=false;});
+
 // Assay cards stay expanded; open the workflow chooser without changing the catalog.
 function openAssayDrawer(card){
  const id=card.dataset.assayDevice,index=Number(card.dataset.assayIndex);
