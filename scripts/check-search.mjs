@@ -264,6 +264,30 @@ for(const [field,query] of [
 assert.ok(!smart.matches('Quest 593 Lactate Dehydrogenase','594',{fuzzy:true}),'Test codes must remain exact');
 assert.ok(!smart.matches('Labcorp 001453 Hemoglobin A1c','001454',{fuzzy:true}),'Leading-zero codes must remain exact');
 assert.ok(!smart.matches('Red Blood Cell Count','cbc'),'CBC must not be equivalent to an individual RBC count');
+// Exercise the exact matcher used by the sidebar's coverage preview.
+const previewContext={window:catalogWindow};
+runInNewContext([
+ index.slice(index.indexOf('const normalizeGuideSearch='),index.indexOf('const guideSearchIndex=')),
+ index.slice(index.indexOf('const labTargetAliases='),index.indexOf('function searchPanelMatches(')),
+ index.slice(index.indexOf('function searchCoverageMatches('),index.indexOf('function showSearchCoverage(')),
+ 'window.previewMatches=searchCoverageMatches;'
+].join('\n'),previewContext);
+const previewTargets=[['Viral targets',['Influenza A virus','Influenza B virus','Respiratory syncytial virus','Human metapneumovirus','Adenovirus']]];
+const chemistryTargets=[['Measured analytes',['Sodium','Potassium','Creatinine','C-reactive protein']]];
+const preview=(groups,query,entry={assayDevice:'spotfire'})=>Array.from(catalogWindow.previewMatches(groups,query,entry));
+assert.deepEqual(preview(previewTargets,'RSV'),['Respiratory syncytial virus']);
+assert.deepEqual(preview(previewTargets,'respiratory syncytial virus'),['Respiratory syncytial virus']);
+assert.deepEqual(preview(previewTargets,'flu A'),['Influenza A virus']);
+assert.deepEqual(preview(previewTargets,'flu B'),['Influenza B virus']);
+assert.deepEqual(preview(previewTargets,'flu'),['Influenza A virus','Influenza B virus']);
+assert.deepEqual(preview(previewTargets,'RSV and flu B'),['Respiratory syncytial virus','Influenza B virus']);
+assert.deepEqual(preview(previewTargets,'respiratory panel'),[]);
+assert.deepEqual(preview(chemistryTargets,'CRP',{assayDevice:'piccolo'}),['C-reactive protein']);
+assert.deepEqual(preview(chemistryTargets,'sodium potassium',{assayDevice:'piccolo'}),['Sodium','Potassium']);
+assert.deepEqual(preview(chemistryTargets,'comprehensive metabolic panel',{assayDevice:'piccolo'}),[]);
+assert.deepEqual(preview([['viral',['RSV A','RSV B','Influenza A','Influenza B']]],'respiratory syncytial virus',{lab:'pathmd'}),['RSV A','RSV B']);
+assert.deepEqual(preview([['viral',['RSV A','RSV B','Influenza A','Influenza B']]],'RSV A',{lab:'pathmd'}),['RSV A']);
+assert.deepEqual(preview([['viral',['RSV A','RSV B','Influenza A','Influenza B']]],'flu A',{lab:'pathmd'}),['Influenza A']);
 const externalSearch=catalogWindow.LAB_SITE_SEARCH;
 assert.equal(loadedPaths.length,0,'External indexes must not load before the user searches');
 await externalSearch.ensureExternalCatalog('procalcitonin');

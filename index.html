@@ -316,7 +316,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 }
 </style>
 <link rel="stylesheet" href="market-context.css?v=20261204-compact-lab-handouts" media="all">
-<link rel="stylesheet" href="lab-search.css?v=20261209-release-audit" media="all">
+<link rel="stylesheet" href="lab-search.css?v=20261210-coverage-glow" media="all">
 <script src="market-context.js?v=20261208-ny-test-availability"></script>
 <link rel="stylesheet" href="athena-ehr-guides.css?v=20261210-stack-fix" media="all">
 <link rel="stylesheet" href="guide-howto-navigation.css?v=20261204-compact-pathfast" media="all">
@@ -5113,6 +5113,40 @@ function positionSearchCoverage(){
  popup.style.left=Math.max(12,x)+'px';
  popup.style.top=Math.max(12,Math.min(y,vh-height-12))+'px';
 }
+// Match complete target names and aliases, not incidental words in panel names.
+function searchCoverageMatches(groups,query,entry){
+ const names=[...new Set(groups.flatMap(([,values])=>values))];
+ const smart=window.LAB_SMART_SEARCH;
+ const device=entry.assayDevice||entry.lab;
+ const matches=(name,term,fuzzy=false)=>{
+  const words=normalizeLabQuery(term).split(/\s+/).filter(Boolean);
+  if(!words.length)return false;
+  const field=labTargetText(name,device);
+  if(labWordMatch(field,words))return true;
+  // The smart search drops articles such as A; keep subtype A/B exact here.
+  const targetWords=new Set(normalizeGuideSearch(name).split(/\s+/));
+  if(words.some(word=>/^[ab]$/.test(word)&&!targetWords.has(word)))return false;
+  return Boolean(smart?.matches(field,term,{fuzzy}));
+ };
+ const find=(term,fuzzy=false)=>names.filter(name=>matches(name,term,fuzzy));
+ const parts=String(query||'').split(/\s*(?:[,;]|\+|\band\b)\s*/i).map(x=>x.trim()).filter(Boolean);
+ const found=new Set();
+ for(const part of parts){
+  let hits=find(part);
+  // Permit separately entered targets (e.g. sodium potassium) only when every
+  // token independently matches a target. Never highlight a partial phrase.
+  if(!hits.length){
+   const words=normalizeLabQuery(part).split(/\s+/).filter(Boolean);
+   if(words.length>1&&words.every(word=>word.length>=3)){
+    const separate=words.map(word=>find(word));
+    if(separate.every(list=>list.length))hits=[...new Set(separate.flat())];
+   }
+  }
+  if(!hits.length&&entry.approximate)hits=find(part,true);
+  hits.forEach(name=>found.add(name));
+ }
+ return found;
+}
 function showSearchCoverage(card,entry){
  closeSearchCoverage();
  if(!card||!entry||entry.action==='lab-group'||(!entry.coverage&&!entry.testName))return;
@@ -5121,15 +5155,24 @@ function showSearchCoverage(card,entry){
  const terminology=window.LAB_ASSAY_CATALOG.coverageLabel(entry.assayDevice||entry.lab,entry.coverage);
  const groupLabel=label=>({bacterial:'Bacterial targets',viral:'Viral targets',fungal:'Fungal targets',parasitic:'Parasitic targets',resistance:'Resistance markers'}[label]||label);
 
- const body=groups.length?groups.map(([label,values])=>'<div class="search-coverage-group"><h4>'+safeHtml(groupLabel(label))+'</h4><ul class="search-coverage-targets">'+values.map(t=>'<li>'+safeHtml(t)+'</li>').join('')+'</ul>'+'</div>').join(''):
+ const matches=searchCoverageMatches(groups,searchSuggestionQuery,entry);
+ const matchedCount=groups.reduce((n,[,values])=>n+values.filter(t=>matches.has(t)).length,0);
+ const body=groups.length?groups.map(([label,values])=>'<div class="search-coverage-group"><h4>'+safeHtml(groupLabel(label))+'</h4><ul class="search-coverage-targets">'+values.map(t=>matches.has(t)?'<li class="search-coverage-match"><mark>'+safeHtml(t)+'</mark><span class="search-coverage-match-icon" aria-label="Matches your search">'+svg('check')+'</span></li>':'<li>'+safeHtml(t)+'</li>').join('')+'</ul>'+'</div>').join(''):
  '<div class="search-coverage-group"><h4>Listed test</h4><p class="search-coverage-name">'+safeHtml(entry.testName)+'</p><p class="search-coverage-note">The test index does not provide a separate component or target list. Confirm coverage in the receiving laboratory’s test directory.</p></div>';
  const popup=document.createElement('aside');
  popup.className='search-coverage-preview';popup.setAttribute('role','tooltip');popup.id='search-coverage-preview';
- popup.innerHTML='<div class="search-coverage-header">'+svg('flask-conical')+'<strong>'+safeHtml(terminology.heading)+'</strong>'+(total?'<span>'+total+' listed</span>':'')+'</div><div class="search-coverage-body">'+body+'</div>';
+ popup.innerHTML='<div class="search-coverage-header">'+svg('flask-conical')+'<strong>'+safeHtml(terminology.heading)+'</strong>'+(total?'<span>'+total+' listed</span>':'')+'</div>'+
+  (matchedCount?'<div class="search-coverage-match-summary">'+svg('search')+'<strong>'+matchedCount+' '+(entry.approximate?'possible ':'')+(matchedCount===1?'match':'matches')+'</strong><span title="'+safeHtml(searchSuggestionQuery)+'">'+safeHtml(searchSuggestionQuery)+'</span></div>':'')+
+  '<div class="search-coverage-body">'+body+'</div>';
  popup.addEventListener('pointerenter',()=>clearTimeout(searchCoverageCloseTimer));
  popup.addEventListener('pointerleave',e=>{if(!searchCoverageAnchor?.contains(e.relatedTarget))deferSearchCoverageClose();});
  document.body.append(popup);searchCoveragePreview=popup;searchCoverageAnchor=card;card.setAttribute("aria-describedby",popup.id);
  positionSearchCoverage();
+ const scrollBody=popup.querySelector('.search-coverage-body'),first=popup.querySelector('.search-coverage-match');
+ if(scrollBody&&first){
+  const item=first.getBoundingClientRect(),bounds=scrollBody.getBoundingClientRect();
+  if(item.bottom>bounds.bottom||item.top<bounds.top)scrollBody.scrollTop+=item.top-bounds.top-12;
+ }
 }
 function scheduleSearchCoverage(card,entry){
  if(searchCoverageAnchor===card){clearTimeout(searchCoverageCloseTimer);return;}
