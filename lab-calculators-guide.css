@@ -750,3 +750,13 @@
  @media(max-width:620px){.calc-fn-topic{padding:13px}}
 }
 @media print {.calc-fn-topic{margin-bottom:18px}.calc-fn-intro{break-after:avoid}}
+
+/* Step-specific schematic previews for the calculator user guides. */
+.calc-fn-step-art{display:block;flex:none;width:148px;max-width:100%;line-height:0;align-self:center}
+.calc-fn-step-art svg{display:block;width:100%;height:auto}
+.calc-fn-step-copy{min-width:0;flex:1}
+.calc-fn-topic .calc-fn-steps li{align-items:center;gap:13px}
+.calc-fn-topic .calc-fn-step-no{align-self:flex-start}
+@media(max-width:960px){.calc-fn-step-art{width:120px}}
+@media(max-width:620px){.calc-fn-topic .calc-fn-steps li{display:grid;grid-template-columns:29px minmax(0,1fr);align-items:start;gap:8px 10px}.calc-fn-step-art{grid-column:2;width:160px;justify-self:start}.calc-fn-step-copy{grid-column:2}.calc-fn-step-no{grid-row:1}}
+@media print{.calc-fn-step-art{width:100px}.calc-fn-steps li{align-items:flex-start}}

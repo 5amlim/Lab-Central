@@ -12,9 +12,9 @@ function list(items,ordered){var tag=ordered?"ol":"ul";return '<'+tag+'>'+items.
 function card(title,body,color,tag){return '<article class="ops-card '+(color||"teal")+'">'+(tag?'<div class="ops-card-label">'+tag+'</div>':'')+'<h3>'+title+'</h3>'+body+'</article>';}
 function accordion(title,body,opened){return '<details class="ops-accordion" '+(opened?"open":"")+'><summary>'+title+'</summary><div class="ops-accordion-content">'+body+'</div></details>';}
 function action(route,label,color){return '<button type="button" class="ops-action '+(color||"")+'" data-go="'+route+'">'+label+' <span aria-hidden="true">→</span></button>';}
-function handout(id,label){var market=window.LAB_MARKET?.get();return '<a class="ops-print-link" href="collection-handouts.html?guide='+id+(market?'&amp;market='+encodeURIComponent(market):'')+'&amp;v=20261204-cedars-ua-culture" target="_blank" rel="noopener noreferrer">'+(label||'Open illustrated patient guide')+' ↗</a>';}
+function handout(id,label){var market=window.LAB_MARKET?.get();return '<a class="ops-print-link" href="collection-handouts.html?guide='+id+(market?'&amp;market='+encodeURIComponent(market):'')+'&amp;v=20261210-regional-phone" target="_blank" rel="noopener noreferrer">'+(label||'Open illustrated patient guide')+' ↗</a>';}
 var selectedHandout='biofire-stool';
-function handoutURL(id,embed){var market=window.LAB_MARKET?.get();return 'collection-handouts.html?guide='+encodeURIComponent(id)+(market?'&market='+encodeURIComponent(market):'')+(embed?'&embed=1':'')+'&v=20261209-handout-print';}
+function handoutURL(id,embed){var market=window.LAB_MARKET?.get();return 'collection-handouts.html?guide='+encodeURIComponent(id)+(market?'&market='+encodeURIComponent(market):'')+(embed?'&embed=1':'')+'&v=20261210-regional-phone';}
  function handoutPrintURL(id){return handoutURL(id,false)+'&print=1&newtab=1&return='+encodeURIComponent(location.search+location.hash);}
 function handoutGroups(){return [
  ['BioFire (in-house)',[['biofire-stool','TORCH stool']]],

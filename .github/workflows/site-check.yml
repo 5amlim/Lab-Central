@@ -27,6 +27,10 @@ jobs:
         run: node scripts/check-pathmd-tab.mjs
       - name: Check authentication-safe portal routes
         run: node scripts/check-portal-route.mjs
+      - name: Check calculator step illustrations
+        run: node scripts/check-calculator-illustrations.mjs
+      - name: Check regional patient handout contacts
+        run: node scripts/check-handout-regional-phones.mjs
       - name: Check JavaScript syntax
         shell: bash
         run: |

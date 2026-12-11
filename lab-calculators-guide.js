@@ -464,16 +464,87 @@ const functionGuides=[
  ["Save or print","Use the print dialog to print or Save as PDF. Download spreadsheet is available for a spreadsheet copy of the summary; it does not replace the required flowsheet."],
  ["Upload and hand off","Upload the PDF to Athena as a Clinical Document labeled LAB FLOWSHEET. For color printing from Athena, open View Original Image first. Follow local requisition, labeling, packaging, pickup and Sendout Log instructions."]],tip:"Use the final reviewed flowsheet for collection and handoff. Follow your clinic’s actual ordering and documentation workflow."}
 ];
-function functionPanelContent(item){
+// Schematic calculator previews, not screenshots. Each step has a distinct focus.
+const functionArtKeys={
+ start:["lab","find","plan","finalize"],find:["enter","review","add","filter","directory"],
+ convert:["convert","source","verify","unmatched","copy"],cart:["cart","details","change","clear"],
+ collection:["stock","draw","alerts","process","submit"],stat:["location","statmenu","priority","separate"],
+ tat:["tat","region","estimate","unknown"],missing:["restricted","official","request","manual","saved"],
+ sendout:["bags","flowsheet","print","upload"]
+};
+function functionStepArt(topic,index,lab){
+ const key=functionArtKeys[topic]?.[index],blue=lab==="labcorp",accent=blue?"#27658c":"#426c38",soft=blue?"#e3f0f9":"#e7f2e2",ink="#39576a",line="#adc0ca";
+ const rect=(x,y,w,h,fill="#fff",stroke=line,r=4)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.1"/>';
+ const txt=(x,y,t,size=8,color=ink,weight=650,anchor="start")=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+color+'" font-weight="'+weight+'" text-anchor="'+anchor+'" font-family="Arial,sans-serif">'+E(t)+'</text>';
+ const path=(d,color=line,w=1.4)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';
+ const check=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+soft+'"/>'+path('M'+(x-3)+' '+y+'l2 2 4-5',accent,1.6);
+ const cross=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="7" fill="#f8e9e8"/>'+path('M'+(x-2.5)+' '+(y-2.5)+'l5 5m0-5-5 5','#b45e58',1.6);
+ const button=(x,y,w,t,active=true)=>rect(x,y,w,15,active?accent:"#fff",active?accent:line,3)+txt(x+w/2,y+10.4,t,7,active?"#fff":ink,700,"middle");
+ const screen=(title,inside)=>rect(9,8,142,84,"#fff",line,6)+rect(9,8,142,17,"#eaf0f4",line,5)+txt(17,19,title,8.4)+inside;
+ const row=(y,t,right="",ok=false)=>rect(16,y,128,14,ok?soft:"#f7fafb",ok?"#c4d8c0":"#e1e9ed",3)+txt(21,y+9.8,t,7.5)+ (right?txt(139,y+9.8,right,7,ok?accent:ink,700,"end"):"");
+ const field=(x,y,w,t)=>rect(x,y,w,15,"#fff",line,3)+txt(x+5,y+10.3,t,7.5);
+ const arrow=(x,y)=>path('M'+x+' '+y+'h18m-5-4 5 4-5 4',accent,1.6);
+ const doc=(x,y,w=47,h=65,label="")=>rect(x,y,w,h,"#fff",line,4)+txt(x+w/2,y+11,label,7,ink,700,"middle")+[19,27,35,43,51].filter(n=>n<h-5).map((n,i)=>path('M'+(x+7)+' '+(y+n)+'h'+(w-14-i%2*6),line,1.4)).join("");
+ const tube=(x,y,cap)=>rect(x,y+9,13,37,"#fff",line,5)+rect(x-1,y,15,11,cap,cap,3)+rect(x+2,y+25,9,12,"#e6edf1","#d7e2e9",2);
+ const bag=(x,y,caption,color)=>rect(x,y,38,51,color,line,5)+path('M'+(x+4)+' '+(y+7)+'h30',line,1.5)+rect(x+14,y+14,10,24,"#fff",line,3)+txt(x+19,y+46,caption,7,ink,700,"middle");
+ const lens=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="7" fill="none" stroke="'+accent+'" stroke-width="2"/>'+path('M'+(x+5)+' '+(y+5)+'l6 6',accent,2);
+ const labName=blue?"LabCorp":"Quest",other=blue?"Quest":"LabCorp";
+ const statLabel=blue?"STAT routing info":"Show STAT tests";
+ let a="";
+ switch(key){
+ case "lab":a=screen("Receiving laboratory",button(17,31,62,"Quest",!blue)+button(82,31,61,"LabCorp",blue)+rect(17,52,126,30,soft,line)+txt(23,64,labName+" calculator",9,accent)+button(74,66,64,"Open calculator"));break;
+ case "find":a=screen("Find Tests",field(17,31,126,"Test name or code")+row(50,"CBC","")+button(57,69,86,"Review matches"));break;
+ case "plan":a=screen("Collection summary",tube(23,33,"#cfa84e")+tube(45,33,"#a794c8")+tube(67,33,"#8baf9c")+txt(95,45,"Tubes",8)+txt(95,59,"Alerts",8)+check(135,56)+txt(95,73,"Transport",8));break;
+ case "finalize":a=doc(20,17,55,68,"LAB FLOWSHEET")+arrow(80,51)+rect(103,30,40,42,soft,line,6)+txt(123,44,"Print",9,accent,700,"middle")+check(123,57);break;
+ case "enter":a=screen("Find Tests",rect(17,31,126,35)+txt(23,42,"CBC",8)+txt(23,53,"CMP",8)+txt(23,63,"TSH",8)+button(57,71,86,"Review matches"));break;
+ case "review":a=screen("Review matches",row(31,"CBC","Exact match",true)+row(48,"CMP","Exact match",true)+row(65,"TSH","Review"));break;
+ case "add":a=screen("Find Tests",row(31,"CBC","✓",true)+row(48,"CMP","✓",true)+button(17,70,82,"Add best matches")+rect(108,67,35,19,soft,line)+txt(125,79,"Cart +2",7,accent,700,"middle"));break;
+ case "filter":a=screen("Browse tests",field(17,31,126,"Search tests")+button(17,51,62,"Specimen",false)+button(82,51,61,"Temperature",false)+button(17,69,62,"Category",false)+button(82,69,61,"Clear filters",false));break;
+ case "directory":a=doc(20,15,58,70,labName+" directory")+lens(99,46)+path("M112 69h24m-6-5 6 5-6 5",accent,1.8);break;
+ case "convert":a=screen("Convert Tests",rect(17,35,49,30)+txt(41,47,other,8,ink,700,"middle")+txt(41,58,"Source",7,ink,500,"middle")+arrow(70,50)+rect(94,35,49,30,soft,line)+txt(118,47,labName,8,accent,700,"middle")+txt(118,58,"Destination",6.7,ink,500,"middle"));break;
+ case "source":a=screen("Convert Tests",field(17,32,126,"Enter source code or name")+row(51,"Source test","Candidate")+button(17,71,126,"Review matches",false));break;
+ case "verify":a=doc(16,18,55,65,other)+doc(89,18,55,65,labName)+lens(80,54);break;
+ case "unmatched":a=screen("Conversion results",row(31,"Possible match","Review")+row(49,"No match","")+cross(136,56)+txt(19,80,"Verify independently",8,"#a06443"));break;
+ case "copy":a=screen("Destination tests",row(31,"Matched code","✓",true)+button(17,52,61,"Copy codes",false)+button(82,52,61,"Add to cart")+txt(17,80,"Find Tests → Cart",8));break;
+ case "cart":a=screen("Collection summary",row(31,"Selected tests","3")+row(48,"CBC","")+row(65,"CMP","")+check(137,79));break;
+ case "details":a=screen("Collection summary",button(17,30,126,"Show details",false)+row(49,"Specimen","")+row(66,"Container",""));break;
+ case "change":a=screen("Collection summary",row(31,"CBC","")+cross(135,38)+row(48,"CMP","")+button(17,69,126,"+ Add a missing test",false));break;
+ case "clear":a=screen("Collection summary",rect(24,30,112,52)+txt(80,43,"Clear all?",10,ink,700,"middle")+button(32,58,45,"Cancel",false)+button(81,58,47,"Confirm"));break;
+ case "stock":a=tube(28,24,"#d6b350")+tube(95,24,"#d7a94e")+path("M95 26h15m-15 5h15","#b45047",2)+txt(35,83,"Gold 5 mL",8,ink,700,"middle")+txt(102,83,"Tiger 7.5 mL",8,ink,700,"middle");break;
+ case "draw":a=tube(21,20,"#d6b350")+tube(46,20,"#99b9a0")+tube(71,20,"#aa94c8")+tube(96,20,"#92b9da")+txt(20,80,"Collection containers",8)+check(135,81);break;
+ case "alerts":a=screen("Collection alerts",row(31,"Fasting","")+row(48,"Protect from light","")+row(65,"Special handling","")+txt(139,80,"!",9,"#b07832"));break;
+ case "process":a=rect(16,27,57,50,"#e8eff4",line,7)+'<ellipse cx="44.5" cy="39" rx="19" ry="9" fill="#fff" stroke="'+line+'"/>'+path("M34 39h21m-10-5v10",accent)+arrow(79,51)+tube(108,27,"#d6b350")+txt(45,90,"Process",7,ink,700,"middle")+txt(115,90,"Transfer",7,ink,700,"middle");break;
+ case "submit":a=bag(17,21,"RT","#f1eee5")+bag(61,21,"COLD","#e4f1fa")+bag(105,21,"FROZEN","#e8e9fa")+txt(80,86,"Final transport containers",8,ink,700,"middle");break;
+ case "location":a=screen("STAT receiving location",field(17,32,126,"Choose receiving location")+row(52,"Receiving lab","")+check(135,59)+txt(20,80,"Confirm availability",8));break;
+ case "statmenu":a=screen("STAT",button(17,31,126,statLabel,false)+field(17,51,126,"Search exact test code")+row(70,"Test","Verify"));break;
+ case "priority":a=screen("Collection summary",row(31,"Selected test","")+rect(94,34,42,9,"#f7e4e1","#dcb8b2",4)+txt(115,40.8,"STAT",6.5,"#a14f47",700,"middle")+txt(22,60,"Confirm priority",8)+button(91,69,52,"Confirm"));break;
+ case "separate":a=bag(28,19,"STAT","#f7e7e4")+bag(94,19,"ROUTINE","#e7f1f6")+path("M80 19v55",line,1.4)+txt(80,88,"Separate handoff",8,ink,700,"middle");break;
+ case "tat":a=screen("Collection summary",button(17,31,126,"View TAT & Test Set Up",false)+row(51,"Turnaround time","")+row(68,"Test setup",""));break;
+ case "region":a=screen("TAT & Test Set Up",field(17,31,126,"Choose region")+row(50,"Estimate","")+row(67,"Setup schedule",""));break;
+ case "estimate":a='<circle cx="46" cy="48" r="25" fill="#fff" stroke="'+line+'" stroke-width="2"/>'+path("M46 31v17l11 7",accent,2)+doc(88,18,53,65,"Schedule")+txt(46,86,"Estimate",8,ink,700,"middle");break;
+ case "unknown":a=screen("TAT & Test Set Up",row(31,"Selected test","")+row(48,"Estimate","—")+row(65,"Setup","—")+lens(134,80));break;
+ case "restricted":a=screen("Do Not Perform",field(17,31,126,"Search exact code")+rect(17,51,126,20,"#f9ebea","#e9c2bf")+txt(24,64,"Restricted test",8,"#a14f47")+cross(135,61));break;
+ case "official":a=doc(22,15,59,70,"Official directory")+rect(94,31,48,35,soft,line)+txt(118,44,"Verify",8,accent,700,"middle")+check(118,56);break;
+ case "request":a=rect(17,19,126,64,"#fff",line,6)+path("M18 22l62 36 62-36",line,1.5)+doc(51,11,57,50,"Test details")+txt(80,75,"Lab supervisor",8,ink,700,"middle");break;
+ case "manual":a=screen("Add a missing test",field(17,30,60,"Code")+field(81,30,62,"Name")+field(17,48,126,"Specimen / containers")+field(17,66,60,"Volume")+button(81,66,62,"Save"));break;
+ case "saved":a=screen("Manual entries",row(31,"Saved entry","")+row(48,"Container","")+row(65,"Cart output","")+check(136,72));break;
+ case "bags":a=bag(17,20,"RT","#f1eee5")+bag(61,20,"COLD","#e4f1fa")+bag(105,20,"FROZEN","#e8e9fa")+check(137,83);break;
+ case "flowsheet":a=doc(39,11,80,78,"LAB FLOWSHEET")+rect(47,56,64,11,soft,"#c8dbca",2)+txt(50,64,"Collection / transport",6.8,accent)+check(129,75);break;
+ case "print":a=rect(20,34,60,34,"#e5edf1",line,5)+doc(32,15,36,36,"")+rect(30,56,40,25,"#fff",line,2)+arrow(88,50)+doc(111,25,34,50,"PDF");break;
+ case "upload":a=doc(13,22,48,59,"LAB FLOWSHEET")+arrow(66,50)+rect(90,22,60,59,"#fff",line,6)+txt(120,35,"ATHENA",9,ink,700,"middle")+txt(120,49,"Clinical",7,ink,600,"middle")+txt(120,59,"Document",7,ink,600,"middle")+check(120,71);break;
+ }
+ return '<span class="calc-fn-step-art" data-calc-fn-art="'+E(key)+'" aria-hidden="true"><svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg" focusable="false"><rect width="160" height="100" rx="10" fill="#f2f6f8"/>'+a+'</svg></span>';
+}
+function functionPanelContent(item,lab){
  return '<div class="calc-fn-intro"><h3>'+E(item.title)+'</h3><p>'+E(item.intro)+'</p></div>'+
- '<ol class="calc-fn-steps">'+item.steps.map((s,i)=>'<li><span class="calc-fn-step-no" aria-hidden="true">'+String(i+1).padStart(2,"0")+'</span><div><h4>'+E(s[0])+'</h4><p>'+E(s[1])+'</p></div></li>').join("")+'</ol>'+
+ '<ol class="calc-fn-steps">'+item.steps.map((s,i)=>'<li><span class="calc-fn-step-no" aria-hidden="true">'+String(i+1).padStart(2,"0")+'</span>'+functionStepArt(item.id,i,lab)+'<div class="calc-fn-step-copy"><h4>'+E(s[0])+'</h4><p>'+E(s[1])+'</p></div></li>').join("")+'</ol>'+
  '<aside class="calc-fn-tip"><strong>Keep in mind</strong><p>'+E(item.tip)+'</p></aside>';
 }
 function functionGuide(){
  const lab=selectedLab();if(!["quest","labcorp"].includes(lab))return "";
  return '<section class="calc-fn-guide" aria-labelledby="calculator-usage-heading" data-calc-fn-lab="'+E(lab)+'">'+
  '<header class="calc-fn-heading"><div><span class="calc-guide-eyebrow">LAB CALCULATOR · USER GUIDE</span><h2 id="calculator-usage-heading">How to use the '+E(names[lab])+' calculator</h2><p>Review the complete guide or jump to a topic using the sidebar.</p></div><span class="calc-fn-count">'+functionGuides.length+' topics</span></header>'+
- '<div class="calc-fn-topic-list">'+functionGuides.map(item=>'<section class="calc-fn-topic" data-calc-fn-topic="'+E(item.id)+'" aria-label="'+E(item.tab)+'">'+functionPanelContent(item)+'</section>').join('')+'</div></section>';
+ '<div class="calc-fn-topic-list">'+functionGuides.map(item=>'<section class="calc-fn-topic" data-calc-fn-topic="'+E(item.id)+'" aria-label="'+E(item.tab)+'">'+functionPanelContent(item,lab)+'</section>').join('')+'</div></section>';
 }
 window.LAB_CALCULATORS_GUIDE={functionTopicsForPrint:()=>["quest","labcorp"].includes(selectedLab())?functionGuides:[],selector,tabs,functionGuide,molecularFinder,searchSendouts:molecularMatches,selectSendoutSearchResult,scrollToSearchResult,panel,nextActions,isCalculator,selectedLab,selectLab,allows,market,count};
 })();

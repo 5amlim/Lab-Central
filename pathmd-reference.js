@@ -14,6 +14,8 @@ const giViruses=items("Adenovirus F40/F41|Astrovirus|Norovirus GI/GII|Rotavirus 
 const abxBacteria=items("Acinetobacter baumannii|Chlamydia trachomatis|Citrobacter freundii|Enterobacter cloacae|Enterococcus faecium/faecalis|Escherichia coli|Klebsiella aerogenes|Klebsiella oxytoca|Klebsiella pneumoniae|Morganella morganii|Mycoplasma genitalium|Neisseria gonorrhoeae|Proteus mirabilis|Proteus vulgaris|Pseudomonas aeruginosa|Serratia marcescens|Staphylococcus aureus|Staphylococcus saprophyticus|Streptococcus agalactiae");
 const abxFungi=items("Candida albicans|Candida dubliniensis/lusitaniae/tropicalis (group)|Candida glabrata|Candida krusei|Candida parapsilosis");
 const abxMarkers=items("Beta lactamase ampC|Beta lactamase CTX-M group 1|Beta lactamase CTX-M group 2|Beta lactamase SHV|Beta lactamase TEM|Carbapenem OXA-48|Carbapenem blaNDM/blaKPC|Fluoroquinolone gyrA|Fluoroquinolone parC|Fluoroquinolone qnrA|Fluoroquinolone qnrB|Fosfomycin fosA|Methicillin mecA|Sulfonamide sul|Tetracycline tetM/tetB/tetO|Trimethoprim dfrA|Vancomycin vanA|Vancomycin vanB");
+// Temporarily hide GI-16 from all active menus and searches; retain the vendor record.
+const inactivePanelIds=new Set(["gi"]);
 const panels=[
  {id:"resp-plus",icd10:["R05.1","J06.9"],order:"PCR PathMD - Respiratory Plus Panel",category:"Respiratory",name:"Respiratory Plus Panel",page:1,terms:"upper respiratory comprehensive respiratory plus",groups:{
   bacterial:items("Acinetobacter baumannii|Bordetella pertussis|Chlamydophila pneumoniae|Enterobacter cloacae|Haemophilus influenzae|Klebsiella aerogenes|Klebsiella pneumoniae|Legionella pneumophila|Moraxella catarrhalis|Mycoplasma pneumoniae|Proteus mirabilis|Pseudomonas aeruginosa|Staphylococcus aureus|Staphylococcus epidermidis|Streptococcus pneumoniae|Streptococcus pyogenes (Group A)"),
@@ -53,7 +55,7 @@ const panels=[
   bacterial:items("Pseudomonas aeruginosa"),resistance:items("mecA (oxacillin resistance)")}},
 
 
-];
+].filter(p=>!inactivePanelIds.has(p.id));
 const rates=[
  ["Strep A","$35"],["5 Plex (COVID, RSV, Flu A/B)","$137"],["COVID Plus","$195"],
  ["Stool Test","$225"],["Stool Test with Cyclospora","$265"],["Respiratory Panel","$225"],
@@ -89,7 +91,7 @@ function setTab(id){
  }
  return true;
 }
-let compareIds=["gi","gi-plus"],compareDifferencesOnly=false;
+let compareIds=["resp-plus","resp-limited"],compareDifferencesOnly=false;
 let selectedMarket="socal",selectedClinic=null;
 function setLocation(market,clinic){selectedMarket=market;selectedClinic=clinic;}
 
@@ -287,7 +289,7 @@ function compare(){
   const rows=compareDifferencesOnly?g.rows.filter(r=>!r.values.every(Boolean)):g.rows;
   return rows.length?'<tr class="pmd-compare-group pmd-compare-group-'+e(g.kind)+'"><th colspan="'+(chosen.length+1)+'"><span>'+e(groupNames[g.kind])+'</span><small>'+rows.length+' '+(rows.length===1?'target':'targets')+'</small></th></tr>'+rows.map(row).join(''):'';
  }).join('');
- const presets=[['resp-plus,resp-limited','Respiratory'],['gi,gi-plus','GI'],['uti-standard,uti','UTI'],['sti,sti-vaginitis','STI']];
+ const presets=[['resp-plus,resp-limited','Respiratory'],['uti-standard,uti','UTI'],['sti,sti-vaginitis','STI']];
  return '<div class="pmd-compare-intro"><div><h4>Compare panel coverage</h4><p>Compare listed targets across two panels. Grouped targets are compared exactly as listed.</p></div></div>'+
  '<div class="pmd-compare-setup"><div class="pmd-compare-presets"><span class="pmd-compare-field-label">Quick comparisons</span>'+presets.map(([ids,label])=>'<button type="button" data-pmd-preset="'+ids+'" aria-pressed="'+(compareIds.join(',')===ids)+'">'+label+'</button>').join('')+'</div>'+
  '<div class="pmd-compare-selects">'+[0,1].map(i=>'<div class="pmd-compare-picker"><span class="pmd-compare-select-label" id="pmd-picker-label-'+i+'">Panel '+(i+1)+'</span><button type="button" class="lc-orders-market-trigger pmd-compare-trigger" data-pmd-compare="'+i+'" aria-labelledby="pmd-picker-label-'+i+' pmd-picker-value-'+i+'" aria-haspopup="listbox" aria-expanded="false"><span id="pmd-picker-value-'+i+'">'+e(chosen[i].name)+'</span><span class="lc-orders-market-chevron" aria-hidden="true"></span></button></div>').join('')+'</div></div>'+
@@ -408,7 +410,7 @@ function shipping(market=selectedMarket,clinic=selectedClinic,includeSchedules=t
 function workflowReference(market){
  if(!["socal","norcal","fl"].includes(market))return "";
  return '<div class="pmd-workflow-reference"><div class="pmd-workflow-overview"><div><span class="pmd-mini-label">ORDERING · DEFAULT</span><strong>Order in Athena</strong><p>Select the corresponding PCR PathMD order set. Use paper requisitions as backup or when required.</p></div><div><span class="pmd-mini-label">RESULTS · AFTERCARE</span><strong>Results go to the member’s chart</strong><p>Results will not automatically match to the Athena order. Review and reconcile the unmatched order during aftercare.</p></div></div>'+
- '<details class="pmd-workflow-orders"><summary>All 12 Athena order sets &amp; suggested ICD-10 codes</summary><p class="pmd-coding-note">Use only codes supported by the member’s documented condition or reason for testing. Coverage is not guaranteed.</p><div class="pmd-workflow-order-list">'+panels.map(p=>'<div><strong>'+e(p.order)+'</strong>'+suggestedCodes(p)+'</div>').join('')+'</div></details>'+
+ '<details class="pmd-workflow-orders"><summary>All '+panels.length+' Athena order sets &amp; suggested ICD-10 codes</summary><p class="pmd-coding-note">Use only codes supported by the member’s documented condition or reason for testing. Coverage is not guaranteed.</p><div class="pmd-workflow-order-list">'+panels.map(p=>'<div><strong>'+e(p.order)+'</strong>'+suggestedCodes(p)+'</div>').join('')+'</div></details>'+
  shipping(market,null,false)+
  '<section class="pmd-workflow-results"><h4>Aftercare &amp; results</h4>'+resultSteps()+'</section>'+
  '<button type="button" class="pmd-route-link pmd-workflow-full-link" data-go="sendout" data-target-tab="pathmd">Open full PathMD test menu &amp; guide <span aria-hidden="true">→</span></button></div>';

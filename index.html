@@ -205,7 +205,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
   <link rel="stylesheet" href="pt-testing-guide.css?v=20261108-api-labels" media="all">
   <link rel="stylesheet" href="api-shared-overview.css?v=20261203" media="all">
 <link rel="stylesheet" href="api-submission.css?v=20261104" media="all">
-<link rel="stylesheet" href="lab-calculators-guide.css?v=20261202-relaymed-topic-rails" media="all">
+<link rel="stylesheet" href="lab-calculators-guide.css?v=20261210-illustrated-steps" media="all">
   <link rel="stylesheet" href="cedars-test-directory.css?v=20261204-gallery-photos" media="all">
 <link rel="stylesheet" href="pathmd-reference.css?v=20261210-norcal-fedex-phone" media="all">
   <link rel="stylesheet" href="qc-guide.css?v=20261125-sysmex-mock-barcodes" media="all">
@@ -734,9 +734,9 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="api-submission.js?v=20261204-shared-reference"></script>
 <script src="cedars-test-data.js?v=20261109-cedars-v1"></script>
   <script src="cedars-test-directory.js?v=20261204-gallery-photos"></script>
-  <script src="lab-calculators-guide.js?v=20261210-nail-sterile-cup"></script>
-<script src="pathmd-reference.js?v=20261210-nail-sterile-cup"></script>
-<script src="operations-guides.js?v=20261209-handout-print"></script>
+  <script src="lab-calculators-guide.js?v=20261210-illustrated-steps"></script>
+<script src="pathmd-reference.js?v=20261210-active-gi17"></script>
+<script src="operations-guides.js?v=20261210-regional-phone"></script>
 <script src="socal-daily-checklist.js?v=20261208-lab-personnel"></script>
 <script src="training-competency.js?v=20261208-qc-cap-ny"></script>
 <script src="instrument-qc-overview.js?v=20261202-clinitek-cadence"></script>
@@ -4364,7 +4364,7 @@ function renderSendoutLab(id){
  const btn=(go,tab,label,desc='',primary=false)=>'<button type="button" class="lc-lab-page-link'+(primary?' is-primary':'')+'" data-go="'+go+'" data-target-tab="'+tab+'">'+actionCopy(label,desc,'›')+'</button>';
  const link=(url,label,desc='',primary=false)=>'<a class="lc-lab-page-link'+(primary?' is-primary':'')+'" href="'+safeHtml(url)+'" target="_blank" rel="noopener noreferrer">'+actionCopy(label,desc,'↗')+'</a>';
  const handouts={pathmd:[['pathmd-stool','Stool collection'],['pathmd-urine','Urine collection']],cedars:[['cedars-stool','Stool · three-vial kit'],['cedars-urine-culture','Urine culture'],['cedars-urine-ua','Urinalysis'],['cedars-urine-ua-culture','UA with culture']]};
- const handoutLinks=(handouts[id]||[]).map(([key,label])=>link('collection-handouts.html?guide='+key+(market?'&market='+encodeURIComponent(market):'')+'&v=20261204-cedars-ua-culture',label)).join('');
+ const handoutLinks=(handouts[id]||[]).map(([key,label])=>link('collection-handouts.html?guide='+key+(market?'&market='+encodeURIComponent(market):'')+'&v=20261210-regional-phone',label)).join('');
  const localGuide=regional&&!market?'<div class="lc-lab-market-gate"><p>Select a supported market to open the local guide.</p><div class="lc-common-actions">'+markets.map(m=>'<button type="button" data-common-market="'+m+'" data-market-direct data-selection-prompt>'+safeHtml(window.LAB_MARKET.markets.find(x=>x.id===m).name)+'</button>').join('')+'</div></div>':'';
  const calculator=calculators.find(c=>c.accent===id);
  const guide=specialty?btn('sendout',id,'Open '+lab.name+' testing guide','Kit preparation, collection and packing',true):
@@ -4398,10 +4398,10 @@ function renderPathmdGuide(labTabs=''){
  const marketLabel=market?window.LAB_MARKET.markets.find(x=>x.id===market)?.name:'All markets · shared reference';
  window.LAB_PATHMD_REFERENCE.setLocation(market,null);
  const suffix=market?'&market='+encodeURIComponent(market):'';
- const handout=(id,label)=>'<a class="pmd-resource-card pmd-resource-'+id+'" href="collection-handouts.html?guide=pathmd-'+id+suffix+'&amp;v=20261204-cedars-ua-culture" target="_blank" rel="noopener noreferrer"><span class="pmd-resource-art" aria-hidden="true">'+window.LAB_PATHMD_REFERENCE.specimenIcon(id)+'</span><span class="pmd-resource-copy"><strong>'+label+'</strong><small>View &amp; print instructions</small></span><span class="pmd-resource-arrow" aria-hidden="true">↗</span></a>';
+ const handout=(id,label)=>'<a class="pmd-resource-card pmd-resource-'+id+'" href="collection-handouts.html?guide=pathmd-'+id+suffix+'&amp;v=20261210-regional-phone" target="_blank" rel="noopener noreferrer"><span class="pmd-resource-art" aria-hidden="true">'+window.LAB_PATHMD_REFERENCE.specimenIcon(id)+'</span><span class="pmd-resource-copy"><strong>'+label+'</strong><small>View &amp; print instructions</small></span><span class="pmd-resource-arrow" aria-hidden="true">↗</span></a>';
  const finder=market?window.LAB_CALCULATORS_GUIDE?.molecularFinder()||'':'';
  el('mainContent').innerHTML='<div class="lc-lab-page pmd-guide-page" data-lab-hub="pathmd">'+(labTabs?'<div class="pmd-guide-lab-tabs">'+labTabs+'</div>':'')+
- '<header class="pmd-guide-hero"><div class="lc-lab-page-head">'+labTile('pathmd','package')+'<div><span class="lc-lab-page-kicker">MOLECULAR SENDOUT GUIDE</span><h1 class="page-h1">PathMD</h1><p>Test menus, collection, ordering and clinic-approved transport.</p></div></div><div class="pmd-guide-facts"><span>'+svg('map-pin')+safeHtml(marketLabel)+'</span><span>'+svg('test-tube-2')+'12 test panels</span><span>'+svg('clipboard-check')+'Confirm clinic activation</span></div></header>'+prompt+
+ '<header class="pmd-guide-hero"><div class="lc-lab-page-head">'+labTile('pathmd','package')+'<div><span class="lc-lab-page-kicker">MOLECULAR SENDOUT GUIDE</span><h1 class="page-h1">PathMD</h1><p>Test menus, collection, ordering and clinic-approved transport.</p></div></div><div class="pmd-guide-facts"><span>'+svg('map-pin')+safeHtml(marketLabel)+'</span><span>'+svg('test-tube-2')+window.LAB_PATHMD_REFERENCE.panels.length+' test panels</span><span>'+svg('clipboard-check')+'Confirm clinic activation</span></div></header>'+prompt+
  window.LAB_PATHMD_REFERENCE.render()+
  '<section class="pmd-guide-resources" aria-label="At-home collection handouts and sendout resources"><header class="pmd-resource-head"><span class="pmd-resource-heading-icon" aria-hidden="true">'+svg('file-text')+'</span><div><h2>At-home collection handouts</h2><p>Print patient instructions for at-home specimen collection.</p></div></header><div class="pmd-guide-resource-links">'+handout('stool','Stool collection')+handout('urine','Urine collection')+'<button type="button" class="pmd-resource-card pmd-resource-sendout" data-go="sendout" data-target-tab="labs/pathmd"><span class="pmd-resource-art" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="m5 11 13-6 13 6v15l-13 6-13-6z" fill="#e5edf1" stroke="#7893a4" stroke-width="1.4" stroke-linejoin="round"/><path d="m5 11 13 6 13-6M18 17v15M12 8l13 6v6" stroke="#7893a4" stroke-width="1.4" stroke-linejoin="round"/><path d="m23 25 4-2" stroke="#7893a4" stroke-width="1.4" stroke-linecap="round"/></svg></span><span class="pmd-resource-copy"><strong>Sendout resources</strong><small>Pickup and transport guidance</small></span><span class="pmd-resource-arrow" aria-hidden="true">›</span></button></div></section>'+
  (finder?'<details class="pmd-advanced-finder"><summary><span class="pmd-advanced-title">'+svg('search')+'<span>Advanced molecular search</span></span><span class="pmd-expand-arrow" aria-hidden="true"></span></summary>'+finder+'</details>':'')+'</div>';
@@ -4772,6 +4772,9 @@ function rememberHandoutReturn(event){
  if(!link)return;
  const url=new URL(link.href,location.href);
  if(url.origin!==location.origin||!url.pathname.endsWith('/collection-handouts.html'))return;
+ const selectedMarket=window.LAB_MARKET?.get();
+ if(selectedMarket)url.searchParams.set('market',selectedMarket);
+ url.searchParams.set('v','20261210-regional-phone');
  url.searchParams.set('return',location.search+location.hash||'#home');
  if(link.target==='_blank'||event.metaKey||event.ctrlKey||event.button===1)url.searchParams.set('newtab','1');
  link.href=url.href;

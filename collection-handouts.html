@@ -67,6 +67,15 @@ h1{font-size:clamp(24px,3vw,31px);line-height:1.15;letter-spacing:-.035em;color:
 .warning strong{color:#77501a}
 .footer{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;border-top:1px solid #dfe8ee;margin-top:22px;padding-top:11px;font-size:10.5px;line-height:1.5;color:#647a89}
 .footer strong{color:#29495c}
+.handout-contact{min-width:0;flex:1}
+.handout-local-phone{display:block}
+.handout-phone{color:#29495c;font-weight:750;text-decoration:none;white-space:nowrap}
+.handout-phone:hover{text-decoration:underline}
+.handout-regional-phones{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:2px 12px;margin-top:3px}
+.handout-regional-phones b{font-weight:600}
+@media screen and (max-width:480px){.handout-regional-phones{grid-template-columns:1fr}}
+@media print{.handout-phone{text-decoration:none}.handout-regional-phones{font-size:10px;gap:1px 9px}}
+
 .footer .footer-meta{text-align:right;font-size:9px}
 @media screen and (max-width:640px){
  .sheet{padding:24px 20px}
@@ -301,6 +310,19 @@ if(params.get("embed")==="1"){
  }catch(_){}
 }
 const market=window.LAB_MARKET.get();
+// Regional member medical hotlines, verified against https://www.sollishealth.com/contact-us.
+const regionalContacts={
+ socal:{label:'Southern California',phone:'310-870-0400'},
+ norcal:{label:'Northern California',phone:'415-233-9901'},
+ ny:{label:'New York',phone:'646-687-7600'},
+ fl:{label:'South Florida',phone:'561-560-7600'}
+};
+function contactFooter(){
+ const local=regionalContacts[market];
+ const phoneLink=contact=>'<a class="handout-phone" href="tel:+1'+contact.phone.replace(/-/g,'')+'">'+contact.phone+'</a>';
+ return '<div class="handout-contact"><span>Questions? Call your clinic and ask for a nurse.</span>'+
+ (local?'<strong class="handout-local-phone">'+phoneLink(local)+'</strong>':'<div class="handout-regional-phones">'+Object.values(regionalContacts).map(contact=>'<span><b>'+contact.label+':</b> '+phoneLink(contact)+'</span>').join('')+'</div>')+'</div>';
+}
 const availableGuides=guides.filter(g=>{
  const vendor=g.id.startsWith("cedars-")?"cedars":g.id.startsWith("pathmd-")?"pathmd":null;
  return !market||!vendor||window.LAB_MARKET.availability[vendor].includes(market);
@@ -372,7 +394,7 @@ function draw(){
     '<button type="button" data-cedars-choice="cedars-urine-ua-culture">Open combined instructions</button></article>'+
    '</div>'+
    '<div class="warning"><strong>Important:</strong> Only use the tube(s) your clinic provided and instructed you to collect. The tube for a urine culture is not interchangeable with the UA preservative tube.</div>'+
-   '<footer class="footer"><span>Questions? Call your clinic and ask for a nurse.<br><strong>310-870-0400</strong></span>'+
+   '<footer class="footer">'+contactFooter()+
    '<span class="footer-meta">Choose the correct guide before printing.</span></footer></article>';
   document.title='Sollis Patient Instructions | Choose Cedars urine tube';
   return;
@@ -398,7 +420,7 @@ function draw(){
   (isDrop?'':'<aside class="return"><div class="return-picture">'+picture('clinic')+'</div>'+
    '<div><h2>Returning your specimen</h2><p>'+returnNote+'</p></div></aside>')+
   '<div class="warning"><strong>Important:</strong> '+chosen.warning+'</div>'+
-  '<footer class="footer"><span>Questions? Call your clinic and ask for a nurse.<br><strong>310-870-0400</strong></span>'+
+  '<footer class="footer">'+contactFooter()+
   '<span class="footer-meta">Follow the instructions for your exact kit.<br>Do not leave specimens unattended.</span></footer></article>';
  document.title='Sollis Patient Instructions | '+chosen.short;
 }

@@ -5,14 +5,13 @@ globalThis.document={addEventListener(name,fn){handlers[name]=fn},getElementById
 await import('../pathmd-reference.js');
 const api=window.LAB_PATHMD_REFERENCE;
 const byId=Object.fromEntries(api.panels.map(p=>[p.id,p]));
-assert.equal(api.panels.length,12);
-assert.equal(new Set(api.panels.map(p=>p.order)).size,12);
+assert.equal(api.panels.length,11);
+assert.equal(new Set(api.panels.map(p=>p.order)).size,11);
 const expectedOrders={
   "resp-plus": "PCR PathMD - Respiratory Plus Panel",
   "strep-a": "PCR PathMD - Strep A Panel",
   "peds-resp": "PCR PathMD - Pediatrics Respiratory Panel",
   "resp-limited": "PCR PathMD - Limited Respiratory Panel",
-  "gi": "PCR PathMD - Gastrointestinal Pathogen Panel (16)",
   "gi-plus": "PCR PathMD - Gastrointestinal Plus Pathogen Panel (17 - with cyclospora)",
   "wound": "PCR PathMD - Comprehensive Wound Panel",
   "uti-standard": "PCR PathMD - UTI Standard",
@@ -23,15 +22,15 @@ const expectedOrders={
 };
 assert.deepEqual(Object.fromEntries(api.panels.map(p=>[p.id,p.order])),expectedOrders);
 const defaultMenu=api.render();
-assert.equal((defaultMenu.match(/<article class="pmd-menu-card/g)||[]).length,12);
-assert.equal((defaultMenu.match(/<section class="pmd-panel-target-section"/g)||[]).length,12);
-assert.equal((defaultMenu.match(/data-pmd-detail="coverage" aria-expanded="false"/g)||[]).length,12);
-assert.equal((defaultMenu.match(/class="pmd-full-detail pmd-coverage-details" id="[^"]+" hidden/g)||[]).length,12);
+assert.equal((defaultMenu.match(/<article class="pmd-menu-card/g)||[]).length,11);
+assert.equal((defaultMenu.match(/<section class="pmd-panel-target-section"/g)||[]).length,11);
+assert.equal((defaultMenu.match(/data-pmd-detail="coverage" aria-expanded="false"/g)||[]).length,11);
+assert.equal((defaultMenu.match(/class="pmd-full-detail pmd-coverage-details" id="[^"]+" hidden/g)||[]).length,11);
 
-assert.equal((defaultMenu.match(/data-pmd-detail="specimen" aria-expanded="false"/g)||[]).length,12);
+assert.equal((defaultMenu.match(/data-pmd-detail="specimen" aria-expanded="false"/g)||[]).length,11);
 assert.ok(!/<details class="pmd-menu-card/.test(defaultMenu));
 assert.match(defaultMenu,/Throat swab<\/span><\/span><span class="pmd-specimen-mini-note">Confirm site/);
-assert.equal((defaultMenu.match(/class="pmd-specimen-mini-row"/g)||[]).length,12);
+assert.equal((defaultMenu.match(/class="pmd-specimen-mini-row"/g)||[]).length,11);
 assert.ok(defaultMenu.includes('class="pmd-specimen-mini-icon"'));
 assert.ok(defaultMenu.includes('Tonsillar / oropharyngeal swab'));
 assert.ok(defaultMenu.includes('Wound swab / nail clipping'));
@@ -42,30 +41,34 @@ assert.ok(defaultMenu.includes('<ul class="pmd-targets">'));
 assert.ok(defaultMenu.includes('<li class="pmd-target">'));
 assert.ok(!defaultMenu.includes('<span class="pmd-target">'));
 
-assert.equal((defaultMenu.match(/class="pmd-full-detail pmd-specimen-details" id="[^"]+" hidden/g)||[]).length,12);
+assert.equal((defaultMenu.match(/class="pmd-full-detail pmd-specimen-details" id="[^"]+" hidden/g)||[]).length,11);
 
 // Both buttons keep their own state and control separate full-width regions.
-const regions={'pmd-coverage-gi':{hidden:true},'pmd-specimen-gi':{hidden:true}};
+const regions={'pmd-coverage-gi-plus':{hidden:true},'pmd-specimen-gi-plus':{hidden:true}};
 document.getElementById=id=>regions[id]||null;
 const toggle=(kind)=>{
- const attrs={'aria-controls':'pmd-'+kind+'-gi','aria-expanded':'false'};
+ const attrs={'aria-controls':'pmd-'+kind+'-gi-plus','aria-expanded':'false'};
  return {getAttribute:k=>attrs[k],setAttribute:(k,v)=>{attrs[k]=v}};
 };
 const coverage=toggle('coverage'),specimen=toggle('specimen');
 const activate=button=>handlers.click({target:{closest:s=>s.includes('[data-pmd-detail]')?button:null}});
-activate(coverage);assert.equal(regions['pmd-coverage-gi'].hidden,false);assert.equal(regions['pmd-specimen-gi'].hidden,true);
-activate(specimen);assert.equal(regions['pmd-specimen-gi'].hidden,false);assert.equal(regions['pmd-coverage-gi'].hidden,false);
-activate(coverage);assert.equal(regions['pmd-coverage-gi'].hidden,true);assert.equal(regions['pmd-specimen-gi'].hidden,false);
+activate(coverage);assert.equal(regions['pmd-coverage-gi-plus'].hidden,false);assert.equal(regions['pmd-specimen-gi-plus'].hidden,true);
+activate(specimen);assert.equal(regions['pmd-specimen-gi-plus'].hidden,false);assert.equal(regions['pmd-coverage-gi-plus'].hidden,false);
+activate(coverage);assert.equal(regions['pmd-coverage-gi-plus'].hidden,true);assert.equal(regions['pmd-specimen-gi-plus'].hidden,false);
 document.getElementById=()=>null;
 api.searchForPathogen('Cyclospora');
 assert.ok(api.render().includes('data-pmd-detail="coverage" aria-expanded="true"'));
 for(const p of api.panels){
  assert.ok(p.order.startsWith('PCR PathMD'));
  api.searchForPathogen(p.order);
- assert.ok(api.render().includes('<strong>1</strong> of 12 panels'),p.order);
+ assert.ok(api.render().includes('<strong>1</strong> of 11 panels'),p.order);
  assert.ok(api.render().includes('data-pmd-copy="'+p.id+'"'));
 }
-assert.deepEqual(byId['gi-plus'].groups.parasitic.filter(x=>!byId.gi.groups.parasitic.includes(x)),['Cyclospora']);
+assert.ok(byId['gi-plus'].groups.parasitic.includes('Cyclospora'));
+assert.equal(byId.gi,undefined);
+assert.equal(api.selectPanel('gi'),false);
+assert.equal(api.panels.filter(p=>p.category==='Gastrointestinal').length,1);
+assert.doesNotMatch(defaultMenu,/Gastrointestinal Pathogen Panel \(16\)/);
 assert.equal(byId['uti-standard'].groups.bacterial.length,16);
 assert.ok(!byId['uti-standard'].groups.parasitic);
 assert.ok(byId.uti.groups.parasitic.includes('Trichomonas vaginalis'));
@@ -77,7 +80,8 @@ function click(attr,dataset){handlers.click({target:{closest(sel){return sel.inc
 click('data-pmd-tab',{pmdTab:'compare'});
 let markup=api.render();
 assert.ok(markup.includes('pmd-compare-table'));
-assert.match(markup,/Cyclospora<\/th><td><span class="pmd-not-listed"[^>]*>–<\/span><\/td><td><span class="pmd-covered"/);
+assert.doesNotMatch(markup,/Gastrointestinal Pathogen Panel \(16\)|data-pmd-preset="gi,gi-plus"/);
+assert.match(markup,/data-pmd-preset="resp-plus,resp-limited" aria-pressed="true"/);
 click('data-pmd-preset',{pmdPreset:'uti-standard,uti'});
 markup=api.render();
 assert.match(markup,/Chlamydia trachomatis<\/th><td><span class="pmd-not-listed"[^>]*>–<\/span><\/td><td><span class="pmd-covered"/);
@@ -88,7 +92,7 @@ assert.equal((api.render().match(/data-pmd-compare="[01]"/g)||[]).length,2);
 assert.ok(!api.render().includes('Panel 3'));
 click('data-pmd-compare-view',{pmdCompareView:'differences'});
 assert.ok(api.render().includes('data-pmd-compare-view="differences" aria-pressed="true"'));
-console.log('Verified 12 exact order-set searches, updated targets and comparison presets/selection.');
+console.log('Verified 11 exact order-set searches, updated targets and comparison presets/selection.');
 
 const workflow=api.procedureForPrint();
 assert.match(workflow,/ATHENA<\/span> · DEFAULT/);
@@ -111,10 +115,6 @@ const expectedICD={
   "resp-limited": [
     "R05.1",
     "J06.9"
-  ],
-  "gi": [
-    "R19.7",
-    "R10.84"
   ],
   "gi-plus": [
     "R19.7",
@@ -153,10 +153,10 @@ const expectedICD={
   ]
 };
 assert.deepEqual(Object.fromEntries(api.panels.map(p=>[p.id,p.icd10])),expectedICD);
-assert.equal((defaultMenu.match(/class="pmd-suggested-icd"/g)||[]).length,12);
+assert.equal((defaultMenu.match(/class="pmd-suggested-icd"/g)||[]).length,11);
 assert.match(defaultMenu,/Use only codes supported by the member’s documented condition/);
 assert.match(defaultMenu,/Coverage is not guaranteed/);
-console.log("Verified all 12 suggested ICD-10 mappings and coding disclaimer.");
+console.log("Verified all 11 suggested ICD-10 mappings and coding disclaimer.");
 
 for(const market of ['norcal','fl']){
  api.setLocation(market,null);
@@ -207,12 +207,12 @@ for(const market of ['socal','norcal','fl']){
  const ref=api.workflowReference(market);
  assert.match(ref,/Order in Athena/);
  assert.match(ref,/Results will not automatically match/);
- assert.equal((ref.match(/class="pmd-suggested-icd"/g)||[]).length,12);
+ assert.equal((ref.match(/class="pmd-suggested-icd"/g)||[]).length,11);
  assert.equal(ref.includes('Schedule FedEx pickup'),market!=='socal');
  assert.equal(ref.includes('Automatic local courier pickup'),market==='socal');
 }
 assert.equal(api.workflowReference('ny'),'');
-console.log('Verified workflow details share all 12 orders, codes and market-specific transport.');
+console.log('Verified workflow details share all 11 orders, codes and market-specific transport.');
 
 api.setLocation('socal',null);
 assert.match(api.procedureForPrint(),/No pickup request is needed/);
@@ -309,3 +309,13 @@ for(const market of ['socal','norcal','fl']){
  for(const markup of [api.procedureForPrint(),api.workflowReference(market)])assert.match(markup,/Place nail clippings for the fungal panel directly into a sterile cup/);
 }
 console.log('Verified fungal nail clipping sterile-cup guidance across markets.');
+
+api.searchForPathogen('Gastrointestinal');
+assert.match(api.render(),/<strong>1<\/strong> of 11 panels/);
+assert.match(api.render(),/Gastrointestinal Plus Pathogen Panel/);
+for(const market of ['socal','norcal','fl']){
+ const ref=api.workflowReference(market);
+ assert.match(ref,/All 11 Athena order sets/);
+ assert.doesNotMatch(ref,/Gastrointestinal Pathogen Panel \(16\)/);
+}
+console.log('Verified GI-16 hidden across active menus, comparison, search and workflow while GI-17 remains unchanged.');
