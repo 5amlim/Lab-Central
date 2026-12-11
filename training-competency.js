@@ -90,6 +90,7 @@ const trainingDocuments=[
  {name:'Sysmex pocH-100i',file:'Sysmex_pocH_100i_Training.pdf',group:'Analyzer training',tone:'teal',note:'CBC analyzer training and quality control checklist',available:true},
  {name:'Clinitek Status+ Urinalysis',file:'Clinitek_Status_UA_Training.pdf',group:'Analyzer training',tone:'teal',note:'Urinalysis strip testing and instrument QC',available:true},
  {name:'Clinitek Status+ Urine hCG',file:'Clinitek_Status_Urine_hCG_Training.pdf',group:'Analyzer training',tone:'teal',note:'Urine hCG cassette testing and QC',available:true},
+ {name:'PATHFAST',file:'PATHFAST_Post_Training_Review.pdf',group:'Analyzer training',tone:'teal',note:'Post-training knowledge review: sample handling, calibration, QC and maintenance',available:true},
  {name:'Sofia 2',file:'Sofia 2 Training Checklist.docx',group:'Analyzer training',tone:'teal',note:'Analyte selection, 30-day calibration check and controls',available:true},
  {name:'Abbott HIV Combo',file:'Abbott_HIV_Combo_Training.pdf',group:'Rapid POC training',tone:'blue',note:'Test performance, QC levels and interpretation',available:true},
  {name:'Coag-Sense',file:'Coag_Sense_Training.pdf',group:'Rapid POC training',tone:'blue',note:'Coagulation test operation and control procedures',available:true},
