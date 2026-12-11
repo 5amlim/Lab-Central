@@ -296,7 +296,7 @@ for(const market of ['norcal','fl','socal']){
  api.setLocation(market,null);
  for(const markup of [api.procedureForPrint(),api.workflowReference(market)]){
   assert.equal(markup.includes('tel:+18004633339'),market==='norcal');
-  assert.equal(markup.includes('Phone pickup required'),market==='norcal');
+  assert.equal(markup.includes('Call for pickup required'),market==='norcal');
  }
 }
 console.log('Verified NorCal-only FedEx phone pickup instructions.');
