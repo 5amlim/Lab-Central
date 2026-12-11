@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
-globalThis.window={};
-globalThis.document={addEventListener(){},querySelector(){return null},getElementById(){return null}};
+const marketHandlers={};
+const marketAvailability={
+ quest:['socal','norcal','fl','ny'],labcorp:['socal','norcal','fl','ny'],
+ cedars:['socal'],pathmd:['socal','norcal','fl'],cpmc:['norcal'],
+ galleri:['socal','norcal','fl','ny'],wyndly:['socal','norcal','fl','ny']
+};
+globalThis.window={LAB_MARKET:{get:()=>null,availability:marketAvailability}};
+globalThis.document={addEventListener(name,handler){(marketHandlers[name]??=[]).push(handler)},querySelector(){return null},getElementById(){return null}};
 await import('../lab-calculators-guide.js');
 const api=window.LAB_CALCULATORS_GUIDE;
 for(const lab of ['quest','labcorp']){
@@ -18,3 +24,18 @@ for(const lab of ['quest','labcorp']){
  assert.ok(html.includes(lab==='quest'?'Show STAT tests':'STAT routing info'));
  console.log('Verified '+lab+': '+expected+' distinct step illustrations across '+topics.length+' topics.');
 }
+
+// Verify the calculator selector lists every lab available in each market.
+for(const market of ['socal','norcal','fl','ny']){
+ for(const handler of marketHandlers['labcentral:marketchange'])handler({detail:{market}});
+ const expected=Object.keys(marketAvailability).filter(id=>marketAvailability[id].includes(market));
+ const tabs=Array.from(api.tabs().matchAll(/data-calc2-lab="([^"]+)"/g),m=>m[1]);
+ assert.deepEqual(tabs,expected);
+ assert.equal(api.count(),expected.length);
+ for(const id of expected){
+  assert.ok(api.selectLab(id));
+  assert.match(api.tabs(),new RegExp('id="calc2-tab-'+id+'"[^>]*aria-selected="true"'));
+ }
+ for(const id of Object.keys(marketAvailability).filter(id=>!expected.includes(id)))assert.equal(api.selectLab(id),false);
+}
+console.log('Verified calculator/guide tabs and market restrictions for all four markets.');

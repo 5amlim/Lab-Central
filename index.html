@@ -205,7 +205,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
   <link rel="stylesheet" href="pt-testing-guide.css?v=20261108-api-labels" media="all">
   <link rel="stylesheet" href="api-shared-overview.css?v=20261203" media="all">
 <link rel="stylesheet" href="api-submission.css?v=20261104" media="all">
-<link rel="stylesheet" href="lab-calculators-guide.css?v=20261210-illustrated-steps" media="all">
+<link rel="stylesheet" href="lab-calculators-guide.css?v=20261210-cpmc-resources" media="all">
   <link rel="stylesheet" href="cedars-test-directory.css?v=20261204-gallery-photos" media="all">
 <link rel="stylesheet" href="pathmd-reference.css?v=20261210-norcal-fedex-phone" media="all">
   <link rel="stylesheet" href="qc-guide.css?v=20261125-sysmex-mock-barcodes" media="all">
@@ -734,7 +734,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="api-submission.js?v=20261204-shared-reference"></script>
 <script src="cedars-test-data.js?v=20261109-cedars-v1"></script>
   <script src="cedars-test-directory.js?v=20261204-gallery-photos"></script>
-  <script src="lab-calculators-guide.js?v=20261210-illustrated-steps"></script>
+  <script src="lab-calculators-guide.js?v=20261210-all-lab-options"></script>
 <script src="pathmd-reference.js?v=20261210-call-for-pickup"></script>
 <script src="operations-guides.js?v=20261210-regional-phone"></script>
 <script src="socal-daily-checklist.js?v=20261208-lab-personnel"></script>
@@ -2677,11 +2677,30 @@ document.addEventListener('lc-calculators-change',()=>{
   renderCalculators();
  }else if(route.id==='sendout'&&route.tab==='pathmd')renderPathmdGuide();
 });
+function calculatorTestFinder(){
+ return '<form class="calc2-test-finder" data-calc-test-finder><div class="calc2-finder-copy"><span class="calc2-finder-symbol">'+svg('search')+'</span><div><strong>Find a test across laboratories</strong><small>Search available test names, codes and panel targets. Verify the exact test and collection requirements.</small></div></div><div class="calc2-finder-input"><input type="search" name="test" required aria-label="Test name or code" placeholder="e.g. Lactate, RSV, 80053"><button type="submit">Find tests '+svg('arrow-right')+'</button></div></form>';
+}
+document.addEventListener('submit',event=>{
+ const form=event.target.closest('[data-calc-test-finder]');
+ if(!form)return;
+ event.preventDefault();
+ const query=form.elements.test.value.trim();
+ if(!query)return;
+ el('search').value=query;state.search=query;state.filter='All';state.searchVisibleByLab={};
+ closeSearchSuggestions();syncSearchClear();render();window.scrollTo({top:0,behavior:'instant'});
+});
 function renderCalculators(){
  const calcMarket=window.LAB_CALCULATORS_GUIDE?.market()||'socal';
  const calcLab=window.LAB_CALCULATORS_GUIDE?.selectedLab?.()||'quest';
+ if(['galleri','wyndly'].includes(calcLab)&&window.LAB_MARKET?.get()){
+  const sendout=all.find(sec=>sec.id==='sendout');
+  sectionRender(sendout,calcLab,{calculatorTabs:(calculatorTestFinder()+(window.LAB_CALCULATORS_GUIDE?.tabs()||''))});return;
+ }
+ if(calcLab==='cpmc'&&window.LAB_MARKET?.get()){
+  renderSendoutLab(calcLab,{calculatorTabs:(calculatorTestFinder()+(window.LAB_CALCULATORS_GUIDE?.tabs()||''))});return;
+ }
  if(calcLab==='pathmd'&&window.LAB_MARKET?.get()){
-  renderPathmdGuide(window.LAB_CALCULATORS_GUIDE?.tabs()||'');
+  renderPathmdGuide((calculatorTestFinder()+(window.LAB_CALCULATORS_GUIDE?.tabs()||'')));
   window.LAB_CALCULATORS_GUIDE?.scrollToSearchResult?.();return;
  }
  const calcLabName=calcLab==='cedars'?'Cedars lab guide':calcLab==='labcorp'?'Labcorp calculator':'Quest calculator';
@@ -2696,7 +2715,7 @@ function renderCalculators(){
  el('currentCrumb').textContent='Lab calculators/guides';
  let h=toolHeader('COLLECTION & SEND-OUT TOOLS','Lab calculators/guides',window.LAB_MARKET?.get()?'Browse receiving lab calculators, collection guides and molecular sendout references for the selected market.':'Select a market to find receiving lab calculators, collection guides and molecular sendout references.');
  h+=window.LAB_CALCULATORS_GUIDE?.selector()||'';
- h+=window.LAB_CALCULATORS_GUIDE?.tabs()||'';
+ h+=(calculatorTestFinder()+(window.LAB_CALCULATORS_GUIDE?.tabs()||''));
  h+=window.LAB_CALCULATORS_GUIDE?.panel(calculators,calculatorLogo())||'';
 
  h+=window.LAB_CALCULATORS_GUIDE?.functionGuide?.()||'';
@@ -4346,7 +4365,28 @@ function renderHemoAvailability(group){
       return '<div class="hcu-location-card"><span aria-hidden="true">⌖</span><div><strong>'+safeHtml(name)+'</strong><small>HemoCue Hb 201+ · Hemoglobin testing</small></div></div>';
     }).join('')+'</div></section>';
 }
-function renderSendoutLab(id){
+// Reuse the NorCal workflow as the single source for CPMC drop-off instructions.
+function cpmcDropoffGuide(){
+ const lab=norcalPickupLabs.find(l=>l.id==='cpmc');
+ const refs={
+ routine:{url:'https://www.sutterhealth.org/find-location/facility/cpmc-van-ness-campus-1043247265',label:'Routine entrance confirmation pending',note:'The existing NorCal workflow lists 1100 Van Ness Ave. Sutter lists the hospital at 1101 Van Ness Ave and the outpatient medical office building at 1100 Van Ness Ave. Confirm the correct staff entrance with the NorCal team.',link:'Official hospital location'},
+ stat:{url:'https://www.sutterhealth.org/find-location/facility/cpmc-emergency-van-ness-campus-1043247589',label:'STAT specimen acceptance',note:'Confirm staff specimen receiving hours and the direct clinical laboratory contact with the NorCal team.',link:'Official emergency department location'}
+ };
+ const directions=address=>'https://www.google.com/maps/dir/?api=1&travelmode=walking&origin='+encodeURIComponent('1005 Van Ness Ave, San Francisco, CA 94109')+'&destination='+encodeURIComponent(address.replace('ER · ','')+', San Francisco, CA 94109');
+ const checklist=['Correct specimen containers and identifiers','Requisition matches the ordered tests','Insurance information or insurance card copy','Correct transport temperature and specimen stability','Routine or STAT destination confirmed'];
+ return '<section class="cpmc-dropoff-guide" aria-label="CPMC routine and STAT specimen drop-off"><header class="cpmc-dropoff-heading"><div><span class="lc-lab-page-kicker">SAN FRANCISCO · STAFF DROP-OFF</span><h2>Routine &amp; STAT drop-off</h2><p>Choose the correct destination based on the order priority.</p></div><span class="cpmc-owner">'+svg('users')+'Lab Personnel / RN</span></header>'+
+ '<div class="cpmc-ready"><div><h3>Before leaving the clinic</h3><p>Review for each handoff. No patient information is saved here.</p></div><div class="cpmc-checklist">'+checklist.map(item=>'<label><input type="checkbox"><span>'+safeHtml(item)+'</span></label>').join('')+'</div></div>'+
+ '<div class="cpmc-dropoff-grid">'+Object.entries(lab.modes).map(([id,mode])=>'<article class="cpmc-dropoff-card cpmc-dropoff-'+id+'"><header><span class="cpmc-priority">'+svg(id==='stat'?'zap':'clipboard-check')+safeHtml(mode.label)+'</span><span class="cpmc-method">'+safeHtml(mode.method)+'</span></header><div class="cpmc-destination">'+svg('map-pin')+'<div><small>'+ (id==='routine'?'CURRENT NORCAL WORKFLOW · CONFIRM ENTRANCE':'DROP-OFF LOCATION')+'</small><strong>'+safeHtml(mode.address)+'</strong></div></div>'+(id==='stat'?'<a class="cpmc-directions" href="'+safeHtml(directions(mode.address))+'" target="_blank" rel="noopener noreferrer">'+svg('map-pin')+'Walking directions from Sollis SF ↗</a>':'')+'<ol class="nc-pickup-steps">'+mode.steps.map((step,i)=>'<li><span aria-hidden="true">'+(i+1)+'</span><div>'+safeHtml(step)+'</div></li>').join('')+'</ol><div class="cpmc-public-reference"><strong>'+safeHtml(refs[id].label)+'</strong><p>'+safeHtml(refs[id].note)+'</p><a href="'+refs[id].url+'" target="_blank" rel="noopener noreferrer">'+safeHtml(refs[id].link)+' ↗</a></div></article>').join('')+'</div>'+
+ '<div class="cpmc-ready cpmc-after"><div><h3>After drop-off</h3><p>Record handoff in the Sendout Log according to the local workflow. Escalate any delay, rejection or uncertain acceptance to the responsible team.</p></div><a href="https://www.sutterhealth.org/services/lab-and-pathology" target="_blank" rel="noopener noreferrer">Sutter laboratory services ↗</a></div>'+
+ '<p class="cpmc-source-note">Public addresses checked December 10, 2026. Staff drop-off instructions are from the existing NorCal workflow. Direct specimen receiving phone numbers, receiving hours and the routine entrance still require local confirmation.</p>'+
+ '<div class="cpmc-dropoff-footer"><button type="button" class="lc-lab-page-link" data-go="orders">Lab Sendout Workflow <span aria-hidden="true">›</span></button><button type="button" class="lc-lab-page-link" data-go="sendout-log">Sendout Log <span aria-hidden="true">›</span></button><button type="button" class="lc-lab-page-link" data-cpmc-print>Print drop-off guide '+svg('printer')+'</button></div></section>';
+}
+document.addEventListener('click',event=>{
+ if(!event.target.closest('[data-cpmc-print]'))return;
+ document.body.classList.add('cpmc-print-only');
+ try{window.print();}finally{document.body.classList.remove('cpmc-print-only');}
+});
+function renderSendoutLab(id,{calculatorTabs=""}={}){
  const lab=sendoutLabDirectory.find(l=>l.id===id);
  if(!lab||!visibleSendoutLabs().some(l=>l.id===id)){el('mainContent').innerHTML=toolHeader('SENDOUT LABS','Laboratory unavailable','Select an applicable market to view its laboratory references.');return;}
  const market=window.LAB_MARKET?.get(),markets=window.LAB_MARKET.availability[id],regional=markets.length<window.LAB_MARKET.markets.length;
@@ -4380,10 +4420,10 @@ function renderSendoutLab(id){
  const homeDesc=id==='galleri'?'Clinic-collected blood test; follow the supplied kit instructions.':id==='wyndly'?'Follow the kit-specific patient instructions.':handoutLinks?'Print the handout for the ordered test and kit.':'No lab-specific handout listed. Verify requirements before issuing a kit.';
  const card=(icon,title,desc,actions,compact=false)=>'<section class="lc-lab-page-card'+(compact?' lc-lab-home-card':'')+'"><header class="lc-lab-card-head"><span class="lc-lab-card-icon">'+svg(icon)+'</span><h2>'+title+'</h2></header><p>'+safeHtml(desc)+'</p><div class="lc-lab-card-actions">'+actions+'</div></section>';
  el('currentCrumb').textContent=lab.name;
- el('mainContent').innerHTML='<div class="lc-lab-page" data-lab-hub="'+id+'"><button type="button" class="back-link" data-go="sendout">‹ &nbsp;Lab Pickup Logistics</button><header class="lc-lab-page-hero"><div class="lc-lab-page-head">'+labTile(id,'package')+'<div><span class="lc-lab-page-kicker">SENDOUT LABORATORY</span><h1 class="page-h1">'+safeHtml(lab.name)+'</h1><p>'+safeHtml(lab.purpose)+'</p></div></div><div class="lc-lab-quickfacts">'+[['Market availability',window.LAB_MARKET.marketTag(id)],['Laboratory type',details.type],['Primary use',details.use]].map(([label,value])=>'<div><span>'+safeHtml(label)+'</span><strong>'+safeHtml(value)+'</strong></div>').join('')+'</div></header>'+
- '<div class="lc-lab-page-grid">'+card('test-tube-2','Testing &amp; collection','Find the correct test and collection requirements.',guide+(official[id]?link(...official[id],'Official test lookup'):'')+(!specialty?btn('lab-container-gallery','overview','Lab Container Gallery','Tube and kit visual reference'):''))+
+ el('mainContent').innerHTML='<div class="lc-lab-page" data-lab-hub="'+id+'">'+(calculatorTabs?'<div class="calc2-directory-tabs">'+calculatorTabs+'</div>':'<button type="button" class="back-link" data-go="sendout">‹ &nbsp;Lab Pickup Logistics</button>')+'<header class="lc-lab-page-hero"><div class="lc-lab-page-head">'+labTile(id,'package')+'<div><span class="lc-lab-page-kicker">SENDOUT LABORATORY</span><h1 class="page-h1">'+safeHtml(lab.name)+'</h1><p>'+safeHtml(lab.purpose)+'</p></div></div><div class="lc-lab-quickfacts">'+[['Market availability',window.LAB_MARKET.marketTag(id)],['Laboratory type',details.type],['Primary use',details.use]].map(([label,value])=>'<div><span>'+safeHtml(label)+'</span><strong>'+safeHtml(value)+'</strong></div>').join('')+'</div></header>'+
+ (id==='cpmc'&&market==='norcal'?cpmcDropoffGuide():'<div class="lc-lab-page-grid">'+card('test-tube-2','Testing &amp; collection','Find the correct test and collection requirements.',guide+(official[id]?link(...official[id],'Official test lookup'):'')+(!specialty?btn('lab-container-gallery','overview','Lab Container Gallery','Tube and kit visual reference'):''))+
  card('file-text',id==='galleri'?'Specimen collection instructions':'Take-home specimen collection',homeDesc,homeActions,true)+
- card('truck','Sendout logistics','Review handoff, documentation and pickup instructions.',pickup+btn('orders','overview','Lab Sendout Workflow','Market-specific procedures')+btn('sendout-log','overview','Lab Sendout Log','Specimen tracking and documentation'))+'</div>'+
+ card('truck','Sendout logistics','Review handoff, documentation and pickup instructions.',pickup+btn('orders','overview','Lab Sendout Workflow','Market-specific procedures')+btn('sendout-log','overview','Lab Sendout Log','Specimen tracking and documentation'))+'</div>')+
  (id==='pathmd'&&market?'<details class="logistics-lab-reference pmd-workflow-details"><summary>PathMD ordering, collection &amp; shipping details</summary>'+window.LAB_PATHMD_REFERENCE.workflowReference(market)+'</details>':'')+
  '<aside class="lc-lab-page-note"><span class="lc-lab-card-icon">'+svg('info')+'</span><div><h2>Important notes</h2><p>'+safeHtml(details.notes)+'</p></div></aside></div>';
 }
@@ -4406,7 +4446,7 @@ function renderPathmdGuide(labTabs=''){
  '<section class="pmd-guide-resources" aria-label="At-home collection handouts and sendout resources"><header class="pmd-resource-head"><span class="pmd-resource-heading-icon" aria-hidden="true">'+svg('file-text')+'</span><div><h2>At-home collection handouts</h2><p>Print patient instructions for at-home specimen collection.</p></div></header><div class="pmd-guide-resource-links">'+handout('stool','Stool collection')+handout('urine','Urine collection')+'<button type="button" class="pmd-resource-card pmd-resource-sendout" data-go="sendout" data-target-tab="labs/pathmd"><span class="pmd-resource-art" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="m5 11 13-6 13 6v15l-13 6-13-6z" fill="#e5edf1" stroke="#7893a4" stroke-width="1.4" stroke-linejoin="round"/><path d="m5 11 13 6 13-6M18 17v15M12 8l13 6v6" stroke="#7893a4" stroke-width="1.4" stroke-linejoin="round"/><path d="m23 25 4-2" stroke="#7893a4" stroke-width="1.4" stroke-linecap="round"/></svg></span><span class="pmd-resource-copy"><strong>Sendout resources</strong><small>Pickup and transport guidance</small></span><span class="pmd-resource-arrow" aria-hidden="true">›</span></button></div></section>'+
  (finder?'<details class="pmd-advanced-finder"><summary><span class="pmd-advanced-title">'+svg('search')+'<span>Advanced molecular search</span></span><span class="pmd-expand-arrow" aria-hidden="true"></span></summary>'+finder+'</details>':'')+'</div>';
 }
-function sectionRender(sec,tab){
+function sectionRender(sec,tab,{calculatorTabs=""}={}){
  if(sec.id==='sendout'&&tab==='pathmd'){state.tab=tab;renderPathmdGuide();return;}
  if(sec.id==='sendout'&&tab.startsWith('labs/')){state.tab=tab;renderSendoutLab(tab.slice(5));return;}
  if(sec.id==='poc'){
@@ -4518,8 +4558,9 @@ function sectionRender(sec,tab){
   };
   const tabDetails=sec.id==='calver'?calverTabDetails:apiTabDetails;
   h+=`<nav class="api-guide-tabs ${sec.id==='calver'?'calver-reference-tabs':''}" role="tablist" aria-label="${sec.id==='calver'?'Calibration verification reference sections':'Proficiency testing reference sections'}">${tabs.map(t=>`<button type="button" role="tab" aria-selected="${tab===t.id}" class="api-guide-tab ${tab===t.id?'is-selected':''}" data-gotab="${safeHtml(t.id)}" title="${safeHtml(t.title)}"><span class="api-guide-tab-icon">${svg(tabDetails[t.id]?.icon||'book')}</span><span class="api-guide-tab-copy"><strong>${safeHtml(t.title)}</strong><small>${safeHtml(tabDetails[t.id]?.subtitle||'Reference information')}</small></span></button>`).join('')}</nav>`;
- }else h+=`<div class="tab-strip${sec.id==='calver'?' calver-reference-tabs':sec.id==='supplies'?' supply-vendor-tabs':sec.id==='sendout'?' sendout-reference-tabs':(['Analyzers','Point of care'].includes(sec.category)?' instrument-matched-tabs':'')}" role="tablist" aria-label="${safeHtml(sec.title)} sections">${tabs.filter(x=>sec.id!=='clinitek'||!['ua-qc','hcg-qc'].includes(x.id)).map(x=>`<button type="button" role="tab" aria-selected="${tab===x.id}" class="tab ${tab===x.id?'active':''} ${x.id==='pt-testing'?'lc-pt-tab':''}" data-gotab="${safeHtml(x.id)}" title="${safeHtml(x.fullTitle||x.title)}${sec.id==='supplies'&&x.id==='cedars'?' · SoCal only':''}" aria-label="${safeHtml(x.fullTitle||x.title)}${sec.id==='supplies'&&x.id==='cedars'?' · SoCal only':''}">${sec.id==='supplies'&&(labsWithLogos.has(x.id)||['mckesson','envi'].includes(x.id))?supplyVendorLogo(x.id):''}${x.id==='pt-testing'?'<span class="lc-pt-tab-copy"><strong>Proficiency testing</strong><small>American Proficiency Institute (API)</small></span>':safeHtml(instrumentCategories.includes(sec.category)?instrumentTabTitle(x.fullTitle||x.title):guideTabTitle(x.title))}</button>`).join('')}</div>`;
- h+='<div class="tab-content" id="activeTabContent">';
+ }else if(specialtyKit&&calculatorTabs)h+='<div class="calc2-directory-tabs">'+calculatorTabs.replaceAll('aria-controls="calc2-lab-panel"','aria-controls="activeTabContent"')+'</div>';
+ else h+=`<div class="tab-strip${sec.id==='calver'?' calver-reference-tabs':sec.id==='supplies'?' supply-vendor-tabs':sec.id==='sendout'?' sendout-reference-tabs':(['Analyzers','Point of care'].includes(sec.category)?' instrument-matched-tabs':'')}" role="tablist" aria-label="${safeHtml(sec.title)} sections">${tabs.filter(x=>sec.id!=='clinitek'||!['ua-qc','hcg-qc'].includes(x.id)).map(x=>`<button type="button" role="tab" aria-selected="${tab===x.id}" class="tab ${tab===x.id?'active':''} ${x.id==='pt-testing'?'lc-pt-tab':''}" data-gotab="${safeHtml(x.id)}" title="${safeHtml(x.fullTitle||x.title)}${sec.id==='supplies'&&x.id==='cedars'?' · SoCal only':''}" aria-label="${safeHtml(x.fullTitle||x.title)}${sec.id==='supplies'&&x.id==='cedars'?' · SoCal only':''}">${sec.id==='supplies'&&(labsWithLogos.has(x.id)||['mckesson','envi'].includes(x.id))?supplyVendorLogo(x.id):''}${x.id==='pt-testing'?'<span class="lc-pt-tab-copy"><strong>Proficiency testing</strong><small>American Proficiency Institute (API)</small></span>':safeHtml(instrumentCategories.includes(sec.category)?instrumentTabTitle(x.fullTitle||x.title):guideTabTitle(x.title))}</button>`).join('')}</div>`;
+ h+='<div class="tab-content" id="activeTabContent"'+(specialtyKit&&calculatorTabs?' role="tabpanel" aria-labelledby="calc2-tab-'+specialtyKit+'"':'')+'>';
  if(tab==='pt-testing'&&window.LAB_PT_TESTING?.supports(sec))h+=window.LAB_PT_TESTING.render(sec,groups);
  else if(tab==='overview'&&sec.id==='api')h+=(window.LAB_MARKET?.get()?'':apiEventChecklist())+window.LAB_QUALITY_GUIDE.apiOverview();
  else if(tab==='overview'&&sec.id==='calver')h+=window.LAB_QUALITY_GUIDE.calverOverview();
@@ -4653,7 +4694,7 @@ function sharedMarketView(route){
  const purpose=id=>labPurposes[id]?'<div class="lc-lab-purpose"><span class="lc-lab-purpose-label">'+safeHtml(labPurposes[id][0])+'</span><p>'+safeHtml(labPurposes[id][1])+'</p></div>':'';
  const logistics=(label,detail)=>'<div class="lc-lab-logistics"><span>'+safeHtml(label)+'</span><p>'+safeHtml(detail)+'</p></div>';
  const regionalHandoff={cpmc:'San Francisco staff drop-off; use the designated routine or STAT location.',cedars:'Pickup varies by clinic. Follow the location-specific Cedars or Apollo schedule.',pathmd:'Use the approved site-specific courier arrangement.'};
- const ids=route.id==='calculators'?['quest','labcorp','cedars','pathmd']:route.id==='supplies'?['mckesson','quest','labcorp','cedars','pathmd']:['sendout','sendout-log','orders','order-sets','outside'].includes(route.id)?['quest','labcorp','cedars','pathmd','cpmc','galleri','wyndly']:[];
+ const ids=route.id==='calculators'?sendoutLabDirectory.map(l=>l.id):route.id==='supplies'?['mckesson','quest','labcorp','cedars','pathmd']:['sendout','sendout-log','orders','order-sets','outside'].includes(route.id)?['quest','labcorp','cedars','pathmd','cpmc','galleri','wyndly']:[];
  const lettermarks={quest:'Q',labcorp:'Lc',cedars:'CS',pathmd:'PMD',cpmc:'CP',galleri:'G',wyndly:'W',mckesson:'M'};
  const resourceLogo=(id,icon)=>{
   const fallback=lettermarks[id]?'<span class="lc-common-lettermark" data-mark="'+safeHtml(id)+'">'+lettermarks[id]+'</span>':svg(icon);
@@ -4670,6 +4711,7 @@ function sharedMarketView(route){
   const r=resources[id],markets=window.LAB_MARKET.availability[id],calc=route.id==='calculators'&&['quest','labcorp'].includes(id)?calculators.find(c=>c.accent===id):null;
   const lab=['orders','calculators'].includes(route.id)?id:null;
   const action=calc?'<a class="lc-common-link" href="'+safeHtml(calc.url)+'" target="_blank" rel="noopener noreferrer">Open calculator '+external+'</a>':
+   route.id==='calculators'&&['galleri','wyndly'].includes(id)?'<button type="button" data-go="sendout" data-target-tab="'+id+'">Open testing guide '+forward+'</button>':
    markets.length===1?marketButton(markets[0],lab,'View '+marketLabel(markets[0])+' guide'):
    markets.length<4?'<details class="lc-common-details"><summary>View guide <span class="lab-shared-chevron" aria-hidden="true"></span></summary><div class="lc-common-actions">'+markets.map(m=>marketButton(m,lab)).join('')+'</div></details>':'';
   return '<article class="lc-common-resource" data-common-resource="'+id+'">'+head(r[0],route.id==='orders'?markets.map(marketLabel).join(' · '):window.LAB_MARKET.marketTag(id),['galleri','wyndly'].includes(id)?'package':id==='mckesson'?'package':'test-tube-2',id)+(['orders','calculators'].includes(route.id)?purpose(id):'<p>'+safeHtml(r[1])+'</p>')+(route.id==='orders'&&regionalHandoff[id]?logistics('Handoff',regionalHandoff[id]):'')+(action?'<div class="lc-common-actions">'+action+'</div>':'')+'</article>';
@@ -4701,8 +4743,9 @@ function sharedMarketView(route){
  if(route.id==='calculators'){
   const group=(title,desc,items)=>'<section class="lc-common-overview lc-calculator-hub-section"><div class="lc-hub-section-head"><h2>'+safeHtml(title)+'</h2><p>'+safeHtml(desc)+'</p></div><div class="lc-common-grid">'+items.map(resourceCard).join('')+'</div></section>';
   return toolHeader('COLLECTION & SENDOUT TOOLS','Lab Calculators & Guides','Specimen requirements, collection planning and processing instructions.')+
-   group('Collection calculators','Available across all markets.',['quest','labcorp'])+
-   group('Regional laboratory guides','Select the applicable market to open the collection reference.',['cedars','pathmd'])+
+   calculatorTestFinder()+group('Collection calculators','Available across all markets.',['quest','labcorp'])+
+   group('Regional laboratory guides','Select the applicable market to open the collection reference.',['cedars','pathmd','cpmc'])+
+   group('Specialty testing kits','Collection and shipping instructions for dedicated testing kits.',['galleri','wyndly'])+
    '<section class="lc-common-overview lc-hub-checkpoints"><h2>Before collecting</h2><div class="lc-hub-checkpoint-grid">'+steps.map((t,i)=>'<div><span class="lc-hub-checkpoint-icon">'+svg(['search','test-tube-2','file-text'][i])+'</span><p>'+safeHtml(t)+'</p></div>').join('')+'</div></section>';
  }
  return toolHeader('ALL MARKETS · SHARED REFERENCE',title,'Common reference only. Select a market to view local procedures, pickup schedules, account details and forms.')+
@@ -4714,7 +4757,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-common-market]');if(!b)return;
  const lab=b.dataset.commonLab;
  const openGuide=()=>{
-  if(lab==='cpmc'){
+  if(lab==='cpmc'&&sectionFromHash().id==='orders'){
    state.ordersRole='all';
    regionalPickupSelections.norcal.lab='cpmc';
    render();

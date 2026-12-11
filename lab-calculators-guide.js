@@ -54,13 +54,13 @@ function molecular(){
 
 /* Focused laboratory tabs. One lab's instructions are visible at a time. */
 const labOrder={
- socal:["quest","cedars","labcorp","pathmd"],
- norcal:["quest","labcorp","pathmd"],
- fl:["quest","labcorp","pathmd"],
- ny:["quest","labcorp"]
+ socal:["quest","labcorp","cedars","pathmd","galleri","wyndly"],
+ norcal:["quest","labcorp","pathmd","cpmc","galleri","wyndly"],
+ fl:["quest","labcorp","pathmd","galleri","wyndly"],
+ ny:["quest","labcorp","galleri","wyndly"]
 };
 const rememberedLab={socal:"quest",norcal:"quest",fl:"quest",ny:"quest"};
-const names={quest:"Quest",cedars:"Cedars",labcorp:"Labcorp",htrx:"HealthTrackRx",pathmd:"PathMD"};
+const names={quest:"Quest",cedars:"Cedars",labcorp:"Labcorp",htrx:"HealthTrackRx",pathmd:"PathMD",cpmc:"CPMC",galleri:"Galleri",wyndly:"Wyndly"};
 const labData={
  quest:{tag:"QUEST DIAGNOSTICS",title:"Quest calculator",kind:"Collection calculator",desc:"Test selection, tubes, processing and collection instructions.",steps:[
  ["Find the exact test","Search by code or name and verify the selection."],
@@ -83,7 +83,10 @@ const labData={
  ["Verify the order and paperwork","Confirm member name and DOB, ordering provider, panel, ICD-10, collection date and specimen source. Use paper requisition as backup or when required."],
  ["Package and document","Follow the clinic courier procedure. Results fax through Athena to the chart by name and DOB, but do not automatically match to the order."]]}
 };
-function availableLabs(){return labOrder[activeMarket]||labOrder.socal;}
+function availableLabs(){
+ const availability=window.LAB_MARKET?.availability;
+ return availability?["quest","labcorp","cedars","pathmd","cpmc","galleri","wyndly"].filter(id=>availability[id]?.includes(activeMarket)):labOrder[activeMarket]||labOrder.socal;
+}
 function selectedLab(){
  const options=availableLabs();
  if(!options.includes(rememberedLab[activeMarket]))rememberedLab[activeMarket]=options[0];
