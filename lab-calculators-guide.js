@@ -53,9 +53,15 @@ function molecular(){
 }
 
 /* Focused laboratory tabs. One lab's instructions are visible at a time. */
+const labCategories=[
+ {id:"reference",label:"Reference laboratories",labs:["quest","labcorp"]},
+ {id:"hospital",label:"Hospital laboratories",labs:["cedars","cpmc"]},
+ {id:"molecular",label:"Molecular testing",labs:["pathmd"]},
+ {id:"kits",label:"Specialty test kits",labs:["galleri","wyndly"]}
+];
 const labOrder={
  socal:["quest","labcorp","cedars","pathmd","galleri","wyndly"],
- norcal:["quest","labcorp","pathmd","cpmc","galleri","wyndly"],
+ norcal:["quest","labcorp","cpmc","pathmd","galleri","wyndly"],
  fl:["quest","labcorp","pathmd","galleri","wyndly"],
  ny:["quest","labcorp","galleri","wyndly"]
 };
@@ -85,7 +91,7 @@ const labData={
 };
 function availableLabs(){
  const availability=window.LAB_MARKET?.availability;
- return availability?["quest","labcorp","cedars","pathmd","cpmc","galleri","wyndly"].filter(id=>availability[id]?.includes(activeMarket)):labOrder[activeMarket]||labOrder.socal;
+ return availability?labCategories.flatMap(category=>category.labs).filter(id=>availability[id]?.includes(activeMarket)):labOrder[activeMarket]||labOrder.socal;
 }
 function selectedLab(){
  const options=availableLabs();
@@ -104,7 +110,7 @@ function tabs(){
  const active=selectedLab(),labs=availableLabs();
  return '<div class="calc2-tab-heading"><div><span class="calc-guide-eyebrow">RECEIVING LAB</span><h2>Choose a laboratory</h2><p>Select one lab to see its tools and instructions.</p></div><span class="calc2-tab-count">'+labs.length+' labs</span></div>'+
  '<div class="calc2-tabs" role="tablist" aria-label="Receiving laboratories"'+(!explicitlyChosenLabs.has(activeMarket)?' data-selection-prompt-group':'')+'>'+
- labs.map(id=>'<button type="button" role="tab" id="calc2-tab-'+id+'" data-calc2-lab="'+id+'" aria-controls="calc2-lab-panel" aria-selected="'+(id===active)+'" tabindex="'+(id===active?'0':'-1')+'" class="calc2-tab calc2-tab-'+id+(id===active?' is-selected':'')+'"><span class="calc2-tab-logo" aria-hidden="true"><img src="assets/lab-logos/'+E(id)+'.png" alt="" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="calc2-tab-mark" hidden></span></span>'+'<span class="calc2-tab-copy"><span class="calc2-tab-name">'+E(names[id])+'</span>'+(window.LAB_MARKET?.marketTag?.(id)?'<span class="calc2-tab-market">'+E(window.LAB_MARKET.marketTag(id))+'</span>':'')+'</span></button>').join('')+
+ labCategories.map(category=>({...category,labs:category.labs.filter(id=>labs.includes(id))})).filter(category=>category.labs.length).map(category=>'<div class="calc2-tab-group calc2-tab-group-'+category.id+'" role="group" aria-labelledby="calc2-category-'+category.id+'" data-lab-category="'+category.id+'" data-lab-count="'+category.labs.length+'"><div class="calc2-tab-group-label" id="calc2-category-'+category.id+'">'+E(category.label)+'</div><div class="calc2-tab-group-items">'+category.labs.map(id=>'<button type="button" role="tab" id="calc2-tab-'+id+'" data-calc2-lab="'+id+'" aria-controls="calc2-lab-panel" aria-selected="'+(id===active)+'" tabindex="'+(id===active?'0':'-1')+'" class="calc2-tab calc2-tab-'+id+(id===active?' is-selected':'')+'"><span class="calc2-tab-logo" aria-hidden="true"><img src="assets/lab-logos/'+E(id)+'.png" alt="" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="calc2-tab-mark" hidden></span></span>'+'<span class="calc2-tab-copy"><span class="calc2-tab-name">'+E(names[id])+'</span>'+(window.LAB_MARKET?.marketTag?.(id)?'<span class="calc2-tab-market">'+E(window.LAB_MARKET.marketTag(id))+'</span>':'')+'</span></button>').join('')+'</div></div>').join('')+
  '</div>';
 }
 /* HTRX is intentionally restricted to the two clinic-approved transport tube types. */

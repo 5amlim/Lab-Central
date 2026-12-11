@@ -794,14 +794,26 @@
 .cpmc-dropoff-footer>*{flex:1 1 180px}
 @media(max-width:680px){.cpmc-dropoff-grid{grid-template-columns:1fr}.cpmc-dropoff-guide{padding:14px}.cpmc-dropoff-heading{flex-wrap:wrap}}
 
-.calc2-test-finder{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:14px 16px;margin:14px 0;background:#f1f8f7;border:1px solid #cfe5df;border-radius:12px}
-.calc2-finder-copy,.calc2-finder-input{display:flex;align-items:center;gap:10px}
-.calc2-finder-copy{flex:1 1 280px}.calc2-finder-copy strong,.calc2-finder-copy small{display:block}.calc2-finder-copy strong{font-size:14px;color:#285b57}.calc2-finder-copy small{font-size:11px;color:#526f73;margin-top:4px}
-.calc2-finder-symbol{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:8px;background:#dceee8;color:#337c71}.calc2-finder-symbol svg{width:18px;height:18px}
-.calc2-finder-input{flex:1 1 270px}.calc2-finder-input input{min-width:0;flex:1;padding:10px;border:1px solid #c4dcd6;border-radius:8px;font:inherit;background:white}.calc2-finder-input button{display:flex;align-items:center;gap:5px;border:0;border-radius:8px;padding:10px 13px;background:#32796e;color:white;font-weight:700;white-space:nowrap}.calc2-finder-input button svg{width:14px;height:14px}
 .cpmc-ready{display:grid;gap:12px;background:#f6faf9;border:1px solid #dceae5;border-radius:10px;padding:14px;margin-bottom:15px}.cpmc-ready h3{font-size:14px;color:#315a56;margin:0 0 5px}.cpmc-ready p{font-size:12px;color:#526d75;margin:0;line-height:1.5}
 .cpmc-checklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}.cpmc-checklist label{display:flex;align-items:flex-start;gap:8px;padding:8px;background:#fff;border:1px solid #e0eae7;border-radius:6px;font-size:12px;color:#38545e;cursor:pointer}.cpmc-checklist input{accent-color:#317d70;margin-top:2px}
 .cpmc-directions{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:750;color:var(--route-ink);margin:12px 0;text-decoration:none}.cpmc-directions svg{width:15px;height:15px}
 .cpmc-public-reference{display:grid;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--route-line);font-size:11.5px;color:#48616e}.cpmc-public-reference a,.cpmc-after a{font-weight:700;color:var(--route-ink,#2e756c);text-decoration:underline}.cpmc-public-reference p{margin:0;line-height:1.5}
 .cpmc-after{margin:15px 0 0}.cpmc-source-note{font-size:10.5px;color:#647784;line-height:1.5}
-@media print{.calc2-test-finder{display:none!important}body.cpmc-print-only *{visibility:hidden}body.cpmc-print-only .cpmc-dropoff-guide,body.cpmc-print-only .cpmc-dropoff-guide *{visibility:visible}body.cpmc-print-only .cpmc-dropoff-guide{position:absolute;inset:0 auto auto 0;width:100%;box-sizing:border-box;border:0;margin:0;padding:8px}body.cpmc-print-only .cpmc-dropoff-footer{display:none!important}body.cpmc-print-only .cpmc-dropoff-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body.cpmc-print-only .cpmc-dropoff-card{break-inside:avoid}body.cpmc-print-only .cpmc-ready{break-inside:avoid}}
+@media print{body.cpmc-print-only *{visibility:hidden}body.cpmc-print-only .cpmc-dropoff-guide,body.cpmc-print-only .cpmc-dropoff-guide *{visibility:visible}body.cpmc-print-only .cpmc-dropoff-guide{position:absolute;inset:0 auto auto 0;width:100%;box-sizing:border-box;border:0;margin:0;padding:8px}body.cpmc-print-only .cpmc-dropoff-footer{display:none!important}body.cpmc-print-only .cpmc-dropoff-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body.cpmc-print-only .cpmc-dropoff-card{break-inside:avoid}body.cpmc-print-only .cpmc-ready{break-inside:avoid}}
+
+/* Laboratory selector: compact labeled categories with consistent tile sizes. */
+.calc2-tabs{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;padding:9px;background:#fff}
+.calc2-tab-group{flex:1 1 148px;min-width:0;display:flex;flex-direction:column;gap:5px;padding:8px;border:1px solid #e4ebef;border-radius:9px;background:#f8fafb;--group-ink:#486375}
+.calc2-tab-group[data-lab-count="2"]{flex:2 1 296px}
+.calc2-tab-group-reference{--group-ink:#426b51}
+.calc2-tab-group-hospital{--group-ink:#3a7779}
+.calc2-tab-group-molecular{--group-ink:#74618d}
+.calc2-tab-group-kits{--group-ink:#55729b}
+.calc2-tab-group-label{padding:0 5px 3px;font-size:10px;line-height:1.35;letter-spacing:.055em;font-weight:800;color:var(--group-ink);text-transform:uppercase}
+.calc2-tab-group-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;flex:1}
+.calc2-tab-group[data-lab-count="1"] .calc2-tab-group-items{grid-template-columns:minmax(0,1fr)}
+.calc2-tabs .calc2-tab{height:100%;padding:8px;min-height:54px;background:#fff;border-color:#e6edf0}
+.calc2-tabs .calc2-tab:hover{background:#f0f5f7}
+.calc2-tabs .calc2-tab.is-selected{background:var(--tab-soft);border-color:var(--tab-accent)}
+@media(max-width:620px){.calc2-tabs{gap:6px;padding:7px}.calc2-tab-group{flex:1 1 135px;padding:6px}.calc2-tab-group[data-lab-count="2"]{flex:2 1 270px}.calc2-tab-group-label{font-size:9px}.calc2-tabs .calc2-tab{padding:7px}}
+@media(max-width:420px){.calc2-tab-group[data-lab-count="2"]{flex-basis:100%}.calc2-tab-group[data-lab-count="1"]{flex-basis:calc(50% - 4px)}}

@@ -205,7 +205,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
   <link rel="stylesheet" href="pt-testing-guide.css?v=20261108-api-labels" media="all">
   <link rel="stylesheet" href="api-shared-overview.css?v=20261203" media="all">
 <link rel="stylesheet" href="api-submission.css?v=20261104" media="all">
-<link rel="stylesheet" href="lab-calculators-guide.css?v=20261210-cpmc-resources" media="all">
+<link rel="stylesheet" href="lab-calculators-guide.css?v=20261210-lab-selector-cleanup" media="all">
   <link rel="stylesheet" href="cedars-test-directory.css?v=20261204-gallery-photos" media="all">
 <link rel="stylesheet" href="pathmd-reference.css?v=20261210-norcal-fedex-phone" media="all">
   <link rel="stylesheet" href="qc-guide.css?v=20261125-sysmex-mock-barcodes" media="all">
@@ -734,7 +734,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="api-submission.js?v=20261204-shared-reference"></script>
 <script src="cedars-test-data.js?v=20261109-cedars-v1"></script>
   <script src="cedars-test-directory.js?v=20261204-gallery-photos"></script>
-  <script src="lab-calculators-guide.js?v=20261210-all-lab-options"></script>
+  <script src="lab-calculators-guide.js?v=20261210-lab-categories"></script>
 <script src="pathmd-reference.js?v=20261210-call-for-pickup"></script>
 <script src="operations-guides.js?v=20261210-regional-phone"></script>
 <script src="socal-daily-checklist.js?v=20261208-lab-personnel"></script>
@@ -2677,30 +2677,18 @@ document.addEventListener('lc-calculators-change',()=>{
   renderCalculators();
  }else if(route.id==='sendout'&&route.tab==='pathmd')renderPathmdGuide();
 });
-function calculatorTestFinder(){
- return '<form class="calc2-test-finder" data-calc-test-finder><div class="calc2-finder-copy"><span class="calc2-finder-symbol">'+svg('search')+'</span><div><strong>Find a test across laboratories</strong><small>Search available test names, codes and panel targets. Verify the exact test and collection requirements.</small></div></div><div class="calc2-finder-input"><input type="search" name="test" required aria-label="Test name or code" placeholder="e.g. Lactate, RSV, 80053"><button type="submit">Find tests '+svg('arrow-right')+'</button></div></form>';
-}
-document.addEventListener('submit',event=>{
- const form=event.target.closest('[data-calc-test-finder]');
- if(!form)return;
- event.preventDefault();
- const query=form.elements.test.value.trim();
- if(!query)return;
- el('search').value=query;state.search=query;state.filter='All';state.searchVisibleByLab={};
- closeSearchSuggestions();syncSearchClear();render();window.scrollTo({top:0,behavior:'instant'});
-});
 function renderCalculators(){
  const calcMarket=window.LAB_CALCULATORS_GUIDE?.market()||'socal';
  const calcLab=window.LAB_CALCULATORS_GUIDE?.selectedLab?.()||'quest';
  if(['galleri','wyndly'].includes(calcLab)&&window.LAB_MARKET?.get()){
   const sendout=all.find(sec=>sec.id==='sendout');
-  sectionRender(sendout,calcLab,{calculatorTabs:(calculatorTestFinder()+(window.LAB_CALCULATORS_GUIDE?.tabs()||''))});return;
+  sectionRender(sendout,calcLab,{calculatorTabs:(window.LAB_CALCULATORS_GUIDE?.tabs()||'')});return;
  }
  if(calcLab==='cpmc'&&window.LAB_MARKET?.get()){
-  renderSendoutLab(calcLab,{calculatorTabs:(calculatorTestFinder()+(window.LAB_CALCULATORS_GUIDE?.tabs()||''))});return;
+  renderSendoutLab(calcLab,{calculatorTabs:(window.LAB_CALCULATORS_GUIDE?.tabs()||'')});return;
  }
  if(calcLab==='pathmd'&&window.LAB_MARKET?.get()){
-  renderPathmdGuide((calculatorTestFinder()+(window.LAB_CALCULATORS_GUIDE?.tabs()||'')));
+  renderPathmdGuide((window.LAB_CALCULATORS_GUIDE?.tabs()||''));
   window.LAB_CALCULATORS_GUIDE?.scrollToSearchResult?.();return;
  }
  const calcLabName=calcLab==='cedars'?'Cedars lab guide':calcLab==='labcorp'?'Labcorp calculator':'Quest calculator';
@@ -2715,7 +2703,7 @@ function renderCalculators(){
  el('currentCrumb').textContent='Lab calculators/guides';
  let h=toolHeader('COLLECTION & SEND-OUT TOOLS','Lab calculators/guides',window.LAB_MARKET?.get()?'Browse receiving lab calculators, collection guides and molecular sendout references for the selected market.':'Select a market to find receiving lab calculators, collection guides and molecular sendout references.');
  h+=window.LAB_CALCULATORS_GUIDE?.selector()||'';
- h+=(calculatorTestFinder()+(window.LAB_CALCULATORS_GUIDE?.tabs()||''));
+ h+=(window.LAB_CALCULATORS_GUIDE?.tabs()||'');
  h+=window.LAB_CALCULATORS_GUIDE?.panel(calculators,calculatorLogo())||'';
 
  h+=window.LAB_CALCULATORS_GUIDE?.functionGuide?.()||'';
@@ -4521,7 +4509,7 @@ function sectionRender(sec,tab,{calculatorTabs=""}={}){
  else if(sec.id==='tubes')h+=`<div class="notice"><span class="notice-icon">!</span><div><strong>Verify before using.</strong> Pickup schedules, specimen requirements, shipping temperatures and account instructions can change. Use the current receiving-lab directory and site-specific process.</div></div>`;
 
 
- if(sec.id==='sendout')h+=`<div class="sendout-reference-notice" role="note">
+ if(sec.id==='sendout'&&!specialtyKit)h+=`<div class="sendout-reference-notice" role="note">
    <span class="sendout-reference-notice-icon" aria-hidden="true">!</span>
    <span><strong>Verify current requirements.</strong> Test-specific collection, temperature, courier times and account instructions may change. Follow the receiving lab directory and site procedure.</span>
   </div>`;
@@ -4743,7 +4731,7 @@ function sharedMarketView(route){
  if(route.id==='calculators'){
   const group=(title,desc,items)=>'<section class="lc-common-overview lc-calculator-hub-section"><div class="lc-hub-section-head"><h2>'+safeHtml(title)+'</h2><p>'+safeHtml(desc)+'</p></div><div class="lc-common-grid">'+items.map(resourceCard).join('')+'</div></section>';
   return toolHeader('COLLECTION & SENDOUT TOOLS','Lab Calculators & Guides','Specimen requirements, collection planning and processing instructions.')+
-   calculatorTestFinder()+group('Collection calculators','Available across all markets.',['quest','labcorp'])+
+   group('Collection calculators','Available across all markets.',['quest','labcorp'])+
    group('Regional laboratory guides','Select the applicable market to open the collection reference.',['cedars','pathmd','cpmc'])+
    group('Specialty testing kits','Collection and shipping instructions for dedicated testing kits.',['galleri','wyndly'])+
    '<section class="lc-common-overview lc-hub-checkpoints"><h2>Before collecting</h2><div class="lc-hub-checkpoint-grid">'+steps.map((t,i)=>'<div><span class="lc-hub-checkpoint-icon">'+svg(['search','test-tube-2','file-text'][i])+'</span><p>'+safeHtml(t)+'</p></div>').join('')+'</div></section>';

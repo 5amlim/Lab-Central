@@ -28,7 +28,17 @@ for(const lab of ['quest','labcorp']){
 // Verify the calculator selector lists every lab available in each market.
 for(const market of ['socal','norcal','fl','ny']){
  for(const handler of marketHandlers['labcentral:marketchange'])handler({detail:{market}});
- const expected=Object.keys(marketAvailability).filter(id=>marketAvailability[id].includes(market));
+ const categories={reference:['quest','labcorp'],hospital:['cedars','cpmc'],molecular:['pathmd'],kits:['galleri','wyndly']};
+ const expected=Object.values(categories).flat().filter(id=>marketAvailability[id].includes(market));
+ const markup=api.tabs();
+ const expectedGroups=Object.keys(categories).filter(key=>categories[key].some(id=>expected.includes(id)));
+ assert.deepEqual(Array.from(markup.matchAll(/data-lab-category="([^"]+)"/g),m=>m[1]),expectedGroups);
+ for(const group of expectedGroups){
+  const block=markup.slice(markup.indexOf('data-lab-category="'+group+'"'));
+  const end=block.indexOf('</div></div>');
+  const ids=Array.from(block.slice(0,end).matchAll(/data-calc2-lab="([^"]+)"/g),m=>m[1]);
+  assert.deepEqual(ids,categories[group].filter(id=>expected.includes(id)));
+ }
  const tabs=Array.from(api.tabs().matchAll(/data-calc2-lab="([^"]+)"/g),m=>m[1]);
  assert.deepEqual(tabs,expected);
  assert.equal(api.count(),expected.length);
