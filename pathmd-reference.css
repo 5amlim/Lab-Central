@@ -1161,3 +1161,8 @@
 .pmd-shipping-guide .pmd-shipping-step[data-pmd-shipping-art="label"] .pmd-shipping-copy>strong{font-size:17px}
 .pmd-shipping-guide .pmd-shipping-step[data-pmd-shipping-art="label"] .pmd-shipping-copy>p{font-size:14px;color:#354f66}
 @media(max-width:520px){.pmd-label-instruction{margin:10px;padding:12px;gap:10px}.pmd-label-art{width:105px}.pmd-label-title{font-size:14px}}
+
+/* Horizontal swab tube label examples, with readable source text. */
+.pmd-label-art{width:clamp(125px,30%,220px)}
+.pmd-shipping-guide .pmd-shipping-step[data-pmd-shipping-art="label"] .pmd-shipping-step-main{grid-template-columns:minmax(140px,210px) minmax(0,1fr);align-items:center}
+@media(max-width:520px){.pmd-label-instruction{flex-direction:column}.pmd-label-art{width:min(100%,220px)}.pmd-shipping-guide .pmd-shipping-step[data-pmd-shipping-art="label"] .pmd-shipping-step-main{grid-template-columns:minmax(0,1fr)}.pmd-shipping-step[data-pmd-shipping-art="label"] .pmd-shipping-art{max-width:220px}}

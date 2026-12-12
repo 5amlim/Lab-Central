@@ -317,7 +317,7 @@ for(const market of ['socal','norcal','fl']){
  const result=api.procedureForPrint();
  assert.match(result,/class="pmd-result-layout"/);
  assert.equal((result.match(/class="pmd-result-stage"/g)||[]).length,3);
- assert.match(result,/Unmatched order/);
+ assert.match(result,/Not matched<\/text>.*with order<\/text>/);
  assert.match(result,/Review &amp; reconcile/);
 }
 console.log('Verified balanced three-stage result layout and labeled workflow illustrations.');
@@ -393,3 +393,8 @@ for(const market of ['socal','norcal','fl']){
  }
 }
 console.log('Verified STI urine options and Dymo labeling across supported markets.');
+
+assert.match(defaultMenu,/viewBox="0 0 240 100"[^>]*aria-label="Example specimen label: Urine"/);
+assert.match(defaultMenu,/SOURCE: URINE<\/text>/);
+assert.match(defaultMenu,/viewBox="0 0 180 105"[^>]*aria-label="Example specimen label: Nail clipping"/);
+console.log('Verified horizontal tube source label and upright nail specimen cup.');
