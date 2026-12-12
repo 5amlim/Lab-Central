@@ -211,13 +211,15 @@ for(const market of ['socal','norcal','fl']){
   const label=markup.indexOf('Label the specimen container',start);
   const collect=markup.indexOf('Collect into the correct specimen container',start);
   assert.ok(start>=0&&collect>start&&process>collect&&urine>process&&stool>urine&&label>stool);
-  const block=markup.slice(process,markup.indexOf('</li>',stool));
+  const rectal=markup.indexOf('pmd-processing-rectal',stool);
+  assert.ok(rectal>stool&&label>rectal);
+  const block=markup.slice(process,markup.indexOf('</li>',rectal));
   assert.match(block,/If sending multiple specimens, prepare each separately/);
   assert.match(block,/pmd-processing-np/);
   assert.match(block,/pmd-processing-throat/);
   assert.match(block,/Not for standalone Strep A/);
   assert.match(block,/Required for standalone Strep A/);
-  assert.equal((block.match(/class="pmd-specimen-badge"/g)||[]).length,4);
+  assert.equal((block.match(/class="pmd-specimen-badge"/g)||[]).length,5);
   assert.equal((markup.slice(start).match(/data-pmd-shipping-art="specimen-processing"/g)||[]).length,1);
   assert.match(block,/pmd-processing-urine/);
   assert.match(block,/pmd-processing-stool/);
@@ -227,12 +229,12 @@ for(const market of ['socal','norcal','fl']){
 
   assert.match(block,/visible stool specimen on the tip/);
   assert.match(block,/WITH the collected stool on it/);
-  assert.equal((block.match(/class="pmd-collection-step"/g)||[]).length,10);
-  assert.equal((block.match(/<svg viewBox="0 0 190 118"/g)||[]).length,8);
+  assert.equal((block.match(/class="pmd-collection-step"/g)||[]).length,12);
+  assert.equal((block.match(/<svg viewBox="0 0 190 118"/g)||[]).length,10);
   assert.equal((block.match(/<svg viewBox="0 0 240 155"/g)||[]).length,2);
  }
 }
-console.log('Verified four specimen alternatives in one shared preparation step, with ten illustrated substeps across supported markets.');
+console.log('Verified five specimen alternatives in one shared preparation step, with twelve illustrated substeps across supported markets.');
 
 for(const market of ['norcal','fl']){
  api.setLocation(market,null);
@@ -398,3 +400,9 @@ assert.match(defaultMenu,/viewBox="0 0 240 100"[^>]*aria-label="Example specimen
 assert.match(defaultMenu,/SOURCE: URINE<\/text>/);
 assert.match(defaultMenu,/viewBox="0 0 180 105"[^>]*aria-label="Example specimen label: Nail clipping"/);
 console.log('Verified horizontal tube source label and upright nail specimen cup.');
+
+const giCard=defaultMenu.split('data-pmd-panel-id="gi-plus">')[1].split('</article>')[0];
+assert.match(giCard,/Stool or rectal swab/);
+assert.match(giCard,/Collect rectal swab/);
+assert.match(giCard,/SOURCE: RECTAL SWAB/);
+console.log('Verified GI-17 stool and rectal swab collection alternatives.');
