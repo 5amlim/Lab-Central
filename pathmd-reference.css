@@ -782,13 +782,13 @@
 .pmd-pickup-dir-head small{font-size:10px;color:#647d8b}
 .pmd-pickup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .pmd-pickup-location{min-width:0;display:flex;flex-direction:column;gap:6px;border:1px solid #dce6eb;border-radius:8px;background:#fff;padding:11px 12px}
-.pmd-pickup-clinic{display:flex;gap:6px;align-items:center;min-width:0}
-.pmd-pickup-clinic svg{flex:0 0 15px;width:15px;height:15px;color:#7390a2}
-.pmd-pickup-clinic strong{font-size:12px;color:#34566d;line-height:1.35;overflow-wrap:anywhere}
-.pmd-pickup-time{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;padding-left:21px}
+.pmd-pickup-clinic{display:flex;gap:9px;align-items:center;min-width:0;padding-bottom:8px;border-bottom:1px solid #e7edf1}
+.pmd-pickup-clinic svg{flex:0 0 18px;width:18px;height:18px;color:#3f7184}
+.pmd-pickup-clinic strong{font-size:16px;font-weight:800;color:#213f54;line-height:1.35;overflow-wrap:anywhere}
+.pmd-pickup-time{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;padding-left:27px}
 .pmd-pickup-time small{font-size:10px;color:#6a8292}
 .pmd-pickup-time b{font-size:15px;font-weight:750;line-height:1.35;color:#2c596b;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-.pmd-pickup-location .pmd-pickup-handoff{margin:0;padding-left:21px;font-size:11px;line-height:1.45;color:#5c7384}
+.pmd-pickup-location .pmd-pickup-handoff{margin:0;padding-left:27px;font-size:11px;line-height:1.45;color:#5c7384}
 @media(max-width:620px){.pmd-pickup-grid{grid-template-columns:minmax(0,1fr)}.pmd-pickup-directory{padding:8px}.pmd-pickup-location{padding:9px}.pmd-pickup-time b{font-size:13px}}
 @media print{.pmd-pickup-location{break-inside:avoid}.pmd-pickup-directory{background:white}.pmd-pickup-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
@@ -1021,3 +1021,128 @@
 @media(max-width:800px){.pmd-download-grid{grid-template-columns:minmax(0,1fr)}.pmd-download-grid>a{min-height:0;padding:11px}}
 
 .pmd-fedex-phone{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;margin-top:9px;color:#52627d;font-size:11px;font-weight:650}.pmd-fedex-phone a{font-size:14px;font-weight:750;color:#315f80;text-decoration:underline;text-underline-offset:3px}
+
+/* PathMD uses the same sticky procedure rail as the instrument guides. */
+.pmd-shipping-guide{min-width:0}
+.pmd-shipping-guide .pmd-shipping-phases{margin:0 0 15px;gap:16px}
+.pmd-shipping-guide .pmd-shipping-grid{grid-template-columns:minmax(0,1fr)}
+.pmd-shipping-guide .pmd-shipping-step{scroll-margin-top:100px}
+.pmd-shipping-guide .pmd-shipping-step[hidden],.pmd-shipping-guide .pmd-shipping-phase[hidden]{display:none!important}
+.pmd-shipping-guide .pmd-shipping-step-main{grid-template-columns:minmax(100px,145px) minmax(0,1fr)}
+.pmd-shipping-guide .pmd-shipping-copy>strong{font-size:14px}
+.pmd-shipping-guide .pmd-shipping-copy>p{font-size:13px}
+.pmd-shipping-guide .pmd-shipping-number{font-size:10px}
+/* Compact collection sequences: one surface per specimen, not nested cards. */
+.pmd-shipping-guide .pmd-shipping-phase[data-pmd-phase="Collection"]{background:#f7fafc;border-color:#e0e8ee}
+.pmd-shipping-guide .pmd-shipping-phase[data-pmd-phase="Collection"] .pmd-shipping-step{background:#fff;border-color:#dce6ed}
+.pmd-shipping-guide .pmd-shipping-step[data-pmd-shipping-art="specimen-processing"]{border-left:3px solid #b8d0da}
+.pmd-shipping-guide .pmd-shipping-step[data-pmd-shipping-art="specimen-processing"]>.pmd-shipping-step-main{grid-template-columns:minmax(0,1fr);gap:0}
+.pmd-shipping-guide .pmd-shipping-step[data-pmd-shipping-art="specimen-processing"]>.pmd-shipping-step-main>.pmd-shipping-art{display:none}
+.pmd-shipping-guide .pmd-shipping-processing{margin-top:13px;padding:12px 0 0;border:0;border-top:1px solid var(--processing-line);background:transparent}
+.pmd-processing-urine{--processing-line:#e6d49e;--processing-bg:#f8edcc;--processing-ink:#725719}
+.pmd-processing-stool{--processing-line:#dfcbb9;--processing-bg:#f2e5d9;--processing-ink:#704b34}
+.pmd-shipping-processing .pmd-collection-steps{padding:0;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.pmd-shipping-processing .pmd-collection-step{border:0;border-radius:0;background:transparent;overflow:visible;position:relative}
+.pmd-shipping-processing .pmd-collection-step+.pmd-collection-step{border-left:1px solid #e5ebef;padding-left:14px}
+.pmd-shipping-processing .pmd-step-picture{position:relative;display:grid;place-items:start center;height:108px;padding:0 0 18px;border:0;border-radius:9px;background:#f4f8fc;box-sizing:border-box}
+.pmd-shipping-processing .pmd-step-picture svg{width:100%;height:90px;max-width:190px;margin:0 auto}
+.pmd-shipping-processing .lc-demo-replay{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);margin:0;padding:2px 6px;white-space:nowrap;line-height:1.25}
+.pmd-shipping-processing .pmd-collection-step-copy{padding:10px 0 0}
+.pmd-shipping-processing .pmd-collection-step-no{display:inline-flex;align-items:center;color:var(--processing-ink);background:var(--processing-bg);padding:3px 6px;border-radius:4px;font-size:10px;letter-spacing:.045em;margin:0 0 7px}
+.pmd-shipping-processing .pmd-collection-step-copy>strong{font-size:13px;line-height:1.35;color:#28485f}
+.pmd-shipping-processing .pmd-collection-step-copy>p{font-size:12px;line-height:1.55;color:#465e70;margin:5px 0 0;overflow-wrap:break-word}
+.pmd-shipping-guide .instrument-static-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 5px;padding:9px 0}
+.pmd-shipping-guide .instrument-static-toolbar>strong{font-size:13px;color:#36546b}
+.pmd-shipping-guide .instrument-static-transport{display:flex;justify-content:space-between;gap:8px;margin-bottom:12px}
+.pmd-shipping-guide .instrument-static-transport[hidden]{display:none!important}
+.pmd-shipping-guide{container-type:inline-size}
+@media screen{
+ @container (max-width:560px){
+  .pmd-shipping-guide .pmd-shipping-step-main{grid-template-columns:88px minmax(0,1fr);gap:9px}
+  .pmd-shipping-guide .pmd-shipping-step[data-pmd-shipping-art="specimen-processing"]>.pmd-shipping-step-main{grid-template-columns:minmax(0,1fr)}
+  .pmd-shipping-processing .pmd-collection-steps{grid-template-columns:minmax(0,1fr);gap:0}
+  .pmd-shipping-processing .pmd-collection-step{display:grid;grid-template-columns:minmax(80px,30%) minmax(0,1fr);gap:12px;align-items:start}
+  .pmd-shipping-processing .pmd-collection-step+.pmd-collection-step{border-left:0;border-top:1px solid #e5ebef;padding:12px 0 0;margin-top:12px}
+  .pmd-shipping-processing .pmd-step-picture{height:auto;min-height:80px;padding-bottom:0}
+  .pmd-shipping-processing .pmd-step-picture svg{height:auto}
+  .pmd-shipping-processing .pmd-step-picture:has(.lc-demo-replay){padding-bottom:22px}
+  .pmd-shipping-processing .lc-demo-replay{font-size:9px;padding:2px 3px;max-width:100%;white-space:normal;text-align:center}
+  .pmd-shipping-processing .pmd-collection-step-copy{padding:0}
+ }
+}
+@media print{.pmd-shipping-guide .instrument-static-toolbar,.pmd-shipping-guide .instrument-static-transport{display:none!important}.pmd-shipping-guide .pmd-shipping-step[hidden],.pmd-shipping-guide .pmd-shipping-phase[hidden]{display:block!important}.pmd-shipping-processing .pmd-collection-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.pmd-shipping-processing .pmd-collection-step{display:flex}.pmd-shipping-processing .pmd-collection-step-copy{padding:5px}.pmd-shipping-processing .pmd-collection-step-copy>p{font-size:9px}.pmd-shipping-processing .pmd-collection-step-copy>strong{font-size:10px}.pmd-shipping-processing .lc-demo-replay{display:none!important}}
+
+@media print{.pmd-shipping-guide{container-type:normal}.pmd-shipping-processing .pmd-step-picture{height:78px;padding:0}.pmd-shipping-processing .pmd-step-picture svg{height:76px}.pmd-shipping-processing .pmd-collection-step+.pmd-collection-step{padding-left:5px}.pmd-shipping-processing .pmd-collection-step-copy{padding:5px 0 0}}
+
+.pmd-processing-heading{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:0 0 12px;color:var(--processing-ink)}
+.pmd-processing-heading .pmd-specimen-badge{display:inline-flex;align-items:center;padding:6px 13px;border-radius:7px;border:1px solid var(--processing-line);background:var(--processing-bg);color:var(--processing-ink);font-size:14px;font-weight:800;line-height:1.25;letter-spacing:.035em;text-transform:uppercase}
+.pmd-processing-tags{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.pmd-processing-tags>span{display:inline-flex;align-items:center;border:1px solid #e1e8eb;background:#f5f8fa;border-radius:5px;padding:4px 8px;font-size:11px;font-weight:600;line-height:1.3;color:#405c6d}
+.pmd-shipping-processing+.pmd-shipping-processing{margin-top:18px;padding-top:14px}
+@media print{.pmd-processing-heading .pmd-specimen-badge{font-size:11px;padding:3px 7px}.pmd-processing-tags>span{font-size:9px;padding:2px 4px}.pmd-pickup-clinic strong{font-size:12px}}
+
+/* Hidden overflow makes the reference card a scroll container and traps the sticky rail. */
+@media screen{.pmd-reference:has(.pmd-shipping-guide){overflow:visible}.pmd-reference:has(.pmd-shipping-guide)>.pmd-reference-head{border-radius:13px 13px 0 0}}
+
+/* Respiratory collection-site illustrations, shared by the menu and workflow. */
+.pmd-respiratory-sites{min-width:0;margin:14px 0 0;padding:12px 0 0;border-top:1px solid #dce7ed}
+.pmd-collection>.pmd-respiratory-sites{margin:0 14px 14px}
+.pmd-respiratory-site-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;margin-bottom:10px}
+.pmd-respiratory-site-heading>strong{font-size:14px;color:#28485f}
+.pmd-respiratory-site-heading>span{font-size:11px;color:#516c7c;font-weight:600}
+.pmd-respiratory-site-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pmd-respiratory-site{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:9px;min-width:0;border:1px solid #e1e9ee;border-radius:10px;padding:10px;background:#fff}
+.pmd-respiratory-site>svg{display:block;width:100%;max-width:270px;height:auto;margin:auto}
+.pmd-respiratory-site>div>strong{display:block;font-size:13px;color:#28485f;line-height:1.35}
+.pmd-respiratory-site>div>p{margin:4px 0 0;color:#465e70;font-size:12px;line-height:1.5}
+.pmd-site-source{display:block;margin-top:8px;font-size:10px;color:#627987;line-height:1.5}
+.pmd-site-source a{color:#286b77}
+@container (max-width:480px){.pmd-respiratory-site-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:550px){.pmd-respiratory-site-grid{grid-template-columns:minmax(0,1fr)}}
+@media print{.pmd-respiratory-site-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pmd-respiratory-site{break-inside:avoid}.pmd-respiratory-site>svg{max-width:150px}.pmd-respiratory-site>div>strong{font-size:10px}.pmd-respiratory-site>div>p{font-size:9px}}
+
+
+/* Four alternate specimen paths, using the same preparation component. */
+.pmd-processing-np{--processing-line:#c4dce7;--processing-bg:#e8f3fa;--processing-ink:#285c77}
+.pmd-processing-throat{--processing-line:#d6cde9;--processing-bg:#f0ebf8;--processing-ink:#614982}
+.pmd-shipping-processing:is(.pmd-processing-np,.pmd-processing-throat) .pmd-collection-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pmd-shipping-processing:is(.pmd-processing-np,.pmd-processing-throat) .pmd-step-picture svg{max-width:190px}
+.pmd-shipping-processing .pmd-processing-heading{margin-bottom:12px}
+.pmd-respiratory-sites>.pmd-shipping-processing:first-child{border-top:0;margin-top:0;padding-top:0}
+.pmd-respiratory-sites>.pmd-shipping-processing{padding:12px 0 0;border-top:1px solid var(--processing-line)}
+@media screen{
+ @container (max-width:560px){
+  .pmd-shipping-processing:is(.pmd-processing-np,.pmd-processing-throat) .pmd-collection-steps{grid-template-columns:minmax(0,1fr)}
+ }
+}
+@media print{
+ .pmd-shipping-step[data-pmd-shipping-art="specimen-processing"]{break-inside:auto}
+ .pmd-shipping-processing{break-inside:avoid}
+ .pmd-shipping-processing:is(.pmd-processing-np,.pmd-processing-throat) .pmd-collection-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* A short, color-matched rail defines each alternative specimen path. */
+.pmd-processing-np{--processing-accent:#86b6ca}
+.pmd-processing-throat{--processing-accent:#b6a2d3}
+.pmd-processing-urine{--processing-accent:#d4b65f}
+.pmd-processing-stool{--processing-accent:#bd9b81}
+.pmd-shipping-guide .pmd-shipping-processing,
+.pmd-respiratory-sites>.pmd-shipping-processing{
+ border-top:0;
+ border-left:3px solid var(--processing-accent,var(--processing-line));
+ border-radius:5px 0 0 5px;
+ padding:8px 0 8px 13px;
+ margin:16px 0 0;
+}
+.pmd-shipping-guide .pmd-shipping-processing+.pmd-shipping-processing,
+.pmd-respiratory-sites>.pmd-shipping-processing+.pmd-shipping-processing{margin-top:20px}
+.pmd-respiratory-sites>.pmd-shipping-processing:first-child{padding:8px 0 8px 13px}
+@media(max-width:550px){
+ .pmd-shipping-guide .pmd-shipping-processing,
+ .pmd-respiratory-sites>.pmd-shipping-processing,
+ .pmd-respiratory-sites>.pmd-shipping-processing:first-child{padding-left:9px}
+}
+@media print{
+ .pmd-shipping-guide .pmd-shipping-processing,
+ .pmd-respiratory-sites>.pmd-shipping-processing{border-left-width:2px;padding-left:7px}
+}

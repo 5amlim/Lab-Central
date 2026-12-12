@@ -29,10 +29,22 @@ assert.equal((defaultMenu.match(/class="pmd-full-detail pmd-coverage-details" id
 
 assert.equal((defaultMenu.match(/data-pmd-detail="specimen" aria-expanded="false"/g)||[]).length,11);
 assert.ok(!/<details class="pmd-menu-card/.test(defaultMenu));
-assert.match(defaultMenu,/Throat swab<\/span><\/span><span class="pmd-specimen-mini-note">Confirm site/);
+for(const id of ['resp-plus','peds-resp','resp-limited','strep-a']){
+ const card=defaultMenu.split('data-pmd-panel-id="'+id+'">')[1].split('</article>')[0];
+ const label=id==='strep-a'?'Throat swab only':'Nasopharyngeal (NP) or throat swab';
+ assert.ok(card.includes('<span>'+label+'</span>'),id+' specimen summary');
+ assert.ok(card.includes('Source: '+label+'.'),id+' collection details');
+ assert.doesNotMatch(card,/Confirm site/);
+ assert.equal(card.includes('Do not use a nasopharyngeal swab'),id==='strep-a');
+}
+api.searchForPathogen('nasopharyngeal');
+assert.match(api.render(),/<strong>3<\/strong> of 11 panels/);
+assert.doesNotMatch(api.render(),/data-pmd-panel-id="strep-a"/);
+api.searchForPathogen('');
+
 assert.equal((defaultMenu.match(/class="pmd-specimen-mini-row"/g)||[]).length,11);
 assert.ok(defaultMenu.includes('class="pmd-specimen-mini-icon"'));
-assert.ok(defaultMenu.includes('Tonsillar / oropharyngeal swab'));
+assert.ok(defaultMenu.includes('Nasopharyngeal (NP) or throat swab'));
 assert.ok(defaultMenu.includes('Wound swab / nail clipping'));
 assert.ok(!defaultMenu.includes('Site swab · White-top tube'));
 assert.ok(defaultMenu.includes('<ul class="pmd-targets pmd-targets-long">'));
@@ -183,12 +195,44 @@ for(const market of ['socal','norcal','fl']){
  assert.ok(example.includes(byId['gi-plus'].order));
  assert.doesNotMatch(example,/data-pmd-copy|Copy order/);
  assert.equal((rendered.match(/class="pmd-shipping-phase"/g)||[]).length,3);
- assert.equal((rendered.match(/data-pmd-shipping-art=/g)||[]).length,market==='socal'?6:7);
+ assert.equal((rendered.match(/data-pmd-shipping-art=/g)||[]).length,market==='socal'?7:8);
  assert.equal(rendered.includes('data-pmd-shipping-art="cold"'),market!=='socal');
  assert.equal(rendered.includes('data-pmd-shipping-art="dry"'),market!=='socal');
  assert.equal(rendered.includes('data-pmd-shipping-art="courier"'),market==='socal');
 }
 console.log('Verified GI-17 example without copy button and illustrated shipping layouts for all supported markets.');
+for(const market of ['socal','norcal','fl']){
+ api.setLocation(market,null);
+ for(const markup of [api.procedureForPrint(),api.workflowReference(market)]){
+  const start=markup.indexOf('class="pmd-shipping-guide"');
+  const process=markup.indexOf('Prepare the applicable specimen',start);
+  const urine=markup.indexOf('pmd-processing-urine',process);
+  const stool=markup.indexOf('pmd-processing-stool',process);
+  const label=markup.indexOf('Label the specimen container',start);
+  assert.ok(start>=0&&process>start&&urine>process&&stool>urine&&label>stool);
+  const block=markup.slice(process,markup.lastIndexOf('<li class="pmd-shipping-step',label));
+  assert.match(block,/If sending multiple specimens, prepare each separately/);
+  assert.match(block,/pmd-processing-np/);
+  assert.match(block,/pmd-processing-throat/);
+  assert.match(block,/Not for standalone Strep A/);
+  assert.match(block,/Required for standalone Strep A/);
+  assert.equal((block.match(/class="pmd-specimen-badge"/g)||[]).length,4);
+  assert.equal((markup.slice(start).match(/data-pmd-shipping-art="specimen-processing"/g)||[]).length,1);
+  assert.match(block,/pmd-processing-urine/);
+  assert.match(block,/pmd-processing-stool/);
+  assert.doesNotMatch(block,/type="radio"/);
+  assert.match(block,/mix 10 times/);
+  assert.match(block,/No transfer pipette is needed/);
+
+  assert.match(block,/visible stool specimen on the tip/);
+  assert.match(block,/WITH the collected stool on it/);
+  assert.equal((block.match(/class="pmd-collection-step"/g)||[]).length,10);
+  assert.equal((block.match(/<svg viewBox="0 0 190 118"/g)||[]).length,8);
+  assert.equal((block.match(/<svg viewBox="0 0 240 155"/g)||[]).length,2);
+ }
+}
+console.log('Verified four specimen alternatives in one shared preparation step, with ten illustrated substeps across supported markets.');
+
 for(const market of ['norcal','fl']){
  api.setLocation(market,null);
  const guide=api.procedureForPrint();
@@ -221,8 +265,8 @@ assert.doesNotMatch(api.workflowReference('socal'),/Arrange local courier pickup
 
 api.setLocation('socal',null);
 for(const markup of [api.procedureForPrint(),api.workflowReference('socal')]){
- assert.match(markup,/STEP 05<\/span><strong>Complete the Lab Sendout Log/);
- assert.match(markup,/STEP 06<\/span><strong>Automatic local courier pickup/);
+ assert.match(markup,/STEP 06<\/span><strong>Complete the Lab Sendout Log/);
+ assert.match(markup,/STEP 07<\/span><strong>Automatic local courier pickup/);
  assert.doesNotMatch(markup,/Document transfer|pickup confirmation under the Lab Sendout Log/);
 }
 console.log('Verified SoCal Sendout Log precedes automatic courier pickup.');
@@ -295,11 +339,11 @@ console.log('Verified expanded reference documents with distinct PDF icons.');
 for(const market of ['norcal','fl','socal']){
  api.setLocation(market,null);
  for(const markup of [api.procedureForPrint(),api.workflowReference(market)]){
-  assert.equal(markup.includes('tel:+18004633339'),market==='norcal');
-  assert.equal(markup.includes('Call for pickup required'),market==='norcal');
+  assert.equal(markup.includes('tel:+18004633339'),market!=='socal');
+  assert.equal(markup.includes('Call for pickup required'),market!=='socal');
  }
 }
-console.log('Verified NorCal-only FedEx phone pickup instructions.');
+console.log('Verified identical FedEx phone pickup requirements for NorCal and Florida; SoCal unchanged.');
 
 assert.match(defaultMenu,/Nail clipping: sterile cup/);
 assert.match(defaultMenu,/Place nail clippings directly into a sterile cup/);
@@ -319,3 +363,12 @@ for(const market of ['socal','norcal','fl']){
  assert.doesNotMatch(ref,/Gastrointestinal Pathogen Panel \(16\)/);
 }
 console.log('Verified GI-16 hidden across active menus, comparison, search and workflow while GI-17 remains unchanged.');
+
+for(const market of ['socal','norcal','fl']){
+ api.setLocation(market,null);
+ for(const markup of [api.procedureForPrint(),api.workflowReference(market)]){
+  assert.match(markup,/respiratory panels accept either a nasopharyngeal \(NP\) swab or a throat swab/);
+  assert.match(markup,/standalone Strep A panel accepts a throat swab only/);
+ }
+}
+console.log('Verified respiratory specimen rule across menu, collection, search, print and supported market workflows.');

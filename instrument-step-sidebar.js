@@ -79,7 +79,15 @@ const phasePlans={
  "supplies/envi":[[9,"Create order entry"],[20,"Add inventory items"],[24,"Review and correct order"],[28,"Submit purchase order"],[31,"Document and notify"]],
  "supplies/mckesson":[[2,"Sign in and confirm location"],[4,"Find and add items"],[6,"Review and place order"]]
 };
-function phasesFor(total){
+function phasesFor(total,layout){
+ if(layout?.closest(".pmd-shipping-guide")){
+  let start=0;
+  const phases=[...layout.querySelectorAll(".pmd-shipping-phase")].map((section,i)=>{
+   const end=start+section.querySelectorAll("[data-instrument-static-step]").length;
+   const phase={start,end,label:section.dataset.pmdPhase,number:i+1};start=end;return phase;
+  });
+  return start===total?phases:[];
+ }
  let [device,tab="overview"]=decodeURIComponent(location.hash.slice(1)).split("/");
  if(device==="clinitek"&&["combined-qc","monthly-qc","ua-qc","hcg-qc"].includes(tab))tab=total===7?"hcg-qc":"combined-qc";
  const plan=phasePlans[device+"/"+tab]||phasePlans[device+"/*"]||phasePlans["*/"+tab];
@@ -202,7 +210,7 @@ function polishFloatingNav(nav){
   select.addEventListener("change",()=>polishFloatingNav(nav));
  }
  const index=select.selectedIndex,total=select.options.length;
- const phases=nav.matches(".workflow-mobile-nav")?workflowPhases(nav,total):phasesFor(total);
+ const phases=nav.matches(".workflow-mobile-nav")?workflowPhases(nav,total):phasesFor(total,nav.closest(layoutSelector));
  groupOptions(select,phases);
  const phase=phaseAt(phases,index),phaseText=nav.querySelector(".lc-float-phase");
  if(phaseText.textContent!==(phase?.label||""))phaseText.textContent=phase?.label||"";
@@ -249,12 +257,13 @@ function syncMobile(layout,index){
  if(select.value!==String(index))select.value=String(index);
  prev.disabled=index<=0;next.disabled=index>=rows.length-1;
  polishFloatingNav(nav);
- const phases=phasesFor(rows.length);
+ const phases=phasesFor(rows.length,layout);
  if(!allMode(layout))layout.querySelectorAll(".lc-phase-divider").forEach(node=>{if(node.nextElementSibling?.hidden)node.remove();});
  decorateRail(rows,phases);
- decorateCards(cards(layout),phases,allMode(layout),index,layout.classList.contains("instrument-static-layout"));
+ decorateCards(cards(layout),phases,allMode(layout)||layout.classList.contains("instrument-static-layout"),index,layout.classList.contains("instrument-static-layout"));
 }
 function resizeLayout(layout){
+ if(!layout.getClientRects().length)return;
  const narrow=layout.clientWidth<720||window.matchMedia("(pointer: coarse) and (max-width: 1000px) and (max-height: 520px)").matches;
  layout.classList.toggle("is-narrow",narrow);
  const header=document.querySelector(".topbar")?.getBoundingClientRect().bottom||69;
@@ -281,7 +290,7 @@ function cards(layout){
  return [...layout.querySelectorAll(".instrument-step-content .guide-stage > .guide-card,.instrument-step-content .pcr-rn-step,.instrument-step-content .pf-workflow-step.pf-workflow-static,.instrument-step-content .ptg-focused-stage .ptg-stage")].filter(x=>!x.hidden);
 }
 function allMode(layout){
- if(layout.classList.contains("instrument-static-layout"))return true;
+ if(layout.classList.contains("instrument-static-layout"))return layout.dataset.staticMode!=="guided";
  if(layout.querySelector(".guide-view-all,.ptg-all-steps"))return true;
  if(layout.closest(".pcr-rn-guide"))return layout.closest(".pcr-rn-guide").querySelector('[data-pcr-rn-mode="all"][aria-pressed="true"]')!==null;
  return layout.closest(".pf-calibration-guide")!==null&&cards(layout).length>1;
@@ -304,6 +313,7 @@ function setActive(layout,index){
  }
 }
 function updateActive(layout){
+ if(!layout.getClientRects().length)return;
  if(allMode(layout)){
   const list=cards(layout);if(!list.length)return;
   const header=document.querySelector(".topbar")?.getBoundingClientRect().bottom||69;
@@ -362,6 +372,8 @@ function enhance(guide){
 /* Dedicated complete reference workflows share the same rail without
    rewriting clinical instructions or moving individual steps out of context. */
 const staticGuides=[
+ {root:".specialty-method-content",anchor:".nc-pickup-steps",targets:".nc-pickup-steps > li",tone:"qc",key:"specialty-pickup"},
+ {root:".pmd-shipping-guide",anchor:".pmd-shipping-phases",targets:".pmd-shipping-grid > .pmd-shipping-step",tone:"lab",key:"pathmd-shipping",guided:true},
  {root:".poc-relay-body",anchor:".poc-relay-steps",targets:".poc-relay-steps > .poc-relay-step",tone:"lab",key:"relaymed"},
  {root:".calc-fn-guide",anchor:".calc-fn-topic-list",targets:".calc-fn-topic-list > .calc-fn-topic",tone:"lab",key:"calculator-topics",label:"Topics"},
  {root:".ae-guide",anchor:".ae-step-grid",targets:".ae-step-grid > .ae-step",tone:"lab"},
@@ -374,6 +386,7 @@ const staticGuides=[
  {root:".pfl-page",anchor:".pfl-section:has(.pfl-steps)",targets:".pfl-steps > li,.pfl-audit-tour > li",tone:"qc"}
 ];
 function staticLabel(target){
+ if(target.dataset.pickupStepLabel)return target.dataset.pickupStepLabel;
  const heading=target.querySelector("h2,h3,h4,h5")||target.querySelector("strong");
  if(heading)return heading.textContent.trim().replace(/^Step\s*\d+\s*[:.\-–]\s*/i,"");
  if(target.matches(".pfm-list > li")){
@@ -406,6 +419,30 @@ function enhanceStatic(guide,config){
  });
  const nodes=[];for(let node=anchor;node;node=node.nextElementSibling){if(!config.keep||!node.matches(config.keep))nodes.push(node);}
  guide.insertBefore(layout,anchor);layout.append(rail,content);nodes.forEach(node=>content.append(node));
+ if(config.guided){
+  const toolbar=el("div","instrument-static-toolbar"),caption=el("strong"),mode=el("div","guide-mode-switch");
+  mode.setAttribute("role","group");mode.setAttribute("aria-label","Procedure display mode");
+  const guided=el("button"),all=el("button");guided.type=all.type="button";guided.textContent="Step by step";all.textContent="All steps";mode.append(guided,all);toolbar.append(caption,mode);
+  const transport=el("div","instrument-static-transport"),prev=el("button","guide-button"),next=el("button","guide-button primary");
+  prev.type=next.type="button";prev.textContent="← Previous";transport.append(prev,next);
+  content.prepend(toolbar);content.append(transport);
+  let active=0;
+  const change=(focused,index)=>{
+   active=Math.max(0,Math.min(targets.length-1,index));layout.dataset.staticMode=focused?"guided":"all";
+   guided.setAttribute("aria-pressed",String(focused));all.setAttribute("aria-pressed",String(!focused));
+   targets.forEach((target,i)=>{target.hidden=focused&&i!==active;});
+   content.querySelectorAll(".pmd-shipping-phase").forEach(phase=>{phase.hidden=focused&&!phase.contains(targets[active]);});
+   caption.textContent=focused?"Step "+(active+1)+" of "+targets.length:targets.length+" steps · Complete procedure";
+   transport.hidden=!focused;prev.disabled=active===0;next.textContent=active===targets.length-1?"View all steps":"Next step →";
+   manualSteps.set(layout,active);setActive(layout,active);
+  };
+  guided.addEventListener("click",()=>change(true,Math.max(0,buttons(layout).findIndex(b=>b.getAttribute("aria-current")==="step"))));
+  all.addEventListener("click",()=>change(false,active));
+  prev.addEventListener("click",()=>change(true,active-1));
+  next.addEventListener("click",()=>active===targets.length-1?change(false,active):change(true,active+1));
+  buttons(layout).forEach((button,i)=>button.addEventListener("click",event=>{if(layout.dataset.staticMode!=="guided")return;event.stopPropagation();change(true,i);}));
+  layout.dataset.staticMode="all";guided.setAttribute("aria-pressed","false");all.setAttribute("aria-pressed","true");caption.textContent=targets.length+" steps · Complete procedure";transport.hidden=true;
+ }
  const key=routeKey(guide)+"|"+(config.key||"static");setCollapsed(layout,collapseState.get(key)===true);
  toggle.addEventListener("click",()=>{const next=!layout.classList.contains("is-collapsed");collapseState.set(key,next);setCollapsed(layout,next);if(!next)requestAnimationFrame(()=>updateActive(layout));});
  mobileControls(layout,rail);

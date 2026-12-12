@@ -239,13 +239,27 @@ function coverageCount(count,unit){
  const singular={entries:'entry',targets:'target',analytes:'analyte',parameters:'parameter',markers:'marker',results:'result'};
  return count+' listed '+(count===1?(singular[unit]||unit):unit);
 }
-function oneCard(c,idx,withDisc,id){
+// Temporarily suppress all SPOTFIRE pricing displays while retaining pricing configuration.
+const showSpotfirePricing=false;
+// Internal pricing is not included in the public build.
+function spotfireWinter(){return null;}
+function spotfireWinterNotice(){return '';}
+function oneCard(c,idx,withDisc,id,pilot=null){
  const groups=Object.entries(c.groups).map(([name,arr])=>'<div class="ac-group'+(id==='piccolo'&&/calculated/i.test(name)?' ac-calculated-results':'')+'"><h4>'+esc(name)+'</h4><ul>'+arr.map(item=>'<li>'+formatPanelTarget(id,c,item)+'</li>').join('')+'</ul></div>').join('');
 
  const count=Object.values(c.groups).reduce((n,a)=>n+a.length,0);
+ const winter=id==='spotfire'&&pilot?.active&&c.price;
+ const pilotPrice=id==='spotfire'&&pilot&&c.price?(c.spotfireMini?pilot.mini:pilot.full):null;
+ const price=id==='spotfire'&&!showSpotfirePricing?null:(winter?pilotPrice:c.price);
+ const upcomingPrice=pilotPrice&&!winter?'<span class="ac-panel-price ac-panel-price-upcoming" aria-label="Winter panel price '+pilotPrice+' dollars starting December 15"><span>WINTER · DEC 15–FEB 15</span><b>$'+pilotPrice+'</b></span>':'';
+
+ const priceBadges=(price?'<span class="ac-panel-price'+(winter?' ac-panel-price-winter':pilotPrice?' ac-panel-price-regular':'')+'" aria-label="'+(winter?'Winter panel price ':'Panel price ')+price+' dollars"><span>'+(winter?'WINTER PRICE':pilotPrice?'REGULAR · UNTIL DEC 14':'PRICE')+'</span>'+'<b>$'+price+'</b>'+(winter?'<span class="ac-original-price">Regular $'+c.price+'</span><span class="ac-panel-price-dates">DEC 15–FEB 15</span>':'')+'</span>'+upcomingPrice:'');
+ const mark=panelMark(id,c,idx);
+ const markWithPrice=price?'<span class="ac-priced-mark">'+mark+priceBadges+'</span>':id==='spotfire'?'<span class="ac-priced-mark ac-unpriced-mark">'+mark+'</span>':mark;
+
  return '<article class="ac-card'+(c.boxColor?' ac-kit-coded':'')+'" data-assay-card data-assay-device="'+esc(id)+'" data-assay-index="'+tests[id].indexOf(c)+'" style="'+(c.color?'--ac-strip:'+c.color+';--ac-kit-tint:'+(c.tint||'#eef5f8')+';--ac-kit-deep:'+(c.deep||c.color):'')+'">'+
-  '<button type="button" class="ac-card-head" data-assay-open aria-haspopup="dialog" aria-label="Open procedures for '+esc(c.title)+'">'+panelMark(id,c,idx)+
-  '<span class="ac-card-summary"><strong>'+esc(c.title)+'</strong><small>'+(c.countLabel||coverageCount(count,coverageLabel(id,c.groups).unit))+(withDisc?' · '+esc(c.short):'')+(c.boxColor?' · '+esc(c.boxColor):'')+'</small>'+(c.specimen?'<span class="ac-specimen-note">'+esc(c.specimen)+'</span>':'')+(c.marketNote?'<span class="ac-market-note">'+esc(c.marketNote)+'</span>':'')+'</span>'+complexity(c.complexity)+'<span class="ac-action-arrow" aria-hidden="true">›</span></button>'+
+  '<button type="button" class="ac-card-head" data-assay-open aria-haspopup="dialog" aria-label="Open procedures for '+esc(c.title)+'">'+markWithPrice+
+  '<span class="ac-card-summary"><strong>'+esc(c.title)+'</strong>'+'<small>'+(c.countLabel||coverageCount(count,coverageLabel(id,c.groups).unit))+(withDisc?' · '+esc(c.short):'')+(c.boxColor?' · '+esc(c.boxColor):'')+'</small>'+(c.specimen?'<span class="ac-specimen-note">'+esc(c.specimen)+'</span>':'')+(c.marketNote?'<span class="ac-market-note">'+esc(c.marketNote)+'</span>':'')+'</span>'+complexity(c.complexity)+'<span class="ac-action-arrow" aria-hidden="true">›</span></button>'+
   '<div class="ac-card-body">'+(c.specimenNote?'<p class="ac-card-note">'+esc(c.specimenNote)+'</p>':'')+groups+(c.note?'<p class="ac-card-note">'+esc(c.note)+'</p>':'')+(c.source?'<a class="ac-source-link" href="'+esc(c.source)+'" target="_blank" rel="noopener noreferrer">Manufacturer panel details ↗</a>':'')+'</div></article>';
 }
 function availableTests(id){
@@ -257,6 +271,7 @@ function render(section){
  if(!tests[id])return '';
  const list=availableTests(id);
  const isDisc=id==='piccolo';
+ const pilot=id==='spotfire'&&showSpotfirePricing?spotfireWinter():null;
  const heading=isDisc?'Available Piccolo reagent discs':id==='torch'?'Gastrointestinal panel targets':id==='hiv'?'Abbott Determine HIV-1/2 Ag/Ab Combo':id==='mono'?'McKesson Consult Mononucleosis':'Available tests and results';
  const subtitle=isDisc?'Six approved chemistry discs. Accent colors follow the corresponding reagent pouch labeling. Measured and calculated results are separated.':'Select an assay below to review its full analyte or pathogen menu. Categories and complexity labels are assay-specific.';
  let notes='';
@@ -264,12 +279,13 @@ function render(section){
  if(id==='poc'||id==='drug-screen')notes='Rapid antigen and drug-screen assays are kit-dependent. Check the specific product, specimen type, CLIA category, and current lot insert before testing.';
  if(isDisc)notes='CLIA complexity applies to the reagent disc and the approved specimen type, not to an analyte universally. Calculated results are estimates from measured values and required patient information; follow the current manufacturer IFU, instrument settings, and site SOP.';
  return '<section class="assay-catalog" aria-label="'+esc(heading)+'"><header class="ac-title"><div><span class="ac-eyebrow">TEST MENU / ANALYTE REFERENCE</span><h2>'+esc(heading)+'</h2><p>'+esc(subtitle)+'</p></div><span class="ac-count">'+list.length+' '+(list.length===1?'panel':'panels / tests')+'</span></header>'+
-  '<div class="ac-grid '+(isDisc?'ac-disc-grid':'')+(id==='sysmex'?' ac-grid--sysmex':'')+(id==='torch'?' ac-grid--torch':'')+(id==='spotfire'?' ac-grid--spotfire':'')+(id==='sofia'?' ac-grid--sofia':'')+(id==='coagsense'?' ac-grid--coagsense':'')+(id==='poc'?' ac-grid--poc':'')+(id==='hiv'?' ac-grid--hiv':'')+(id==='pathfast'?' ac-grid--pathfast':'')+'">'+list.map((c,i)=>oneCard(c,i,isDisc,id)).join('')+'</div>'+
+  (pilot?spotfireWinterNotice(pilot):'')+
+  '<div class="ac-grid '+(isDisc?'ac-disc-grid':'')+(id==='sysmex'?' ac-grid--sysmex':'')+(id==='torch'?' ac-grid--torch':'')+(id==='spotfire'?' ac-grid--spotfire':'')+(id==='sofia'?' ac-grid--sofia':'')+(id==='coagsense'?' ac-grid--coagsense':'')+(id==='poc'?' ac-grid--poc':'')+(id==='hiv'?' ac-grid--hiv':'')+(id==='pathfast'?' ac-grid--pathfast':'')+'">'+list.map((c,i)=>oneCard(c,i,isDisc,id,pilot)).join('')+'</div>'+
   (notes?'<p class="ac-footnote">'+esc(notes)+'</p>':'')+
   (references[id]?'<p class="ac-reference">Source: <a href="'+references[id]+'" target="_blank" rel="noopener noreferrer">Official test menu / manufacturer reference ↗</a></p>':'')+'</section>';
 }
 function qcMenu(selected){return '<div class="cl-qc-switch" role="group" aria-label="Select Siemens quality-control procedure"><div class="cl-qc-intro"><span class="ac-eyebrow">MONTHLY QUALITY CONTROL</span><h2>Choose the QC method</h2><p>Use the correct material and test-table orientation for each assay.</p></div><div class="cl-qc-switch-buttons">'+
   '<button type="button" data-clinitek-qc="ua-qc" aria-pressed="'+(selected==='ua-qc')+'" class="'+(selected==='ua-qc'?'is-active':'')+'"><strong>Urinalysis strip QC</strong><small>Quantimetrix controls</small><span class="ac-chevron" aria-hidden="true"></span></button>'+
   '<button type="button" data-clinitek-qc="hcg-qc" aria-pressed="'+(selected==='hcg-qc')+'" class="'+(selected==='hcg-qc'?'is-active':'')+'"><strong>Human chorionic gonadotropin QC</strong><small>CLINITEST cassette controls</small><span class="ac-chevron" aria-hidden="true"></span></button></div></div>';}
-window.LAB_ASSAY_CATALOG={render,qcMenu,searchMark,coverageLabel,coverageCount,tests,availableTests,shortLabel,formatTarget,formatPanelTarget,piccoloTargetStatus};
+window.LAB_ASSAY_CATALOG={render,qcMenu,spotfireWinter,spotfireWinterNotice,searchMark,coverageLabel,coverageCount,tests,availableTests,shortLabel,formatTarget,formatPanelTarget,piccoloTargetStatus};
 })();

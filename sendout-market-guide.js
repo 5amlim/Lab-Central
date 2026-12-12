@@ -36,7 +36,7 @@ function selection(mode="guide"){
 function receivingLabSteps(l,region){
  const steps=labs[l].steps;
  const packing=l==="pathmd"?window.LAB_PATHMD_REFERENCE?.regionalPacking(region)||[]:[];
- return packing.length?[...steps.slice(0,-1),...packing.map(([title,body])=>title+": "+body),(region==="norcal"?"Seal the insulated bag and protected lab slip inside the outer FedEx bag. Apply the PathMD shipping label, call FedEx at 800-463-3339 to schedule pickup, and record the tracking number and confirmation in the Sendout Log.":"Seal the insulated bag and protected lab slip inside the outer FedEx bag. Apply the PathMD shipping label, schedule FedEx pickup and record the tracking number and confirmation in the Sendout Log."),steps.at(-1).replace("Follow the approved clinic courier workflow and document handoff. ","")]:l==="pathmd"&&region==="socal"?steps.map(t=>t.replace("Follow the approved clinic courier workflow and document handoff.","Complete the Lab Sendout Log before placing specimens in the designated pickup area for the automatic local courier; no pickup request is needed. Follow the clinic operating-day schedule.")):steps;
+ return packing.length?[...steps.slice(0,-1),...packing.map(([title,body])=>title+": "+body),"Seal the insulated bag and protected lab slip inside the outer FedEx bag. Apply the PathMD shipping label, call FedEx at 800-463-3339 to schedule pickup, and record the tracking number and confirmation in the Sendout Log.",steps.at(-1).replace("Follow the approved clinic courier workflow and document handoff. ","")]:l==="pathmd"&&region==="socal"?steps.map(t=>t.replace("Follow the approved clinic courier workflow and document handoff.","Complete the Lab Sendout Log before placing specimens in the designated pickup area for the automatic local courier; no pickup request is needed. Follow the clinic operating-day schedule.")):steps;
 }
 function receivingLabReference(l,region=market,clinic=site){
  const m=labs[l];if(!m)return null;
@@ -78,8 +78,8 @@ const socalSchedules={
  ["annex","La Cienega","Schedule before 5 PM. Specify in-office or lockbox handoff."]
  ],
  cedars:[
- ["bh","Beverly Hills Flagship","Daily at 5 PM. Call Apollo in the morning for specimens from the previous day/night."],
- ["sm","Santa Monica","Call Cedars Mon–Fri before noon. Call Apollo before 4 PM when needed; specify pickup at the clinic and delivery to the Cedars main lab."],
+ ["bh","Beverly Hills Flagship","Routine pickup: Daily at 5 PM. After hours: Call Apollo the next morning for specimens collected after pickup."],
+ ["sm","Santa Monica","Routine pickup: Call Cedars Mon–Fri before noon. Additional pickup: Call Apollo before 4 PM. Courier instructions: Request clinic pickup and delivery to the Cedars main lab."],
  ["mb","Manhattan Beach","Call Apollo for pickup."],
  ["annex","La Cienega","Call Apollo for pickup."]
  ],
@@ -98,7 +98,11 @@ const questClinicAccounts={
  ny:[['ues','Upper East Side','48000151','48046353'],['tribeca','Tribeca','48050010'],['hamptons','Hamptons','48049895'],['fifth','5th Avenue','48002624'],['gramercy','Gramercy','48053433'],['hudson','Hudson Yards','48006907'],['hq','NY - HQ','48000143']],
  fl:[['palm','Palm Beach','39725605'],['boca','Boca Raton','11560194'],['coral','Coral Gables','11560194']]
 };
+const labcorpClinicAccounts={};
+const labcorpAccudrawUrl='https://accudraw.labcorp.com/accudraw-ui/client';
+const labcorpPasswordNote='Password: refer to the market-specific portal login spreadsheet.';
 function clinicPickupSchedule(region,lab){
+ if(region==='socal'&&lab==='labcorp')return socalPickupSchedule(lab).map(([id,name,schedule])=>[id,name,schedule,labcorpClinicAccounts[id]?[{label:'Labcorp account',number:labcorpClinicAccounts[id]}]:[]]);
  if(region==='norcal'&&lab==='quest')return [];
  if(lab!=='quest')return region==='socal'?socalPickupSchedule(lab):[];
  return (questClinicAccounts[region]||[]).map(([id,name,current,legacy])=>{
@@ -125,13 +129,13 @@ function kitPickupLabs(region){const notify=region==='norcal'?' Notify lab perso
    'Enter the actual ready time and staffed closing time.',
    'Select Schedule pickup and save the confirmation.'],cues:{1:['Today’s pickups','VIEW MY PICKUPS','SCHEDULE A PICKUP'],2:['1. Pickup Address','Contact name: approved clinic contact','Pickup address: selected clinic'],7:['FedEx pickup','Schedule pickup']},
    after:'Record the tracking number and pickup confirmation in the Sendout Log.'+notify,
-   timing:'Recommended collection: Monday through Friday. Request FedEx pickup before 12:00 PM local time and confirm same-day shipment before drawing. Check the clinic-specific cutoff, particularly on Fridays and before holidays. Avoid routine weekend draws. If shipment is delayed after collection, keep the kit at room temperature and contact GRAIL (833-694-2553); do not refrigerate or freeze.'},
+   timing:'Collection days: Monday–Friday. Avoid routine weekend draws.\nBefore drawing: Request FedEx pickup before noon (local time) and confirm same-day shipment.\nFridays & holidays: Check your clinic’s pickup cutoff, especially on Fridays and before holidays.\nIf shipping is delayed: Keep the collected kit at room temperature. Do not refrigerate or freeze. Call GRAIL at 833-694-2553.'},
   phone:{label:'Phone',method:'Call FedEx',phone:'800-463-3339',phoneLabel:'FedEx pickup',phoneSource:pickupContactSources.fedex,
    ready:['Prepaid label and tracking number','Clinic address, contact name and phone','Package count, weight and service on label','Ready time, closing time and pickup location'],
    steps:['Call FedEx and say “Schedule a pickup.”','Provide the prepaid label tracking number and clinic details. Confirm any pickup charges before accepting.','Confirm the pickup window and request a confirmation number.'],
    script:'Hi, this is Sollis Health. I need a pickup for a prepaid FedEx shipment containing a lab specimen. I have the tracking number ready. Our clinic is at [address], the package is ready at [time], and we close at [time]. Pickup is at [location]. Can you confirm the pickup window and give me a confirmation number?',
    after:'Record the tracking number and pickup confirmation in the Sendout Log.'+notify,
-   timing:'Recommended collection: Monday through Friday. Request FedEx pickup before 12:00 PM local time and confirm same-day shipment before drawing. Check the clinic-specific cutoff, particularly on Fridays and before holidays. Avoid routine weekend draws. If shipment is delayed after collection, keep the kit at room temperature and contact GRAIL (833-694-2553); do not refrigerate or freeze.'
+   timing:'Collection days: Monday–Friday. Avoid routine weekend draws.\nBefore drawing: Request FedEx pickup before noon (local time) and confirm same-day shipment.\nFridays & holidays: Check your clinic’s pickup cutoff, especially on Fridays and before holidays.\nIf shipping is delayed: Keep the collected kit at room temperature. Do not refrigerate or freeze. Call GRAIL at 833-694-2553.'
   }}},
  {id:'wyndly',name:'Wyndly Allergy (USPS)',sub:'Allergy tests',method:'Online request',modes:{
   main:{method:'USPS online request',url:'https://www.usps.com/',steps:[
@@ -184,13 +188,18 @@ function specialtyTesting(selectedKit,logoTile){
   return '<figure class="specialty-kit-figure"><a href="'+path+'" data-image-zoom aria-label="Zoom '+esc(title)+'">'+
    '<img src="'+path+'" alt="'+esc(alt)+'"></a><figcaption><strong>'+esc(title)+'</strong> <a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(credit)+'</a></figcaption></figure>';
  }).join('');
+ const stepLabels={
+  online:['Sign in to FedEx','Schedule a pickup','Confirm pickup address','Select package type','Enter count and weight','Choose pickup date','Set ready and closing times','Submit and save confirmation'],
+  phone:['Call FedEx','Provide shipment details','Confirm pickup window'],
+  main:['Sign in to USPS','Schedule a pickup','Check availability','Select reception','Choose pickup date','Enter package quantities','Enter estimated weight','Complete materials declaration','Submit and record confirmation']
+ };
  const methodPanel=(l,key,m)=>{
   return '<div class="specialty-method-content" id="specialty-pickup-'+key+'" data-specialty-method-panel="'+key+'"'+(key===defaultMethod?'':' hidden')+'>'+
-   (m.url?'<a class="nc-pickup-portal" href="'+esc(m.url)+'" target="_blank" rel="noopener noreferrer">Open '+(l.id==="galleri"?"FedEx":"USPS")+' portal ↗</a>':'')+
-   (m.phone?'<div class="nc-pickup-key"><small>FEDEX PICKUP</small><a href="tel:'+esc(m.phone)+'">'+esc(m.phone)+'</a></div>':'')+
+   (m.url?'<a class="nc-pickup-portal" href="'+esc(m.url)+'" target="_blank" rel="noopener noreferrer">'+(l.id==="galleri"?'<span class="pickup-fedex-wordmark" aria-hidden="true"><span>Fed</span><span>Ex</span></span> ':'')+'Open '+(l.id==="galleri"?"FedEx":"USPS")+' portal ↗</a>':'')+
+   (m.phone?'<div class="nc-pickup-key"><span class="pickup-fedex-wordmark" aria-hidden="true"><span>Fed</span><span>Ex</span></span><small>FEDEX PICKUP</small><a href="tel:'+esc(m.phone)+'">'+esc(m.phone)+'</a></div>':'')+
    (m.ready?.length?'<div class="nc-galleri-ready"><strong>Have ready</strong><ul>'+m.ready.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>':'')+
    (m.script?'<div class="nc-galleri-script"><strong>What to say</strong><p>'+esc(m.script)+'</p></div>':'')+
-   '<ol class="nc-pickup-steps">'+m.steps.map((step,i)=>{const shot=key!=="phone"&&shots[l.id]?.[i];return '<li><span aria-hidden="true">'+(i+1)+'</span><div>'+esc(step)+(shot?'<div class="nc-pickup-cue"><small>ACTUAL PORTAL SCREEN · MAY 2026</small><a href="assets/pickup-screens/'+shot[0]+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/pickup-screens/'+shot[0]+'" alt="'+esc(shot[1])+'" style="display:block;max-width:100%;height:auto"></a></div>':'')+'</div></li>';}).join('')+'</ol>'+
+   '<ol class="nc-pickup-steps">'+m.steps.map((step,i)=>{const shot=key!=="phone"&&shots[l.id]?.[i];return '<li data-pickup-step-label="'+esc(stepLabels[key]?.[i]||step)+'"><span aria-hidden="true">'+(i+1)+'</span><div>'+esc(step)+(shot?'<div class="nc-pickup-cue"><small>ACTUAL PORTAL SCREEN · MAY 2026</small><a href="assets/pickup-screens/'+shot[0]+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/pickup-screens/'+shot[0]+'" alt="'+esc(shot[1])+'" style="display:block;max-width:100%;height:auto"></a></div>':'')+'</div></li>';}).join('')+'</ol>'+
    (m.after?'<div class="nc-galleri-after"><strong>After scheduling</strong><p>'+esc(m.after)+'</p></div>':'')+'</div>';
  };
  return '<div class="lc-sendout specialty-testing" data-specialty-testing><div class="specialty-body">'+
@@ -253,7 +262,7 @@ function pickupSchedulingLabs(region){
    "Provide the correct clinic account, pickup address, phone number and specimen temperature.",
    "Confirm the pickup number and ETA. Keep STAT bags separate from routine pickup."]}}},
  {id:"labcorp",name:"Labcorp",sub:"Routine and STAT pickups",method:"Online or phone",modes:{
-  routine:{label:"Routine",method:"Online or phone",...contact,url:"https://link.labcorp.com/dashboard",steps:[
+  routine:{label:"Routine",method:"Online or phone",...contact,url:"https://link.labcorp.com/dashboard",...(socal?{collectionUrl:labcorpAccudrawUrl,loginNote:labcorpPasswordNote}:{}),steps:[
    "Confirm the standing courier if one is established; do not request duplicate pickup.",
    "If pickup is not confirmed, use Labcorp Link with the approved clinic account or call "+contact.phone+" and ask for specimen pickup / Logistics.",
    "Select Specimen Pickup, verify the clinic and request details, then click Submit Request. Alternatively, use the approved local dispatch contact.",
@@ -264,30 +273,26 @@ function pickupSchedulingLabs(region){
    "Confirm ETA and pickup confirmation; do not rely on routine pickup."]}}}
  ];
  if(socal)labs.push(
- {id:"cedars",name:"Cedars-Sinai",sub:"Weekday and weekend courier",method:"Local courier or Apollo",modes:{
-  weekday:{label:"Weekday",method:"Approved local courier",phone:"310-423-2200",phoneLabel:"Laboratory outreach",phoneSource:pickupContactSources.cedars,phoneNote:"Public laboratory outreach number. Existing internal courier number 310-423-2233 requires confirmation with Cedars or your supervisor.",steps:["Use the clinic schedule below and the approved local courier contact. Confirm the direct Cedars courier number with outreach or use Apollo at 800-873-3444 when indicated.","Confirm the pickup and specimen temperature."]},
-  weekend:{label:"Weekend / additional",method:"Approved Apollo procedure",phone:"800-873-3444",phoneLabel:"Apollo courier",phoneSource:pickupContactSources.apollo,phoneNote:"Main number verified; confirm current menu option for the Sollis account.",steps:["Call Apollo at 800-873-3444 for additional or after-hours pickup; follow the approved account procedure.","Follow the clinic-specific timing below and confirm specimen temperature."]}}}
+ {id:"cedars",name:"Cedars-Sinai",sub:"Regular and after-hours courier",method:"Local courier or Apollo",modes:{
+  weekday:{method:"Local courier or Apollo",phone:"310-423-2233",phoneLabel:"Cedars courier",alternatePhone:"800-873-3444",alternatePhoneLabel:"Apollo 24h Courier",alternateOption:"2",deliveryDestination:"Cedars main lab",steps:[]}}}
  );
- if(region==="fl")labs.push({id:"pathmd",name:"PathMD",sub:"FedEx shipping",method:"FedEx",modes:{main:{method:"Schedule FedEx pickup",steps:[
-  "Place the insulated PathMD bag and dry printed lab slip in the outer FedEx bag. Seal it and attach the PathMD shipping label.",
-  "Schedule FedEx pickup using the approved clinic account and confirm the pickup window.",
-  "Record the FedEx tracking number and pickup confirmation in the Sendout Log."]}}});
+ if(region==="fl")labs.push({id:'pathmd',name:'PathMD',sub:'FedEx shipping · Call for pickup required',method:'Call FedEx',modes:{
+  main:{method:'Call FedEx to schedule pickup',phone:'800-463-3339',phoneLabel:'FedEx pickup',phoneSource:'https://www.fedex.com/en-us/shipping/schedule-manage-pickups.html',ready:['PathMD shipping label and tracking number','Clinic address and contact details','Package count, ready time and closing time'],steps:['Place the insulated PathMD bag and dry printed lab slip in the outer FedEx bag. Seal it and attach the PathMD shipping label.','Call 800-463-3339 and say “Schedule a pickup.” Provide the shipment and clinic details, and confirm the pickup window.','Record the FedEx tracking number and pickup confirmation in the Sendout Log.']}}});
  if(socal)labs.push(
  {id:"pathmd",name:"PathMD",sub:"Automatic local courier",method:"Automatic pickup",modes:{main:{method:"Standing courier pickup",steps:[
   "Complete the Lab Sendout Log before staging specimens. PathMD courier pickup is automatic on the scheduled clinic operating days. No pickup request is needed.",
-  "Place the packed specimen in the designated pickup location according to the clinic schedule below. Maintain required specimen conditions until pickup.",
-  "La Cienega: no Saturday or Sunday pickup. Manhattan Beach: no Sunday pickup."]}}}
+  "Place the packed specimen in the designated pickup location according to the clinic schedule below. Maintain required specimen conditions until pickup."]}}}
  );
  labs.push(...kitPickupLabs(region));
  if(socal)labs.push({id:"kits",name:"Special test kits",sub:"If applicable",method:"Kit-specific carrier",modes:{main:{method:"Approved carrier procedure",steps:["Follow the specific kit's approved carrier and pickup procedure.","Request pickup if required and verify clinic address, package count, ready time, and tracking or confirmation number before handoff."]}}});
  return labs;
 }
 function pickupModeText(m){
- return [m.phone?(m.phoneLabel||'Phone')+': '+m.phone+'.':'',m.phoneNote||'',m.ready?.length?'Have ready: '+m.ready.join('; ')+'.':'',m.steps.join(' '),m.script?'Call script: '+m.script:'',m.after||'',m.timing||''].filter(Boolean).join(' ');
+ return [m.phone?(m.phoneLabel||'Phone')+': '+m.phone+'.':'',m.phoneNote||'',m.alternatePhone?(m.alternatePhoneLabel||'Alternate courier')+': '+m.alternatePhone+(m.alternateOption?', option '+m.alternateOption:'')+'.':'',m.account?(m.accountLabel||'Account')+': '+m.account+'.':'',m.deliveryDestination?'Deliver to: '+m.deliveryDestination+'.':'',m.collectionUrl?'AccuDraw collection portal: '+m.collectionUrl+'.':'',m.loginNote||'',m.ready?.length?'Have ready: '+m.ready.join('; ')+'.':'',m.steps.join(' '),m.script?'Call script: '+m.script:'',m.after||'',(m.timing||'').replace(/\n/g,' ')].filter(Boolean).join(' ');
 }
 function pickupSchedulingPoints(region){
  const available=pickupSchedulingLabs(region);
- return available.length?[["Verify or request pickup",pickupSchedulingLead(region)],...available.flatMap(l=>[...Object.values(l.modes).map(m=>[l.name+(m.label?" · "+m.label:""),"Owner: "+pickupOwner(region,l.id)+". "+pickupModeText(m),m.url]),...(region==="socal"?socalPickupSchedule(l.id).map(r=>[l.name+" · "+r[1],r[2]]):[])])]:[];
+ return available.length?[["Verify or request pickup",pickupSchedulingLead(region)],...available.flatMap(l=>[...Object.values(l.modes).map(m=>[l.name+(m.label?" · "+m.label:""),"Owner: "+pickupOwner(region,l.id)+". "+pickupModeText(m),m.url]),...(region==="socal"?clinicPickupSchedule(region,l.id).map(r=>[l.name+" · "+r[1],r[2]+(r[3]?.length?" "+r[3].map(a=>a.label+": "+a.number+".").join(" "):"")]):[])])]:[];
 }
 function pickupSchedulingHtml(region){
  return '<ul class="collection-handoff-list">'+pickupSchedulingPoints(region).map(([title,desc,url])=>'<li><strong>'+E(title)+'</strong> '+E(desc)+(url?' <a class="collection-handoff-inline-guide" href="'+E(url)+'" target="_blank" rel="noopener noreferrer">Open portal ↗</a>':'')+'</li>').join('')+'</ul>';

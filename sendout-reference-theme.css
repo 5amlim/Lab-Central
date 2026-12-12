@@ -552,22 +552,17 @@
  #mainContent.sendout-wide:not(.orders-overview) .workflow-summary-inner {background:#fff!important;backdrop-filter:none!important;}
  /* Keep desktop navigation sticky; the list follows the active step, not the mouse wheel. */
  #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-phases {flex:1 1 auto;min-height:0;overflow:hidden;scrollbar-width:none;}
- #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-jump {flex:none;display:block;min-width:0;width:100%;margin:0;padding:0 18px 10px;background:var(--card);border:1px solid var(--line);border-block:0;box-sizing:border-box;}
- #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-jump select {width:100%;min-width:0;min-height:32px;padding:5px 8px;border:1px solid var(--line2);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:13px;cursor:pointer;}
- #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-jump select:focus-visible {outline:2px solid var(--navy);outline-offset:2px;}
  @container (max-width:760px) {
   #mainContent.sendout-wide:not(.orders-overview) .workflow-step-rail,
   #mainContent.sendout-wide:not(.orders-overview).workflow-summary-visible .workflow-step-rail {position:static;max-height:none;}
   #mainContent.sendout-wide:not(.orders-overview) #workflow-rail-body,
   #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-phases {overflow:visible;max-height:none;flex:none;}
-  #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-jump {display:none;}
  }
  @media (max-height:460px) {
   #mainContent.sendout-wide:not(.orders-overview) .workflow-step-rail,
   #mainContent.sendout-wide:not(.orders-overview).workflow-summary-visible .workflow-step-rail {position:static;max-height:none;}
   #mainContent.sendout-wide:not(.orders-overview) #workflow-rail-body,
   #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-phases {overflow:visible;max-height:none;flex:none;}
-  #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-jump {display:none;}
  }
  body:has(#mainContent.sendout-wide:not(.orders-overview)) .lc-page-scroll-cue {display:none!important;}
  #mainContent.sendout-wide .workflow-main :is(.req-intake-checklist>li,.reference-do>li,.collection-handoff-list>li,.ny-check-list>li)::before {content:"•"!important;}
@@ -658,3 +653,47 @@
   #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.requisition-intake,.branch-panel,.workflow-step,.collection-handoff-card){scroll-margin-top:150px}
  }
 }
+
+/* Cedars: quiet labels, readable instructions and compact spacing. */
+.cedars-pickup-detail{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;margin:5px 0;line-height:1.5}
+.cedars-pickup-label{display:inline-block;font-size:.78em;font-weight:600;color:#526d7b;background:#eaf0f3;border-radius:4px;padding:1px 6px;white-space:normal}
+.cedars-pickup-value{flex:1 1 150px;min-width:0;font-size:.93em;color:#405a6b;overflow-wrap:break-word}
+@media print{.cedars-pickup-label{background:none;padding:0}}
+
+/* Keep Apollo's phone, option and account together. */
+.nc-pickup-key.cedars-apollo-contact{display:grid;gap:8px}
+.nc-pickup-panel .nc-pickup-key:has(+ .cedars-apollo-contact) > small,.nc-pickup-panel .cedars-apollo-phone > small{font-size:15px;font-weight:700;letter-spacing:0;color:#304f61;line-height:1.4}
+.cedars-apollo-phone,.cedars-apollo-meta,.cedars-apollo-account{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;min-width:0}
+.nc-pickup-panel .nc-pickup-key:has(+ .cedars-apollo-contact),.nc-pickup-panel .cedars-apollo-phone{display:grid;grid-template-columns:minmax(0,1fr) max-content max-content;align-items:center;gap:6px 10px}
+.nc-pickup-panel .nc-pickup-key:has(+ .cedars-apollo-contact)>a,.nc-pickup-panel .cedars-apollo-phone>a{text-align:right;white-space:nowrap}
+.nc-pickup-panel .nc-pickup-key:has(+ .cedars-apollo-contact)>.nc-pickup-status,.nc-pickup-panel .cedars-apollo-phone>.nc-pickup-status{grid-column:2/-1;justify-self:end}
+.nc-pickup-panel .nc-pickup-key:has(+ .cedars-apollo-contact)>.nc-pickup-status:empty,.nc-pickup-panel .cedars-apollo-phone>.nc-pickup-status:empty{display:none}
+@media(max-width:420px){.nc-pickup-panel .nc-pickup-key:has(+ .cedars-apollo-contact),.nc-pickup-panel .cedars-apollo-phone{grid-template-columns:minmax(0,1fr) max-content}.nc-pickup-panel .nc-pickup-key:has(+ .cedars-apollo-contact)>small,.nc-pickup-panel .cedars-apollo-phone>small{grid-column:1/-1}.nc-pickup-panel .nc-pickup-key:has(+ .cedars-apollo-contact)>.nc-pickup-status,.nc-pickup-panel .cedars-apollo-phone>.nc-pickup-status{grid-column:1/-1}}
+.cedars-apollo-meta{border-top:1px solid #dce6eb;padding-top:8px;font-size:13px;color:#526d7b}
+.cedars-apollo-meta b{color:#2c485a;font-weight:700}
+.cedars-apollo-account,.cedars-apollo-destination{padding-left:12px;border-left:1px solid #dce6eb}
+.cedars-apollo-destination{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:4px 6px;min-width:0}
+@media(max-width:600px){.cedars-apollo-destination{flex-basis:100%;padding-left:0;border-left:0}}
+.nc-pickup-steps:empty{display:none!important}
+.pickup-fedex-wordmark{display:inline-flex;align-items:baseline;flex:none;font-family:Arial,Helvetica,sans-serif;font-size:19px;font-weight:900;letter-spacing:-1px;line-height:1;white-space:nowrap}
+.pickup-fedex-wordmark>span:first-child{color:#4d148c}
+.pickup-fedex-wordmark>span:last-child{color:#ff6600}
+@media(max-width:420px){.cedars-apollo-account{border-left:0;padding-left:0}.cedars-apollo-meta{gap:8px 16px}}
+
+/* Galleri collection and shipping: short, scannable instruction rows. */
+.galleri-timing-details{display:grid;gap:0;margin-top:8px}
+.galleri-timing-row{display:grid;grid-template-columns:minmax(110px,140px) minmax(0,1fr);gap:6px 12px;align-items:baseline;padding:7px 0;font-size:13px;line-height:1.5;color:#405d70}
+.galleri-timing-row+.galleri-timing-row{border-top:1px solid #e0e8ed}
+.galleri-timing-row>b{font-weight:650;color:#304f61}
+.galleri-timing-row:last-child>span{color:#304f61}
+@media(max-width:600px){.galleri-timing-row{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+.nc-pickup-portal:has(>.pickup-fedex-wordmark){display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;box-sizing:border-box;text-align:right}
+.nc-pickup-portal .pickup-fedex-wordmark{vertical-align:middle;margin-right:auto}
+/* Leave the carrier mark at left; group pickup contact controls at right. */
+.nc-pickup-key>.pickup-fedex-wordmark{margin-right:auto}
+.nc-pickup-key:has(>.pickup-fedex-wordmark)>small{margin-left:auto;text-align:right}
+.nc-pickup-key:has(>.pickup-fedex-wordmark)>a{white-space:nowrap;text-align:right}
+.nc-pickup-key:has(>.pickup-fedex-wordmark)>.nc-pickup-status:empty{display:none}
+.nc-pickup-key:has(>.pickup-fedex-wordmark)>.nc-pickup-status:not(:empty){flex-basis:100%;text-align:right}
+@media(max-width:480px){.nc-pickup-key:has(>.pickup-fedex-wordmark){justify-content:flex-end}.nc-pickup-key>.pickup-fedex-wordmark{margin-right:auto}.nc-pickup-key:has(>.pickup-fedex-wordmark)>small{margin-left:0}}

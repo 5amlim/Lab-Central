@@ -97,7 +97,7 @@ function setLocation(market,clinic){selectedMarket=market;selectedClinic=clinic;
 
 function safeSearch(s){return String(s).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/\be\.?\s*coli\b/g,"escherichia coli").replace(/\bstrep a\b/g,"streptococcus pyogenes");}
 function searchText(p){
- return safeSearch([p.name,p.order,p.category,p.terms,...Object.values(p.groups).flat()].join(" "));
+ return safeSearch([p.name,p.order,p.category,p.terms,pmdSpecimenSource(p).label,...Object.values(p.groups).flat()].join(" "));
 }
 function filtered(){
  const needle=safeSearch(query.trim());
@@ -138,13 +138,13 @@ function pmdPicture(kind){
  return bg+art+'</svg>';
 }
 const pmdLabels='<strong>Label the tube itself:</strong> patient first and last name, DOB, collection <strong>date and time</strong>, <strong>specimen source</strong> and <strong>collector initials</strong>. Keep the barcode readable.';
-// Source labels reflect the existing Sollis instructions. Verify anatomical sites not specified by the supplied menu.
+// Respiratory specimen sources reflect the Sollis update of December 11, 2026. Verify other anatomical sites not specified by the supplied menu.
+const respiratorySourceLabel="Nasopharyngeal (NP) or throat swab";
+const strepSourceLabel="Throat swab only";
+const respiratorySourceRule="PathMD respiratory panels accept either a nasopharyngeal (NP) swab or a throat swab. The standalone Strep A panel accepts a throat swab only.";
 function pmdSpecimenSource(p){
+ if(p.category==="Respiratory")return {label:p.id==="strep-a"?strepSourceLabel:respiratorySourceLabel,verify:false};
  const sources={
-  'resp-plus':{label:'Respiratory swab',verify:true},
-  'peds-resp':{label:'Respiratory swab',verify:true},
-  'resp-limited':{label:'Tonsillar / oropharyngeal swab',verify:false},
-  'strep-a':{label:'Throat swab',verify:true},
   'gi':{label:'Stool',verify:false},
   'gi-plus':{label:'Stool',verify:false},
   'uti-standard':{label:'Urine',verify:false},
@@ -181,6 +181,10 @@ function pmdCollectionMode(p){
  return "swab";
 }
 function pmdCollectionSteps(mode){
+ if(mode==="np"||mode==="throat")return [
+  mode==="np"?["Collect nasopharyngeal swab","Follow the approved NP collection procedure; swab follows the nasal floor, parallel to the palate.","np-site"]:["Collect throat swab","Swab the tonsillar pillars and posterior pharynx, avoiding the tongue, teeth and cheeks.","throat-site"],
+  ["Place swab into white-top tube","Place the collected swab into the PathMD white-top tube following the approved kit instructions.","swab-tube"]
+ ];
  if(mode==="urine")return [
   ["Collect urine","Collect the urine specimen in a sterile cup.","urine-cup"],
   ["Mix with the thick swab","Place the thick swab into the urine in the sterile cup and mix 10 times.","urine-mix"],
@@ -196,18 +200,30 @@ function pmdCollectionSteps(mode){
   ["Place swab into white-top tube","Place the collected swab into the PathMD white-top tube following the approved kit instructions.","swab-tube"]
  ];
 }
-function pmdStepCards(mode){
+function pmdStepCards(mode,processing=false){
  return '<div class="pmd-collection-steps">'+pmdCollectionSteps(mode).map(([title,description,picture],index)=>
-  '<div class="pmd-collection-step"><div class="pmd-step-picture">'+pmdPicture(picture)+(picture==='urine-mix'?'<button type="button" class="lc-demo-replay" data-lc-demo aria-label="Replay illustrative swab mixing demonstration"><span aria-hidden="true">↻</span> Replay mixing</button>':'')+'</div><div class="pmd-collection-step-copy"><span class="pmd-collection-step-no">STEP '+String(index+1).padStart(2,"0")+'</span><strong>'+e(title)+'</strong><p>'+e(description)+'</p></div></div>').join('')+'</div>';
+  '<div class="pmd-collection-step"><div class="pmd-step-picture">'+(picture==='np-site'||picture==='throat-site'?respiratorySiteArt(picture==='np-site'?'np':'throat'):pmdPicture(picture))+(picture==='urine-mix'?'<button type="button" class="lc-demo-replay" data-lc-demo aria-label="Replay illustrative swab mixing demonstration"><span aria-hidden="true">↻</span> Replay mixing</button>':'')+'</div><div class="pmd-collection-step-copy"><span class="pmd-collection-step-no">'+(processing?"PREP ":"STEP ")+String(index+1).padStart(2,"0")+'</span><strong>'+e(title)+'</strong><p>'+e(description)+'</p></div></div>').join('')+'</div>';
+}
+// Simplified anatomical site diagrams; not to scale or a replacement for collection training.
+function respiratorySiteArt(kind){
+ const np='<path d="M172 17C151 6 123 6 104 14C86 21 77 33 78 46C78 52 81 56 78 60C74 65 69 69 62 73L54 79Q50 83 56 85L67 86Q71 86 72 90L72 94Q64 97 70 100L75 101Q69 104 73 107L75 112Q75 120 86 124Q96 128 108 125L116 150H176L172 121C186 104 194 84 193 63C192 41 184 26 172 17Z" fill="#f5e4d8" stroke="#879ea7" stroke-width="1.7" stroke-linejoin="round"/><path d="M66 84Q84 53 118 54C135 54 146 62 149 72L149 97H139L135 84H72Z" fill="#eac0b6" stroke="#bc948e" stroke-width="1.4" stroke-linejoin="round"/><path d="M78 87L128 87Q136 89 140 98L143 116H133L127 101Q106 99 79 98Z" fill="#fff8ef" stroke="#c6a79b" stroke-width="1.3"/><path d="M81 101Q101 95 124 103L131 114Q104 117 86 109Z" fill="#d99b99"/><path d="M151 73Q156 92 151 118" fill="none" stroke="#b58f88" stroke-width="3" stroke-linecap="round"/><path d="M82 54Q88 50 94 54M83 57Q88 60 92 56" fill="none" stroke="#8c7f7b" stroke-width="1.4" stroke-linecap="round"/><path d="M63 84Q67 81 72 83M72 101L80 101" fill="none" stroke="#a1837d" stroke-width="1.3" stroke-linecap="round"/><path d="M12 81H137" stroke="#638e9e" stroke-width="2.4" stroke-linecap="round"/><rect x="132" y="78" width="13" height="6" rx="3" fill="#fff" stroke="#537b90" stroke-width="1.3"/><circle cx="145" cy="81" r="9" fill="none" stroke="#268676" stroke-width="1.5" stroke-dasharray="3 2"/><path d="M145 70L164 37H218" fill="none" stroke="#268676" stroke-width="1.2"/><text x="218" y="30" text-anchor="end" fill="#256c63" font-size="10" font-weight="700">Nasopharynx</text>';
+ const throat='<path d="M56 69Q60 25 119 25Q178 25 184 69Q177 128 120 135Q63 128 56 69Z" fill="#c7827e" stroke="#ac7773" stroke-width="1.6"/><path d="M67 65Q78 38 120 40Q162 38 173 65L164 108Q120 128 76 108Z" fill="#8f5358"/><path d="M73 57Q95 43 120 51Q145 43 167 57L158 69Q145 61 130 68L126 82Q120 90 114 82L110 68Q95 61 82 69Z" fill="#e8b1a6"/><path d="M81 111Q120 87 159 111Q139 128 120 128Q101 128 81 111Z" fill="#db9693"/><path d="M78 68Q92 78 90 103M162 68Q148 78 150 103" fill="none" stroke="#e8b1a6" stroke-width="7" stroke-linecap="round"/><ellipse cx="94" cy="84" rx="8" ry="13" fill="#d99189"/><ellipse cx="146" cy="84" rx="8" ry="13" fill="#d99189"/><path d="M208 125L151 88" stroke="#638e9e" stroke-width="3" stroke-linecap="round"/><ellipse cx="145" cy="84" rx="8" ry="4" transform="rotate(32 145 84)" fill="#fff" stroke="#537b90" stroke-width="1.4"/><path d="M94 69Q120 61 146 69" stroke="#9ed7c9" stroke-width="2" fill="none" stroke-dasharray="3 3"/><circle cx="94" cy="84" r="15" fill="none" stroke="#9ed7c9" stroke-width="1.5" stroke-dasharray="3 2"/><circle cx="146" cy="84" r="15" fill="none" stroke="#9ed7c9" stroke-width="1.5" stroke-dasharray="3 2"/><path d="M145 65L175 24H221" fill="none" stroke="#268676" stroke-width="1.2"/><text x="221" y="17" text-anchor="end" fill="#256c63" font-size="10" font-weight="700">Tonsillar areas</text>';
+ return '<svg viewBox="0 0 240 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(kind==='np'?'Schematic of the nasopharyngeal collection site, with the swab parallel to the palate':'Schematic of the throat and tonsillar collection sites')+'" font-family="Arial,sans-serif"><rect width="240" height="155" rx="10" fill="#f4f8fc"/>'+(kind==='np'?np:throat)+'</svg>';
+}
+function respiratorySiteCards(throatOnly=false){
+ return '<section class="pmd-respiratory-sites" aria-label="Respiratory specimen collection sites">'+(throatOnly?'':shippingSpecimenProcessing("np"))+shippingSpecimenProcessing("throat")+respiratorySiteNote()+'</section>';
+}
+function respiratorySiteNote(){
+ return '<small class="pmd-site-source">Site illustrations are schematic. For trained personnel; follow the approved collection procedure. <a href="https://www.cdc.gov/covid/hcp/clinical-care/clinical-specimen-guidelines.html" target="_blank" rel="noopener noreferrer">Collection technique reference (CDC)</a>.</small>';
 }
 function pmdCollection(p){
  const mode=pmdCollectionMode(p);
  const source=pmdSpecimenSource(p);
  const note=mode==="urine"?"URINE · THICK SWAB × 10":mode==="stool"?"STOOL · THICK SWAB":mode==="urine-or-swab"?"URINE OR SITE SWAB":source.label.toUpperCase();
- const pharyngitisNote=p.id==="resp-limited"?
+ const pharyngitisNote=p.category==="Respiratory"?
   '<aside class="pmd-pharyngitis-note" aria-label="Pharyngitis and tonsillar swab collection">'+
   '<strong>PHARYNGITIS / TONSILLAR SWAB</strong>'+
-  '<p>A tonsillar (oropharyngeal) swab can be used for this panel. Swab the tonsillar pillars and posterior pharynx, avoiding contact with the tongue, teeth and cheeks. Place the collected swab in the PathMD white-top tube.</p></aside>':'';
+  '<p>For throat collection, swab the tonsillar pillars and posterior pharynx, avoiding contact with the tongue, teeth and cheeks. Place the collected swab in the PathMD white-top tube.</p></aside>':'';
  const paths=source.variableTube?'<div class="pmd-collection-path"><h5>Nail clipping · Sterile specimen cup</h5><div class="pmd-collection-steps"><div class="pmd-collection-step"><div class="pmd-step-picture">'+pmdPicture('nail-cup')+'</div><div class="pmd-collection-step-copy"><strong>Place nail clippings directly into a sterile cup</strong><p>Close the cup securely and label the container. Do not place nail clippings in the white-top swab tube. Confirm specimen-specific transport conditions with PathMD.</p></div></div></div></div><div class="pmd-collection-path"><h5>Wound swab · White-top tube</h5>'+pmdStepCards("swab")+'</div>':mode==="urine-or-swab"?
   '<div class="pmd-collection-path"><h5>Urine specimen</h5><p>When urine is the approved specimen source for the ordered panel:</p>'+pmdStepCards("urine")+'</div>'+
   '<div class="pmd-collection-path"><h5>Swab specimen</h5><p>When a site-specific swab is the approved specimen source:</p>'+pmdStepCards("swab")+'</div>':
@@ -215,9 +231,10 @@ function pmdCollection(p){
  return '<section class="pmd-collection" aria-label="Specimen collection instructions for '+e(p.name)+'">'+
   '<div class="pmd-collection-heading"><div><span class="pmd-mini-label">SPECIMEN COLLECTION</span><h4>How to collect</h4></div>'+
   '<div class="pmd-collection-tags"><span>'+(source.variableTube?'STERILE CUP / WHITE-TOP TUBE':'1 WHITE-TOP TUBE')+'</span><span>'+e(note)+'</span></div></div>'+
-  '<p class="pmd-collection-intro">'+(source.variableTube?'Use a sterile cup for nail clippings or the white-top tube for wound swabs.':'Use one PathMD white-top transport tube for the approved swab or specimen.')+' <strong>Source: '+e(source.label)+'.</strong> '+(source.verify?'Confirm the exact approved collection site in the Athena order or with PathMD before collecting.':'Confirm the ordered specimen source is approved before collection.')+(source.siteNote?' Enter the collection site in Note to Lab.':'')+'</p>'+
+  '<p class="pmd-collection-intro">'+(source.variableTube?'Use a sterile cup for nail clippings or the white-top tube for wound swabs.':'Use one PathMD white-top transport tube for the approved swab or specimen.')+' <strong>Source: '+e(source.label)+'.</strong> '+(p.id==='strep-a'?'Do not use a nasopharyngeal swab for the standalone Strep A panel.':p.category==='Respiratory'?'Use the ordered collection site and label the actual specimen source.':source.verify?'Confirm the exact approved collection site in the Athena order or with PathMD before collecting.':'Confirm the ordered specimen source is approved before collection.')+(source.siteNote?' Enter the collection site in Note to Lab.':'')+'</p>'+
   pharyngitisNote+
-  paths+
+  (p.category==="Respiratory"?respiratorySiteCards(p.id==="strep-a"):"")+
+  (p.category==="Respiratory"?"":paths)+
   '<div class="pmd-label-instruction"><div class="pmd-label-art">'+pmdPicture("label")+'</div><div><span class="pmd-collection-step-no">'+(source.variableTube?'REQUIRED ON EVERY CONTAINER':'REQUIRED ON EVERY TUBE')+'</span><p>'+(source.variableTube?pmdLabels.replace('Label the tube itself:','Label the specimen container itself:'):pmdLabels)+'</p></div></div>'+
   '<div class="pmd-collection-foot">Close the '+(source.variableTube?'container':'tube')+' securely. Match the specimen to the Athena order and include any required requisition and transport paperwork. Follow the clinic-approved pickup procedure.</div>'+
   '</section>';
@@ -295,13 +312,14 @@ function compare(){
  '<div class="pmd-compare-selects">'+[0,1].map(i=>'<div class="pmd-compare-picker"><span class="pmd-compare-select-label" id="pmd-picker-label-'+i+'">Panel '+(i+1)+'</span><button type="button" class="lc-orders-market-trigger pmd-compare-trigger" data-pmd-compare="'+i+'" aria-labelledby="pmd-picker-label-'+i+' pmd-picker-value-'+i+'" aria-haspopup="listbox" aria-expanded="false"><span id="pmd-picker-value-'+i+'">'+e(chosen[i].name)+'</span><span class="lc-orders-market-chevron" aria-hidden="true"></span></button></div>').join('')+'</div></div>'+
  '<div class="pmd-compare-stats"><div><small>Shared targets</small><strong>'+shared+'</strong></div><div class="pmd-compare-stat-diff"><small>Different targets</small><strong>'+diff+'</strong></div><div><small>Total distinct targets</small><strong>'+all.length+'</strong></div></div>'+
  '<div class="pmd-compare-toolbar"><div class="pmd-compare-view" role="group" aria-label="Coverage view"><button type="button" data-pmd-compare-view="all" aria-pressed="'+!compareDifferencesOnly+'">All targets <span>'+all.length+'</span></button><button type="button" data-pmd-compare-view="differences" aria-pressed="'+compareDifferencesOnly+'">Differences only <span>'+diff+'</span></button></div><div class="pmd-compare-legend"><span><b class="pmd-covered">✓</b> Listed</span><span><b class="pmd-not-listed">–</b> Not listed</span></div></div>'+
- '<div class="pmd-compare-scroll" tabindex="0" aria-label="Panel coverage comparison"><table class="pmd-compare-table"><thead><tr><th scope="col"><span class="pmd-compare-field-label">TARGET COVERAGE</span><strong>Listed target</strong></th>'+chosen.map((p,i)=>'<th scope="col"><div class="pmd-compare-panel-head"><span class="pmd-compare-col-index">'+(i+1)+'</span><strong>'+e(p.name)+'</strong><span class="pmd-compare-panel-count">'+Object.values(p.groups).flat().length+' listed targets</span><span class="pmd-compare-order"><span class="pmd-compare-field-label"><span class="pmd-athena-word">ATHENA</span> ORDER SET</span><small>'+e(p.order)+'</small>'+suggestedCodes(p)+'</span><button type="button" class="pmd-copy" data-pmd-copy="'+e(p.id)+'">Copy order set</button></div></th>').join('')+'</tr></thead><tbody>'+(matrix||'<tr><td colspan="'+(chosen.length+1)+'" class="pmd-compare-empty">No differences in listed targets for these panels.</td></tr>')+'</tbody></table></div><p class="pmd-compare-disclaimer">This compares the supplied menu, not clinical equivalence or specimen suitability. Resistance markers are included in target counts. Suggested ICD-10 codes require supporting clinical documentation and do not guarantee coverage.</p>';
+ '<div class="pmd-compare-scroll" tabindex="0" aria-label="Panel coverage comparison"><table class="pmd-compare-table"><thead><tr><th scope="col"><span class="pmd-compare-field-label">TARGET COVERAGE</span><strong>Listed target</strong></th>'+chosen.map((p,i)=>'<th scope="col"><div class="pmd-compare-panel-head"><span class="pmd-compare-col-index">'+(i+1)+'</span><strong>'+e(p.name)+'</strong><span class="pmd-compare-panel-count">'+Object.values(p.groups).flat().length+' listed targets</span>'+(p.category==='Respiratory'?'<small>'+e(pmdSpecimenSource(p).label)+'</small>':'')+'<span class="pmd-compare-order"><span class="pmd-compare-field-label"><span class="pmd-athena-word">ATHENA</span> ORDER SET</span><small>'+e(p.order)+'</small>'+suggestedCodes(p)+'</span><button type="button" class="pmd-copy" data-pmd-copy="'+e(p.id)+'">Copy order set</button></div></th>').join('')+'</tr></thead><tbody>'+(matrix||'<tr><td colspan="'+(chosen.length+1)+'" class="pmd-compare-empty">No differences in listed targets for these panels.</td></tr>')+'</tbody></table></div><p class="pmd-compare-disclaimer">This compares the supplied menu, not clinical equivalence or specimen suitability. Resistance markers are included in target counts. Suggested ICD-10 codes require supporting clinical documentation and do not guarantee coverage.</p>';
 }
 function menu(){
  return '<div class="pmd-searchbar"><label for="pmd-test-search">Find a panel or pathogen</label>'+
   '<div class="pmd-search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="pmd-test-search" type="search" autocomplete="off" placeholder="Search by panel, pathogen or Athena order set…" value="'+e(query)+'"><span class="pmd-search-key">'+panels.length+' panels</span></div></div>'+
   '<div class="pmd-filter-list" aria-label="Filter PathMD test panels">'+categoryOptions.map(c=>
     '<button type="button" data-pmd-category="'+e(c)+'" aria-pressed="'+(category===c)+'" class="pmd-filter'+(category===c?' is-selected':'')+'">'+e(c)+' <span class="pmd-filter-count">'+(c==='All'?panels.length:panels.filter(p=>p.category===c).length)+'</span></button>').join("")+'</div>'+
+  '<p class="pmd-coding-note"><strong>Respiratory specimens:</strong> '+e(respiratorySourceRule)+'</p>'+
   '<p class="pmd-coding-note">Suggested ICD-10 codes are reference only. Use only codes supported by the member’s documented condition or reason for testing. Coverage is not guaranteed.</p>'+
   '<div id="pmd-menu-results">'+menuCards()+'</div>'+
   '<p class="pmd-reference-warning"><strong>Collection reference:</strong> Use the approved specimen container and technique shown in each panel. Confirm the container separately for fungal specimens. Confirm approved sources, collection details and handling with the current PathMD SOP. Resistance genes are not the same as phenotypic susceptibility results.</p>';
@@ -344,13 +362,22 @@ function shippingArt(kind){
  else art='<rect x="57" y="21" width="77" height="81" rx="7" fill="#fff" stroke="#8da4b4" stroke-width="1.8"/><rect x="79" y="15" width="34" height="13" rx="4" fill="#dfe8ee" stroke="#8da4b4"/><path d="m67 45 3 3 6-7m-9 21 3 3 6-7m-9 21 3 3 6-7" fill="none" stroke="#4e947e" stroke-width="2.4" stroke-linecap="round"/><path d="M84 45h38m-38 17h38m-38 17h27" stroke="#a7b8c4" stroke-width="2.5" stroke-linecap="round"/><g transform="translate(139 93)">'+check+'</g>';
  return '<svg viewBox="0 0 190 118" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect width="190" height="118" rx="12" fill="#f2f7fa"/>'+art+'</svg>';
 }
+function shippingSpecimenProcessing(mode){
+ const [label,tags]={
+  np:["Nasopharyngeal (NP)",["Respiratory panels","Not for standalone Strep A"]],
+  throat:["Throat (oropharyngeal)",["Respiratory panels","Required for standalone Strep A"]],
+  urine:["Urine",["Thick swab","Mix 10 times"]],
+  stool:["Stool",["Thick swab","Visible stool on tip"]]
+ }[mode];
+ return '<section class="pmd-shipping-processing pmd-processing-'+mode+'" aria-label="'+e(label)+' preparation"><div class="pmd-processing-heading"><strong class="pmd-specimen-badge">'+e(label)+'</strong><div class="pmd-processing-tags">'+tags.map(tag=>'<span>'+e(tag)+'</span>').join('')+'</div></div>'+pmdStepCards(mode,true)+'</section>';
+}
 function illustratedShipping(steps,local,coldPacking){
- const phases=[['Collection',steps.slice(0,2),['collect','label']],['Packing',steps.slice(2,4),coldPacking?['cold','dry']:['bag','conditions']],['Transport & handoff',steps.slice(4),local?['log','courier']:coldPacking?['parcel','transport','log']:['activation','transport','log']]];
+ const phases=[['Collection',steps.slice(0,3),['collect','specimen-processing','label']],['Packing',steps.slice(3,5),coldPacking?['cold','dry']:['bag','conditions']],['Transport & handoff',steps.slice(5),local?['log','courier']:coldPacking?['parcel','transport','log']:['activation','transport','log']]];
  let number=0;
- return '<div class="pmd-shipping-phases">'+phases.map(([phase,rows,kinds],phaseIndex)=>'<section class="pmd-shipping-phase"><h5><span>0'+(phaseIndex+1)+'</span>'+e(phase)+'</h5><ol class="pmd-shipping-grid" start="'+(number+1)+'">'+rows.map(([title,body,detail],i)=>{
-  const n=++number,kind=kinds[i];
-  return '<li class="pmd-shipping-step'+(detail&&kind!=='transport'?' has-detail':'')+(kind==='cold'||kind==='dry'?' is-packing':'')+'" data-pmd-shipping-art="'+kind+'"><div class="pmd-shipping-step-main"><div class="pmd-shipping-art">'+shippingArt(kind)+'</div><div class="pmd-shipping-copy"><span class="pmd-shipping-number">STEP '+String(n).padStart(2,'0')+'</span><strong>'+e(title)+'</strong><p>'+e(body)+'</p>'+(kind==='transport'?(detail||''):'')+'</div></div>'+(kind==='transport'?'':(detail||''))+'</li>';
- }).join('')+'</ol></section>').join('')+'</div>';
+ return '<div class="pmd-shipping-guide"><div class="pmd-shipping-phases">'+phases.map(([phase,rows,kinds],phaseIndex)=>'<section class="pmd-shipping-phase" data-pmd-phase="'+e(phase)+'"><h5><span>0'+(phaseIndex+1)+'</span>'+e(phase)+'</h5><ol class="pmd-shipping-grid" start="'+(number+1)+'">'+rows.map(([title,body,detail],i)=>{
+  const n=++number,kind=kinds[i],specimen=kind==='specimen-processing';
+  return '<li class="pmd-shipping-step'+(detail&&kind!=='transport'?' has-detail':'')+(kind==='cold'||kind==='dry'?' is-packing':'')+'" data-pmd-shipping-art="'+kind+'"><div class="pmd-shipping-step-main">'+(specimen?'':'<div class="pmd-shipping-art">'+shippingArt(kind)+'</div>')+'<div class="pmd-shipping-copy"><span class="pmd-shipping-number">STEP '+String(n).padStart(2,'0')+'</span><strong>'+e(title)+'</strong><p>'+e(body)+'</p>'+(kind==='transport'?(detail||''):'')+'</div></div>'+(kind==='transport'?'':(detail||''))+'</li>';
+ }).join('')+'</ol></section>').join('')+'</div></div>';
 }
 function regionalPacking(market){
  if(!["norcal","fl"].includes(market))return [];
@@ -376,14 +403,15 @@ function shipping(market=selectedMarket,clinic=selectedClinic,includeSchedules=t
   const [handoff,...exceptions]=location.split(/\. (?=No pickup)/i);
   const closed=handoff.startsWith('No pickup')?handoff:exceptions.join('. ');
   const note=handoff.startsWith('No pickup')?'':handoff;
-  return '<article class="pmd-pickup-location" data-pmd-pickup-clinic="'+e(id)+'"><div class="pmd-pickup-clinic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><strong>'+e(name)+'</strong></div><div class="pmd-pickup-time"><small>'+e(days)+'</small><b>'+e(time)+'</b></div>'+(note?(/lockbox/i.test(note)?'<div class="pmd-lockbox-callout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><span><strong>LOCKBOX</strong><span>'+e(/after 6 PM/i.test(note)?'Use the designated lockbox after 6 PM (clinic closing).':/after closing/i.test(note)?'Use the designated lockbox after closing.':'Place specimens in the designated lockbox.')+'</span></span></div>':'<p class="pmd-pickup-handoff">'+e(note)+'</p>'):'')+(closed?pickupClosedNotice(closed):'')+'</article>';
+  return '<article class="pmd-pickup-location" data-pmd-pickup-clinic="'+e(id)+'"><div class="pmd-pickup-clinic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><strong>'+e(name)+'</strong></div><div class="pmd-pickup-time"><small>'+e(days)+'</small><b>'+e(time)+'</b></div>'+(note?(/lockbox/i.test(note)?'<div class="pmd-lockbox-callout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><span><strong>LOCKBOX</strong><span>'+e(/after 6 PM/i.test(note)?'Use the designated lockbox after 6 PM (clinic closing).':/after closing/i.test(note)?'Use the designated lockbox after closing.':'Place specimens in the designated lockbox.')+'</span></span></div>':/^inside the lab$/i.test(note)?'<div class="pmd-lockbox-callout pmd-lab-handoff-callout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 3h6M10 3v7l-5 8a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-8V3M8 15h8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>INSIDE THE LAB</strong><span>Place specimens inside the lab.</span></span></div>':'<p class="pmd-pickup-handoff">'+e(note)+'</p>'):'')+(closed?pickupClosedNotice(closed):'')+'</article>';
  }).join('')+'</div></section>':'<p>Confirm your clinic’s approved pickup schedule.</p>';
  const base=[
-  ["Collect into the correct specimen container","Use one white-top tube for approved swab-based panels. Place nail clippings for the fungal panel directly into a sterile cup. For urine, mix the thick swab in a sterile urine cup 10 times and place the swab in the tube, without a pipette. For GI, collect stool on the thick swab and put the swab with stool into the tube. See each test menu for illustrated steps."],
+  ["Collect into the correct specimen container","Use one white-top tube for approved swab-based panels. "+respiratorySourceRule+" Place nail clippings for the fungal panel directly into a sterile cup. For the four specimen types shown below, follow the applicable preparation."],
+  ["Prepare the applicable specimen","Choose the preparation for the ordered specimen source. If sending multiple specimens, prepare each separately. Skip this step for other approved specimen types.",["np","throat","urine","stool"].map(shippingSpecimenProcessing).join("")+respiratorySiteNote()],
   ["Label the specimen container","Write patient first and last name, DOB, collection date and time, specimen source, and collector initials directly on the tube or sterile cup. Do not cover the barcode."],
   ...(packing.length?packing:[
    ["Prepare specimen bag","Secure the specimen container and include any required requisition and demographic documentation."],
-   ["Verify transport conditions","Confirm the temperature-control and packaging instructions for the clinic's approved PathMD service."]
+   ["Verify transport conditions","Confirm the temperature-control and packaging instructions."]
   ])
  ];
  const steps=local?base.concat([
@@ -391,7 +419,7 @@ function shipping(market=selectedMarket,clinic=selectedClinic,includeSchedules=t
   ["Automatic local courier pickup","No pickup request is needed. Place specimens in the designated pickup area on your clinic’s scheduled operating days. La Cienega has no weekend pickup; Manhattan Beach has no Sunday pickup.",includeSchedules?pickupDirectory:""]
  ]):packing.length?base.concat([
   ["Prepare the FedEx package","Place the insulated PathMD bag and protected printed lab slip inside the outer FedEx shipping bag. Seal the outer bag and attach the correct PathMD FedEx shipping label."],
-  ["Schedule FedEx pickup",market==="norcal"?"Call FedEx and say ‘Schedule a pickup.’ Have the shipping label or tracking number, clinic address, package count, ready time and closing time available. Confirm the pickup window and keep the specimen at the required temperature until handoff.":"Arrange pickup using the approved clinic FedEx account and confirm the pickup window. Keep the specimen at the required temperature until handoff.",market==="norcal"?'<div class="pmd-fedex-phone"><span>Call for pickup required</span><a href="tel:+18004633339">800-463-3339</a></div>':""],
+  ["Schedule FedEx pickup","Call FedEx and say ‘Schedule a pickup.’ Have the shipping label or tracking number, clinic address, package count, ready time and closing time available. Confirm the pickup window and keep the specimen at the required temperature until handoff.",'<div class="pmd-fedex-phone"><span class="pickup-fedex-wordmark" aria-hidden="true"><span>Fed</span><span>Ex</span></span><span>Call for pickup required</span><a href="tel:+18004633339">800-463-3339</a></div>'],
   ["Document FedEx handoff","Record the FedEx tracking number and pickup confirmation in the Sendout Log."]
  ]):base.concat([
   ["Verify service activation","Confirm whether PathMD and the courier service are activated at this clinic."],
@@ -402,7 +430,7 @@ function shipping(market=selectedMarket,clinic=selectedClinic,includeSchedules=t
   '<div class="pmd-vendor-price-note">The supplied PathMD Quick Guide describes a silver temperature-control bag with two frozen ice packs, placed inside a labeled FedEx bag. Keep the printed lab slip outside the insulated bag and dry.</div></details>':'';
  return '<div class="pmd-critical"><strong>Critical specimen labeling</strong><p>The vendor quick guide states that specimens missing the patient first and last name or date of birth directly on the tube are automatically rejected. Label sterile cups directly as well.</p></div>'+
  '<div class="pmd-section-lead"><h4>'+(local?"Collection & local courier":packing.length?"Collection & FedEx shipping":"Collection & transport")+'</h4><p>'+(packing.length?'Pack the specimen for FedEx shipping and protect the printed lab slip from moisture.':local?'Follow your clinic’s automatic pickup schedule. No scheduling is required.':'Verify collection requirements and use the approved route for your clinic.')+'</p></div>'+
- '<div class="pmd-shipping-route"><span>'+e(local?'SoCal':market==='norcal'?'NorCal':market==='fl'?'Florida':'Select market')+'</span><strong>'+e(local?'Automatic local courier pickup':packing.length?(market==='norcal'?'FedEx shipping · Call for pickup required':'FedEx shipping · Temperature-controlled packaging'):'Clinic-approved transport')+'</strong></div>'+illustratedShipping(steps,local,packing.length>0)+
+ '<div class="pmd-shipping-route"><span>'+e(local?'SoCal':market==='norcal'?'NorCal':market==='fl'?'Florida':'Select market')+'</span><strong>'+e(local?'Automatic local courier pickup':packing.length?'FedEx shipping · Call for pickup required':'Clinic-approved transport')+'</strong></div>'+illustratedShipping(steps,local,packing.length>0)+
  '<div class="pmd-inline-note pmd-shipping-final"><strong>Before sending:</strong> '+(packing.length?'Check the cold pack, dry paperwork, sealed FedEx bag and shipping label. Record the tracking number and pickup confirmation.':local?'Complete the Lab Sendout Log before staging specimens for automatic pickup.':'Confirm the current PathMD kit, specimen handling and clinic-specific transport procedure. Record the handoff.')+'</div>'+
  optional;
 }
@@ -410,7 +438,7 @@ function shipping(market=selectedMarket,clinic=selectedClinic,includeSchedules=t
 function workflowReference(market){
  if(!["socal","norcal","fl"].includes(market))return "";
  return '<div class="pmd-workflow-reference"><div class="pmd-workflow-overview"><div><span class="pmd-mini-label">ORDERING · DEFAULT</span><strong>Order in Athena</strong><p>Select the corresponding PCR PathMD order set. Use paper requisitions as backup or when required.</p></div><div><span class="pmd-mini-label">RESULTS · AFTERCARE</span><strong>Results go to the member’s chart</strong><p>Results will not automatically match to the Athena order. Review and reconcile the unmatched order during aftercare.</p></div></div>'+
- '<details class="pmd-workflow-orders"><summary>All '+panels.length+' Athena order sets &amp; suggested ICD-10 codes</summary><p class="pmd-coding-note">Use only codes supported by the member’s documented condition or reason for testing. Coverage is not guaranteed.</p><div class="pmd-workflow-order-list">'+panels.map(p=>'<div><strong>'+e(p.order)+'</strong>'+suggestedCodes(p)+'</div>').join('')+'</div></details>'+
+ '<details class="pmd-workflow-orders"><summary>All '+panels.length+' Athena order sets &amp; suggested ICD-10 codes</summary><p class="pmd-coding-note">Use only codes supported by the member’s documented condition or reason for testing. Coverage is not guaranteed.</p><div class="pmd-workflow-order-list">'+panels.map(p=>'<div><strong>'+e(p.order)+'</strong>'+suggestedCodes(p)+(p.category==='Respiratory'?'<small>'+e(pmdSpecimenSource(p).label)+'</small>':'')+'</div>').join('')+'</div></details>'+
  shipping(market,null,false)+
  '<section class="pmd-workflow-results"><h4>Aftercare &amp; results</h4>'+resultSteps()+'</section>'+
  '<button type="button" class="pmd-route-link pmd-workflow-full-link" data-go="sendout" data-target-tab="pathmd">Open full PathMD test menu &amp; guide <span aria-hidden="true">→</span></button></div>';
