@@ -1146,3 +1146,18 @@
  .pmd-shipping-guide .pmd-shipping-processing,
  .pmd-respiratory-sites>.pmd-shipping-processing{border-left-width:2px;padding-left:7px}
 }
+
+/* Make specimen labeling instructions more prominent than decorative prep art. */
+.pmd-label-instruction{align-items:flex-start;gap:16px;background:#f5f8fc;border:1px solid #b9cfe0;border-left:4px solid #3a6486;border-radius:10px;margin:14px 16px;padding:16px}
+.pmd-label-art{width:clamp(108px,25%,184px);min-width:0;flex:none;display:grid;gap:5px}
+.pmd-label-instruction>div:last-child{flex:1;min-width:0}
+.pmd-label-title{display:block;color:#263f58;font-size:16px;margin:5px 0 7px}
+.pmd-label-instruction p{font-size:13px;color:#354f66;line-height:1.6}
+.pmd-label-instruction p strong{color:#243f58}
+.pmd-label-source{display:block;font-weight:650;margin:7px 0;color:#254e70;font-size:14px;line-height:1.5}
+.pmd-label-source strong{font-weight:850;color:#183e5e}
+.pmd-collection-intro strong{display:block;font-size:15px;color:#234b6a;margin:5px 0;font-weight:800}
+.pmd-shipping-step[data-pmd-shipping-art="label"]{grid-column:1/-1;border:1px solid #b9cfe0;border-left:4px solid #3a6486;background:#f8fbfe}
+.pmd-shipping-guide .pmd-shipping-step[data-pmd-shipping-art="label"] .pmd-shipping-copy>strong{font-size:17px}
+.pmd-shipping-guide .pmd-shipping-step[data-pmd-shipping-art="label"] .pmd-shipping-copy>p{font-size:14px;color:#354f66}
+@media(max-width:520px){.pmd-label-instruction{margin:10px;padding:12px;gap:10px}.pmd-label-art{width:105px}.pmd-label-title{font-size:14px}}

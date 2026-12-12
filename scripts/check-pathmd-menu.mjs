@@ -185,7 +185,7 @@ for(const market of ['socal','ny',null]){
 }
 api.setLocation('socal',null);
 assert.match(api.procedureForPrint(),/Automatic local courier pickup/);
-assert.match(api.procedureForPrint(),/Verify transport conditions/);
+assert.doesNotMatch(api.procedureForPrint(),/Verify transport conditions|Confirm the temperature-control and packaging instructions/);
 console.log('Verified NorCal and Florida packaging only; SoCal local courier unchanged.');
 
 for(const market of ['socal','norcal','fl']){
@@ -195,7 +195,7 @@ for(const market of ['socal','norcal','fl']){
  assert.ok(example.includes(byId['gi-plus'].order));
  assert.doesNotMatch(example,/data-pmd-copy|Copy order/);
  assert.equal((rendered.match(/class="pmd-shipping-phase"/g)||[]).length,3);
- assert.equal((rendered.match(/data-pmd-shipping-art=/g)||[]).length,market==='socal'?7:8);
+ assert.equal((rendered.match(/data-pmd-shipping-art=/g)||[]).length,market==='socal'?6:8);
  assert.equal(rendered.includes('data-pmd-shipping-art="cold"'),market!=='socal');
  assert.equal(rendered.includes('data-pmd-shipping-art="dry"'),market!=='socal');
  assert.equal(rendered.includes('data-pmd-shipping-art="courier"'),market==='socal');
@@ -209,8 +209,9 @@ for(const market of ['socal','norcal','fl']){
   const urine=markup.indexOf('pmd-processing-urine',process);
   const stool=markup.indexOf('pmd-processing-stool',process);
   const label=markup.indexOf('Label the specimen container',start);
-  assert.ok(start>=0&&process>start&&urine>process&&stool>urine&&label>stool);
-  const block=markup.slice(process,markup.lastIndexOf('<li class="pmd-shipping-step',label));
+  const collect=markup.indexOf('Collect into the correct specimen container',start);
+  assert.ok(start>=0&&collect>start&&process>collect&&urine>process&&stool>urine&&label>stool);
+  const block=markup.slice(process,markup.indexOf('</li>',stool));
   assert.match(block,/If sending multiple specimens, prepare each separately/);
   assert.match(block,/pmd-processing-np/);
   assert.match(block,/pmd-processing-throat/);
@@ -265,8 +266,8 @@ assert.doesNotMatch(api.workflowReference('socal'),/Arrange local courier pickup
 
 api.setLocation('socal',null);
 for(const markup of [api.procedureForPrint(),api.workflowReference('socal')]){
- assert.match(markup,/STEP 06<\/span><strong>Complete the Lab Sendout Log/);
- assert.match(markup,/STEP 07<\/span><strong>Automatic local courier pickup/);
+ assert.match(markup,/STEP 05<\/span><strong>Complete the Lab Sendout Log/);
+ assert.match(markup,/STEP 06<\/span><strong>Automatic local courier pickup/);
  assert.doesNotMatch(markup,/Document transfer|pickup confirmation under the Lab Sendout Log/);
 }
 console.log('Verified SoCal Sendout Log precedes automatic courier pickup.');
@@ -372,3 +373,23 @@ for(const market of ['socal','norcal','fl']){
  }
 }
 console.log('Verified respiratory specimen rule across menu, collection, search, print and supported market workflows.');
+
+// STI specimen alternatives and Dymo labeling across both guide entry points.
+for(const [id,label] of [['sti','Urine or genital swab'],['sti-vaginitis','Urine or vaginal swab']]){
+ const card=defaultMenu.split('data-pmd-panel-id="'+id+'">')[1].split('</article>')[0];
+ assert.ok(card.includes('<span>'+label+'</span>'));
+ assert.ok(card.includes('Urine is accepted for this panel.'));
+ assert.match(card,/mix 10 times/);
+ assert.match(card,/Dymo label/);
+ assert.ok(card.indexOf("pmd-label-instruction")>card.indexOf("pmd-collection-path"));
+}
+for(const market of ['socal','norcal','fl']){
+ api.setLocation(market,null);
+ for(const markup of [api.procedureForPrint(),api.workflowReference(market)]){
+  assert.match(markup,/UTI and STI panels/);
+  assert.match(markup,/Apply the patient’s Dymo label/);
+  assert.match(markup,/<strong>Source:<\/strong> Write the actual source/);
+  assert.doesNotMatch(markup,/Do not cover the barcode|Keep the barcode readable|following the approved kit instructions/i);
+ }
+}
+console.log('Verified STI urine options and Dymo labeling across supported markets.');
