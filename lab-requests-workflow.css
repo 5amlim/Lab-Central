@@ -1086,3 +1086,57 @@
 .wyndly-instruction-visual .galleri-visual-note b{color:#426689}
 .wyndly-pack-sequence{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:10px;margin-top:8px}
 .wyndly-pack-sequence span:nth-child(odd){padding:3px 5px;border:1px solid #dce7f0;border-radius:4px;background:#fff}
+
+/* Galleri approval and intended use: keep the key clinical facts easy to scan. */
+.specialty-kit .galleri-overview{display:grid;gap:16px;line-height:1.55}
+.galleri-overview .galleri-clinical-heading{margin:0;min-height:0;gap:12px 20px}
+.galleri-overview .galleri-heading-main{flex-basis:240px}
+.galleri-overview .galleri-heading-copy h3{margin:0;font-size:20px;line-height:1.25}
+.galleri-overview .galleri-overview-subtitle{margin:4px 0 0;color:#63778a;font-size:13px;line-height:1.4}
+.galleri-overview .galleri-approval{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 18px;padding:13px 15px;border:1px solid #cce3da;background:#f2f9f6;border-radius:10px}
+.galleri-approval-main{display:flex;gap:11px;align-items:flex-start;min-width:0;flex:1 1 280px}
+.galleri-approval-check{display:grid;place-items:center;flex:0 0 28px;height:28px;border-radius:50%;background:#d8eee3;color:#236447;font-weight:800;font-size:17px;line-height:1}
+.galleri-approval-title{display:flex;align-items:baseline;gap:3px 12px;flex-wrap:wrap}
+.galleri-approval-title strong{font-size:16px;color:#225f48;line-height:1.35}
+.galleri-approval-title>span{color:#3b6958;font-size:12px;font-weight:650}
+.galleri-overview .galleri-approval-main p{font-size:12px;color:#496b5e;margin:4px 0 0;line-height:1.45}
+.galleri-overview .galleri-fda-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;border:1px solid #b7d8c9;border-radius:8px;padding:7px 11px;text-decoration:none;background:white;color:#235e49;font-size:12px;font-weight:700;box-sizing:border-box}
+.galleri-overview .galleri-fda-link:hover{background:#e0f0e8;border-color:#8bbda7}
+.galleri-overview .galleri-fda-link:focus-visible{outline:2px solid #236447;outline-offset:2px}
+.galleri-overview>p.galleri-description{margin:0;max-width:100ch}
+.galleri-overview .galleri-use-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #e0dce9;border-radius:10px;background:#f8f7fb;overflow:hidden}
+.galleri-overview .galleri-use-item{padding:14px 17px;min-width:0}
+.galleri-overview .galleri-use-item+.galleri-use-item{border-left:1px solid #e0dce9}
+.galleri-overview .galleri-use-item h4{margin:0 0 6px;color:#685982;font-size:12px;font-weight:700;line-height:1.35}
+.galleri-overview .galleri-use-item>strong{display:block;color:#30445e;font-size:15px;line-height:1.4}
+.galleri-overview .galleri-use-item p{margin:5px 0 0;font-size:13px;line-height:1.55}
+.galleri-overview .galleri-details{margin:0;border-color:#e0e6ed;border-radius:10px;overflow:hidden}
+.galleri-overview .galleri-details summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;background:#f8fafc;padding:12px 14px}
+.galleri-overview .galleri-details summary::-webkit-details-marker{display:none}
+.galleri-overview .galleri-details summary::marker{content:""}
+.galleri-overview .galleri-details summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 4px 4px;flex:none}
+.galleri-overview .galleri-details[open] summary::after{transform:rotate(225deg);margin:4px 4px 0}
+.galleri-overview .galleri-details summary:hover{background:#eff3f7}
+.galleri-overview .galleri-study-note{border-left:3px solid #a99abb;padding:8px 12px;background:#f7f5fa;border-radius:4px;font-size:12px}
+@media(max-width:680px){
+ .galleri-overview .galleri-use-grid{grid-template-columns:1fr}
+ .galleri-overview .galleri-use-item+.galleri-use-item{border-left:0;border-top:1px solid #e0dce9}
+ .galleri-overview .galleri-approval{gap:10px}
+ .galleri-overview .galleri-fda-link{width:100%}
+}
+@media(max-width:520px){
+ .specialty-kit .galleri-overview{gap:12px}
+ .galleri-overview .galleri-heading-copy h3{font-size:18px}
+ .galleri-overview .galleri-use-item{padding:12px 14px}
+ .galleri-overview .galleri-approval-main{flex-basis:100%}
+}
+@media print{.galleri-overview .galleri-approval,.galleri-overview .galleri-use-grid{background:#fff}.galleri-overview .galleri-fda-link{border:0;padding:0}}
+
+/* Galleri cancer history and insurance */
+.galleri-overview .galleri-use-extra{border-top:1px solid #e0dce9;background:#fff}
+.galleri-overview .galleri-use-extra:nth-child(3){border-left:0}
+.galleri-overview .galleri-use-points{display:grid;gap:5px;margin:8px 0 0;padding-left:17px;font-size:13px;line-height:1.5}
+.galleri-overview .galleri-use-points li{padding-left:2px}
+.galleri-overview .galleri-use-source{display:inline-block;margin-top:9px;color:#60527b;font-size:12px;font-weight:650;text-decoration:none}
+.galleri-overview .galleri-use-source:hover{text-decoration:underline}
+.galleri-overview .galleri-use-source:focus-visible{outline:2px solid #78669a;outline-offset:2px}
