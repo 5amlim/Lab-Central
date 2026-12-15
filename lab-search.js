@@ -75,7 +75,7 @@ const quickGuideRoutes=[
  ['In-house testing','QuickVue SARS Antigen','Kit procedure, QC, Athena orders and Relaymed manual results','quickvue covid 19 sars cov 2 antigen swab package insert','#poc/sars'],
  ['In-house testing','QuickVue Adenoviral Conjunctivitis','Kit procedure, QC, Athena and Relaymed reference','quickvue conjunctivitis adenovirus pink eye tear fluid package insert','#poc/adeno'],
  ['Workflows','Relaymed Manual Entry','Enter point-of-care results manually and verify they post in Athena','relaymed manual tests patient id enter results iqc lateral flow','#relaymed'],
- ['Sendout testing','Galleri','Clinical information, Galleri Facts PDF, specimen collection and FedEx pickup instructions','galleri grail multi cancer early detection mced blood specimen streck kit collection packing fedex courier shipping schedule pickup screening sensitivity specificity cancer signal origin facts pdf','#sendout/galleri'],
+ ['Sendout testing','Galleri','FDA approval, clinical indications, Galleri Facts PDF, collection and FedEx pickup instructions','galleri grail multi cancer early detection mced blood specimen streck kit collection packing fedex courier shipping schedule pickup screening sensitivity specificity cancer signal origin facts pdf fda approval approved p260005 pma ldt laboratory developed test self pay price','#sendout/galleri'],
  ['Sendout testing','Wyndly Allergy','Kit registration, fingerstick collection, drying, packaging and USPS pickup','wyndly allergy environmental allergens fingerstick collection card kit blood spot usps mail shipping schedule pickup registration register dry packaging','#sendout/wyndly'],
  ['Tools','Athena EHR guides','Print DYMO specimen labels and file lab documents','athena ehr guide quickview printer classify upload chart','#athena-ehr'],
  ['Workflows','Athena DYMO specimen label workflow','Quickview > Registration > Single Label > Label > Print','dymo patient labels specimen print hamburger menu single label print printer helpdesk software','#athena-ehr/labels'],
@@ -143,7 +143,7 @@ const checklists=[
  ['Sysmex_pocH_100i_Training.pdf','Sysmex pocH-100i Training Checklist','pochi cbc competency']
 ];
 const referenceDocs=[
- ['galleri-facts.pdf','Galleri Facts PDF','galleri grail multi cancer early detection mced screening sensitivity specificity cancer signal origin'],
+ ['galleri-facts.pdf','Galleri Facts PDF (pre-approval reference)','galleri grail multi cancer early detection mced screening sensitivity specificity cancer signal origin'],
  ['pathmd-cash-pay-cap-reference.pdf','PathMD Cash-Pay Reference','pathmd price cost 125 dollar cap'],
  ['pathmd-order-shipping-reference.pdf','PathMD Ordering and Shipping Reference','pathmd courier pickup instructions specimen'],
  ['pathmd-test-menu-index.pdf','PathMD Sollis Health Menu','pathmd pathogens limited respiratory molecular tests']
