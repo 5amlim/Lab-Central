@@ -70,7 +70,7 @@ function timing(){
   '</div>';
 }
 function plasmaTube(){
- return '<svg class="pcr-plasma-svg" viewBox="0 0 355 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Green-top lithium-heparin specimen after a 10-minute spin per local SOP, showing plasma above buffy coat and red blood cells">'+
+ return '<svg class="pcr-plasma-svg" viewBox="0 0 355 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Green-top lithium-heparin specimen after a 10-minute spin; verify validated centrifugal force before use, showing plasma above buffy coat and red blood cells">'+
  '<defs><linearGradient id="pcrLayerGlass" x1="0" x2="1"><stop stop-color="#c9dde6"/><stop offset=".42" stop-color="#fff" stop-opacity=".86"/><stop offset="1" stop-color="#bad1dc"/></linearGradient></defs>'+
  '<g transform="translate(22 0) scale(.79 1)"><ellipse cx="107" cy="257" rx="65" ry="8" fill="#e2e9ec"/>'+ 
  '<rect x="68" y="12" width="77" height="35" rx="10" fill="#168d60" stroke="#0b7048" stroke-width="3"/>'+
@@ -83,7 +83,7 @@ function plasmaTube(){
  '<text x="106" y="118" text-anchor="middle" font-size="8" fill="#537b70">PLASMA</text></g>'+ 
  '<rect x="190" y="19" width="161" height="41" rx="9" fill="#e4f2f5" stroke="#9dc8d2" stroke-width="2"/>'+
  '<text x="270" y="37" text-anchor="middle" fill="#277685" font-weight="900" font-size="13">SPIN · 10 MIN</text>'+
- '<text x="270" y="52" text-anchor="middle" fill="#5c8594" font-size="9">PER LOCAL SOP</text>'+
+ '<text x="270" y="52" text-anchor="middle" fill="#5c8594" font-size="9">VERIFY RCF</text>'+
  '<path d="M137 104 H194" stroke="#b6933a" stroke-width="3"/><circle cx="137" cy="104" r="3" fill="#b6933a"/>'+
  '<text x="203" y="100" font-size="15" font-weight="900" fill="#806527">PLASMA</text>'+
  '<text x="203" y="115" font-size="11" fill="#907b4b">Retest this layer</text>'+
@@ -101,10 +101,10 @@ function interference(){
  '<ol class="pcr-interference-steps">'+
  '<li><b>Inspect the original tube first.</b> Look for visible clots, fibrin strands, unusual layers or other insoluble material. If a clot is observed, hold the specimen for review and proceed to notify the provider. Absence of visible clots does not rule out microclots.</li>'+
  '<li><b>Notify the provider.</b> Flag the unexpected troponin elevation and any observed clotting. Do not assume the original result is false or automatically correct it.</li>'+
- '<li><b>Verify the original specimen.</b> Confirm the matching lithium-heparin tube, patient identifiers and draw time. Follow the approved policy to determine if the tube can be processed or a redraw is necessary.</li>'+
- '<li><b>Spin 10 minutes, if authorized by the local procedure.</b> Centrifuge the original tube at the validated force and time to separate plasma and insoluble material. If the sample is unsuitable or visibly clotted, follow the laboratory rejection/redraw SOP rather than automatically using it.</li>'+
- '<li><b>Retest the plasma layer.</b> Use the upper plasma portion without disturbing the buffy coat, cells, or material at the interface. Follow the PATHFAST plasma instructions.</li>'+
- '<li><b>Compare and document both results.</b> Notify the provider, verify interpretation, and follow the approved process for any corrected result.</li>'+
+ '<li><b>Verify the original specimen.</b> Confirm the matching lithium-heparin tube, patient identifiers and draw time. If the sample is visibly clotted or otherwise unsuitable, hold it, notify the provider and arrange a redraw for patient testing. Contact the Lab Supervisor before using the original tube for an interference investigation.</li>'+
+ '<li><b>Separate plasma for the interference check.</b> The local reference specifies a 10-minute spin, but does not list the validated centrifugal force. Obtain the force and confirmation of specimen eligibility from the Lab Supervisor before spinning. Do not use a visibly clotted specimen for routine patient reporting.</li>'+
+ '<li><b>Retest the plasma layer.</b> Use the upper plasma portion without disturbing the buffy coat, cells, or material at the interface. Use the assay-specific PATHFAST plasma volume and inspect the aliquot for residual cells or fibrin before loading. If the plasma preparation or stability cannot be verified, stop and contact the Lab Supervisor.</li>'+
+ '<li><b>Compare and document both results.</b> Record the MRN, original collection time, tube type, both run times and results. Send the comparison to Sam, notify the provider, and obtain review before changing a reported result. Preserve the original result in the record.</li>'+
  '</ol></div>'+
  '<div class="pcr-interference-caution"><strong>Separate from serial sampling</strong><p>This is an <b>analytical interference check</b> on the original specimen, not a new 1-hour or 2-hour draw. The provider may still request additional timed or clinically indicated specimens. Do not automatically invalidate or delete the original elevated result.</p></div></section>';
 }
@@ -130,7 +130,7 @@ function ruleoutCriteria(){
   ["Exclusions / plan","No overriding concerning features; provider confirms next steps and follow-up."]
  ];
  return '<div class="pcr-ruleout-review" role="note" aria-label="Provider rule-out verification criteria">'+
- '<div class="pcr-ruleout-review-head"><strong>Criteria to verify before confirming</strong><span>Provider review · Refer to approved protocol</span></div>'+
+ '<div class="pcr-ruleout-review-head"><strong>Criteria to verify before confirming</strong><span>Provider review · Check draw times, values and clinical exclusions</span></div>'+
  '<div class="pcr-ruleout-review-grid">'+items.map(([name,detail])=>'<div class="pcr-ruleout-review-item"><span class="pcr-review-open-dot" aria-hidden="true"></span><div><b>'+esc(name)+'</b><p>'+esc(detail)+'</p></div></div>').join('')+'</div>'+
  '<p class="pcr-ruleout-review-note"><strong>Threshold approval:</strong> The existing PATHFAST references do not agree on every absolute cutoff or delta boundary. Do not use draft values or a small delta alone for rule-out. Apply the medical-director-approved, assay-specific pathway.</p>'+
  '</div>';

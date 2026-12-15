@@ -168,7 +168,7 @@ function render(title,group){
   ]);
   if(!qc&&/review and document/.test(t))return lcdSequence(kind,false,[
    ...(kind==='hcg'?[['Calibrating','calibrating',{},'Wait for automatic calibration.'],['Analyzing','analyzing',{},'Wait for the result.']]:[]),
-   ['Review results','results',{},'Verify the actual patient result, print if needed, and select Done. Example fields are blank.'],
+   ['Review results','results',{},'Verify the result against the patient ID, print if a report copy is missing, and select Done. Example fields are blank.'],
    ...(kind==='ua'?[['Additional result details','results-more',{},'Select More to view the remaining result details.']]:[])
   ]);
  }
@@ -201,7 +201,7 @@ function render(title,group){
    "Use approved control material and the correct QC mode, not a patient urine cup.");
  if(/press start|dip and blot|dip.*strip|run each control/.test(t))
   return fig("Press START, dip and blot",scene(kind,"dip"),
-     qc?"Apply controls according to the lot-specific SOP.":"Press START, immerse the reagent pads, then blot the strip as directed by the approved procedure.");
+     qc?"Apply controls according to the lot-specific SOP.":"Press START, immerse all reagent pads in urine, then remove excess urine as shown in the UA patient-testing guide before placing the strip on the test table.");
  if(/place.*test table|place.*strip|place cassette/.test(t))
   return fig("Place "+(kind==="hcg"?"cassette":"strip")+" on analyzer test table",scene(kind,"table"),
     "Use the reversible test-table insert with the correct face upward: strip-side for urinalysis (pads up), flipped cassette-side for CLINITEST hCG. Keep the urine cup off the table.");

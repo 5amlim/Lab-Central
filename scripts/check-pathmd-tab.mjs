@@ -27,3 +27,10 @@ for(const route of ['sendout/pathmd','calculators/pathmd']){
  selected(load(base.replace('#','&pathmdTab=invalid#')).api,'menu');
 }
 console.log('Verified PathMD tab persistence on reload, keyboard navigation, menu reset, and both entry points.');
+
+const index=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const pathmdGuide=index.slice(index.indexOf('function renderPathmdGuide('),index.indexOf('function sectionRender('));
+assert.ok(pathmdGuide.includes("calculatorPageHeading('pathmd')"));
+assert.ok(!pathmdGuide.includes('pmd-guide-hero'),'Duplicate PathMD hero must not return');
+assert.ok(!pathmdGuide.includes('pmd-guide-facts'),'Duplicate PathMD panel count and market must not return');
+assert.ok(index.includes("pathmd:'PathMD',quest:'Quest Diagnostics'"));

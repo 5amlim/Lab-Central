@@ -16,7 +16,9 @@ for(const [date,state] of [
   market=m;
   const html=api.render('spotfire');
   const pilot=api.spotfireWinter(m);
-  assert.equal(pilot,null);
+  if(m==='norcal'&&state!=='ended'){
+   assert.deepEqual(pilot,{active:state==='active',full:250,mini:150});
+  }else assert.equal(pilot,null);
   assert.equal(api.spotfireWinterNotice(undefined,true),'');
   assert.doesNotMatch(html,/ac-winter-alert|ac-panel-price|\$[0-9]|WINTER PRICE/);
   const cards=html.split('<article class="ac-card').slice(1);
@@ -25,4 +27,4 @@ for(const [date,state] of [
   assert.doesNotMatch(api.render('torch'),/ac-winter-alert|ac-panel-price/);
  }
 }
-console.log('Verified pricing hidden in every market, including the Athena notice, and no internal pricing configuration is included in the public build.');
+console.log('Verified pricing hidden in every market, including the Athena notice, while NorCal pilot configuration and panel logos remain intact.');

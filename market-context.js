@@ -117,7 +117,7 @@
  }
  const availability={
   quest:['socal','norcal','fl','ny'],labcorp:['socal','norcal','fl','ny'],
-  cedars:['socal'],pathmd:['socal','norcal','fl'],cpmc:['norcal'],
+  cedars:['socal'],pathmd:['socal','norcal','fl'],cpmc:['norcal'],stanford:['norcal'],
   torch:markets.map(m=>m.id),galleri:['socal','norcal','fl','ny'],wyndly:['socal','norcal','fl','ny'],
   hiv:['socal','norcal'],hemocue:['socal'],adeno:['socal','norcal','fl'],'drug-screen':['socal','norcal','fl'],mckesson:['socal','norcal','fl','ny']
  };

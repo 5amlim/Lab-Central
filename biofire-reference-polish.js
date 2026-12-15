@@ -166,7 +166,7 @@ function render(id,title){
    "review spotfire information and insert pouch":["insert","Review Information, Then Insert Pouch",["Check the sample ID, sample type and test. Insert the prepared pouch into the module blinking blue; the test starts automatically."]],
    "confirm spotfire test in progress":["homeRunning","Monitor test in progress",["Check the green running status and countdown. Select the active module if you need to view additional run information."]],
    "select spotfire complete module":["complete","Select Complete",["Select the completed module from Home to view its report before removing the pouch."]],
-   "review spotfire report and remove pouch":["report","Review and print report",["Verify the correct sample and menu, valid test status, and all reported targets. Print if required. Remove and discard the pouch according to SOP."]],
+   "review spotfire report and remove pouch":["report","Review and print report",["Verify the correct sample and menu, valid test status, and all reported targets. Print if required. Remove the used pouch and discard it in biohazard waste."]],
    "retrieve spotfire patient report":["history","Patient Test Results",["After removing the pouch, select the patient results icon, then select the matching test to reopen the report."]]
   };
   if(t==="scan spotfire pouch barcode")return sf(...exact[t])+sf("manual","Manual pouch entry (if needed)",["Enter the four fields printed on the pouch if barcode scanning fails."],"The manual entry layout is illustrative.");
@@ -177,7 +177,7 @@ function render(id,title){
   if(t==="open spotfire qc menu")return sf("qcMenu","QC Tests",["Select QC in the top toolbar, then choose Negative QC or Positive QC. Do not use the patient-test Home workflow."],"Initial Lot Lockout is an administrator setting; the illustration does not indicate the site setting.");
   if(t==="scan spotfire qc pouch and material")return sf("scan","Scan QC pouch barcode",["Select an available module and scan the prepared pouch."],"",{qc:true})+sf("qcScan","Scan QC Material Barcode",["Scan the matching control barcode. If unreadable, enter the control type, lot, vendor, expiration and compatibility manually."],"",{qc:true})+sf("qcManual","Manual QC information (if needed)",["Match the entries to the actual control label and kit instructions."],"Illustrative entry layout.",{qc:true});
   if(t==="review spotfire qc and insert pouch")return sf("qcInsert","Review QC information and insert pouch",["Verify negative or positive control selection, pouch and QC details. Insert the pouch when the module LED blinks blue; analysis starts automatically."],"",{qc:true});
-  if(t==="review spotfire qc results")return sf("complete","Select Complete",["Open the completed control run and review its expected results before releasing QC."],"",{qc:true})+sf("qcReport","Review QC report",["Verify control identity, expected results and acceptance. Print if required, remove and dispose of the pouch. Repeat for the remaining control."],"Report layout is illustrative.",{qc:true});
+  if(t==="review spotfire qc results")return sf("complete","Select Complete",["Open the completed control run and review its expected results before releasing QC."],"",{qc:true})+sf("qcReport","Review QC report",["Verify control identity, expected results and acceptance. Print the QC report for the QC record, remove the pouch and discard it in biohazard waste. Run the remaining control."],"Report layout is illustrative.",{qc:true});
   if(t==="retrieve spotfire qc report"||t==="print and file the qc records"||t==="put printouts in the monthly qc log binder")return sf("qcMenu","Open QC Test Results",["Select the QC icon, then QC Test Results."],"",{qc:true})+sf("qcHistory","Retrieve control report",["Select the matching QC test, print the accepted report and file it in the monthly molecular QC log."],"QC table layout is illustrative.",{qc:true});
  }
 
@@ -191,7 +191,7 @@ function render(id,title){
    "review torch information and start run":["review","Review and Start Run",["Check the displayed sample and pouch identifiers, then select Start Run. Operator entry is not required on the Sollis configuration."]],
    "confirm torch run in progress":["running","Run In Progress",["Verify solid green module LED, stage and time remaining."]],
    "select torch finished module":["finished","Select Finished",["Select the Finished tile to view the report."]],
-   "review torch report and remove pouch":["report","Review report and remove pouch",["Verify patient identification, controls and results. Remove and discard the pouch; print/save per SOP."]],
+   "review torch report and remove pouch":["report","Review report and remove pouch",["Verify patient identification, controls and results. Remove the used pouch and discard it in biohazard waste. Save or print the report for the matching patient order."]],
    "retrieve torch report from browse runs":["browse","Browse Runs",["Select the matching run and tap View Report."]]
   };
   if(t==="scan torch pouch barcode")return tc(...exact[t])+tc("manual","Manual pouch entry (only if needed)",["Use Enter Manually only if scanning is unavailable or unsuccessful. Match the printed lot and serial number and pouch type."],"The manual entry field arrangement is partially confirmed from a photograph; exact software layout may vary.");

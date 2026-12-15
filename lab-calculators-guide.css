@@ -824,3 +824,147 @@
 .calc2-tab-heading h2{color:#22354a;font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1.25;margin:0 0 4px}
 .calc2-tab-heading p{font-size:12px;color:#71808e;line-height:1.5;margin:0}
 @media(max-width:520px){.calc2-tab-heading{align-items:flex-start;flex-direction:row;gap:10px}.calc2-tab-heading h2{font-size:19px}.calc2-tab-heading p{font-size:11.5px}}
+
+
+/* Prominent pickup action, with the existing logistics panel embedded below. */
+.calc2-inline-pickup{margin:0 24px 18px;min-width:0}
+.calc2-pickup-action{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-width:0;min-height:64px;padding:11px 14px;border:1px solid #2a6675;border-radius:10px;background:#e4f2f4;color:#244d5b;text-align:left;font:inherit;cursor:pointer;list-style:none;transition:background .15s,border-color .15s}
+.calc2-pickup-action::-webkit-details-marker{display:none}
+.calc2-pickup-action:hover{background:#d3eaed;border-color:#255867}
+.calc2-pickup-action:focus-visible{outline:2px solid #428698;outline-offset:3px}
+.calc2-pickup-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:8px;background:#326c7a;color:#fff}
+.calc2-pickup-icon svg{width:23px;height:23px}
+.calc2-pickup-copy{min-width:0;display:flex;flex-direction:column;gap:4px}
+.calc2-pickup-copy strong{font-size:15px;line-height:1.2;color:#244d5b}
+.calc2-pickup-copy small{font-size:12px;line-height:1.35;color:#476d78;font-weight:400}
+.calc2-pickup-expand{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;white-space:nowrap}
+.calc2-pickup-close-label,.calc2-inline-pickup[open] .calc2-pickup-open-label{display:none}
+.calc2-inline-pickup[open] .calc2-pickup-close-label{display:inline}
+.calc2-inline-pickup[open] .calc2-pickup-arrow{transform:rotate(180deg)}
+.calc2-inline-pickup-body{margin-top:10px;padding:12px;border:1px solid #d5e4e8;border-radius:10px;background:#f8fbfc;min-width:0}
+/* No receiving-lab sidebar in a fixed-vendor embed. Collapse the OUTER logistics grid too. */
+.calc2-inline-pickup-body .logistics-pickup-body[data-fixed-pickup-lab]{grid-template-columns:minmax(0,1fr);gap:0;width:100%;min-width:0}
+.calc2-inline-pickup-body .nc-pickup-layout{grid-template-columns:minmax(0,1fr);margin:0;width:100%;min-width:0}
+.calc2-inline-pickup-body .nc-pickup-panel{width:100%;min-width:0;box-sizing:border-box}
+.calc2-inline-pickup-body .pickup-portal-brand{flex:1 1 auto;min-width:0}
+.calc2-inline-pickup-body .pickup-portal-brand strong{overflow-wrap:normal;word-break:normal}
+@media(max-width:480px){.calc2-inline-pickup-body .pickup-branded-portal{flex-wrap:wrap}.calc2-inline-pickup-body .pickup-portal-brand{flex:1 1 160px}}
+.calc2-pickup-markets{margin:0 0 12px}
+.calc2-pickup-select-note{margin:8px 0;color:#597585;font-size:13px}
+.lc-common-actions>.calc2-inline-pickup{flex:1 0 100%;width:100%;margin:0}
+.lc-calculator-hub-section .lc-common-resource:has(.calc2-inline-pickup[open]){grid-column:1/-1}
+@media(max-width:650px){.calc2-inline-pickup{margin:0 15px 14px}.calc2-pickup-action{padding:10px;gap:9px}.calc2-pickup-copy small{font-size:11px}.calc2-pickup-open-label,.calc2-inline-pickup[open] .calc2-pickup-close-label{display:none}.calc2-inline-pickup-body{padding:8px}}
+@media print{.calc2-inline-pickup{display:none!important}}
+
+
+/* Keep the Cedars collection checklist inset, with the same accordion treatment as pickup. */
+#mainContent .calc2-panel-cedars .cedars-checkpoints{margin:0 24px 16px;padding:0;border:1px solid #dce7ed;border-radius:10px;background:#fff}
+#mainContent .calc2-panel-cedars .cedars-checkpoints>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;padding:13px 15px;font-size:13px;font-weight:700;cursor:pointer}
+.calc2-panel-cedars .cedars-checkpoints>summary::-webkit-details-marker{display:none}
+.calc2-panel-cedars .cedars-checkpoints[open]>summary .lab-shared-chevron{transform:rotate(180deg)}
+.calc2-panel-cedars .cedars-checkpoints>.calc2-panel-steps{margin:0;padding:12px 15px 15px;border:0}
+.calc2-panel-cedars .cedars-checkpoints .calc2-panel-steps-heading{display:none}
+.calc2-resource-section{display:block;margin-top:18px;padding:18px 21px;background:#fff}
+.calc2-resource-section .calc2-next-copy h3{font-size:16px;margin:0 0 13px;color:#29495b}
+.calc2-next-resource-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:10px}
+.calc2-next-resource{display:grid;grid-template-columns:34px minmax(0,1fr) 12px;align-items:center;gap:10px;padding:12px;min-width:0;min-height:64px;border:1px solid #dce7eb;border-radius:9px;background:#f8fbfc;color:#29495b;text-align:left;font:inherit;cursor:pointer}
+.calc2-next-resource.is-primary{background:#eef7f5;border-color:#b9d8d2}
+.calc2-next-resource:hover{border-color:#86b7be;background:#edf6f7}
+.calc2-next-resource:focus-visible{outline:2px solid #428698;outline-offset:2px}
+.calc2-next-resource-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#e9f2f4;color:#326c7a}
+.calc2-next-resource-icon svg{width:20px;height:20px}
+.calc2-next-resource-copy{display:grid;gap:4px;min-width:0}
+.calc2-next-resource-copy strong{font-size:13px;line-height:1.3;color:#29495b}
+.calc2-next-resource-copy small{font-size:11.5px;line-height:1.4;color:#597585;font-weight:400}
+.calc2-next-resource>.lab-shared-chevron{transform:rotate(-90deg)}
+@media(max-width:650px){#mainContent .calc2-panel-cedars .cedars-checkpoints{margin:0 15px 14px}.calc2-resource-section{padding:15px}.calc2-next-resource-grid{grid-template-columns:minmax(0,1fr)}}
+
+
+/* Parallel calculator and pickup actions; pickup gets its own full-width page. */
+.calc2-lab-action-pair{max-width:none;gap:10px}
+.calc2-lab-action-pair .calc2-primary-action,.calc2-pickup-link{min-height:46px;padding:12px 16px;font-size:13px;font-weight:750;box-sizing:border-box;border-radius:9px}
+.calc2-pickup-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#e8f3f4;color:#255a67;border:1px solid #96c1c8;text-decoration:none;white-space:nowrap;cursor:pointer;font-family:inherit;line-height:1.3}
+.calc2-pickup-link svg{width:20px;height:20px;flex:none}
+.calc2-pickup-link .lab-shared-chevron{transform:rotate(-90deg);margin-left:4px}
+.calc2-pickup-link:hover{background:#d8ecef;border-color:#4b8b98}
+.calc2-pickup-link:focus-visible{outline:2px solid #428698;outline-offset:3px}
+.lc-common-actions>.calc2-pickup-link{flex:1 1 auto}
+.calc2-pickup-page{margin-top:18px;min-width:0}
+.calc2-pickup-page>.back-link{margin:0 0 14px}
+.calc2-pickup-page-card{border:1px solid #dce7eb;border-radius:14px;background:#fff;padding:22px;min-width:0}
+.calc2-pickup-page-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.calc2-pickup-page-head h2{margin:3px 0 5px;font-size:24px;line-height:1.25;color:#29495b}
+.calc2-pickup-page-head p{margin:0;color:#597585;font-size:13px;line-height:1.5}
+.calc2-pickup-page .calc2-inline-pickup-body{padding:0;border:0;background:transparent;margin:0}
+.calc2-pickup-page .logistics-pickup-body[data-fixed-pickup-lab]>.nc-pickup-layout>.nc-pickup-panel{padding:18px 20px}
+@media(max-width:650px){.calc2-lab-action-pair .calc2-pickup-link{width:100%}.calc2-pickup-page-card{padding:14px}.calc2-pickup-page .logistics-pickup-body[data-fixed-pickup-lab]>.nc-pickup-layout>.nc-pickup-panel{padding:12px}.calc2-pickup-page-head h2{font-size:21px}}
+
+
+/* Second-level navigation uses the same card language as the receiving-lab selector. */
+.calc2-view-selector{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 16px;padding:9px;border:1px solid #dce7eb;background:#fff;border-radius:12px}
+.calc2-view-choice{display:flex;align-items:center;gap:11px;min-height:62px;min-width:0;padding:10px 13px;border:1px solid #dce7eb;background:#f8fafb;color:#365365;border-radius:9px;text-align:left;cursor:pointer;font:inherit}
+.calc2-view-choice:hover{border-color:#8bbbc1;background:#f0f7f7}
+.calc2-view-choice.is-selected{background:#eaf5f2;border-color:#70b7af;box-shadow:inset 0 0 0 1px #70b7af}
+.calc2-view-choice:focus-visible{outline:2px solid #428698;outline-offset:2px}
+.calc2-view-logo{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;background:#fff;border:1px solid #e0e9ed;border-radius:8px;color:#367786}
+.calc2-view-logo img{width:29px;height:29px;object-fit:contain}
+.calc2-view-logo svg{width:23px;height:23px}
+.calc2-view-copy{display:grid;gap:3px;min-width:0}
+.calc2-view-copy strong{font-size:14px;font-weight:750;line-height:1.3;color:#29495b}
+.calc2-view-copy small{font-size:11.5px;line-height:1.35;color:#607a89}
+.calc2-panel-icon.calc2-vendor-logo{background:#fff;border:1px solid #e0e9ed}
+.calc2-panel-icon.calc2-vendor-logo img{width:76%;height:76%;object-fit:contain}
+.calc2-directory-tabs .calc2-view-selector{margin-bottom:0}
+@media(max-width:480px){.calc2-view-selector{gap:6px;padding:6px}.calc2-view-choice{padding:8px;gap:7px;min-height:58px}.calc2-view-logo{width:30px;height:30px;flex-basis:30px}.calc2-view-logo img{width:23px;height:23px}.calc2-view-copy strong{font-size:12px}.calc2-view-copy small{font-size:10px}}
+@media print{.calc2-view-selector{display:none!important}}
+
+
+/* Selected-lab identity belongs at page level. Keep subsequent headers task-oriented. */
+.calc2-branded-heading{display:flex;align-items:center;gap:14px;margin:0 0 18px;min-width:0}
+.calc2-branded-heading>.lab-logo-tile{width:58px;height:58px;flex:0 0 58px;border-radius:12px;background:#fff}
+.calc2-branded-heading>.lab-logo-tile img{width:44px;height:44px;object-fit:contain}
+.calc2-branded-heading>div{min-width:0;flex:1}
+.calc2-branded-heading .page-h1{margin:0;font-size:clamp(26px,3vw,38px);line-height:1.15;overflow-wrap:anywhere}
+.calc2-branded-heading>.calc2-selected-site{flex:none}
+.calc2-tab-heading.calc2-tab-heading-compact{margin:14px 0 8px}
+.calc2-tab-heading-compact h2{font-size:15px;margin:0;letter-spacing:0}
+.calc2-panel-intro-compact{padding:20px 24px}
+.calc2-panel-intro-compact h2{margin:0 0 4px;font-size:19px;color:#29495b;line-height:1.3}
+.calc2-panel-intro-compact p{margin:0;color:#657d8a;font-size:13px;line-height:1.5}
+.calc2-panel:has(.calc2-panel-intro-compact){padding-bottom:18px}
+.calc2-pickup-page{margin-top:0}
+.calc2-pickup-page-card{padding:0;border:0;background:transparent}
+.calc2-pickup-page .calc2-inline-pickup-body>.lc-lab-page-card{padding:20px}
+@media(max-width:650px){.calc2-branded-heading{gap:10px}.calc2-branded-heading>.lab-logo-tile{width:44px;height:44px;flex-basis:44px}.calc2-branded-heading>.lab-logo-tile img{width:32px;height:32px}.calc2-panel-intro-compact{padding:16px 15px}}
+
+
+/* Make the logistics destination easy to spot without obscuring the active view. */
+.calc2-view-choice.is-pickup{background:#e5f2f5;border-color:#6da7b2;min-height:66px}
+.calc2-view-choice.is-pickup .calc2-view-truck{background:#2e6c7b;border-color:#2e6c7b;color:#fff}
+.calc2-view-choice.is-pickup .calc2-view-copy strong{font-size:15px;color:#245564;font-weight:800}
+.calc2-view-choice.is-pickup .calc2-view-copy small{color:#426c79}
+.calc2-view-pickup-arrow{display:grid;place-items:center;margin-left:auto;flex:0 0 20px;width:20px;color:#316d7c}
+.calc2-view-pickup-arrow svg{width:18px;height:18px}
+.calc2-view-choice.is-pickup:hover{background:#d6eaf0;border-color:#427e8b}
+.calc2-view-choice.is-pickup.is-selected{background:#286574;border-color:#286574;box-shadow:inset 0 0 0 1px #286574}
+.calc2-view-choice.is-pickup.is-selected .calc2-view-copy strong,.calc2-view-choice.is-pickup.is-selected .calc2-view-pickup-arrow{color:#fff}
+.calc2-view-choice.is-pickup.is-selected .calc2-view-copy small{color:#e1f0f3}
+.calc2-view-choice.is-pickup.is-selected .calc2-view-truck{background:#fff;color:#286574;border-color:#fff}
+.calc2-pickup-link{background:#e5f2f5;border-color:#6da7b2;color:#245564;font-weight:800}
+@media(max-width:480px){.calc2-view-choice.is-pickup{min-height:60px}.calc2-view-choice.is-pickup .calc2-view-copy strong{font-size:12px}.calc2-view-pickup-arrow{flex-basis:12px;width:12px}.calc2-view-pickup-arrow svg{width:14px;height:14px}}
+
+
+/* All markets shares the same lab selector; accommodate the third hospital tile. */
+.calc2-tab-group[data-lab-count="3"]{flex:3 1 420px}
+.calc2-tab-group[data-lab-count="3"] .calc2-tab-group-items{grid-template-columns:repeat(3,minmax(0,1fr))}
+.calc2-tab-market-tags{display:flex;flex-wrap:wrap;gap:3px;align-items:center}
+.calc2-market-chip{display:inline-block;padding:2px 5px;border-radius:5px;background:#edf2f5;color:#486475;font-size:10px;font-weight:600;line-height:1.3;white-space:nowrap}
+.calc2-tabs-all .calc2-tab.is-selected .calc2-market-chip{background:#fff8;color:var(--tab-accent)}
+@media(max-width:620px){.calc2-tab-group[data-lab-count="3"]{flex:1 1 100%}.calc2-tab-market-tags{gap:2px}.calc2-market-chip{padding:2px 4px;font-size:9px}}
+@media(max-width:420px){.calc2-tab-group[data-lab-count="3"] .calc2-tab-group-items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* A single concise description beneath the selected laboratory name. */
+.calc2-branded-heading .calc2-branded-description{margin:5px 0 0;color:#607686;font-size:13.5px;line-height:1.5;max-width:68ch}
+.calc2-branded-heading>.calc2-selected-site{align-self:center}
+@media(max-width:650px){.calc2-branded-heading{align-items:flex-start}.calc2-branded-heading .calc2-branded-description{font-size:12px;margin-top:4px}.calc2-branded-heading>.calc2-selected-site{align-self:flex-start;margin-top:4px;max-width:35%;white-space:normal;text-align:center}}

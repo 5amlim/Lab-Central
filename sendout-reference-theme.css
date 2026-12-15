@@ -697,3 +697,68 @@
 .nc-pickup-key:has(>.pickup-fedex-wordmark)>.nc-pickup-status:empty{display:none}
 .nc-pickup-key:has(>.pickup-fedex-wordmark)>.nc-pickup-status:not(:empty){flex-basis:100%;text-align:right}
 @media(max-width:480px){.nc-pickup-key:has(>.pickup-fedex-wordmark){justify-content:flex-end}.nc-pickup-key>.pickup-fedex-wordmark{margin-right:auto}.nc-pickup-key:has(>.pickup-fedex-wordmark)>small{margin-left:0}}
+
+/* Clear pickup actions and quieter supporting contact information. */
+.nc-pickup-panel>.nc-pickup-portal{display:flex;align-items:center;justify-content:space-between;gap:10px;box-sizing:border-box;width:100%;padding:10px 13px;margin:12px 0 16px;border:1px solid #cddfe5;border-radius:9px;background:#f2f8fa;color:#245f73;text-decoration:none;line-height:1.4}
+.nc-pickup-panel>.nc-pickup-portal:hover{background:#e8f3f6;border-color:#93b9c7}
+.nc-pickup-panel>.nc-pickup-portal:focus-visible{outline:2px solid #278e82;outline-offset:2px}
+.pickup-portal-mark{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:7px;background:#e1eef2;color:#397b88}
+.pickup-portal-action{margin-left:auto;text-align:right;font-weight:700}
+.nc-pickup-panel .pickup-contact-note:has(.pickup-contact-source){display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:6px 0 12px;font-size:12px;line-height:1.55;color:#5c7480}
+.pickup-contact-description{flex:1 1 230px}
+.pickup-contact-source{font-size:12px;white-space:normal;color:#347184}
+.nc-pickup-panel[data-pickup-lab-id="labcorp"]>.nc-pickup-key{display:grid;grid-template-columns:minmax(0,1fr) max-content max-content;align-items:center;gap:8px 10px;padding:12px 14px}
+.nc-pickup-panel[data-pickup-lab-id="labcorp"]>.nc-pickup-key>small{font-size:14px;letter-spacing:0;color:#36596c;font-weight:700}
+.nc-pickup-panel[data-pickup-lab-id="labcorp"]>.nc-pickup-key>a{font-size:17px;white-space:nowrap;text-align:right}
+.nc-pickup-panel[data-pickup-lab-id="labcorp"]>.nc-pickup-key>.nc-pickup-status{grid-column:1/-1;text-align:right}
+.nc-pickup-panel[data-pickup-lab-id="labcorp"]>.nc-pickup-key>.nc-pickup-status:empty{display:none}
+.nc-pickup-panel[data-pickup-lab-id="labcorp"]>.nc-pickup-steps>li{padding:11px 3px}
+.nc-pickup-panel[data-pickup-lab-id="labcorp"]>.nc-pickup-steps>li+li{border-top:1px solid #e5edf0}
+.nc-pickup-panel[data-pickup-lab-id="labcorp"] .nc-pickup-schedules dl{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.nc-pickup-panel[data-pickup-lab-id="labcorp"] .nc-pickup-schedules dl>div{padding:12px 0;border:0;border-radius:0;background:transparent;min-width:0}
+.nc-pickup-panel[data-pickup-lab-id="labcorp"] .nc-pickup-schedules dl>div+div{border-top:1px solid #e1e8ed}
+.nc-pickup-panel[data-pickup-lab-id="labcorp"] .nc-pickup-schedules dl dd{margin-top:5px}
+.nc-pickup-panel[data-pickup-lab-id="labcorp"] .quest-clinic-accounts{display:flex;flex-wrap:wrap;gap:6px}
+.nc-pickup-panel[data-pickup-lab-id="labcorp"] .quest-account-chip{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 9px;width:fit-content;max-width:100%}
+.nc-pickup-panel[data-pickup-lab-id="labcorp"] .nc-pickup-schedules dt{font-size:14px;font-weight:750;color:#29495c}
+@media(max-width:540px){.nc-pickup-panel[data-pickup-lab-id="labcorp"]>.nc-pickup-key{grid-template-columns:minmax(0,1fr) max-content}.nc-pickup-panel[data-pickup-lab-id="labcorp"]>.nc-pickup-key>small{grid-column:1/-1}.nc-pickup-panel[data-pickup-lab-id="labcorp"]>.nc-pickup-key>a{text-align:left}}
+
+/* Shared branded portal entry for Labcorp Link and Quest Quanum. */
+.nc-pickup-panel>.pickup-branded-portal{padding:11px 13px;background:#fff;border-color:#d4e2e8;gap:12px}
+.pickup-portal-brand{display:flex;align-items:center;gap:10px;min-width:0;text-align:left}
+.pickup-portal-brand>.lab-logo-tile{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border:1px solid #e1e9ed;border-radius:9px;background:#f8fafb}
+.pickup-portal-brand>.lab-logo-tile img{display:block;width:29px;height:29px;object-fit:contain}
+.pickup-portal-brand>span:last-child{display:grid;gap:3px;min-width:0}
+.pickup-portal-brand strong{font-size:15px;font-weight:750;line-height:1.3;color:#29495c}
+.pickup-portal-brand small{font-size:12px;font-weight:450;line-height:1.35;color:#637b89}
+.pickup-branded-portal .pickup-portal-action{display:inline-flex;align-items:center;gap:6px;flex:none;padding:7px 11px;border:1px solid #d0e2e8;border-radius:7px;background:#edf6f8;font-size:12px;color:#286578}
+.pickup-branded-portal:hover .pickup-portal-action{background:#deedf1;border-color:#a1c4cf}
+@media(max-width:390px){.nc-pickup-panel>.pickup-branded-portal{padding:9px;gap:8px}.pickup-portal-brand{gap:7px}.pickup-portal-brand>.lab-logo-tile{width:32px;height:32px;flex-basis:32px}.pickup-portal-brand>.lab-logo-tile img{width:24px;height:24px}.pickup-branded-portal .pickup-portal-action{padding:6px 8px}}
+
+/* Keep the five role choices together; wrap only when the available content is narrow. */
+@media screen {
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-filters fieldset:has([data-orders-role]) .workflow-filter-options{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-filters [data-orders-role]{padding:9px 6px;font-size:14px;line-height:1.35;min-height:44px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main :is(.workflow-step-content,.escalation-box,.branch-result) > :is(.athena-sendout-workflow-link,.workflow-step-action){margin-block:12px 0;min-height:42px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .walkin-review-note + .athena-sendout-workflow-link{margin-top:12px;min-height:42px}
+ #mainContent.sendout-wide:not(.orders-overview) .workflow-main .workflow-callouts{gap:12px;margin-block:16px}
+ @container (max-width:650px){
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-filters fieldset:has([data-orders-role]) .workflow-filter-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-filters [data-orders-role="all"]{grid-column:1/-1}
+ }
+ @container (max-width:320px){#mainContent.sendout-wide:not(.orders-overview) .workflow-filters fieldset:has([data-orders-role]) .workflow-filter-options{grid-template-columns:minmax(0,1fr)}}
+}
+
+
+/* Clinic pickup addresses: secondary to the clinic name, with a compact copy action. */
+.nc-pickup-schedules .clinic-pickup-address,
+.clinic-address-entry{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;color:#506a7a;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.nc-pickup-schedules .clinic-pickup-address{margin:4px 0 8px}
+.clinic-pickup-address>span:first-child,.clinic-address-entry>span:first-of-type{flex:1 1 200px;min-width:0}
+.clinic-pickup-address button,.clinic-address-entry button{font:inherit;font-size:12px;font-weight:600;color:#235f70;background:#fff;border:1px solid #cddce2;border-radius:7px;padding:4px 9px;cursor:pointer}
+.clinic-address-directory{margin:14px 0 0;border:1px solid #dbe5e9;border-radius:10px;background:#f8fbfc;padding:11px 14px}
+.clinic-address-directory summary{font-size:14px;font-weight:700;color:#254b60;cursor:pointer}
+.clinic-address-list{margin-top:9px}
+.clinic-address-entry{padding:10px 0;border-top:1px solid #e2e9ed}
+.clinic-address-entry>strong{flex:1 0 100%;color:#254b60;font-size:13px}
+.clinic-address-source{display:inline-block;margin-top:8px;font-size:12px;color:#376a7c}

@@ -3,11 +3,11 @@
 'use strict';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const methods=[
- ['01','Observe routine testing','Watch patient preparation, specimen handling, processing and test performance as applicable.'],
+ ['01','Observe routine testing','Observe the staff member performing patient preparation, specimen handling, processing and testing tasks assigned to that test system.'],
  ['02','Review result reporting','Verify test results are recorded, transmitted and reported correctly.'],
- ['03','Review QC and records','Review worksheets, intermediate results, QC, PT and maintenance records as applicable.'],
+ ['03','Review QC and records','Review the worksheets, intermediate results, QC, PT and maintenance records generated for the test system.'],
  ['04','Observe instrument checks','Directly observe maintenance, function checks and equipment performance.'],
- ['05','Evaluate test performance','Use previously tested specimens, blind samples or external PT material as appropriate.'],
+ ['05','Evaluate test performance','Evaluate testing of previously tested specimens, blind samples or external PT material assigned for the competency assessment.'],
  ['06','Assess troubleshooting','Evaluate responses to errors, failed QC, incorrect specimens and other testing problems.']
 ];
 const sourceLinks=[
@@ -151,7 +151,7 @@ function render(){
  '<div id="tc-panel-schedule" role="tabpanel" aria-labelledby="tc-tab-schedule" class="tc-route-panel tc-schedule-panel"'+(selectedTrainingView==='schedule'?'':' hidden')+'>'+renderSchedule()+'</div>'+
  '<div'+(selectedTrainingView==='templates'?'':' hidden')+'>'+renderTrainingTemplates()+'</div>'+
  '<div'+(selectedTrainingView==='records'?'':' hidden')+'>'+renderCompetencyRecords()+'</div>'+
- '<footer class="tc-market-footer">Training and competency are tracked in the approved staff record, not saved on this page. For clinic-specific instrument coverage, follow the market SOP and contact laboratory leadership about missing training forms.</footer>'+
+ '<footer class="tc-market-footer">Training and competency are tracked in the approved staff record, not saved on this page. For clinic-specific instrument coverage, select the staff member’s market and contact laboratory leadership about missing training forms.</footer>'+
  '</div>';
 }
 function rerenderTraining(){

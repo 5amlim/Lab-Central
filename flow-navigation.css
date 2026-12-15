@@ -1959,7 +1959,8 @@
 }
 
 /* Inline Sendout Log guide link within the final handoff card. */
-.workflow-main .collection-handoff-inline-guide{
+.workflow-main .collection-handoff-inline-guide,
+.nc-pickup-panel .collection-handoff-inline-guide{
   display:inline;
   padding:0;
   border:0;
@@ -1971,11 +1972,13 @@
   text-underline-offset:3px;
   cursor:pointer;
 }
-.workflow-main .collection-handoff-inline-guide:hover{
+.workflow-main .collection-handoff-inline-guide:hover,
+.nc-pickup-panel .collection-handoff-inline-guide:hover{
   color:#115b54;
   text-decoration-thickness:2px;
 }
-.workflow-main .collection-handoff-inline-guide:focus-visible{
+.workflow-main .collection-handoff-inline-guide:focus-visible,
+.nc-pickup-panel .collection-handoff-inline-guide:focus-visible{
   outline:2px solid #58a6ac;
   outline-offset:3px;
   border-radius:2px;
@@ -3384,3 +3387,12 @@
  #mainContent .athena-order-row>small{max-width:none;text-align:left;overflow-wrap:break-word}
 }
 @media print{#mainContent .athena-order-group{container-type:normal}}
+
+/* Contextual return links are distinct from global navigation and do not print. */
+.lc-context-return{display:flex;align-items:center;margin:0 0 16px;min-width:0}
+.lc-context-return>button{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-height:38px;padding:8px 12px;border:1px solid #d6e3e7;border-radius:10px;background:#fff;color:#245569;font:inherit;font-size:13px;font-weight:650;line-height:1.4;text-align:left;cursor:pointer;transition:background .15s,border-color .15s}
+.lc-context-return>button>svg{flex:none;width:17px;height:17px}
+.lc-context-return>button:hover{background:#eaf4f5;border-color:#9bbfc4}
+.lc-context-return>button:focus-visible{outline:2px solid #348b9b;outline-offset:3px}
+.has-contextual-return :is(.detail-header,.lc-lab-page,.lab-container-gallery-page) .back-link{display:none}
+@media print{.lc-context-return{display:none!important}}

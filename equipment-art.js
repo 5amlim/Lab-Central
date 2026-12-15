@@ -1095,7 +1095,7 @@ function pathfastResultsSvg(mode="patient"){
  '<text x="685" y="184" font-size="15" font-family="Arial,sans-serif" font-weight="800" fill="#426d81">Verify before</text>'+
  '<text x="685" y="203" font-size="15" font-family="Arial,sans-serif" font-weight="800" fill="#426d81">'+(qc?"patient testing":"reporting")+'</text>'+
  '<path d="M580 236 H796" stroke="#c6d9df" stroke-width="3"/>'+
- '<text x="687" y="265" text-anchor="middle" font-size="14" font-family="Arial,sans-serif" fill="#567b8d">Use approved SOP</text>';
+ '<text x="687" y="265" text-anchor="middle" font-size="14" font-family="Arial,sans-serif" fill="#567b8d">Check run status</text>';
  return illustratedSvg(h,"PATHFAST post-run review showing illustrative result report and verification checklist with no real patient data","0 0 980 370");
 }
 
@@ -1492,7 +1492,7 @@ function workflowVisual(sec,title,groupTitle=""){
   return '<div class="dev-workflow-visual febridx-process-visual" aria-label="Reference-matched FebriDx device">'+
     '<div class="dev-visual-header"><strong>FEBRIDX · DEVICE COMPONENTS</strong><span>Integrated fingerstick test</span></div>'+
     '<div class="dev-kit-scenes" style="grid-template-columns:minmax(0,760px);justify-content:center"><div class="dev-kit-view"><div class="dev-kit-drawing">'+febridxDeviceSvg(stage)+'</div></div></div>'+
-    '<p class="dev-visual-footnote">Use the integrated tube, lancet tab, oval transfer zone, buffer button and result window. Follow the current approved IFU.</p></div>';
+    '<p class="dev-visual-footnote">Use the integrated tube, lancet tab, oval transfer zone, buffer button and result window. Open Patient testing for the collection and activation steps and Result interpretation for the valid read window.</p></div>';
  }
  if(id==="torch"||id==="spotfire")return "";
  if(id==="piccolo")return "";
@@ -1531,7 +1531,7 @@ function inlineKitVisual(sec,title,depth,rootTitle){
 
 
 const visualStepsText={
- sysmex:[["Identify the EDTA tube","Lavender-top EDTA whole blood is the collection specimen for CBC testing."],["Identify the closed tube","This analyzer aspirates from a collection tube; there is no disposable sample cartridge."],["Present the specimen for aspiration","Mix and identify the sample as required by the approved procedure. Do not add blood to a reagent cartridge."],["Run the analyzer","Match the tube to the patient ID, then use the actual instrument controls and approved SOP."]],
+ sysmex:[["Identify the EDTA tube","Lavender-top EDTA whole blood is the collection specimen for CBC testing."],["Identify the closed tube","This analyzer aspirates from a collection tube; there is no disposable sample cartridge."],["Present the specimen for aspiration","Check the patient identifiers on the labeled tube and gently mix the anticoagulated blood before aspiration. Do not add blood to a reagent cartridge."],["Run the analyzer","Match the tube to the patient ID, then use the actual instrument controls and approved SOP."]],
  piccolo:[["Confirm green-top collection","Use the approved lithium-heparin whole blood or allowed plasma specimen."],["Inspect the reagent disc","Identify the clear single-use chemistry disc and locate its near-center sample port."],["Transfer sample to disc","Use the supplied pipette and a fresh tip. Check the molded sample chamber fill marks."],["Insert the disc","Place the filled disc in the front drawer and complete patient ID and analyzer prompts."]],
  pathfast:[["Confirm green-top collection","Use the approved lithium-heparin specimen and verify mixing/clots."],["Retrieve reagent cartridges","Use the long, narrow black-foil cartridge. Identify the clear sample well at the red-marked end, not the separate round detection well. Match the assay and lane."],["Dispense into sample wells","Pipette the assay-specified sample volume into the clear rectangular well at the red-marked end. Fill to the well line, remove bubbles, and start the run promptly; do not dispense into the black round detection well."],["Load rack and operate","Use the instrument's SAMPLE and SID screens and verify the correct lane before START."]],
  triage:[["Identify specimen for panel","Collect lavender-top EDTA whole blood for the approved cardiac-marker panel (troponin I, BNP or D-dimer)."],["Identify test device","Each assay kit includes its test device and an assay-specific transfer pipette."],["Add sample","Transfer sample to the designated device port using the assay kit instructions."],["Read on MeterPro","Insert the prepared device and follow the meter's patient-test prompts."]],
@@ -1597,7 +1597,7 @@ function sysmexVisualGuide(sec){
  return '<section class="device-gallery sysmex-gallery" aria-label="Sysmex pocH-100i specimen to analyzer training steps">'+
   '<div class="device-gallery-heading"><div><span>VISUAL TRAINING REFERENCE</span><h2>Sysmex pocH-100i · sample testing</h2><p>EDTA whole blood → Patient ID → Sample compartment → Analysis</p></div><span class="device-gallery-count">4 STEPS</span></div>'+
   '<div class="device-gallery-grid">'+cards.map((step,i)=>'<article class="device-gallery-step"><div class="device-gallery-step-head"><span>'+String(i+1)+'</span><strong>'+visualEsc(step[0])+'</strong></div>'+step[1]+'<p>'+visualEsc(step[2])+'</p></article>').join('')+'</div>'+
-  '<p class="device-gallery-note"><strong>Tube cap safety:</strong> Closed-tube aspiration is permitted only with a compatible pierceable rubber cap. Do not use non-pierceable caps with the piercer. For open-tube mode, remove the cap before loading. Diagrams are schematic, not exact instrument screen or adapter replicas. Follow the manufacturer IFU and approved site SOP.</p>'+
+  '<p class="device-gallery-note"><strong>Tube cap safety:</strong> Closed-tube aspiration is permitted only with a compatible pierceable rubber cap. Do not use non-pierceable caps with the piercer. For open-tube mode, remove the cap before loading. Diagrams are schematic, not exact instrument screen or adapter replicas. Check the tube and adapter compatibility before loading; stop if the installed adapter does not match the illustrated configuration.</p>'+
   '</section>';
 }
 
@@ -1617,7 +1617,7 @@ function febridxVisualGuide(sec){
  return '<section class="device-gallery febridx-visual-gallery" aria-label="FebriDx step-by-step device reference">'+
   '<div class="device-gallery-heading"><div><span>VISUAL TRAINING REFERENCE</span><h2>FebriDx · sample testing</h2><p>Collection stem → Transfer area → Blue activation → Vertical result window</p></div><span class="device-gallery-count">4 STEPS</span></div>'+
   '<div class="device-gallery-grid">'+cards+'</div>'+
-  '<p class="device-gallery-note">Device illustration follows the supplied component reference. For collection volume, activation timing, and results interpretation follow the current approved manufacturer IFU and local SOP.</p></section>';
+  '<p class="device-gallery-note">Device illustration follows the supplied component reference. Open FebriDx Patient testing for collection, activation and read timing; open Result interpretation to check the C, MxA and CRP lines.</p></section>';
 }
 
 function visualGuide(sec){

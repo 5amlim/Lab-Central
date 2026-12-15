@@ -777,8 +777,8 @@
  .instrument-overview-links .mini-feature{flex:1 1 100%;min-width:0}
 }
 
-/* Shared viewport clearance: keep sticky guide rails above the page scroll fade. */
-:root{--lc-page-cue-height:96px;--lc-rail-bottom-clearance:calc(var(--lc-page-cue-height) + 16px)}
+/* Shared viewport clearance for sticky guide rails. */
+:root{--lc-page-cue-height:96px;--lc-rail-bottom-clearance:16px}
 @media(max-width:650px){:root{--lc-page-cue-height:82px}}
 
 /* Clearly visible, clickable down-scroll cue for long instrument steps. */
@@ -1436,3 +1436,165 @@
 .device-collection-copy .device-collection-panel-detail .collection-pouch-mark{position:relative;display:block;box-sizing:border-box;padding:0;margin:0;flex:0 0 35px;width:35px;height:35px;overflow:hidden;line-height:1}
 .device-collection-copy .collection-pouch-mark>.collection-pouch-face{position:absolute;inset:3px;width:auto;height:auto;min-width:0;min-height:0;box-sizing:border-box;margin:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;line-height:1}
 .device-collection-copy .collection-pouch-face>strong,.device-collection-copy .collection-pouch-face>small{display:block;flex:none;width:auto;margin:0;padding:0;text-align:center;line-height:1;color:#62a5bb}
+
+/* HIV clinical reference: compact interpretation, windows and sendout layout. */
+.hiv-clinical-guide{display:grid;gap:18px;min-width:0;color:#294b60}
+.hiv-clinical-guide .hiv-clinical-panel{margin:0;min-width:0;border:1px solid #dce7eb;border-radius:15px;box-shadow:0 2px 8px #23495c06}
+.hiv-clinical-panel>header{padding:19px 22px;background:#f5f9fa}
+.hiv-clinical-panel>header>span{font-size:10px;letter-spacing:.1em;color:#287c7e}
+.hiv-clinical-panel h2{font-size:21px;line-height:1.25;margin:5px 0}
+.hiv-clinical-panel header p{color:#526e7d;font-size:13px;line-height:1.5}
+.hiv-clinical-panel h3{margin:0;color:#284b61;font-size:14px;line-height:1.35}
+.hiv-clinical-panel p{font-size:13px;line-height:1.55;margin:0;color:#526e7d}
+.hiv-marker-key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:16px 22px 0}
+.hiv-marker-key>div{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:9px;background:#f4f8fa;border:1px solid #e1ebef;min-width:0}
+.hiv-marker-key b{display:grid;place-items:center;flex:none;width:36px;height:36px;border:1px solid #cce5e2;border-radius:8px;background:#e4f3ef;color:#226f70;font-size:15px}
+.hiv-marker-key>div:nth-child(2) b{background:#e9eff8;border-color:#d9e4f1;color:#436e9e}
+.hiv-marker-key span{font-size:12px;line-height:1.4;color:#526e7d}
+.hiv-marker-key strong{display:block;color:#294b60;font-size:12px}
+.hiv-pattern-grid,.hiv-test-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:16px 22px}
+.hiv-pattern-card{display:flex;gap:13px;align-items:center;border:1px solid #e0e9ed;border-radius:11px;padding:12px;min-width:0;background:#fff}
+.hiv-pattern-art{width:65px;flex:none;display:grid;place-items:center;border-radius:9px;background:#f3f7f8;padding:6px}
+.hiv-pattern-art svg{display:block;width:100%;height:auto;max-height:130px}
+.hiv-pattern-copy{min-width:0}
+.hiv-pattern-copy h3{margin:6px 0}
+.hiv-line-label{display:inline-block;border-radius:5px;padding:3px 7px;background:#f8eaf0;color:#9c4860;font:700 11px/1.4 system-ui,sans-serif}
+.hiv-pattern-card.negative .hiv-line-label{background:#e5f3ee;color:#27735f}
+.hiv-invalid-row{margin:0 22px 14px;padding:9px 12px;display:flex;gap:12px;align-items:center;border:1px solid #e2e8ec;border-radius:9px;background:#f8fafb}
+.hiv-invalid-row svg{width:23px;height:53px;flex:none}
+.hiv-invalid-row strong{font-size:13px;color:#52616e}
+.hiv-clinical-notice{margin:0 22px 15px;padding:11px 13px;border-radius:8px;border:1px solid #eeddbd;border-left:3px solid #cb984d;background:#fffbf3;color:#805b27}
+.hiv-clinical-notice strong{font-size:13px;display:block;margin-bottom:3px}
+.hiv-clinical-notice p{color:inherit;font-size:12px}
+.hiv-clinical-notice.rose{border-color:#eed8de;border-left-color:#bd657a;background:#fdf6f8;color:#8a4055}
+.hiv-window-chart{padding:16px 22px}
+.hiv-window-axis-label{font-size:11px;font-weight:700;color:#647e8b;margin-bottom:6px}
+.hiv-window-axis{height:18px;margin:0 12px;position:relative;font-size:10px;color:#647e8b;font-variant-numeric:tabular-nums}
+.hiv-window-axis span{position:absolute;transform:translateX(-50%)}
+.hiv-window-row{padding:10px 0;border-bottom:1px solid #e8eef1;--window-color:#3a8c80}
+.hiv-window-row.lab{--window-color:#537fb0}
+.hiv-window-row.rapid{--window-color:#a47b44}
+.hiv-window-title{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin-bottom:7px}
+.hiv-window-title strong{font-size:13px;color:#284b61}
+.hiv-window-title b{font-size:13px;color:var(--window-color);font-variant-numeric:tabular-nums}
+.hiv-window-track{position:relative;height:13px;margin:0 12px 6px;border-radius:5px;background-color:#edf2f4;background-image:linear-gradient(to right,#dbe4e8 1px,transparent 1px);background-size:16.6667% 100%;box-shadow:inset 0 0 0 1px #dce6ea}
+.hiv-window-track>span{position:absolute;top:1px;bottom:1px;border-radius:4px;background:var(--window-color)}
+.hiv-window-row p,.hiv-window-note{font-size:12px}
+.hiv-clinical-panel .hiv-window-note{margin-top:10px;color:#6a7f8a;font-size:11px}
+.hiv-test-card{display:flex;flex-direction:column;gap:8px;padding:13px 14px;border:1px solid #dfe9ed;border-radius:10px;min-width:0;background:#fbfdfd;transition:border-color .15s,background .15s}
+.hiv-test-card:focus-within,.hiv-test-card:hover{border-color:#9fc8bf;background:#f5faf8}
+.hiv-test-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:11px;color:#607987;font-weight:600}
+.hiv-test-code{padding:4px 8px;border-radius:5px;background:#e6f1ea;color:#306e4b;font-weight:800;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.hiv-test-card h3 a{color:#285e71;text-decoration:none;text-underline-offset:3px}
+.hiv-test-card h3 a:hover{text-decoration:underline}
+.hiv-test-card h3 a span{font-size:11px;color:#458777}
+.hiv-prep-list{padding:4px 22px}
+.hiv-prep-row{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:1px solid #e7eef0}
+.hiv-prep-row:last-child{border-bottom:0}
+.hiv-prep-index{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:7px;background:#eaf2f4;color:#427684;font-size:11px;font-weight:800}
+.hiv-prep-row h3{margin-bottom:4px}
+.hiv-clinical-sources{display:flex;flex-wrap:wrap;gap:8px 16px;padding:11px 22px;border-top:1px solid #e5edef;background:#fafcfc}
+.hiv-clinical-source{font-size:11px;font-weight:650;color:#287c7e;text-decoration:none;text-underline-offset:3px}
+.hiv-clinical-source:hover{text-decoration:underline}
+.hiv-clinical-source:focus-visible,.hiv-test-card a:focus-visible{outline:2px solid #287c7e;outline-offset:3px;border-radius:3px}
+@media(max-width:850px){.hiv-pattern-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ .hiv-clinical-guide{gap:12px}
+ .hiv-clinical-panel>header,.hiv-window-chart,.hiv-pattern-grid,.hiv-test-grid{padding:14px}
+ .hiv-marker-key{padding:12px 14px 0;gap:7px}
+ .hiv-marker-key>div{padding:7px;gap:6px}
+ .hiv-marker-key b{width:28px;height:28px;font-size:12px}
+ .hiv-test-grid{grid-template-columns:minmax(0,1fr)}
+ .hiv-pattern-card{padding:10px;gap:11px}
+ .hiv-clinical-panel h2{font-size:19px}
+ .hiv-invalid-row,.hiv-clinical-notice{margin-left:14px;margin-right:14px}
+ .hiv-prep-list{padding:2px 14px}
+ .hiv-clinical-sources{padding:10px 14px}
+}
+@media print{
+ .hiv-clinical-guide .hiv-clinical-panel{break-inside:auto;box-shadow:none}
+ .hiv-pattern-card,.hiv-window-row,.hiv-test-card,.hiv-prep-row,.hiv-clinical-notice{break-inside:avoid}
+ .hiv-clinical-panel>header{break-after:avoid}
+ .hiv-window-track,.hiv-window-track>span,.hiv-line-label{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .hiv-pattern-grid,.hiv-test-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* HIV Overview: Quest sendouts and contextual link from result interpretation. */
+.hiv-quest-overview{margin-top:18px}
+.hiv-quest-crosslink{margin:0 22px 15px}
+.hiv-quest-crosslink a{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #cde3df;border-radius:7px;background:#f5faf8;color:#286f69;font-size:12px;font-weight:700;text-decoration:none}
+.hiv-quest-crosslink a:hover,.hiv-quest-crosslink a:focus-visible{background:#e8f4ef;border-color:#9ac5ba}
+@media(max-width:600px){.hiv-quest-crosslink{margin-left:14px;margin-right:14px}}
+@media print{.hiv-quest-crosslink{display:none}}
+
+/* Consistent section rhythm for independent instrument overview and HIV reference panels.
+   Do not apply spacing to connected workflow steps or grouped inline controls. */
+@media screen{
+ #mainContent .instrument-overview-stack{
+  --overview-section-gap:20px;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:var(--overview-section-gap);min-width:0;
+ }
+ #mainContent .instrument-overview-stack> :is(section,div,article,figure){margin-block:0;min-width:0}
+ #mainContent .instrument-overview-stack>.instrument-overview-links{gap:12px}
+ #mainContent .instrument-overview-stack>.instrument-overview-links:empty{display:none}
+ #mainContent .hiv-clinical-guide{
+  --hiv-inset:24px;--hiv-section-gap:20px;--hiv-card-gap:12px;--hiv-card-pad:14px;
+  gap:var(--hiv-section-gap);container-type:inline-size
+ }
+ #mainContent .hiv-clinical-panel>header{padding:20px var(--hiv-inset)}
+ #mainContent .hiv-marker-key{padding:16px var(--hiv-inset) 0;gap:var(--hiv-card-gap)}
+ #mainContent :is(.hiv-pattern-grid,.hiv-test-grid){gap:var(--hiv-card-gap);padding:16px var(--hiv-inset)}
+ #mainContent :is(.hiv-pattern-card,.hiv-test-card){padding:var(--hiv-card-pad);gap:12px}
+ #mainContent .hiv-test-card{gap:8px}
+ #mainContent .hiv-pattern-copy h3{margin:5px 0 6px}
+ #mainContent :is(.hiv-invalid-row,.hiv-clinical-notice,.hiv-quest-crosslink){margin:0 var(--hiv-inset) 16px}
+ #mainContent .hiv-window-chart{padding:16px var(--hiv-inset)}
+ #mainContent .hiv-window-row{padding:12px 0}
+ #mainContent .hiv-window-title{margin-bottom:8px}
+ #mainContent .hiv-window-track{margin-bottom:8px}
+ #mainContent .hiv-window-note{margin-top:12px}
+ #mainContent .hiv-prep-list{padding:4px var(--hiv-inset)}
+ #mainContent .hiv-prep-row{padding:14px 0;gap:12px}
+ #mainContent .hiv-clinical-sources{padding:12px var(--hiv-inset);gap:10px 16px}
+ #mainContent .hiv-clinical-source{display:inline-flex;align-items:center;gap:4px;min-height:24px}
+ #mainContent .hiv-quest-crosslink a{min-height:36px;max-width:100%;white-space:normal}
+ #mainContent .hiv-pattern-card,#mainContent .hiv-test-card{overflow-wrap:break-word}
+ @container(max-width:660px){
+  #mainContent :is(.hiv-pattern-grid,.hiv-test-grid){grid-template-columns:minmax(0,1fr)}
+ }
+ @container(max-width:360px){
+  #mainContent .hiv-marker-key{grid-template-columns:minmax(0,1fr)}
+  #mainContent .hiv-pattern-art{width:54px}
+ }
+ @media(max-width:620px){
+  #mainContent .instrument-overview-stack{--overview-section-gap:16px}
+  #mainContent .hiv-clinical-guide{--hiv-inset:14px;--hiv-section-gap:16px;--hiv-card-gap:10px;--hiv-card-pad:12px}
+  #mainContent .hiv-clinical-panel>header{padding-block:16px}
+  #mainContent :is(.hiv-pattern-grid,.hiv-test-grid,.hiv-window-chart){padding-block:14px}
+  #mainContent :is(.hiv-invalid-row,.hiv-clinical-notice,.hiv-quest-crosslink){margin-bottom:14px}
+ }
+}
+@media print{
+ .instrument-overview-stack{display:block}
+ .instrument-overview-stack> .hiv-quest-overview{margin-top:14px}
+}
+
+/* Quest HIV sendouts: flat, scannable bullet list with shared panel insets. */
+.hiv-quest-list{margin:0;padding:4px var(--hiv-inset,24px) 8px;list-style:none}
+.hiv-quest-item{position:relative;padding:13px 0 13px 17px;min-width:0}
+.hiv-quest-item+.hiv-quest-item{border-top:1px solid #e5edef}
+.hiv-quest-item::before{content:"";position:absolute;left:0;top:23px;width:5px;height:5px;border-radius:50%;background:#518b82}
+.hiv-quest-item-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;margin:0 0 6px}
+.hiv-quest-item-title .hiv-test-code{flex:none;font-size:12px}
+.hiv-quest-item-title a{flex:1 1 200px;min-width:0;color:#285e71;text-decoration:none;font-size:14px;font-weight:750;line-height:1.45;overflow-wrap:anywhere}
+.hiv-quest-item-title a span{font-size:11px;color:#458777}
+.hiv-quest-item-title a:hover{text-decoration:underline;text-underline-offset:3px}
+.hiv-quest-item-title a:focus-visible{outline:2px solid #287c7e;outline-offset:3px;border-radius:3px}
+.hiv-quest-item p strong{color:#38596b;font-weight:700}
+@media(max-width:620px){
+ .hiv-quest-item{padding-block:11px}
+ .hiv-quest-item::before{top:21px}
+ .hiv-quest-item-title{gap:5px 8px}
+ .hiv-quest-item-title a{flex-basis:160px;font-size:13px}
+}
+@media print{.hiv-quest-item{break-inside:avoid}}

@@ -1,0 +1,50 @@
+/* Screen-only selection feedback. Use native disclosure state so manual clicks,
+   deep links and keyboard activation share the same appearance. */
+#mainContent {
+  --lc-selection-line: #9ac8cd;
+  --lc-selection-ring: #dceef0;
+  --lc-selection-tint: #edf7f8;
+  --lc-selection-ink: #246b77;
+}
+/* Preserve the distinct PathMD, Cedars and D-dimer color families. */
+#mainContent :is(.pmd-menu-card,.pmd-vendor-rates,.pmd-aftercare-reference,.pmd-shipping-processing,.pmd-workflow-orders,.pmd-advanced-finder,.pmd-downloads,.pmd-coverage-details,.pf-assay-dropdown[data-pf-assay="ddimer"]) {
+  --lc-selection-line: #c4b5d9;
+  --lc-selection-ring: #eee8f5;
+  --lc-selection-tint: #f5f1fa;
+  --lc-selection-ink: #70568f;
+}
+#mainContent .pmd-specimen-details {
+  --lc-selection-line: #abc5df;
+  --lc-selection-ring: #e4edf7;
+  --lc-selection-tint: #eef4fa;
+  --lc-selection-ink: #49678d;
+}
+#mainContent :is(.cedars-test-row,.cedars-checkpoints) {
+  --lc-selection-line: #d7b4bf;
+  --lc-selection-ring: #f3e6ea;
+  --lc-selection-tint: #faf1f4;
+  --lc-selection-ink: #89556a;
+}
+/* Bordered, self-contained cards. No dimension or layout changes. */
+#mainContent details:is(.lt-issue,.ops-accordion,.lc-lab-detail,.calc2-guide-details,.calc2-htrx-menu-row,.cedars-test-row,.cedars-checkpoints,.poc-pamphlet,.pcr-accordion,.pf-assay-dropdown,.pf-workflow-step,.pmd-menu-card,.pmd-vendor-rates,.pmd-aftercare-reference,.pmd-workflow-orders)[open] {
+  border-color: var(--lc-selection-line);
+  box-shadow: 0 0 0 1px var(--lc-selection-ring), 0 3px 10px #24475b09;
+}
+#mainContent details:is(.lt-issue,.ops-accordion,.lc-lab-detail,.calc2-guide-details,.calc2-htrx-menu-row,.cedars-test-row,.poc-pamphlet,.pcr-accordion,.pf-assay-dropdown,.pf-workflow-step,.pmd-menu-card,.pmd-vendor-rates,.pmd-aftercare-reference)[open] > summary {
+  background: var(--lc-selection-tint);
+}
+/* Inline or nested disclosures get only a header accent. This avoids stacking
+   rings around large procedure groups and leaves warning panels intact. */
+#mainContent details:is(.guide-group,.pcr-reference-accordion,.pf-step-collapse,.pf-cal-material-details,.pmd-shipping-processing,.pmd-specimen-details,.pmd-coverage-details,.pmd-downloads,.pmd-advanced-finder,.lab-panel-all-targets,.bf-polished-more,.clinitek-visual-track,.reference-disclosure,.lc-common-details,.logistics-lab-reference,.logistics-lockbox,.galleri-details,.ny-message-template,.calc2-workflow-collapse)[open] > summary {
+  background: var(--lc-selection-tint);
+  box-shadow: inset 3px 0 var(--lc-selection-line);
+}
+/* Existing custom disclosure controls retain their semantics and color. */
+#mainContent .pmd-detail-toggle[aria-expanded="true"] {
+  box-shadow: inset 0 0 0 1px #9ec5b6;
+}
+#mainContent .pmd-detail-toggle.pmd-specimen-toggle[aria-expanded="true"] {
+  box-shadow: inset 0 0 0 1px #abc5df;
+}
+/* No persistent decoration for ordinary navigation, one-shot buttons, menus,
+   or tabs that already communicate their selection. No animation required. */

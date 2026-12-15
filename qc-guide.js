@@ -21,7 +21,7 @@ const configs={
  ],note:"The analyzer prints control results automatically. Reprint only when needed. Review and file acceptable results for both QC levels in the Monthly QC Log."},
  triage:{brand:"Triage MeterPro",binder:"Triage Daily or Monthly QC Log · Maintenance binder",steps:[
   {heading:"Recall the run",screen:"MAIN MENU",items:["RUN TEST","RECALL RESULTS","OPTIONS"],focus:"RECALL RESULTS",tip:"For a just-finished run, the meter's printer key can print the displayed result."},
-  {heading:"Choose the QC report",screen:"RECALL RESULTS",items:["QC RESULTS","PRINT ALL RESULTS","PATIENT RESULTS"],focus:"PRINT ALL RESULTS",tip:"Select QC Device Results or QC Sample Results as appropriate."},
+  {heading:"Choose the QC report",screen:"RECALL RESULTS",items:["QC RESULTS","PRINT ALL RESULTS","PATIENT RESULTS"],focus:"PRINT ALL RESULTS",tip:"Select QC Device Results for the device check or QC Sample Results for liquid controls."},
   {heading:"Print the correct QC type",screen:"PRINT ALL RESULTS",items:["QC DEVICE RESULTS","QC SAMPLE RESULTS","PATIENT RESULTS"],focus:"QC DEVICE RESULTS",tip:"Select the appropriate category, then press the physical printer key."}
  ],note:"Daily QC Device and monthly QC Sample printouts go in their respective log sections. Do not substitute patient-test printouts."},
  clinitek:{brand:"Siemens CLINITEK Status+",binder:"Monthly UA or hCG QC Log binder",steps:[
@@ -44,7 +44,7 @@ const configs={
  spotfire:{brand:"BioFire SPOTFIRE",binder:"Monthly Molecular QC Log binder",steps:[
   {kind:"sfQcMenu",heading:"Open QC Test Results",tip:"Select the QC icon and then QC Test Results."},
   {kind:"sfQcHistory",heading:"Select the control run",tip:"Match the control, panel, date and pouch lot."},
-  {kind:"sfQcReport",heading:"Review and print",tip:"Confirm acceptable results and select Print if required."}
+  {kind:"sfQcReport",heading:"Review and print",tip:"Confirm the expected control results and valid run status, then select Print to file the QC report."}
  ],note:"File the positive and negative control records under the appropriate respiratory/sore-throat QC section."},
  coagsense:{brand:"Coag-Sense PT/INR",binder:"Coag-Sense QC binder",steps:[
   {heading:"Review the control run",screen:"QC RESULT",items:["Review","History","Printer icon"],focus:"Printer icon",tip:"Open the individual QC result using the instrument's approved result-history workflow."},
@@ -373,7 +373,7 @@ function sysmexStep(sec,group,title){
   {kind:"pochAnalyzeFiles",screen:"QC Analyze",heading:"Select the matching file",tip:"The analyzer lists six numbered files. Match the file, lot ID and expiration to the control vial. File 2 is highlighted for illustration only."},
   {kind:"pochAnalyzeRun",screen:"QC Analyze",heading:"Run the selected control",tip:"Verify the selected file and lot. Load the prepared control in the green QC adapter, close the sample door and select Run."},
   {kind:"pochAnalyzeRunning",screen:"Running · QC Analyze",heading:"Wait for analysis",tip:"Leave the sample door closed during aspiration. Wait for the result display."},
-  {kind:"pochAnalyzeResults",screen:"QC Analyze",heading:"Review results, then select Quit",tip:"Use the arrow keys to review the result pages. Check the flags and acceptance criteria before selecting Quit. Select Print if needed."}
+  {kind:"pochAnalyzeResults",screen:"QC Analyze",heading:"Review results, then select Quit",tip:"Use the arrow keys to review the result pages. Check the flags and acceptance criteria before selecting Quit. Select Print if the QC report has not been filed."}
  ],"Sysmex pocH-100i",{scroll:true,disclaimer:"Training schematics. File selection and values are examples. The screen controls follow the closed-piercer L-J workflow in the Sysmex IFU."})+
  '<p class="qc-poch-reference"><a href="'+sysmexQcIfu+'" target="_blank" rel="noopener noreferrer">Sysmex pocH-100i instructions for use, section 3.2.3(a)</a></p>'+sysmexPrintFallback()+'</div>';
 
@@ -447,7 +447,7 @@ function sysmexNewLotStep(title){
  if(/^(run the comparison|compare qc lots)/i.test(title))return checklist("Lot comparison record",[
   ["Current lot","Continue routine daily QC using valid controls. File reports in the daily QC log."],
   ["New lot · 5 days","Run Low, Normal and High twice daily. Collect at least 10 results per level and retain the reports in the validation log."],
-  ["Review and approval","Establish the new analyte target means, verify them against the expected ranges and approve QC limits per policy before switching lots."]
+  ["Review and approval","Establish the new analyte target means, verify them against the expected ranges and obtain Lab Supervisor approval of the new QC targets and limits before switching lots."]
  ])+'<p class="qc-poch-reference qc-poch-reference--lot"><a href="https://www.inofficelab.com/v/vspfiles/assets/images/package_inserts_eightcheck-3wpx-tra.pdf" target="_blank" rel="noopener noreferrer">EIGHTCHECK package insert · QC Targets</a></p>';
  return "";
 }

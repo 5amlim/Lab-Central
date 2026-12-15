@@ -11,7 +11,7 @@ pathfast:{
  items:[
  entry('Specimen & results','Unexpected result or possible microclots','Atypical cardiac marker value, sample pipetting issue, or visible fibrin.',[
   'Confirm tube identity, assay, specimen type, collection time, and immediate mixing of lithium-heparin blood.',
-  'Inspect for fibrin/microclots. Follow the approved local workflow for centrifuging the original lithium-heparin specimen and testing plasma when applicable; do not interpret a suspected compromised run.',
+  'Inspect for fibrin/microclots. For an unexpected hs-troponin result, open the PATHFAST Chest pain pathway interference section. Notify the provider and Lab Supervisor before using the original tube for a plasma comparison; do not interpret a suspected compromised run.',
   'Review the instrument remark, QC status, and provider notification requirements before a valid repeat.'
  ],'If the result remains discordant or the specimen is unsuitable, notify the provider/lab supervisor and use an approved alternative laboratory.', 'hold'),
  entry('Specimen & results','Sample not detected or aspiration warning','Missing/invalid value, volume mismatch, abnormal sampling indication.',[
@@ -112,7 +112,7 @@ clinitek:{
  entry('Specimen & results','hCG E67 / insufficient or excess sample','Sampling/flow failure, unreadable test window or incorrect volume.',[
   'Use the kit-supplied pipette, completely filling the stem and dispensing only one stem (200 µL).',
   'Start the analyzer first, then dispense only when prompted. Do not empty the pipette overflow chamber.',
-  'Avoid highly colored, very bloody or viscous samples; follow IFU for a new specimen/test.'
+  'Avoid highly colored, very bloody or viscous samples; recollect if the specimen is unsuitable; use a fresh test device and the kit-specific collection instructions.'
  ],'Treat E67 as invalid; do not convert an invalid result into a negative.','hold'),
  entry('QC & calibration','QC fails or test-strip quality warning','Control outside expected range, reagent exposure or wrong strip lot.',[
   'Verify the correct control level, lot, expiration, storage and matching strip/cassette selection.',
@@ -317,7 +317,7 @@ poc:{
  entry('Specimen & results','Faint line or read outside time window','Weak test band, early/late reading or background discoloration.',[
   'Use the exact manufacturer interpretation rules and required reading time for the selected test.',
   'Do not apply a different product’s line-count rules to this assay.',
-  'If timing or control is invalid, use a new kit and repeat according to IFU.'
+  'If timing or control is invalid, use a new kit and repeat with the specified specimen volume and read time in the test guide.'
  ],'Report only valid results read in the authorized window.','hold'),
  entry('QC & calibration','New lot/shipment or controls fail','Positive/negative controls do not meet the kit criteria.',[
   'Check the exact kit name, approved specimen, lot, expiry and QC materials.',

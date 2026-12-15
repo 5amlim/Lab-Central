@@ -38,3 +38,13 @@ pathmd.go('#pathfast/calibration');
 assert.equal(pathmd.url.searchParams.has('pathmdTab'),false);
 pathmd.back();assert.equal(pathmd.url.searchParams.get('pathmdTab'),'shipping');
 assert.equal(browser('/?market=fl&route=calculators%2Fpathmd&pathmdTab=ordering').url.searchParams.get('pathmdTab'),'ordering');
+
+const pickup=browser('/?market=socal&route=calculators%2Flabcorp%2Fpickup');
+assert.equal(decodeURIComponent(pickup.url.hash),'#calculators/labcorp/pickup');
+pickup.go('#calculators/labcorp');
+assert.equal(pickup.url.searchParams.get('route'),'calculators/labcorp');
+pickup.back();
+assert.equal(pickup.url.searchParams.get('route'),'calculators/labcorp/pickup');
+assert.equal(pickup.url.searchParams.get('market'),'socal');
+pickup.forward();
+assert.equal(pickup.url.searchParams.get('route'),'calculators/labcorp');

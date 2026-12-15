@@ -27,10 +27,10 @@ const tests={
   {title:'Urine pregnancy (human chorionic gonadotropin)',complexity:'waived',groups:{'Pregnancy marker':A('Human chorionic gonadotropin')}}
  ],
  spotfire:[
-  {title:'Full respiratory panel',specimen:'Nasopharyngeal (NP) swab only',spotfireMark:'R',complexity:'waived',groups:{'Viruses':A('Adenovirus|Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Seasonal coronaviruses|Human metapneumovirus|Human rhinovirus / enterovirus|Influenza A virus (including A/H1-2009 and A/H3 subtyping)|Influenza B virus|Parainfluenza viruses|Respiratory syncytial virus'),'Bacteria':A('Bordetella parapertussis|Bordetella pertussis|Chlamydia pneumoniae|Mycoplasma pneumoniae')}},
-  {title:'Full sore throat panel',specimen:'Throat swab only',spotfireMark:'ST',markets:['ny'],marketNote:'NY clinics',complexity:'waived',countLabel:'14 targets (including influenza A subtypes)',groups:{'Viruses':A('Adenovirus|Seasonal coronaviruses|Human metapneumovirus|Human rhinovirus / enterovirus|Influenza A virus (including A/H1-2009 and A/H3 subtyping)|Influenza B virus|Parainfluenza viruses|Respiratory syncytial virus'),'Bacteria':A('Chlamydia pneumoniae|Mycoplasma pneumoniae|Streptococcus dysgalactiae (group C/G Streptococcus)|Streptococcus pyogenes (group A Streptococcus)')}},
-  {title:'Mini respiratory panel',specimen:'Nasopharyngeal or anterior nasal swab (R/ST Mini)',specimenNote:'Anterior nasal swabs are accepted only with the FDA-cleared R/ST Mini kit (REF 424537); the respiratory-only Mini requires an NP swab.',spotfireMark:'R',spotfireMini:true,complexity:'waived',groups:{'Viruses':A('Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Human rhinovirus|Influenza A virus|Influenza B virus|Respiratory syncytial virus')}},
-  {title:'Mini sore throat panel',specimen:'Throat swab only',spotfireMark:'ST',spotfireMini:true,complexity:'waived',groups:{'Viruses':A('Human rhinovirus|Influenza A virus|Influenza B virus|Respiratory syncytial virus'),'Bacteria':A('Streptococcus pyogenes (group A Streptococcus)')}}
+  {title:'Full respiratory panel',price:500,specimen:'Nasopharyngeal (NP) swab only',spotfireMark:'R',complexity:'waived',groups:{'Viruses':A('Adenovirus|Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Seasonal coronaviruses|Human metapneumovirus|Human rhinovirus / enterovirus|Influenza A virus (including A/H1-2009 and A/H3 subtyping)|Influenza B virus|Parainfluenza viruses|Respiratory syncytial virus'),'Bacteria':A('Bordetella parapertussis|Bordetella pertussis|Chlamydia pneumoniae|Mycoplasma pneumoniae')}},
+  {title:'Full sore throat panel',price:500,specimen:'Throat swab only',spotfireMark:'ST',markets:['ny'],marketNote:'NY clinics',complexity:'waived',countLabel:'14 targets (including influenza A subtypes)',groups:{'Viruses':A('Adenovirus|Seasonal coronaviruses|Human metapneumovirus|Human rhinovirus / enterovirus|Influenza A virus (including A/H1-2009 and A/H3 subtyping)|Influenza B virus|Parainfluenza viruses|Respiratory syncytial virus'),'Bacteria':A('Chlamydia pneumoniae|Mycoplasma pneumoniae|Streptococcus dysgalactiae (group C/G Streptococcus)|Streptococcus pyogenes (group A Streptococcus)')}},
+  {title:'Mini respiratory panel',price:190,specimen:'Nasopharyngeal or anterior nasal swab (R/ST Mini)',specimenNote:'Anterior nasal swabs are accepted only with the FDA-cleared R/ST Mini kit (REF 424537); the respiratory-only Mini requires an NP swab.',spotfireMark:'R',spotfireMini:true,complexity:'waived',groups:{'Viruses':A('Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Human rhinovirus|Influenza A virus|Influenza B virus|Respiratory syncytial virus')}},
+  {title:'Mini sore throat panel',price:190,specimen:'Throat swab only',spotfireMark:'ST',spotfireMini:true,complexity:'waived',groups:{'Viruses':A('Human rhinovirus|Influenza A virus|Influenza B virus|Respiratory syncytial virus'),'Bacteria':A('Streptococcus pyogenes (group A Streptococcus)')}}
  ],
  torch:[
   {title:'Gastrointestinal Pathogen Panel',complexity:'moderate',groups:{
@@ -241,9 +241,19 @@ function coverageCount(count,unit){
 }
 // Temporarily suppress all SPOTFIRE pricing displays while retaining pricing configuration.
 const showSpotfirePricing=false;
-// Internal pricing is not included in the public build.
-function spotfireWinter(){return null;}
-function spotfireWinterNotice(){return '';}
+// One-time NorCal winter pilot; dates are Pacific calendar dates.
+function spotfireWinter(market=window.LAB_MARKET?.get(),now=new Date()){
+ if(market!=='norcal')return null;
+ const date=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
+ const part=type=>date.find(p=>p.type===type).value;
+ const day=part('year')+part('month')+part('day');
+ if(day>'20270215')return null;
+ return {active:day>='20261215',full:250,mini:150};
+}
+function spotfireWinterNotice(pilot=spotfireWinter(),athena=false){
+ if(!showSpotfirePricing||!pilot)return '';
+ return '<aside class="ac-winter-alert" aria-label="NorCal winter pricing pilot"><div class="ac-winter-heading"><span class="ac-winter-icon" aria-hidden="true">❄</span><div><span class="ac-winter-kicker">NORCAL ONLY · WINTER PILOT</span><strong>Winter SPOTFIRE pricing</strong><small>December 15, 2026 – February 15, 2027</small></div></div><div class="ac-winter-prices"><div><span>Full panel</span><b>$'+pilot.full+'</b><span class="ac-original-price">Regular $500</span></div><div><span>Mini panel</span><b>$'+pilot.mini+'</b><span class="ac-original-price">Regular $190</span></div></div><p>Applies to all NorCal members, not just Med Partner patients.'+(athena?' Athena names below are preserved as listed; use pilot pricing during the dates above.':'')+'</p></aside>';
+}
 function oneCard(c,idx,withDisc,id,pilot=null){
  const groups=Object.entries(c.groups).map(([name,arr])=>'<div class="ac-group'+(id==='piccolo'&&/calculated/i.test(name)?' ac-calculated-results':'')+'"><h4>'+esc(name)+'</h4><ul>'+arr.map(item=>'<li>'+formatPanelTarget(id,c,item)+'</li>').join('')+'</ul></div>').join('');
 
@@ -277,7 +287,7 @@ function render(section){
  let notes='';
  if(id==='spotfire')notes='Match the swab to the ordered menu. Respiratory and throat specimens are not interchangeable. Anterior nasal swabs require the R/ST Mini kit (REF 424537). Confirm the current U.S. IFU and site SOP. Mini sore throat testing is available in all markets; full sore throat testing is New York only.';
  if(id==='poc'||id==='drug-screen')notes='Rapid antigen and drug-screen assays are kit-dependent. Check the specific product, specimen type, CLIA category, and current lot insert before testing.';
- if(isDisc)notes='CLIA complexity applies to the reagent disc and the approved specimen type, not to an analyte universally. Calculated results are estimates from measured values and required patient information; follow the current manufacturer IFU, instrument settings, and site SOP.';
+ if(isDisc)notes='CLIA complexity applies to the reagent disc and the approved specimen type, not to an analyte universally. Calculated results are estimates from measured values and patient information. Verify the inputs and units before reporting. If an input is missing or invalid, do not report the calculated value.';
  return '<section class="assay-catalog" aria-label="'+esc(heading)+'"><header class="ac-title"><div><span class="ac-eyebrow">TEST MENU / ANALYTE REFERENCE</span><h2>'+esc(heading)+'</h2><p>'+esc(subtitle)+'</p></div><span class="ac-count">'+list.length+' '+(list.length===1?'panel':'panels / tests')+'</span></header>'+
   (pilot?spotfireWinterNotice(pilot):'')+
   '<div class="ac-grid '+(isDisc?'ac-disc-grid':'')+(id==='sysmex'?' ac-grid--sysmex':'')+(id==='torch'?' ac-grid--torch':'')+(id==='spotfire'?' ac-grid--spotfire':'')+(id==='sofia'?' ac-grid--sofia':'')+(id==='coagsense'?' ac-grid--coagsense':'')+(id==='poc'?' ac-grid--poc':'')+(id==='hiv'?' ac-grid--hiv':'')+(id==='pathfast'?' ac-grid--pathfast':'')+'">'+list.map((c,i)=>oneCard(c,i,isDisc,id,pilot)).join('')+'</div>'+
