@@ -33,7 +33,6 @@ const phasePlans={
  "sysmex/daily-qc":[[1,"Prepare controls"],[4,"Analyzer readiness"],[5,"Run QC"],[7,"QC upkeep and documentation"]],
  "sysmex/enter-qc-analytes-in-sysmex-insight":[[2,"Open and match QC records"],[4,"Enter and submit QC data"],[5,"Resolve discrepancies"]],
  "sysmex/register-a-new-qc-lot-and-complete-the-requir":[[1,"Verify materials"],[5,"On the analyzer · QC setup"],[6,"Compare QC lots"]],
- "sysmex/cleaning-maintenance":[[3,"Analyzer cleaning"],[5,"Waste and reagents"]],
  "piccolo/running-samples-lithium-heparin-green-top":[[3,"Specimen and disc preparation"],[6,"On the analyzer"]],
  "piccolo/monthly-qc":[[3,"Prepare QC and disc"],[4,"Run QC"],[5,"Document QC"]],
  "triage/running-patient-samples-edta-lavender-top-car":[[4,"Specimen and kit preparation"],[8,"On the meter · setup"],[16,"Prepare cartridge and transfer sample"],[19,"Run the test"],[21,"Review and finish"]],

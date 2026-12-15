@@ -31,6 +31,8 @@ jobs:
         run: node scripts/check-calculator-illustrations.mjs
       - name: Check regional patient handout contacts
         run: node scripts/check-handout-regional-phones.mjs
+      - name: Check printer paper guides
+        run: node scripts/check-printer-paper.mjs
       - name: Check JavaScript syntax
         shell: bash
         run: |
