@@ -87,6 +87,16 @@ const quickGuideRoutes=[
  ['Workflows','PATHFAST RN collection and timing','Lithium heparin tube, sample mixing, timed troponin collections','pathfast rn collection green top invert 10 0/1h serial','#pathfast/rn-collection'],
  ['Workflows','PATHFAST 28-day calibration and QC','Cal1 Cal2, Bio-Rad cardiac controls, D-dimer and log','pathfast cal qc calibrator controls biorad 1b linearity','#pathfast/cal-qc'],
  ['Workflows','PATHFAST maintenance','Weekly and monthly analyzer maintenance','pathfast monthly maintenance cleaning logs','#pathfast/weekly-monthly-maint'],
+ ['Workflows','PATHFAST printer paper','Illustrated paper roll replacement','pathfast printer paper thermal roll replace load out empty paper jam','#pathfast/printer-paper'],
+ ['Workflows','Piccolo Xpress printer paper','Illustrated paper roll replacement','piccolo abaxis printer paper thermal roll replace load out empty paper jam','#piccolo/printer-paper'],
+ ['Workflows','Sysmex pocH-100i printer paper','Illustrated paper roll replacement','sysmex pochi poch printer paper thermal roll replace load out empty paper jam','#sysmex/printer-paper'],
+ ['Workflows','CLINITEK Status+ printer paper','Illustrated paper roll replacement','clinitek siemens printer paper thermal roll replace load out empty paper jam','#clinitek/printer-paper'],
+ ['Workflows','Triage MeterPro printer paper','Illustrated paper roll replacement','quidel triage printer paper thermal roll replace load out empty paper jam','#triage/printer-paper'],
+ ['Workflows','Sofia 2 printer paper','External printer information','sofia quidel printer paper thermal roll replace load out empty paper jam','#sofia/printer-paper'],
+ ['Workflows','BioFire TORCH printer paper','External printer information','biofire torch filmarray printer paper thermal roll replace load out empty paper jam','#torch/printer-paper'],
+ ['Workflows','BioFire SPOTFIRE printer paper','External printer information','biofire spotfire printer paper thermal roll replace load out empty paper jam','#spotfire/printer-paper'],
+ ['Workflows','Coag-Sense PT2 printer paper','External printer information','coagsense coag sense pt2 printer paper thermal roll replace load out empty paper jam','#coagsense/printer-paper'],
+ ['Workflows','HemoCue Hb 201+ printer paper','External printer information','hemocue hb 201 printer paper thermal roll replace load out empty paper jam','#hemocue/printer-paper'],
  ['Tools','PATHFAST result interpretation','Cardiac marker reference and diagnostic considerations','pathfast troponin bnp d dimer interpretation ng l','#pathfast/result-interpretation'],
  ['Workflows','PATHFAST training videos','Patient testing and combined calibration QC videos','pathfast training video cal qc relias','#pathfast/videos'],
  ['Tools','Piccolo result interpretation','Chemistry disc values, flags and report interpretation','piccolo abaxis chemistry interpretation results','#piccolo/result-interpretation'],
@@ -222,7 +232,7 @@ function add(list,entry){
 function baseIndex(ctx){
  if(cached)return cached;
  const out=[];
- items.concat(quickGuideRoutes).forEach(x=>add(out,{category:x[0],title:x[1],description:x[2],keywords:x[3],href:x[4],markets:x[5]||null,requireMarket:Boolean(x[6])}));
+ items.concat(quickGuideRoutes).forEach(x=>add(out,{category:x[0],title:x[1],description:x[2],keywords:x[3],href:x[4],markets:x[5]||null,requireMarket:Boolean(x[6]),deviceId:/^#([^/]+)\/printer-paper$/.exec(x[4])?.[1]}));
  Object.entries(window.LAB_POC_KITS?.relaymedTests||{}).forEach(([id,test])=>add(out,{
   category:'Workflows',title:test.name+' · Relaymed Manual Entry',
   description:'Enter and verify the result in Athena',

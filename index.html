@@ -216,6 +216,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
   <link rel="stylesheet" href="pathfast-calibration.css?v=20261209-release-audit" media="all">
   <link rel="stylesheet" href="pathfast-screen-guide.css?v=20261125-portrait-lcd" media="all">
   <link rel="stylesheet" href="pathfast-ux.css?v=20261204-footer-guide-link" media="all">
+  <link rel="stylesheet" href="printer-paper.css?v=20261215-printer-paper">
   <link rel="stylesheet" href="pathfast-maintenance.css?v=20261208-maintenance-layout" media="all">
   <link rel="stylesheet" href="pathfast-linearity.css?v=20261113-auditor-illustrations" media="all">
   <link rel="stylesheet" href="pathfast-polish.css?v=20261104" media="all">
@@ -745,7 +746,8 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="training-competency.js?v=20261215-instruction-clarity"></script>
 <script src="instrument-qc-overview.js?v=20261215-instruction-clarity"></script>
 <script src="pathfast-calibration.js?v=20261215-instruction-clarity"></script>
-<script src="pathfast-maintenance.js?v=20261208-maintenance-layout"></script>
+<script src="printer-paper.js?v=20261215-printer-paper"></script>
+<script src="pathfast-maintenance.js?v=20261215-printer-paper"></script>
 <script src="pathfast-linearity.js?v=20261215-instruction-clarity"></script>
 <script src="pathfast-screen-guide.js?v=20261208-clean-copy"></script>
 <script src="pathfast-interactive.js?v=20261215-instruction-clarity"></script>
@@ -785,7 +787,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="analyzer-icons.js?v=20261104"></script>
 <script src="sidebar-icons.js?v=20261104"></script>
 <script src="lab-smart-search.js?v=20261130-pathmd-lockbox"></script>
-<script src="lab-search.js?v=20261215-galleri-fda-approval"></script>
+<script src="lab-search.js?v=20261215-printer-paper"></script>
 <script src="poc-kit-guide.js?v=20261215-instruction-clarity"></script>
 <script>
 (()=>{
@@ -4622,6 +4624,10 @@ function sectionRender(sec,tab,{calculatorTabs=""}={}){
   {id:'wyndly',title:'Wyndly'},
   {id:'resources',title:'Resources'}
  ]:[{id:'overview',title:'Overview'},...(sec.id==='drug-screen'?[{id:'interpretation',title:'How to interpret results'}]:[]),...(sec.id==='febridx'?[{id:'result-interpretation',title:'Result interpretation'}]:[]),...(sec.id==='pathfast'?[{id:'rn-collection',title:'RN collection & timing'}]:[]),...groups.map(g=>({id:g.id,title:sec.id==='tubes'?(g.id==='general'?'Collection notes':g.id==='for-lockbox-pickups'?'Lockbox pickups':g.title):instrumentCategories.includes(sec.category)?instrumentTabTitle(g.title):g.title,fullTitle:g.title})),...(sec.id==='pathfast'?[{id:'chest-pain',title:'Chest pain pathway'},{id:'lot-qc-setup',title:'New QC Lot'},{id:'lot-reagent-setup',title:'New Reagent Lot'},{id:'weekly-monthly-maint',title:'Weekly / monthly maintenance'},{id:'six-month-linearity',title:'6-month linearity'}]:[]),...(['piccolo','sysmex','pathfast','clinitek'].includes(sec.id)?[{id:'result-interpretation',title:'Result interpretation'}]:[]),...(sec.id==='piccolo'?[{id:'egfr-calculator',title:'eGFR calculator'}]:[]),...(hasOrderSets&&window.LAB_TROUBLESHOOTING?.ids?.includes(sec.id)?[{id:'troubleshooting',title:'Troubleshooting'}]:[]),...(hasOrderSets?[{id:'order-sets',title:'Order sets'}]:[]),...(hasVideo?[{id:'videos',title:'Training videos'}]:[]),...(hasGallery?[{id:'gallery',title:'Container gallery'}]:[]),...(hasResources?[{id:'resources',title:'Resources'}]:[])];
+ if(window.LAB_PRINTER_PAPER?.has(sec)){
+  const resourcesIndex=tabs.findIndex(t=>t.id==='resources');
+  tabs.splice(resourcesIndex>=0?resourcesIndex:tabs.length,0,{id:'printer-paper',title:'Printer paper'});
+ }
  // Patient testing is second for active instruments except PATHFAST, where RN collection comes first.
  // Device-specific tests (e.g. Clinitek UA/hCG) retain their other sub-tabs unchanged.
  if(instrumentCategories.includes(sec.category)&&!sec.archived&&sec.id!=='pathfast'){
@@ -4743,6 +4749,7 @@ function sectionRender(sec,tab,{calculatorTabs=""}={}){
  else if(tab==='visuals'&&hasVisualGuide)h+=window.LAB_EQUIPMENT_ART.visualGuide(sec);
  else if(tab==='troubleshooting'&&window.LAB_TROUBLESHOOTING?.ids?.includes(sec.id))h+=window.LAB_TROUBLESHOOTING.render(sec.id);
  else if(tab==='order-sets')h+=orderSetsPanel(sec);
+ else if(tab==='printer-paper'&&window.LAB_PRINTER_PAPER?.has(sec))h+=window.LAB_PRINTER_PAPER.render(sec.id);
  else if(sec.id==='pathfast'&&tab==='weekly-monthly-maint')h+=window.LAB_PATHFAST_MAINT.render();
  else if(sec.id==='pathfast'&&tab==='six-month-linearity')h+=window.LAB_PATHFAST_LINEARITY.render();
  else if(sec.id==='pathfast'&&tab==='cal-qc')h+='<div class="pfux-cal-nested" aria-label="PATHFAST Calibration and QC guide">'+window.LAB_PATHFAST_UI.render()+'</div>';
@@ -4772,7 +4779,7 @@ function sectionRender(sec,tab,{calculatorTabs=""}={}){
  }
  if(Object.hasOwn(window.LAB_POC_KITS.relaymedTests,sec.id)&&
     (tab==='overview'||/^(patient-testing|running-samples)/.test(tab)))h+=window.LAB_POC_KITS.relaymedShortcut(sec.id);
- if(sec.id!=='pathfast'&&tab!=='pt-testing')h+=`<p class="source-footnote">${instrumentCategories.includes(sec.category)?'Confirm patient identifiers against the order and enter the MRN where prompted by the instrument.':''}</p>`;
+ if(sec.id!=='pathfast'&&tab!=='pt-testing'&&tab!=='printer-paper')h+=`<p class="source-footnote">${instrumentCategories.includes(sec.category)?'Confirm patient identifiers against the order and enter the MRN where prompted by the instrument.':''}</p>`;
  h+='</div>';
  if(sec.id==='sendout')h+='</div>';
  el('mainContent').innerHTML=h;
