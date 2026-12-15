@@ -195,7 +195,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
   
   <link rel="stylesheet" href="flow-navigation.css?v=20261213-contextual-return" media="all">
 <link rel="stylesheet" href="ny-scheduled-workflow.css?v=20261209-release-audit" media="all">
-  <link rel="stylesheet" href="procedure-guide.css?v=20261119-instrument-steps" media="all">
+  <link rel="stylesheet" href="procedure-guide.css?v=20261215-sysmex-maintenance-nav" media="all">
   <link rel="stylesheet" href="operations-guides.css?v=20261207-rail-clearance" media="all">
   <link rel="stylesheet" href="mono-visual.css?v=20261113-stepper-art-v2" media="all">
 <link rel="stylesheet" href="socal-daily-checklist.css?v=20261208-api-reference-refresh" media="all">
@@ -215,7 +215,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
   <link rel="stylesheet" href="reference-refresh.css?v=20261104" media="all">
   <link rel="stylesheet" href="pathfast-calibration.css?v=20261209-release-audit" media="all">
   <link rel="stylesheet" href="pathfast-screen-guide.css?v=20261125-portrait-lcd" media="all">
-  <link rel="stylesheet" href="pathfast-ux.css?v=20261204-footer-guide-link" media="all">
+  <link rel="stylesheet" href="pathfast-ux.css?v=20261215-workflow-icons" media="all">
   <link rel="stylesheet" href="printer-paper.css?v=20261215-printer-paper">
   <link rel="stylesheet" href="pathfast-maintenance.css?v=20261208-maintenance-layout" media="all">
   <link rel="stylesheet" href="pathfast-linearity.css?v=20261113-auditor-illustrations" media="all">
@@ -881,6 +881,22 @@ const iconMap={
  'building':'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/>'
 };
 function svg(n){return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(iconMap[n]||iconMap.book)+'</svg>'}
+/* Distinct workflow pictograms. Same line weight and view box as the Lab Central icon system. */
+const pathfastRouteIcons=Object.freeze({
+ overview:'<path d="M12 6.1C9.6 3.9 6.1 3.5 2.8 4.7v15c3.3-1.2 6.8-.8 9.2 1.3 2.4-2.1 5.9-2.5 9.2-1.3v-15C17.9 3.5 14.4 3.9 12 6.1Z"/><path d="M12 6.1V21M6 9.3h3M6 12.7h3M15 9.3h3M15 12.7h3"/>',
+ 'rn-collection':'<rect x="3" y="3" width="9" height="3.5" rx=".9"/><path d="M4.5 6.5V18a3 3 0 0 0 6 0V6.5M4.5 13h6M18 8.5s4 4.8 4 7.2a4 4 0 0 1-8 0c0-2.4 4-7.2 4-7.2Z"/>',
+ 'patient':'<rect x="2.6" y="4.1" width="18.8" height="15.5" rx="2.3"/><rect x="5.5" y="7" width="9" height="5.5" rx=".9"/><path d="M7.7 15.9h9.8M17.2 8h1M17.2 11h1M5.8 19.6V21M18.2 19.6V21"/>',
+ 'chest-pain':iconMap['heart-pulse'],
+ 'cal-qc':'<circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.7"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><path d="M12 1.8v4M12 18.2v4M1.8 12h4M18.2 12h4"/>',
+ 'lot-qc-setup':'<rect x="3.5" y="3.2" width="8.8" height="3.5" rx="1"/><path d="M4.7 6.7v12a2.3 2.3 0 0 0 2.3 2.3h1.8a2.3 2.3 0 0 0 2.3-2.3v-12M4.7 13.2h6.4"/><circle cx="17.3" cy="15.6" r="4.5"/><path d="m15.3 15.5 1.4 1.4 2.5-2.6"/>',
+ 'lot-reagent-setup':'<rect x="3" y="3.5" width="18" height="17" rx="2.2"/><path d="M3 8h18M7 11v6M10 11v6M14 11v6M17 11v6"/>',
+ 'weekly-monthly-maint':'<path d="M14 6.5a5.1 5.1 0 0 1 6.6-4l-3.8 3.8 2.9 2.9 3-3a5.1 5.1 0 0 1-6.4 6.3L7.1 21.7a2.6 2.6 0 1 1-3.7-3.7l9.5-9.1A5 5 0 0 1 14 6.5Z"/><path d="m5.2 19.8.2-.2"/>',
+ 'six-month-linearity':'<path d="M3.5 3.5v17h17M7.6 15.9l4.2-4.3 3.4 1.1 5-7.1"/><circle cx="7.6" cy="15.9" r=".85" fill="currentColor"/><circle cx="11.8" cy="11.6" r=".85" fill="currentColor"/><circle cx="15.2" cy="12.7" r=".85" fill="currentColor"/><circle cx="20.2" cy="5.6" r=".85" fill="currentColor"/>',
+ 'pt-testing':'<path d="M5 3.4h14v12.5H5zM8 7.5h8M8 10.5h5M8 13h3"/><circle cx="16.4" cy="16.7" r="3.2" fill="none"/><path d="m14.9 19.5-.8 2.9 2.3-1.2 2.3 1.2-.8-2.9"/>'
+});
+function pathfastRouteIcon(id){
+ return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+(pathfastRouteIcons[id]||iconMap.book)+'</svg>';
+}
 function navIconSvg(id,fallback){const custom=window.LAB_CENTRAL_ANALYZER_ICONS?.[id]||window.LAB_CENTRAL_SIDEBAR_ICONS?.[id];return custom?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+custom+'</svg>':svg(fallback||"book")}
 function sectionSvg(s){return navIconSvg(s.id,s.icon)}
 const titleCount=(x)=>x.length;
@@ -2552,7 +2568,16 @@ function conciseGuideArt(html,sec,groupId){
  if(sec?.id==='triage')html=html.replaceAll('Illustrated kit-supplied transfer pipette. Follow the current assay and control package insert.','Kit-supplied transfer pipette.');
  return html.replace(/<figcaption(?:\s[^>]*)?>\s*<\/figcaption>/g,'');
 }
-function guideStepCard(entry,index,total,visualizer,label='Step',sec=null,groupId='',headerNav=''){
+function sysmexMaintenanceCadence(title){
+ if(/^Performing Daily Shutdown/i.test(title))return 'Daily';
+ if(/^Transducer Cleaning/i.test(title))return 'Every 2 weeks / 150 samples';
+ if(/^Other Cleaning Prompts|^Waste Bottle Disposal|^Reagent Change/i.test(title))return 'When prompted';
+ return '';
+}
+function sysmexMaintenanceName(title){
+ return /^Performing Daily Shutdown/i.test(title)?'Shutdown':instrumentStepNavLabel(title,'sysmex');
+}
+function guideStepCard(entry,index,total,visualizer,label='Step',sec=null,groupId='',headerNav='',independentTask=false){
  const root=entry.root;
  const isSysmexVial=sec?.id==='sysmex'&&groupId==='daily-qc'&&/^Replace QC vials/i.test(root.text);
  const parts=guideStepParts(entry,sec);
@@ -2599,6 +2624,13 @@ function guideStepCard(entry,index,total,visualizer,label='Step',sec=null,groupI
  const isPathfast=sec&&sec.id==='pathfast'&&groupId==='patient';
  const navClass=headerNav?' guide-card-has-nav':'';
  const nav=headerNav?'<div class="guide-card-header-actions">'+headerNav+'</div>':'';
+ // Maintenance procedures are independent tasks, not sequential workflow steps.
+ if(independentTask){
+  const name=sysmexMaintenanceName(root.text);
+  const cadence=sysmexMaintenanceCadence(root.text);
+  const id='sysmex-maintenance-panel-'+index;
+  return '<article id="'+id+'" class="guide-card sysmex-maintenance-task" data-sysmex-maintenance-panel="'+index+'" aria-labelledby="'+id+'-title"'+(independentTask.selected?'':' hidden')+'><header class="guide-card-head"><div class="guide-card-title"><h3 id="'+id+'-title">'+safeHtml(name)+'</h3></div>'+(cadence?'<span class="sysmex-maintenance-cadence">'+safeHtml(cadence)+'</span>':'')+'</header>'+stepBody+'</article>';
+ }
  // Main step cards do not collapse; navigation is handled by explicit step buttons.
  if(isPathfast)return '<article class="guide-card pf-static-step'+navClass+'"><header class="guide-card-head"><span class="guide-card-index">'+String(index+1)+'</span><div class="guide-card-title"><span class="guide-card-kicker">'+label+' '+(index+1)+' of '+total+'</span><h3>'+title+'</h3></div>'+nav+'</header><div class="pf-step-collapse-body">'+stepBody+'</div></article>';
  return '<article class="guide-card'+navClass+'"><header class="guide-card-head"><span class="guide-card-index">'+String(index+1)+'</span><div class="guide-card-title"><span class="guide-card-kicker">'+label+' '+(index+1)+' of '+total+'</span><h3>'+title+'</h3></div>'+nav+'</header>'+stepBody+'</article>';
@@ -2646,7 +2678,30 @@ function renderSysmexInsightReference(group){
   ).join('')+'</div>'+
   (window.LAB_SYSMEX_INSIGHT_VISUAL?.source()||'')+'</section>';
 }
+function renderSysmexMaintenance(group,sec){
+ const tasks=guideStepData(makeTree(group.blocks));
+ const sharedNotes=tasks[0]?.leading.splice(0)||[];
+ const referenceNotes=[];
+ for(const task of tasks){
+  task.notes=task.notes.filter(note=>{
+   if(/Official User Manual Link|^Comprehensive Guide:|CBC Reference Manual\.docx/i.test(note.text)){referenceNotes.push(note);return false;}
+   return true;
+  });
+ }
+ const selected=Math.max(0,Math.min(state.sysmexMaintenanceTask||0,tasks.length-1));
+ return '<section class="procedure-flow sysmex-maintenance" aria-label="Sysmex cleaning and maintenance procedures">'+
+  '<header class="sysmex-maintenance-heading"><h2>Cleaning &amp; maintenance</h2></header>'+
+  guideDetailNodes(sharedNotes,0,sec,group.id,false)+
+  '<div class="sysmex-maintenance-layout"><nav class="sysmex-maintenance-nav" aria-label="Maintenance procedures">'+tasks.map((task,i)=>{
+   const name=sysmexMaintenanceName(task.root.text),cadence=sysmexMaintenanceCadence(task.root.text);
+   return '<button type="button" class="sysmex-maintenance-nav-button" data-sysmex-maintenance-task="'+i+'" aria-pressed="'+(i===selected)+'" aria-controls="sysmex-maintenance-panel-'+i+'"><span class="sysmex-maintenance-nav-copy"><strong>'+safeHtml(name)+'</strong>'+(cadence?'<small>'+safeHtml(cadence)+'</small>':'')+'</span><span class="sysmex-maintenance-nav-chevron" aria-hidden="true"></span></button>';
+  }).join('')+'</nav><div class="guide-stage sysmex-maintenance-tasks">'+tasks.map((task,i)=>guideStepCard(task,i,tasks.length,null,'Procedure',sec,group.id,'',{selected:i===selected})).join('')+'</div></div>'+
+  (referenceNotes.length?'<div class="sysmex-maintenance-references"><strong>Reference documents</strong>'+
+   '<a href="https://www.manualslib.com/manual/1918861/Sysmex-Poch-100i.html" target="_blank" rel="noopener noreferrer">pocH-100i instructions for use ↗</a>'+
+   '<span>Sysmex pocH-100i CBC Reference Manual.docx</span></div>':'')+'</section>';
+}
 function renderGuidedProcedure(group,sec){
+ if(sec.id==='sysmex'&&group.id==='cleaning-maintenance')return renderSysmexMaintenance(group,sec);
  const key=sec.id+'/'+group.id;
  if(state.guideRoute!==key){state.guideRoute=key;state.guideStep=0;state.guideMode='all';state.guideDetailsExpanded=true;}
  const isQcWorkflow=Boolean(window.LAB_QC_GUIDE?.isQcGroup(sec,group));
@@ -4683,20 +4738,20 @@ function sectionRender(sec,tab,{calculatorTabs=""}={}){
   </div>`;
  if(sec.id==='pathfast'){
   const workflows=[
-   {id:'overview',title:'Overview',subtitle:'Instrument & test guide',index:'01'},
-   {id:'rn-collection',title:'RN collection',subtitle:'Collection & draw timing',index:'02'},
-   {id:'patient',title:'Patient testing',subtitle:'Cartridge prep & testing',index:'03'},
-   {id:'chest-pain',title:'Chest pain pathway',subtitle:'hs-Troponin I pathways',index:'04'},
-   {id:'cal-qc',title:'Calibration + QC',subtitle:'28 days',index:'28D'},
-   {id:'lot-qc-setup',title:'New QC Lot',subtitle:'QC LOCKOUT · Control ranges',index:'QC'},
-   {id:'lot-reagent-setup',title:'New Reagent Lot',subtitle:'MC ENTRY · Lot registration',index:'LOT'},
-   {id:'weekly-monthly-maint',title:'Weekly / monthly maintenance',subtitle:'Cleaning & log',index:'W/M'},
-   {id:'six-month-linearity',title:'6-Month Linearity',subtitle:'Calibration verification',index:'6M'},
-   {id:'pt-testing',title:'Proficiency testing',subtitle:'API testing',index:'PT'}
+   {id:'overview',title:'Overview',subtitle:'Instrument & test guide'},
+   {id:'rn-collection',title:'RN collection',subtitle:'Collection & draw timing'},
+   {id:'patient',title:'Patient testing',subtitle:'Cartridge prep & testing'},
+   {id:'chest-pain',title:'Chest pain pathway',subtitle:'hs-Troponin I pathways'},
+   {id:'cal-qc',title:'Calibration + QC',subtitle:'28 days'},
+   {id:'lot-qc-setup',title:'New QC Lot',subtitle:'QC LOCKOUT · Control ranges'},
+   {id:'lot-reagent-setup',title:'New Reagent Lot',subtitle:'MC ENTRY · Lot registration'},
+   {id:'weekly-monthly-maint',title:'Weekly / monthly maintenance',subtitle:'Cleaning & log'},
+   {id:'six-month-linearity',title:'6-Month Linearity',subtitle:'Calibration verification'},
+   {id:'pt-testing',title:'Proficiency testing',subtitle:'API testing'}
   ];
-  h+=`<nav class="pfux-primary-nav" aria-label="PATHFAST daily clinical workflow">${workflows.map(x=>`<button type="button" class="pfux-route ${tab===x.id?'active':''} ${x.id==='chest-pain'?'clinical':''} ${['cal-qc','lot-qc-setup','lot-reagent-setup'].includes(x.id)?'maintenance':''} ${x.id==='six-month-linearity'?'linearity':''}" data-gotab="${tab===x.id?'overview':x.id}" aria-expanded="${tab===x.id}" ${tab===x.id?'aria-current="page"':''} aria-label="${tab===x.id?'Collapse':'Open'} ${x.title}"><span class="pfux-route-index">${x.index}</span><span class="pfux-route-body"><strong>${x.title}</strong><small>${x.subtitle}</small></span><span class="pfux-route-arrow" aria-hidden="true"></span></button>`).join('')}</nav>`;
+  h+=`<nav class="pfux-primary-nav" aria-label="PATHFAST daily clinical workflow">${workflows.map(x=>`<button type="button" class="pfux-route ${tab===x.id?'active':''} ${x.id==='chest-pain'?'clinical':''} ${['cal-qc','lot-qc-setup','lot-reagent-setup'].includes(x.id)?'maintenance':''} ${x.id==='six-month-linearity'?'linearity':''}" data-gotab="${tab===x.id?'overview':x.id}" aria-expanded="${tab===x.id}" ${tab===x.id?'aria-current="page"':''} aria-label="${tab===x.id?'Collapse':'Open'} ${x.title}"><span class="pfux-route-index pfux-route-icon" aria-hidden="true">${pathfastRouteIcon(x.id)}</span><span class="pfux-route-body"><strong>${x.title}</strong><small>${x.subtitle}</small></span><span class="pfux-route-arrow" aria-hidden="true"></span></button>`).join('')}</nav>`;
   const supporting=tabs.filter(x=>x.id!=='overview'&&x.id!=='cal-qc'&&!workflows.some(y=>y.id===x.id));
-  h+=`<div class="pfux-supporting" role="tablist" aria-label="PATHFAST reference pages">${supporting.map(x=>`<button type="button" class="pfux-support-link ${tab===x.id?'active':''}" role="tab" aria-selected="${tab===x.id}" data-gotab="${safeHtml(x.id)}">${safeHtml(x.title)}</button>`).join('')}</div>`;
+  h+=`<section class="pfux-reference-nav" aria-label="Additional PATHFAST guides"><h2 class="pfux-reference-nav-title">Additional guides &amp; resources</h2><div class="pfux-supporting" role="tablist" aria-label="PATHFAST reference pages">${supporting.map(x=>`<button type="button" class="pfux-support-link ${tab===x.id?'active':''}" role="tab" aria-selected="${tab===x.id}" data-gotab="${safeHtml(x.id)}">${safeHtml(x.title)}</button>`).join('')}</div></section>`;
  }else if(sec.id==='api'||sec.id==='calver'){
   const apiTabDetails={
    overview:{icon:'book',subtitle:'Program & analyzers'},
@@ -4779,7 +4834,7 @@ function sectionRender(sec,tab,{calculatorTabs=""}={}){
  }
  if(Object.hasOwn(window.LAB_POC_KITS.relaymedTests,sec.id)&&
     (tab==='overview'||/^(patient-testing|running-samples)/.test(tab)))h+=window.LAB_POC_KITS.relaymedShortcut(sec.id);
- if(sec.id!=='pathfast'&&tab!=='pt-testing'&&tab!=='printer-paper')h+=`<p class="source-footnote">${instrumentCategories.includes(sec.category)?'Confirm patient identifiers against the order and enter the MRN where prompted by the instrument.':''}</p>`;
+ if(sec.id!=='pathfast'&&tab!=='pt-testing'&&tab!=='printer-paper'&&!(sec.id==='sysmex'&&tab==='cleaning-maintenance'))h+=`<p class="source-footnote">${instrumentCategories.includes(sec.category)?'Confirm patient identifiers against the order and enter the MRN where prompted by the instrument.':''}</p>`;
  h+='</div>';
  if(sec.id==='sendout')h+='</div>';
  el('mainContent').innerHTML=h;
@@ -5153,6 +5208,18 @@ function updateGuidedProcedureInPlace(button){
  return true;
 }
 
+ const maintenanceButton=e.target.closest('[data-sysmex-maintenance-task]');
+ if(maintenanceButton){
+  const maintenance=maintenanceButton.closest('.sysmex-maintenance');
+  const next=Number(maintenanceButton.dataset.sysmexMaintenanceTask);
+  const panel=maintenance?.querySelector('[data-sysmex-maintenance-panel="'+next+'"]');
+  if(!panel||maintenanceButton.getAttribute('aria-pressed')==='true')return;
+  state.sysmexMaintenanceTask=next;
+  maintenance.querySelectorAll('[data-sysmex-maintenance-task]').forEach(button=>button.setAttribute('aria-pressed',String(button===maintenanceButton)));
+  maintenance.querySelectorAll('[data-sysmex-maintenance-panel]').forEach(card=>card.hidden=card!==panel);
+  if(window.matchMedia('(max-width: 1050px)').matches)panel.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  return;
+ }
  const stepButton=e.target.closest('[data-guide-step]');
  if(stepButton&&state.section){
   const next=Number(stepButton.dataset.guideStep);
@@ -6080,6 +6147,7 @@ function buildCompactPrint(){
 }
 function compactInstrumentProcedure(sec,group){
  const steps=guideStepData(makeTree(group.blocks||[]));
+ const independentTasks=sec.id==='sysmex'&&group.id==='cleaning-maintenance';
  const title=instrumentTabTitle(group.title);
  const head='<div class="lc-compact-head"><span class="lc-compact-kicker">LAB CENTRAL · PROCEDURE REFERENCE</span><h1>'+safeHtml(sec.title)+' · '+safeHtml(title)+'</h1><p>'+safeHtml(sec.subtitle||'')+'</p></div>';
  let meta='<div class="lc-compact-meta"><span>'+safeHtml(sec.category)+'</span>';
@@ -6100,7 +6168,7 @@ function compactInstrumentProcedure(sec,group){
    content+=pathfastPaperGroup('Control handling',Array.from(temp.querySelectorAll('.qc-control-note')).map(x=>[x.querySelector('strong')?.textContent,x.querySelector('p')?.textContent].filter(Boolean).join(': ')));
   }
   const heading=String(parts.title||entry.root.text||'').replace(/^Step\s*\d+\s*[:.\-–]\s*/i,'')||entry.root.text;
-  list+='<article class="lc-compact-step"><div class="lc-compact-step-head"><span class="lc-compact-step-number">'+String(i+1)+'</span><h2>'+markText(heading)+'</h2></div>'+content+'</article>';
+  list+='<article class="lc-compact-step"><div class="lc-compact-step-head">'+(independentTasks?'':'<span class="lc-compact-step-number">'+String(i+1)+'</span>')+'<h2>'+markText(heading)+'</h2></div>'+content+'</article>';
  });
  // Include instrument-specific documentation that the illustrated guide supplies separately.
  const filingIds=['sysmex','piccolo','triage','clinitek','sofia','torch','spotfire','coagsense'];
@@ -6122,7 +6190,7 @@ function removeCompactPrint(){
 function currentPrintView(){
  const main=el('mainContent');
  const clone=main.cloneNode(true);
- clone.querySelectorAll('[hidden],.workflow-filters,.workflow-step-rail,.nc-pickup-labs,.nc-pickup-seg,.nc-pickup-placeholder,.specialty-jump,script,iframe,video,dialog').forEach(node=>node.remove());
+ clone.querySelectorAll('[hidden],.sysmex-maintenance-nav,.workflow-filters,.workflow-step-rail,.nc-pickup-labs,.nc-pickup-seg,.nc-pickup-placeholder,.specialty-jump,script,iframe,video,dialog').forEach(node=>node.remove());
  clone.querySelectorAll('details:not([open])').forEach(details=>{
   if(details.matches('.pmd-shipping-processing')){details.open=true;return;}
   [...details.children].filter(child=>child.tagName!=='SUMMARY').forEach(child=>child.remove());

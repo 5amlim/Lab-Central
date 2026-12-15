@@ -19,11 +19,14 @@
 .pfux-route-body strong{font-size:11.6px;font-weight:850;line-height:1.25;color:#304e66}
 .pfux-route-body small{font-size:10px;line-height:1.35;color:#7e94a3}
 .pfux-route-arrow{font-size:18px;color:#849ead;flex:none}
-.pfux-supporting{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin:9px 0 0;padding-bottom:12px;border-bottom:1px solid #e2eaf0}
-.pfux-support-link{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:#7a8c9a;font-size:11px;font-weight:730;padding:9px 1px 8px;min-height:33px;cursor:pointer}
-.pfux-support-link:hover{color:#347c92;border-bottom-color:#a4cbd3}
-.pfux-support-link.active{color:#197c76;border-bottom-color:#1d9385;font-weight:860}
-.pfux-support-link:focus-visible{outline:2px solid #91c9c9;outline-offset:3px}
+.pfux-reference-nav{margin:16px 0 8px;padding:14px 16px 16px;border:1px solid #c6d8dd;border-left:3px solid #79a9a7;border-radius:12px;background:#f0f6f7}
+.pfux-reference-nav-title{margin:0 0 11px;color:#315d6a;font-size:13px;line-height:1.4;font-weight:800;letter-spacing:.005em}
+.pfux-supporting{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.pfux-support-link{display:flex;align-items:center;justify-content:center;min-height:42px;max-width:100%;min-width:0;padding:9px 13px;border:1px solid #c2d3da;border-radius:8px;background:#fff;color:#3e5969;font-size:13px;font-weight:700;line-height:1.35;text-align:center;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.pfux-support-link:hover{background:#e7f3f2;border-color:#77a6a8;color:#245d61}
+.pfux-support-link.active{background:#256f6b;border-color:#256f6b;color:#fff;font-weight:780}
+.pfux-support-link.active:hover{background:#205e5b;border-color:#205e5b}
+.pfux-support-link:focus-visible{outline:2px solid #377c80;outline-offset:2px}
 .pfux-overview{max-width:1100px;padding:7px 0 20px}
 .pfux-overview-title h2{font-size:19px;color:#28455d;margin:0 0 8px}
 .pfux-overview-title p{font-size:12px;line-height:1.7;color:#6d8698;margin:0 0 18px}
@@ -81,8 +84,8 @@
 .pf-workflow-step .pfs-note{border:0!important;background:none!important;box-shadow:none!important;padding:0;margin:8px 0 0;color:#8b9eaa}
 .pfux-cal-toolbar-actions button:focus-visible,.pfux-cal-navigation button:focus-visible,.pfux-cal-step-menu button:focus-visible,.pfux-jump-options button:focus-visible{outline:3px solid #8bccc7;outline-offset:2px}
 @media(max-width:1050px){.pfux-primary-nav{grid-template-columns:repeat(2,minmax(0,1fr));position:relative;top:auto}}
-@media(max-width:700px){.pfux-context{gap:3px 13px}.pfux-primary-nav{gap:7px}.pfux-route{min-height:60px;padding:9px 7px}.pfux-route-index{display:none}.pfux-route-body strong{font-size:11px}.pfux-route-body small{font-size:9px}.pfux-supporting{gap:10px 17px}.pfux-checks{grid-template-columns:1fr}.pfux-checks>div{padding:12px 0}.pfux-checks>div+div{border-left:0;border-top:1px solid #e5edf1}.pfux-patient-toolbar{padding:11px}.pfux-patient-toolbar>span{flex-basis:50%}.pfux-view-toggle{width:100%}.pfux-view-toggle button{flex:1}.pfux-jump-options,.pfux-cal-step-menu{grid-template-columns:1fr}.pfux-cal-toolbar{flex-wrap:wrap}.pfux-cal-toolbar-actions{width:100%}.pfux-cal-toolbar-actions button{flex:1}.pfux-cal-navigation button{padding:11px;font-size:10.5px}}
-@media print{.pfux-primary-nav,.pfux-supporting,.pfux-jump,.pfux-cal-toolbar-actions,.pfux-cal-navigation{display:none!important}.pfux-context{break-inside:avoid}.pf-workflow-step{break-inside:auto}}
+@media(max-width:700px){.pfux-context{gap:3px 13px}.pfux-primary-nav{gap:7px}.pfux-route{min-height:60px;padding:9px 7px}.pfux-route-index{display:none}.pfux-route-body strong{font-size:11px}.pfux-route-body small{font-size:9px}.pfux-reference-nav{padding:12px;margin-top:12px}.pfux-supporting{gap:7px}.pfux-support-link{min-height:44px;padding:9px 11px;font-size:12px}.pfux-checks{grid-template-columns:1fr}.pfux-checks>div{padding:12px 0}.pfux-checks>div+div{border-left:0;border-top:1px solid #e5edf1}.pfux-patient-toolbar{padding:11px}.pfux-patient-toolbar>span{flex-basis:50%}.pfux-view-toggle{width:100%}.pfux-view-toggle button{flex:1}.pfux-jump-options,.pfux-cal-step-menu{grid-template-columns:1fr}.pfux-cal-toolbar{flex-wrap:wrap}.pfux-cal-toolbar-actions{width:100%}.pfux-cal-toolbar-actions button{flex:1}.pfux-cal-navigation button{padding:11px;font-size:10.5px}}
+@media print{.pfux-primary-nav,.pfux-reference-nav,.pfux-supporting,.pfux-jump,.pfux-cal-toolbar-actions,.pfux-cal-navigation{display:none!important}.pfux-context{break-inside:avoid}.pf-workflow-step{break-inside:auto}}
 
 /* Documentation and caution copy is passive, not an interactive surface. */
 .pf-workflow-detail .pf-freezer,.pf-workflow-detail .pf-qc-note,.pf-workflow-detail .pf-state-caption,
@@ -372,3 +375,14 @@
 @media(max-width:740px){.equipment-overview.pathfast-overview .equipment-art{min-height:210px}.equipment-overview.pathfast-overview .equipment-svg{max-height:260px}}
 @media(prefers-reduced-motion:reduce){.pfux-clinical-guide-link{transition:none}}
 @media print{.equipment-reference-action{display:none!important}.equipment-overview.pathfast-overview .equipment-art{min-height:120px}.equipment-overview.pathfast-overview .equipment-svg{max-height:160px}}
+
+
+/* Workflow pictograms: consistent optical sizing, legible on compact navigation tiles. */
+.pfux-primary-nav .pfux-route .pfux-route-icon{display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(78,122,146,.08);color:#326781;background:#e8f1f5;transition:color .15s,background .15s}
+.pfux-primary-nav .pfux-route .pfux-route-icon svg{width:70%;height:70%;max-width:31px;max-height:31px;display:block;flex:none;overflow:visible}
+.pfux-primary-nav .pfux-route.clinical .pfux-route-icon{color:#98682e;background:#f8ebda}
+.pfux-primary-nav .pfux-route.maintenance .pfux-route-icon,.pfux-primary-nav .pfux-route.linearity .pfux-route-icon{color:#276c83;background:#e3eff4}
+.pfux-primary-nav .pfux-route.active .pfux-route-icon{color:#fff;background:#20877b;box-shadow:none}
+.pfux-primary-nav .pfux-route.clinical.active .pfux-route-icon{color:#fff;background:#af753e}
+.pfux-primary-nav .pfux-route.maintenance.active .pfux-route-icon,.pfux-primary-nav .pfux-route.linearity.active .pfux-route-icon{color:#fff;background:#207d93}
+@media(prefers-reduced-motion:reduce){.pfux-primary-nav .pfux-route .pfux-route-icon{transition:none}}
