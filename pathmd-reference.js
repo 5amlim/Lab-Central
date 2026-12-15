@@ -186,6 +186,7 @@ function pmdSpecimenSummary(p,source){
 function pmdCollectionMode(p){
  if(p.id==="gi-plus")return "stool-or-rectal";
  if(p.id==="gi")return "stool";
+ if(p.id==="wound")return "wound";
  if(p.id==="uti"||p.id==="uti-standard")return "urine";
  if(p.id==="sti"||p.id==="sti-vaginitis")return "urine-or-swab";
  return "swab";
@@ -199,6 +200,17 @@ function pmdCollectionSteps(mode){
   ["Collect urine","Collect the urine specimen in a sterile cup.","urine-cup"],
   ["Mix with the thick swab","Place the thick swab into the urine in the sterile cup and mix 10 times.","urine-mix"],
   ["Place swab into white-top tube","Place the urine-exposed thick swab into the PathMD white-top tube. No transfer pipette is needed.","swab-tube"]
+ ];
+ if(mode==="nail")return [
+  ["Place nail clippings directly into a sterile cup","Close the cup securely. Do not place nail clippings in the white-top swab tube. Confirm specimen-specific transport conditions with PathMD.","nail-cup"]
+ ];
+ if(mode==="wound")return [
+  ["Collect wound swab","Use the approved swab and collection procedure for the anatomical source ordered on the panel.","collect-swab"],
+  ["Place swab into white-top tube","Place the collected swab into the PathMD white-top tube.","swab-tube"]
+ ];
+ if(mode==="genital")return [
+  ["Collect genital swab","Collect the genital swab from the approved anatomical source for the ordered STI panel, using the clinic-approved collection procedure.","collect-swab"],
+  ["Place swab into white-top tube","Place the collected genital swab into the PathMD white-top tube.","swab-tube"]
  ];
  if(mode==="rectal")return [
   ["Collect rectal swab","Collect a rectal swab using the clinic-approved collection procedure.","collect-swab"],
@@ -225,7 +237,7 @@ function respiratorySiteArt(kind){
  return '<svg viewBox="0 0 240 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(kind==='np'?'Schematic of the nasopharyngeal collection site, with the swab parallel to the palate':'Schematic of the throat and tonsillar collection sites')+'" font-family="Arial,sans-serif"><rect width="240" height="155" rx="10" fill="#f4f8fc"/>'+(kind==='np'?np:throat)+'</svg>';
 }
 function respiratorySiteCards(throatOnly=false){
- return '<section class="pmd-respiratory-sites" aria-label="Respiratory specimen collection sites">'+(throatOnly?'':shippingSpecimenProcessing("np"))+shippingSpecimenProcessing("throat")+respiratorySiteNote()+'</section>';
+ return '<section class="pmd-respiratory-sites" aria-label="Respiratory specimen collection sites">'+(throatOnly?'':shippingSpecimenProcessing("np",true))+shippingSpecimenProcessing("throat",true)+respiratorySiteNote()+'</section>';
 }
 function respiratorySiteNote(){
  return '<small class="pmd-site-source">Site illustrations are schematic. For trained personnel; follow the approved collection procedure. <a href="https://www.cdc.gov/covid/hcp/clinical-care/clinical-specimen-guidelines.html" target="_blank" rel="noopener noreferrer">Collection technique reference (CDC)</a>.</small>';
@@ -238,11 +250,12 @@ function pmdCollection(p){
   '<aside class="pmd-pharyngitis-note" aria-label="Pharyngitis and tonsillar swab collection">'+
   '<strong>PHARYNGITIS / TONSILLAR SWAB</strong>'+
   '<p>For throat collection, swab the tonsillar pillars and posterior pharynx, avoiding contact with the tongue, teeth and cheeks. Place the collected swab in the PathMD white-top tube.</p></aside>':'';
- const paths=source.variableTube?'<div class="pmd-collection-path"><h5>Nail clipping · Sterile specimen cup</h5><div class="pmd-collection-steps"><div class="pmd-collection-step"><div class="pmd-step-picture">'+pmdPicture('nail-cup')+'</div><div class="pmd-collection-step-copy"><strong>Place nail clippings directly into a sterile cup</strong><p>Close the cup securely. Do not place nail clippings in the white-top swab tube. Confirm specimen-specific transport conditions with PathMD.</p></div></div></div></div><div class="pmd-collection-path"><h5>Wound swab · White-top tube</h5>'+pmdStepCards("swab")+'</div>':mode==="urine-or-swab"?
-  '<div class="pmd-collection-path"><h5>Urine specimen</h5><p>Urine is accepted for this panel.</p>'+pmdStepCards("urine")+'</div>'+
-  '<div class="pmd-collection-path"><h5>Swab specimen</h5><p>When a site-specific swab is the approved specimen source:</p>'+pmdStepCards("swab")+'</div>':
-  mode==="stool-or-rectal"?
-  '<div class="pmd-collection-path"><h5>Stool specimen</h5>'+pmdStepCards("stool")+'</div><div class="pmd-collection-path"><h5>Rectal swab</h5>'+pmdStepCards("rectal")+'</div>':pmdStepCards(mode);
+ const collectionPath=(kind,label,extra="",stepMode=kind)=>'<div class="pmd-collection-path pmd-processing-'+kind+'"><h5 class="pmd-specimen-badge">'+e(label)+'</h5>'+extra+pmdStepCards(stepMode)+'</div>';
+ const paths=source.variableTube?collectionPath("nail","Nail clipping · Sterile specimen cup")+collectionPath("wound","Wound swab · White-top tube"):mode==="urine-or-swab"?
+  collectionPath("urine","Urine specimen",'<p>Urine is accepted for this panel.</p>')+
+  collectionPath("genital",p.id==="sti-vaginitis"?"Vaginal swab":"Genital swab",'<p>When a site-specific swab is the approved specimen source:</p>',"swab"):
+  mode==="stool-or-rectal"?collectionPath("stool","Stool specimen")+collectionPath("rectal","Rectal swab"):
+  collectionPath(mode,source.label);
  return '<section class="pmd-collection" aria-label="Specimen collection instructions for '+e(p.name)+'">'+
   '<div class="pmd-collection-heading"><div><span class="pmd-mini-label">SPECIMEN COLLECTION</span><h4>How to collect</h4></div>'+
   '<div class="pmd-collection-tags"><span>'+(source.variableTube?'STERILE CUP / WHITE-TOP TUBE':'1 WHITE-TOP TUBE')+'</span><span>'+e(note)+'</span></div></div>'+
@@ -377,15 +390,19 @@ function shippingArt(kind){
  else art='<rect x="57" y="21" width="77" height="81" rx="7" fill="#fff" stroke="#8da4b4" stroke-width="1.8"/><rect x="79" y="15" width="34" height="13" rx="4" fill="#dfe8ee" stroke="#8da4b4"/><path d="m67 45 3 3 6-7m-9 21 3 3 6-7m-9 21 3 3 6-7" fill="none" stroke="#4e947e" stroke-width="2.4" stroke-linecap="round"/><path d="M84 45h38m-38 17h38m-38 17h27" stroke="#a7b8c4" stroke-width="2.5" stroke-linecap="round"/><g transform="translate(139 93)">'+check+'</g>';
  return '<svg viewBox="0 0 190 118" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect width="190" height="118" rx="12" fill="#f2f7fa"/>'+art+'</svg>';
 }
-function shippingSpecimenProcessing(mode){
- const [label,tags]={
-  np:["Nasopharyngeal (NP)",["Respiratory panels","Not for standalone Strep A"]],
-  throat:["Throat (oropharyngeal)",["Respiratory panels","Required for standalone Strep A"]],
-  urine:["Urine",["UTI and STI panels","Thick swab","Mix 10 times"]],
-  stool:["Stool",["GI panel","Thick swab","Visible stool on tip"]],
-  rectal:["Rectal swab",["GI panel","White-top tube"]]
+function shippingSpecimenProcessing(mode,expanded=false){
+ const [label,panels,container,...tags]={
+  np:["Nasopharyngeal (NP)","Respiratory panels","White-top tube","Not for standalone Strep A"],
+  throat:["Throat (oropharyngeal)","Respiratory panels","White-top tube","Required for standalone Strep A"],
+  urine:["Urine","UTI and STI panels","White-top tube","Sterile cup for collection","Thick swab · mix 10 times"],
+  genital:["Genital swab","STI panels","White-top tube","Vaginal swab for STI with Vaginitis"],
+  stool:["Stool","GI-17 panel","White-top tube","Sterile cup for collection","Thick swab · visible stool on tip"],
+  rectal:["Rectal swab","GI-17 panel","White-top tube"],
+  wound:["Wound swab","Wound and fungal panels","White-top tube"],
+  nail:["Nail clipping","Fungal panel","Sterile specimen cup"]
  }[mode];
- return '<section class="pmd-shipping-processing pmd-processing-'+mode+'" aria-label="'+e(label)+' preparation"><div class="pmd-processing-heading"><strong class="pmd-specimen-badge">'+e(label)+'</strong><div class="pmd-processing-tags">'+tags.map(tag=>'<span>'+e(tag)+'</span>').join('')+'</div></div>'+pmdStepCards(mode,true)+'</section>';
+ const heading='<span class="pmd-processing-main"><strong class="pmd-specimen-badge">'+e(label)+'</strong><span class="pmd-processing-tags"><span class="pmd-processing-panel">'+e(panels)+'</span></span></span>'+(tags.length?'<span class="pmd-processing-tags pmd-processing-notes">'+tags.map(tag=>'<span>'+e(tag)+'</span>').join('')+'</span>':'');
+ return '<details class="pmd-shipping-processing pmd-processing-'+mode+'" aria-label="'+e(label)+' preparation"'+(expanded?' open':'')+'><summary class="pmd-processing-heading"><span class="pmd-processing-summary-copy">'+heading+'</span><span class="pmd-processing-tags pmd-processing-container-group"><span class="pmd-processing-container">'+pmdSpecimenIcon(mode==='nail'?'cup':'tube')+e(container)+'</span></span><span class="pmd-processing-toggle" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="none"><path d="m5 8 5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary><div class="pmd-processing-body">'+pmdStepCards(mode,true)+'</div></details>';
 }
 function illustratedShipping(steps,local,coldPacking){
  const packingEnd=coldPacking?5:4;
@@ -423,8 +440,8 @@ function shipping(market=selectedMarket,clinic=selectedClinic,includeSchedules=t
   return '<article class="pmd-pickup-location" data-pmd-pickup-clinic="'+e(id)+'"><div class="pmd-pickup-clinic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><strong>'+e(name)+'</strong></div><div class="pmd-pickup-time"><small>'+e(days)+'</small><b>'+e(time)+'</b></div>'+(note?(/lockbox/i.test(note)?'<div class="pmd-lockbox-callout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><span><strong>LOCKBOX</strong><span>'+e(/after 6 PM/i.test(note)?'Use the designated lockbox after 6 PM (clinic closing).':/after closing/i.test(note)?'Use the designated lockbox after closing.':'Place specimens in the designated lockbox.')+'</span></span></div>':/^inside the lab$/i.test(note)?'<div class="pmd-lockbox-callout pmd-lab-handoff-callout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 3h6M10 3v7l-5 8a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-8V3M8 15h8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>INSIDE THE LAB</strong><span>Place specimens inside the lab.</span></span></div>':'<p class="pmd-pickup-handoff">'+e(note)+'</p>'):'')+(closed?pickupClosedNotice(closed):'')+'</article>';
  }).join('')+'</div></section>':'<p>Confirm your clinic’s approved pickup schedule.</p>';
  const base=[
-  ["Collect into the correct specimen container","Use one white-top tube for approved swab-based panels. "+respiratorySourceRule+" Place nail clippings for the fungal panel directly into a sterile cup. The GI-17 panel accepts stool or rectal swab. Follow the applicable preparation below."],
-  ["Prepare the applicable specimen","Choose the preparation for the ordered specimen source. If sending multiple specimens, prepare each separately. Skip this step for other approved specimen types.",["np","throat","urine","stool","rectal"].map(shippingSpecimenProcessing).join("")+respiratorySiteNote()],
+  ["Collect into the correct specimen container","Use one PathMD white-top tube per swab-based panel. Place nail clippings directly into a sterile cup. See Step 02 for specimen-specific preparation."],
+  ["Prepare the specimen","Choose the preparation for the ordered specimen source. If sending multiple specimens, prepare each separately.",["np","throat","urine","genital","stool","rectal","wound","nail"].map(mode=>shippingSpecimenProcessing(mode)).join("")+respiratorySiteNote()],
   ["Label the specimen container","Apply the patient’s Dymo label with first and last name and DOB to the tube or sterile cup. Record collection date and time, the actual specimen source, and collector initials."],
   ...(packing.length?packing:[
    ["Prepare specimen bag","Secure the specimen container and include any required requisition and demographic documentation. Maintain the required specimen temperature until pickup."]
@@ -510,7 +527,7 @@ function referenceDocumentIcon(kind){
 }
 function render(){
  return '<section class="pmd-reference" id="pathmd-reference" aria-label="PathMD searchable laboratory reference">'+
- '<div class="pmd-reference-head"><div><h3>Test menus &amp; workflows</h3><p>Find a test, view its Athena order set, or open its pathogen and collection details.</p></div><span class="pmd-source-chip">'+panels.length+' panels</span></div>'+
+ '<div class="pmd-reference-head"><div><h3>Test menus &amp; workflows</h3></div><span class="pmd-source-chip">'+panels.length+' panels</span></div>'+
  '<div class="pmd-tabs" role="tablist" aria-label="PathMD reference sections">'+tabOptions.map(([id,label])=>
   '<button type="button" role="tab" id="pmd-tab-'+id+'" data-pmd-tab="'+id+'" aria-selected="'+(id===tab)+'" aria-controls="pmd-tab-panel" tabindex="'+(tab===id?'0':'-1')+'" class="pmd-tab'+(tab===id?' is-active':'')+'">'+e(label)+'</button>').join("")+'</div>'+
  '<div id="pmd-tab-panel" role="tabpanel" aria-labelledby="pmd-tab-'+tab+'" tabindex="0" class="pmd-tab-panel">'+renderContent()+'</div>'+

@@ -136,7 +136,7 @@ function header(title,subtitle,scope,owner){
  return '<header class="lc-sop-header"><div class="lc-sop-eyebrow">LAB CENTRAL <span> / </span> LAB OPERATIONS</div><h1>'+E(title)+'</h1><p>'+E(subtitle)+'</p><div class="lc-sop-meta"><span><b>Applies to</b> '+E(applies)+'</span><span><b>Roles</b> '+E(owner)+'</span><span><b>Document</b> Procedure reference</span></div></header>';
 }
 function finish(extra){
- return (extra||'')+'<footer class="lc-sop-footer">Internal lab operations reference. Follow the current approved SOP, manufacturer instructions, receiving-lab requirements, and site-specific procedures. For decisions, complete only the applicable pathway.</footer>';
+ return (extra||'')+'<footer class="lc-sop-footer">Internal lab operations reference. For a decision step, complete only the branch that matches the order, clinic and specimen.</footer>';
 }
 function pickupPoints(market){
  return market==='norcal'?window.LAB_NORCAL_PICKUP_POINTS?.()||[]:window.LAB_SENDOUT_MARKETS?.pickupSchedulingPoints(market)||[];
@@ -168,7 +168,7 @@ function pickupBody(market){
 function pickupRole(market){return market==='norcal'?'FDC':'Lab Personnel / RN · FDC (Galleri / Wyndly)';}
 function pickupStepLabel(market){return 'Schedule specimen pickup'+(['socal','ny'].includes(market)?' (if applicable)':'');}
 function norcalConfirmation(){
- return bullet('React with a ⏰ to each corresponding entry in the <b>NoCal Sendout Log</b> group chat once pickup is scheduled.','Reply to the bot with the tracking number or pickup confirmation number, if applicable.','React with a ✅ to each corresponding entry once specimens are picked up.');
+ return bullet('React with a ⏰ to each corresponding entry in the <b>NoCal Sendout Log</b> group chat once pickup is scheduled.','Reply to the bot with the tracking or pickup confirmation number when the carrier provides one.','React with a ✅ to each corresponding entry once specimens are picked up.');
 }
 function handoff(start,pickupOnly=false){
  const steps=[
@@ -177,15 +177,15 @@ function handoff(start,pickupOnly=false){
  ['Process specimens','Lab personnel',bullet('Verify all labels against the requisition and chart.','Follow the LAB FLOWSHEET for centrifugation, aliquoting, temperature and special handling; confirm using the current lab directory.')],
  ['Separate transport bags','Lab personnel',bullet('Use <b>separate bags by receiving lab and temperature</b>: room temperature, refrigerated and frozen.','Keep STAT and routine or special-handling requests separated when required; include appropriate paperwork in the bag sleeve.')],
  ['Check billing paperwork','Lab personnel',bullet('Confirm insurance information is included with the requisition.','<b>If insurance information is missing,</b> attach the patient facesheet.')],
- ['Complete the Sendout Log','Lab personnel',bullet('Photograph labeled specimens, requisition and each transport bag as required.','Scan the QR code for the correct regional Microsoft Form and complete the Sendout Log, including pickup confirmation or carrier tracking when applicable.')],
- ['Place bags for pickup','Lab personnel',bullet('Use the appropriate cold or frozen sleeve as needed, following the Lab Calculator printout and receiving-lab requirements.','Lockbox pickup (if applicable): use the designated lockbox for confirmed pickups only when authorized for the receiving lab, clinic and specimen temperature. Until then, hold bags in the approved pickup area at the required temperature.','For pickup inside the lab, place sealed bags in the correct receiving-lab collection bin. Place refrigerated bags in the refrigerator and frozen bags in the freezer as needed.','For special courier pickups and shipped kits, follow the site-specific approved handoff procedure.')]
+ ['Complete the Sendout Log','Lab personnel',bullet('For the Sendout Log, capture the required images of the labeled specimens, requisition and transport bags using the clinic’s internal workflow.','Scan the QR code for the correct regional Microsoft Form and complete the Sendout Log, including pickup confirmation or carrier tracking when applicable.')],
+ ['Place bags for pickup','Lab personnel',bullet('Use a refrigerated sleeve for refrigerated specimens and a frozen sleeve for frozen specimens as listed on the collection plan. Keep ambient specimens separate.','Lockbox pickup (if applicable): use the lockbox only when the selected clinic and receiving lab list a confirmed lockbox pickup that maintains the required temperature. Until then, hold bags in the approved pickup area at the required temperature.','For pickup inside the lab, place sealed bags in the correct receiving-lab collection bin. Place refrigerated bags in the refrigerator and frozen bags in the freezer until pickup.','For special courier pickups or shipped kits, open the receiving lab’s Pickup info or Shipping section. Confirm pickup and record tracking or confirmation in the Sendout Log.')]
  ];
  const market=window.LAB_MARKET?.get();
  if(pickupPoints(market).length)steps.push([pickupStepLabel(market),pickupRole(market),pickupBody(market)]);
  if(market==='norcal'){
   steps.push(['Confirm specimen pickup','FDC',bullet(
   'Once pickup has been scheduled, react with a ⏰ to each corresponding entry in the <b>NoCal Sendout Log</b> group chat.',
-  'Reply to the bot with the tracking number or pickup confirmation number, if applicable.',
+  'Reply to the bot with the tracking or pickup confirmation number when the carrier provides one.',
   'Once specimens have been picked up, react with a ✅ to each corresponding entry in the <b>NoCal Sendout Log</b> group chat.'
  )]);
  }
@@ -219,7 +219,7 @@ function scheduled(){
  ]);
  h+=note('Required for both intake paths',[
   '<b>iii. Internal Note:</b> Open each saved LAB REQUISITION and enter <b>(1 of 1)</b> even when there is only one file. For multiple active requisitions, use <b>(1 of N), (2 of N)</b>, etc., with the same total.',
-  '<b>iv. Navigator task:</b> Assign to <b>Lab Personnel / RN</b> for review <b>before scheduling</b>. Use the existing task; for an auto-uploaded fax, create one only if needed. Do not create a duplicate.'
+  '<b>iv. Navigator task:</b> Assign to <b>Lab Personnel / RN</b> for review <b>before scheduling</b>. Use the existing task; for an auto-uploaded fax, create a task only if none exists. Do not create a duplicate.'
  ].join('<br>'),true);
 
  h+=section('Additional or updated requisitions','Keep the active Athena documents and Internal Notes synchronized.');
@@ -326,7 +326,7 @@ function walkin(){
   'Upload the requisition as <b>Clinical Document · LAB REQUISITION</b>.',
   '<b>Required Internal Note:</b> open the saved requisition and enter <b>(1 of 1)</b> even if it is the only file. Number multiple requisitions (1 of N), (2 of N), etc.',
   'Upload the calculator PDF as <b>Clinical Document · LAB FLOWSHEET</b>.',
-  'Confirm both documents are saved in the correct chart before collection. Print the current requisition(s) and Lab Calculator as needed for handoff.'),'RN / Lab personnel',2);
+  'Confirm both documents are saved in the correct chart before collection. Print the current requisition and LAB FLOWSHEET for collection and specimen handoff.'),'RN / Lab personnel',2);
  h+=note('Additional, updated or replacement requisitions','Count current unique requisitions, update the denominator in every existing Internal Note when new ones arrive, and number each additional document separately. Do not increase the count for a replacement. Remove duplicates and superseded copies from the active workflow only through the approved document correction/deletion process. Verify the current set before handoff.',true);
  h+=handoff(3);
  h+=note('Patient already in clinic','After order review and documentation, proceed with collection, processing, packaging, billing paperwork and Sendout Log.');
@@ -340,7 +340,7 @@ function sollis(){
  h+=step('Upload the finalized Lab Calculator',bullet('Save as a PDF and upload to the patient chart as <b>Clinical Document · LAB FLOWSHEET</b>.','Complete the upload even when the patient is already in clinic and before collection.'),'RN / Lab personnel',4);
  h+=fork('Is the patient already in clinic?',[
  ['Yes',bullet('Proceed to RN collection and lab personnel processing immediately after order review and uploads are complete.')],
- ['No',bullet('Ask the FDC to schedule as needed.','Share preparation requirements, then complete specimen collection, processing and logging on the appointment day.')]
+ ['No',bullet('Ask FDC to schedule the collection if no appointment is booked.','Share preparation requirements, then complete specimen collection, processing and logging on the appointment day.')]
  ]);
  h+=handoff(5);
  return h+finish();

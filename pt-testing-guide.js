@@ -397,7 +397,7 @@ function documentation(id,phase){
   ["Identify","Keep date, operator, instrument and reagent/lot information."]
  ]):[
   ["Prepare","Mount printouts or labeled photos without hiding identifiers or results."],
-  ["Notify","Send a clear image to the Lab Supervisor using the approved channel."],
+  ["Notify","Send a clear image of the PT record to the Lab Supervisor using an internal staff message. Do not include patient identifiers."],
   ["Retain","Binder tab: year, event, kit/shipment, test code. Add the signed attestation, transmitted forms and later evaluation."]
  ];
  return '<div class="ptg-fileline ptg-fileline-detail">'+cards.map((c,i)=>

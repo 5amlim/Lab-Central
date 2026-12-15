@@ -63,7 +63,7 @@
       'Clean the holder with 20–70% alcohol or mild detergent and a lint-free wipe. Allow it to dry fully before reinstalling.'),
     ...p('Check the optical path and store supplies',
       'If directed by an instrument error or cleaning procedure, clean the optical unit only with the approved HemoCue Cleaner and follow its drying instructions.',
-      'Keep the microcuvette vial tightly closed and stored dry at 15–30°C. Document maintenance as required by the site SOP.'),
+      'Keep the microcuvette vial tightly closed and stored dry at 15–30°C. Record the maintenance date, instrument ID, action performed and operator in the maintenance log.'),
     h('Turnaround Time'),
     {type:'list',level:1,text:'Hb 201+: approximately 15–60 seconds per measurement after the holder is closed.'},
     h('Available Locations'),

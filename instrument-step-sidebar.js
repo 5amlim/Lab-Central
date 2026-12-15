@@ -80,6 +80,7 @@ const phasePlans={
  "supplies/mckesson":[[2,"Sign in and confirm location"],[4,"Find and add items"],[6,"Review and place order"]]
 };
 function phasesFor(total,layout){
+ if(layout?.closest(".specialty-method-content"))return [];
  if(layout?.closest(".pmd-shipping-guide")){
   let start=0;
   const phases=[...layout.querySelectorAll(".pmd-shipping-phase")].map((section,i)=>{
@@ -419,6 +420,7 @@ function enhanceStatic(guide,config){
  });
  const nodes=[];for(let node=anchor;node;node=node.nextElementSibling){if(!config.keep||!node.matches(config.keep))nodes.push(node);}
  guide.insertBefore(layout,anchor);layout.append(rail,content);nodes.forEach(node=>content.append(node));
+ if(config.key==="specialty-pickup"){const carrier=guide.querySelector(":scope > .specialty-carrier-bar");if(carrier)content.prepend(carrier);}
  if(config.guided){
   const toolbar=el("div","instrument-static-toolbar"),caption=el("strong"),mode=el("div","guide-mode-switch");
   mode.setAttribute("role","group");mode.setAttribute("aria-label","Procedure display mode");

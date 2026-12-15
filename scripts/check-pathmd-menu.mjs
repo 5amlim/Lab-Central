@@ -205,23 +205,37 @@ for(const market of ['socal','norcal','fl']){
  api.setLocation(market,null);
  for(const markup of [api.procedureForPrint(),api.workflowReference(market)]){
   const start=markup.indexOf('class="pmd-shipping-guide"');
-  const process=markup.indexOf('Prepare the applicable specimen',start);
+  const process=markup.indexOf('Prepare the specimen',start);
   const urine=markup.indexOf('pmd-processing-urine',process);
+  const genital=markup.indexOf('pmd-processing-genital',process);
   const stool=markup.indexOf('pmd-processing-stool',process);
   const label=markup.indexOf('Label the specimen container',start);
   const collect=markup.indexOf('Collect into the correct specimen container',start);
-  assert.ok(start>=0&&collect>start&&process>collect&&urine>process&&stool>urine&&label>stool);
+  assert.ok(start>=0&&collect>start&&process>collect&&urine>process&&genital>urine&&stool>genital&&label>stool);
   const rectal=markup.indexOf('pmd-processing-rectal',stool);
-  assert.ok(rectal>stool&&label>rectal);
+  const wound=markup.indexOf('pmd-processing-wound',rectal);
+  const nail=markup.indexOf('pmd-processing-nail',wound);
+  assert.ok(rectal>stool&&wound>rectal&&nail>wound&&label>nail);
   const block=markup.slice(process,markup.indexOf('</li>',rectal));
   assert.match(block,/If sending multiple specimens, prepare each separately/);
   assert.match(block,/pmd-processing-np/);
   assert.match(block,/pmd-processing-throat/);
   assert.match(block,/Not for standalone Strep A/);
   assert.match(block,/Required for standalone Strep A/);
-  assert.equal((block.match(/class="pmd-specimen-badge"/g)||[]).length,5);
+  assert.equal((block.match(/class="pmd-specimen-badge"/g)||[]).length,8);
+  const accordionSummaries=[...block.matchAll(/<details class="pmd-shipping-processing[^>]*>(<summary[^>]*>[\s\S]*?<\/summary>)/g)];
+  assert.equal(accordionSummaries.length,8);
+  for(const [full,summary] of accordionSummaries){
+   assert.doesNotMatch(full.slice(0,full.indexOf('>')), /\sopen(?:\s|$)/);
+   assert.match(summary,/pmd-processing-panel/);
+   assert.match(summary,/pmd-processing-container/);
+   assert.match(summary,/<\/span><span class="pmd-processing-tags pmd-processing-container-group">[\s\S]*?<\/span><\/span><span class="pmd-processing-toggle"/);
+   assert.match(summary,/White-top tube|Sterile specimen cup/);
+  }
   assert.equal((markup.slice(start).match(/data-pmd-shipping-art="specimen-processing"/g)||[]).length,1);
   assert.match(block,/pmd-processing-urine/);
+  assert.match(block,/Collect genital swab/);
+  assert.match(block,/Vaginal swab for STI with Vaginitis/);
   assert.match(block,/pmd-processing-stool/);
   assert.doesNotMatch(block,/type="radio"/);
   assert.match(block,/mix 10 times/);
@@ -229,12 +243,12 @@ for(const market of ['socal','norcal','fl']){
 
   assert.match(block,/visible stool specimen on the tip/);
   assert.match(block,/WITH the collected stool on it/);
-  assert.equal((block.match(/class="pmd-collection-step"/g)||[]).length,12);
-  assert.equal((block.match(/<svg viewBox="0 0 190 118"/g)||[]).length,10);
+  assert.equal((block.match(/class="pmd-collection-step"/g)||[]).length,17);
+  assert.equal((block.match(/<svg viewBox="0 0 190 118"/g)||[]).length,15);
   assert.equal((block.match(/<svg viewBox="0 0 240 155"/g)||[]).length,2);
  }
 }
-console.log('Verified five specimen alternatives in one shared preparation step, with twelve illustrated substeps across supported markets.');
+console.log('Verified eight specimen alternatives in one shared preparation step, with seventeen illustrated substeps across supported markets.');
 
 for(const market of ['norcal','fl']){
  api.setLocation(market,null);
@@ -353,7 +367,7 @@ assert.match(defaultMenu,/Place nail clippings directly into a sterile cup/);
 assert.match(defaultMenu,/Do not place nail clippings in the white-top swab tube/);
 for(const market of ['socal','norcal','fl']){
  api.setLocation(market,null);
- for(const markup of [api.procedureForPrint(),api.workflowReference(market)])assert.match(markup,/Place nail clippings for the fungal panel directly into a sterile cup/);
+ for(const markup of [api.procedureForPrint(),api.workflowReference(market)])assert.match(markup,/Place nail clippings directly into a sterile cup/);
 }
 console.log('Verified fungal nail clipping sterile-cup guidance across markets.');
 
@@ -370,8 +384,10 @@ console.log('Verified GI-16 hidden across active menus, comparison, search and w
 for(const market of ['socal','norcal','fl']){
  api.setLocation(market,null);
  for(const markup of [api.procedureForPrint(),api.workflowReference(market)]){
-  assert.match(markup,/respiratory panels accept either a nasopharyngeal \(NP\) swab or a throat swab/);
-  assert.match(markup,/standalone Strep A panel accepts a throat swab only/);
+  assert.match(markup,/Nasopharyngeal \(NP\)/);
+  assert.match(markup,/Throat \(oropharyngeal\)/);
+  assert.match(markup,/Not for standalone Strep A/);
+  assert.match(markup,/Required for standalone Strep A/);
  }
 }
 console.log('Verified respiratory specimen rule across menu, collection, search, print and supported market workflows.');
@@ -382,6 +398,8 @@ for(const [id,label] of [['sti','Urine or genital swab'],['sti-vaginitis','Urine
  assert.ok(card.includes('<span>'+label+'</span>'));
  assert.ok(card.includes('Urine is accepted for this panel.'));
  assert.match(card,/mix 10 times/);
+ assert.match(card,/class="pmd-specimen-badge">Urine specimen<\/h5>/);
+ assert.ok(card.includes('class="pmd-specimen-badge">'+(id==='sti'?'Genital swab':'Vaginal swab')+'</h5>'));
  assert.match(card,/Dymo label/);
  assert.ok(card.indexOf("pmd-label-instruction")>card.indexOf("pmd-collection-path"));
 }
@@ -404,5 +422,21 @@ console.log('Verified horizontal tube source label and upright nail specimen cup
 const giCard=defaultMenu.split('data-pmd-panel-id="gi-plus">')[1].split('</article>')[0];
 assert.match(giCard,/Stool or rectal swab/);
 assert.match(giCard,/Collect rectal swab/);
+assert.match(giCard,/class="pmd-specimen-badge">Stool specimen<\/h5>/);
+assert.match(giCard,/class="pmd-specimen-badge">Rectal swab<\/h5>/);
 assert.match(giCard,/SOURCE: RECTAL SWAB/);
 console.log('Verified GI-17 stool and rectal swab collection alternatives.');
+
+for(const [id,badge] of [["wound","Wound swab"],["uti","Urine"],["uti-standard","Urine"]]){
+ const card=defaultMenu.split('data-pmd-panel-id="'+id+'">')[1].split("</article>")[0];
+ assert.ok(card.includes('class="pmd-specimen-badge">'+badge+"</h5>"));
+}
+for(const market of ["socal","norcal","fl"]){
+ api.setLocation(market,null);
+ for(const markup of [api.procedureForPrint(),api.workflowReference(market)]){
+  assert.match(markup,/pmd-processing-wound/);
+  assert.match(markup,/pmd-processing-nail/);
+  assert.match(markup,/Do not place nail clippings in the white-top swab tube/);
+ }
+}
+console.log("Verified single-source badges and wound/nail preparation across supported markets.");

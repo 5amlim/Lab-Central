@@ -1,0 +1,164 @@
+/* Keep long navigation lists within a compact, independently scrollable rail.
+   Vertical scrolling uses native scrollbars and an in-menu overflow cue. */
+@media screen {
+  #mainContent {
+    --lc-menu-scrollbar: #b9cdd2 transparent;
+  }
+  .sidebar-nav {
+    min-height: 0;
+    scrollbar-width: thin;
+    scrollbar-color: #b9cdd2 transparent;
+  }
+  /* Side rails use the space below their actual on-screen top. They
+     shrink to their contents when short, rather than forcing a fixed height. */
+  #mainContent .ao-workspace .ao-workspace-rail,
+  #mainContent .rm-workspace .rm-test-sidebar {
+    max-height: var(--lc-rail-available, calc(100dvh - 104px));
+  }
+  #mainContent .instrument-step-layout:not(.is-narrow) .instrument-step-rail,
+  #mainContent .pflot-guide .pflot-desktop-nav,
+  #mainContent .dqc-page .dqc-reference-layout > .dqc-view-switch,
+  #mainContent .qv-test-layout .poc-selector-section,
+  #mainContent .ops-handout-layout .ops-handout-nav,
+  #mainContent .logistics-pickup-body .nc-pickup-labs {
+    max-height: var(--lc-rail-available, calc(100dvh - 104px));
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--lc-menu-scrollbar);
+    scroll-padding-block: 8px;
+  }
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-step-rail {
+    max-height: var(--lc-rail-available, calc(100dvh - 104px));
+  }
+  #mainContent.sendout-wide:not(.orders-overview).workflow-summary-visible .workflow-step-rail {
+    max-height: var(--lc-rail-available, calc(100dvh - 154px));
+  }
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-rail-phases {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--lc-menu-scrollbar);
+  }
+  #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-labs {
+    max-height: var(--lc-rail-available, calc(100dvh - 104px));
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--lc-menu-scrollbar);
+  }
+  #mainContent :is(#ao-catalog-results, .rm-test-sidebar nav, .workflow-rail-phases) {
+    min-height: 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--lc-menu-scrollbar);
+    scrollbar-gutter: stable;
+  }
+  @media (max-width: 780px) {
+    #mainContent .ao-workspace .ao-workspace-rail {
+      max-height: min(420px, 65dvh, var(--lc-rail-available, calc(100dvh - 104px)));
+    }
+    #mainContent .rm-workspace .rm-test-sidebar {
+      max-height: min(380px, 58dvh, var(--lc-rail-available, calc(100dvh - 104px)));
+    }
+    #mainContent.sendout-wide:not(.orders-overview) .workflow-step-rail,
+    #mainContent.sendout-wide:not(.orders-overview).workflow-summary-visible .workflow-step-rail {
+      max-height: min(320px, 58dvh, var(--lc-rail-available, calc(100dvh - 104px)));
+    }
+    #mainContent .ops-handout-layout .ops-handout-nav,
+    #mainContent .qv-test-layout .poc-selector-section,
+    #mainContent .logistics-pickup-body .nc-pickup-labs,
+    #mainContent .dqc-page .dqc-reference-layout > .dqc-view-switch,
+    #mainContent.sendout-wide:not(.orders-overview) .workflow-main .nc-pickup-labs {
+      max-height: min(420px, 65dvh, var(--lc-rail-available, calc(100dvh - 104px)));
+    }
+  }
+  /* Very short windows: keep the list usable rather than collapsing it. */
+  @media (max-height: 460px) {
+    #mainContent .instrument-step-layout:not(.is-narrow) .instrument-step-rail,
+    #mainContent .pflot-guide .pflot-desktop-nav,
+    #mainContent .dqc-page .dqc-reference-layout > .dqc-view-switch,
+    #mainContent .qv-test-layout .poc-selector-section,
+    #mainContent .ops-handout-layout .ops-handout-nav,
+    #mainContent .logistics-pickup-body .nc-pickup-labs {
+      position: relative;
+      top: auto;
+      max-height: 58dvh;
+    }
+  }
+}
+
+/* A quiet hint at the bottom of the specific scrollport, never the viewport. */
+@media screen {
+  [data-lc-menu-relative] {position: relative !important}
+  [data-lc-vertical-cue]::after {
+    content: "More below ↓";
+    position: sticky;
+    bottom: calc(-1 * var(--lc-menu-pad-bottom, 0px));
+    margin-block-start: -40px;
+    margin-left: calc(-1 * var(--lc-menu-pad-left, 0px));
+    margin-right: calc(-1 * var(--lc-menu-pad-right, 0px));
+    flex: 0 0 40px;
+    grid-column: 1 / -1;
+    width: calc(100% + var(--lc-menu-pad-left, 0px) + var(--lc-menu-pad-right, 0px));
+    max-width: none;
+    visibility: hidden;
+    overflow-anchor: none;
+    height: 40px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 8px 8px 6px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0), #fff 54%, #fff 100%);
+    box-shadow: 0 40px 0 #fff;
+    color: #47747c;
+    font-size: 10px;
+    line-height: 1.2;
+    font-weight: 750;
+    letter-spacing: .025em;
+    text-align: center;
+    pointer-events: none;
+    z-index: 2;
+  }
+  [data-lc-vertical-cue][data-lc-more-below]::after {
+    visibility: visible;
+  }
+}
+@media print {
+  [data-lc-vertical-cue]::after {content: none !important}
+}
+
+/* Fallback for horizontal navigation without its own arrow controls. */
+@media screen {
+  [data-lc-more-side]::before {
+    content: "More →";
+    position: absolute;
+    left: var(--lc-menu-side-x);
+    top: var(--lc-menu-side-y);
+    width: 68px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 7px;
+    box-sizing: border-box;
+    background: linear-gradient(90deg, transparent, #fff 38%);
+    color: #47747c;
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 3;
+  }
+  [data-lc-more-side="left"]::before {
+    content: "← Earlier";
+    justify-content: flex-start;
+    background: linear-gradient(270deg, transparent, #fff 38%);
+  }
+}
+@media print {
+  [data-lc-more-side]::before {content: none !important}
+}

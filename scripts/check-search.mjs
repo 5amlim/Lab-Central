@@ -288,6 +288,121 @@ assert.deepEqual(preview(chemistryTargets,'comprehensive metabolic panel',{assay
 assert.deepEqual(preview([['viral',['RSV A','RSV B','Influenza A','Influenza B']]],'respiratory syncytial virus',{lab:'pathmd'}),['RSV A','RSV B']);
 assert.deepEqual(preview([['viral',['RSV A','RSV B','Influenza A','Influenza B']]],'RSV A',{lab:'pathmd'}),['RSV A']);
 assert.deepEqual(preview([['viral',['RSV A','RSV B','Influenza A','Influenza B']]],'flu A',{lab:'pathmd'}),['Influenza A']);
+// Test the production assay matcher against the actual assay catalog.
+const assayWindow={LAB_SMART_SEARCH:smart,LAB_MARKET:{get:()=> 'socal',allowsSection:()=>true}};
+runInNewContext(readFileSync(resolve(root,'assay-catalog.js'),'utf8'),{window:assayWindow});
+runInNewContext(source,{window:assayWindow});
+runInNewContext([
+ index.slice(index.indexOf('const normalizeGuideSearch='),index.indexOf('const guideSearchIndex=')),
+ index.slice(index.indexOf('const labTargetAliases='),index.indexOf('/* Match panel-level')),
+ 'window.panelMatches=searchPanelMatches;'
+].join('\n'),{window:assayWindow});
+const assaySections=[
+ {id:'sofia',title:'Sofia 2',subtitle:'Flu + COVID · Strep A · RSV',category:'Analyzers',blocks:[]},
+ {id:'poc',title:'Other POC tests',subtitle:'Rapid test reference',category:'Point of care',blocks:[]},
+ {id:'spotfire',title:'BioFire SPOTFIRE',subtitle:'Respiratory & sore throat · PCR',category:'Analyzers',blocks:[]},
+ {id:'clinitek',title:'Siemens Clinitek',subtitle:'Urinalysis & pregnancy',category:'Analyzers',blocks:[]},
+ {id:'pathfast',title:'PATHFAST',subtitle:'Troponin · NT-proBNP · D-dimer',category:'Analyzers',blocks:[]}
+];
+const panelMatches=q=>Array.from(assayWindow.panelMatches(q,assaySections));
+const strepPanels=panelMatches('strep');
+assert.deepEqual(strepPanels.map(x=>x.panel.title).sort(),[
+ 'Group A Streptococcus','Mini sore throat panel','Rapid group A Streptococcus test'
+].sort(),'Strep must find only panels with an actual Strep target');
+for(const [query,device,titles] of [
+ ['flu','sofia',['Influenza A and B / SARS-CoV-2']],
+ ['rsv','sofia',['Respiratory syncytial virus']],
+ ['troponin','pathfast',['High-sensitivity cardiac troponin I']],
+ ['sofia','sofia',['Influenza A and B / SARS-CoV-2','Respiratory syncytial virus','Group A Streptococcus']]
+])assert.deepEqual(panelMatches(query).filter(x=>x.section.id===device).map(x=>x.panel.title).sort(),titles.sort(),query+' returned sibling assays or lost valid results');
+assert.equal(panelMatches('strepp').some(x=>x.panel.title==='Group A Streptococcus'),true,'Misspelled Strep must still find the correct assay');
+const assaySearch=assayWindow.LAB_SITE_SEARCH;
+const assayArgs={...renderArgs,sections:assaySections,query:'strep',panelResults:[...strepPanels,strepPanels[0]],groupedSuggestions:true};
+const strepSuggestions=assaySearch.suggestions('strep',assayArgs);
+assert.equal(strepSuggestions.filter(x=>x.assayTitle).length,3,'Duplicate assay cards in autocomplete');
+assert.equal(strepSuggestions.filter(x=>x.href==='#poc/strep').length,1,'QuickVue kit guide duplicated the assay card');
+assert.ok(strepSuggestions.some(x=>x.href==='#poc/strep'&&x.assayTitle==='Rapid group A Streptococcus test'),'QuickVue assay must link to its own kit procedure');
+assert.ok(!strepSuggestions.some(x=>x.assayTitle&&/Influenza|syncytial/.test(x.assayTitle)),'Unrelated assays in Strep autocomplete');
+const strepHtml=assaySearch.render({...assayArgs,searchPanelCard:x=>'<article class="strep-panel-probe">'+x.panel.title+'</article>'});
+assert.equal(strepHtml.split('class="strep-panel-probe"').length-1,3,'Duplicate assay cards in full search');
+assert.ok(!strepHtml.includes('QuickVue Dipstick Strep A</strong>'),'QuickVue procedure duplicated in full results');
+assert.ok(assaySearch.suggestions('strep qc',{...assayArgs,panelResults:panelMatches('strep qc')}).some(x=>x.href==='#poc/strep'),'Explicit Strep QC search lost the kit procedure');
+
+// Exhaustive name/target coverage across all catalog devices and selected markets.
+let auditMarket='socal';
+const catalogSections=Object.keys(assayWindow.LAB_ASSAY_CATALOG.tests).map(id=>
+ assaySections.find(x=>x.id===id)||{id,title:id,category:'Analyzers',blocks:[]});
+assayWindow.LAB_MARKET.get=()=>auditMarket;
+assayWindow.LAB_MARKET.allowsSection=(id,market=auditMarket)=>
+ !(id==='hiv'&&['ny','fl'].includes(market))&&!(market==='ny'&&['hemocue','drug-screen','adeno'].includes(id));
+let coverageChecks=0;
+for(const market of ['socal','norcal','fl','ny']){
+ auditMarket=market;
+ for(const section of catalogSections){
+  const menu=assayWindow.LAB_ASSAY_CATALOG.availableTests(section.id);
+  for(const panel of menu){
+   for(const query of [panel.title,panel.short,...Object.values(panel.groups||{}).flat()].filter(Boolean)){
+    const results=assayWindow.panelMatches(query,catalogSections);
+    assert.ok(results.some(x=>x.section.id===section.id&&x.panel.title===panel.title),
+     market+' missing '+section.id+' / '+panel.title+' for '+query);
+    coverageChecks++;
+   }
+  }
+ }
+}
+auditMarket='socal';
+// Index the real stability records and Athena order catalog.
+const resourceWindow={LAB_SMART_SEARCH:smart,LAB_MARKET:assayWindow.LAB_MARKET};
+runInNewContext(readFileSync(resolve(root,'reagent-stability.js'),'utf8'),{window:resourceWindow});
+const ordersStart=index.indexOf('window.LAB_ORDER_SETS = {');
+const ordersEnd=index.indexOf('</script>',ordersStart);
+runInNewContext(index.slice(ordersStart,ordersEnd),{window:resourceWindow});
+runInNewContext(source,{window:resourceWindow});
+const resourceSearch=resourceWindow.LAB_SITE_SEARCH;
+const resourceCtx={...ctx,sections:catalogSections,panelResults:[],sendoutResults:[]};
+for(const r of resourceWindow.LAB_REAGENT_STABILITY.searchRecords()){
+ assert.ok(resourceSearch.find(r.name+' stability',resourceCtx).some(x=>x.href==='#reagent-stability/'+r.id),'Missing reagent storage link for '+r.id);
+}
+for(const [device,orders] of Object.entries(resourceWindow.LAB_ORDER_SETS)){
+ for(const order of orders){
+  const market=/\b(?:NY ONLY|New York only)\b/i.test(order.name+' '+(order.note||''))?'ny':'socal';
+  const target='#order-sets/in-house/'+device;
+  for(const query of [order.name,order.code].filter(Boolean))
+   assert.ok(resourceSearch.find(query,{...resourceCtx,market}).some(x=>x.kind==='athena-order'&&x.href===target),'Missing Athena order: '+query);
+  if(market==='ny')assert.ok(!resourceSearch.find(order.name,resourceCtx).some(x=>x.kind==='athena-order'&&x.href===target),'NY-only order leaked into SoCal');
+ }
+}
+for(const [q,href] of [['galleri facts','assets/reference-pdfs/galleri-facts.pdf'],['pathfast post training','assets/training-checklists/PATHFAST_Post_Training_Review.pdf'],['sofia training','assets/training-checklists/Sofia 2 Training Checklist.docx']]){
+ assert.ok(resourceSearch.find(q,resourceCtx).some(x=>x.href===href),'Missing resource '+q);
+ assert.ok(existsSync(resolve(root,href)),'Missing linked asset '+href);
+}
+console.log('Verified '+coverageChecks+' assay name/target searches across four markets, reagent records, Athena orders and new documents.');
+// All public clinic addresses are searchable and market-scoped.
+const clinicWindow={LAB_SMART_SEARCH:smart,LAB_MARKET:{get:()=> 'socal'}};
+runInNewContext(readFileSync(resolve(root,'sendout-market-guide.js'),'utf8'),{window:clinicWindow,document:{addEventListener:()=>{}}});
+runInNewContext(source,{window:clinicWindow});
+const clinicModule=clinicWindow.LAB_SENDOUT_MARKETS,clinicSearch=clinicWindow.LAB_SITE_SEARCH;
+const clinics=clinicModule.clinicAddressRecords();
+assert.equal(clinics.length,15,'Public clinic directory must contain all 15 centers');
+assert.equal(new Set(clinics.map(x=>x.id)).size,15);
+for(const r of clinics){
+ for(const query of [r.name,r.address]){
+  for(const market of [r.market,null]){
+   const scope={...ctx,market};
+   const results=clinicSearch.find(query,scope);
+   assert.ok(results.some(x=>x.kind==='clinic-address'&&x.description===r.address&&x.clinicMarket===r.market),'Missing clinic address for '+query+' / '+market);
+   assert.ok(clinicSearch.suggestions(query,{...scope,groupedSuggestions:true}).some(x=>x.detail===r.address&&x.clinicMarket===r.market),'Missing address autocomplete for '+query);
+  }
+ }
+ const other=r.market==='socal'?'ny':'socal';
+ assert.ok(!clinicSearch.find(r.name,{...ctx,market:other}).some(x=>x.kind==='clinic-address'&&x.description===r.address),'Clinic address leaked into another market');
+ assert.ok(clinicModule.clinicAddressDirectory(r.market).includes(r.address),'Address missing from pickup directory');
+ assert.ok(!clinicModule.clinicAddressDirectory(r.market,[r.id]).includes(r.address),'Already displayed address was duplicated');
+}
+assert.equal(clinicModule.clinicAddress('hq'),'','Unverified HQ address must not be invented');
+assert.ok(clinicSearch.find('Fifth Avenue',{...ctx,market:'ny'}).some(x=>x.kind==='clinic-address'&&x.description.includes('945 Fifth Avenue')));
+assert.ok(clinicSearch.render({...renderArgs,market:null,query:'Palo Alto',panelResults:[],sendoutResults:[]}).includes('data-clinic-market="norcal"'),'Cross-market search needs a disclosed market change');
+console.log('Verified 15 clinic addresses, full-address search, autocomplete, market restrictions and pickup directory deduplication.');
 const externalSearch=catalogWindow.LAB_SITE_SEARCH;
 assert.equal(loadedPaths.length,0,'External indexes must not load before the user searches');
 await externalSearch.ensureExternalCatalog('procalcitonin');

@@ -1,13 +1,7 @@
-/* Lab Calculator-style scroll cue for all genuinely overflowing guide panes. */
+/* Menu-local overflow cues, horizontal navigation and scroll-position preservation. */
 (function(){
 "use strict";
 const targets=".pf-rack-scroll, .guide-stepper, .ptg-step-strip, .pf-qc-lane-list, .pfux-stage-track, .pfux-jump-options, .qc-screen-gallery--scroll, .tab-strip.instrument-matched-tabs, .pfux-primary-nav, .tab-strip.order-workflow-tabs, .api-guide-tabs, .tc-portal .tc-view-switch, .sendout-reference-layout .sendout-reference-tabs";
-const cue=document.createElement("div");
-cue.className="lc-page-scroll-cue";
-cue.hidden=true;
-cue.innerHTML="<button type=\"button\" aria-label=\"Scroll down for more guide content\">Scroll for more <span aria-hidden=\"true\">↓</span></button>";
-document.body.appendChild(cue);
-cue.querySelector('button').addEventListener('click',function(){window.scrollBy({top:Math.max(300,Math.round(window.innerHeight*.7)),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
 /* Preserve scroll positions of interactive lists across guide rerenders.
    Keys are scoped to the active guide; instrument tabs share their position
    across tabs for the same analyzer. Nothing is stored across browser sessions. */
@@ -60,16 +54,6 @@ document.addEventListener("keydown",function(e){
  }
 },true);
 const initialized=new WeakSet();
-function updatePage(){
- const main=document.getElementById("mainContent");
- const page=document.scrollingElement||document.documentElement;
- const viewport=window.innerHeight||document.documentElement.clientHeight;
- const remaining=page.scrollHeight-page.scrollTop-viewport;
- // Show on any page with genuinely more vertical content, not only instrument flows.
- // Suppress the cue near the end and while a modal is open.
- cue.hidden=!main||!main.firstElementChild||remaining<=64||
-   !!document.querySelector("dialog[open]");
-}
 function setup(node){
  if(!node||initialized.has(node)||!node.parentNode||node.closest(".instrument-step-rail")||(node.matches(".guide-stepper,.pfux-stage-track,.ptg-step-strip")&&node.closest(".instrument-sticky-guide,.pcr-rn-guide,.pf-calibration-guide,.ptg-workflow")))return;
  initialized.add(node);
@@ -77,8 +61,6 @@ function setup(node){
  const pathfastNavigation=node.matches(".pfux-primary-nav");
  const frame=document.createElement("div");frame.className="lc-scroll-cue-frame"+(compliance?" lc-compliance-scroll-frame":"")+(pathfastNavigation?" lc-pathfast-howto-frame":"");
  node.parentNode.insertBefore(frame,node);frame.appendChild(node);
- const bottom=document.createElement("div");bottom.className="lc-scroll-cue-bottom";
- bottom.setAttribute("aria-hidden","true");bottom.innerHTML="<span>Scroll for more ↓</span>";
  const right=document.createElement("button");right.className="lc-scroll-cue-right";
  right.type="button";right.hidden=true;
  const steps=node.matches(".pfux-stage-track, .guide-stepper, .ptg-step-strip");
@@ -97,7 +79,7 @@ function setup(node){
   const distance=Math.max(240,Math.round(node.clientWidth*.72));
   node.scrollBy({left:-distance,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
  });
- frame.append(bottom,left,right);
+ frame.append(left,right);
  let pathfastNavFooter=null;
  if(pathfastNavigation){
   const heading=document.createElement("div");
@@ -117,21 +99,20 @@ function setup(node){
  function update(){
   queued=false;if(!node.isConnected)return;
   const style=window.getComputedStyle(node);
-  const below=/(auto|scroll)/.test(style.overflowY)&&node.clientHeight>60&&
-    node.scrollHeight>node.clientHeight+12&&node.scrollTop+node.clientHeight<node.scrollHeight-8;
+  const vertical=/(auto|scroll)/.test(style.overflowY)&&node.scrollHeight>node.clientHeight+2;
   const moreRight=/(auto|scroll)/.test(style.overflowX)&&node.clientWidth>100&&
     node.scrollWidth>node.clientWidth+12&&node.scrollLeft+node.clientWidth<node.scrollWidth-8;
   const horizontal=/(auto|scroll)/.test(style.overflowX)&&node.scrollWidth>node.clientWidth+12;
   const moreLeft=horizontal&&node.scrollLeft>8;
   const onCardControls=node.matches(".qc-screen-gallery--scroll");
   frame.classList.toggle("lc-has-horizontal-overflow",horizontal);
-  frame.classList.toggle("lc-has-more-below",below);
   frame.classList.toggle("lc-has-more-right",moreRight&&!onCardControls);
   frame.classList.toggle("lc-has-more-left",moreLeft&&!onCardControls);
   right.hidden=!moreRight||onCardControls;
   left.hidden=!moreLeft||onCardControls;
   if(pathfastNavFooter)pathfastNavFooter.hidden=!horizontal;
-  if((below||horizontal)&&!node.hasAttribute("tabindex"))node.tabIndex=0;
+  if(node.matches(navigationMenus))updateNavigationMenu(node);
+  if((vertical||horizontal)&&!node.hasAttribute("tabindex"))node.tabIndex=0;
  }
  function schedule(){
   if(queued)return;queued=true;requestAnimationFrame(update);
@@ -146,16 +127,128 @@ function setup(node){
  }
  schedule();
 }
+/* Cover both explicit legacy navigation components and semantic navigation
+   elements. Never decorate the document or general content scrollers. */
+const navigationMenus=[
+ "nav","[role=tablist]","[role=menu]","[role=listbox]","[role=navigation]",
+ ".sidebar-nav","#ao-catalog-results",".rm-test-sidebar nav",".workflow-rail-phases",
+ ".instrument-step-layout:not(.is-narrow) .instrument-step-rail",".pflot-desktop-nav",
+ ".dqc-reference-layout > .dqc-view-switch",".qv-test-layout .poc-selector-section",
+ ".ops-handout-nav",".nc-pickup-labs",".tab-strip",".calc2-tabs",".pmd-tabs",
+ ".pmd-filter-list",".calver-reference-tabs",".socal-scheduled-nav ol",
+ ".ptg-method-steps",".ptg-picker-portal",".egfr-picker-list",
+ ".search-suggestions",".search-lab-submenu",".pfux-jump-options",
+ ".guide-stepper",".pfux-stage-track",".ptg-step-strip",".pf-qc-lane-list",
+ ".api-guide-tabs",".tc-view-switch",".sendout-reference-tabs"
+].join(",");
+/* Measure the outer rail, not its inner scrolling list. Read all geometry
+   first, then update CSS variables together to avoid layout thrashing. */
+const viewportRails=[
+ ".ao-workspace-rail",".rm-test-sidebar",
+ ".instrument-step-layout:not(.is-narrow) .instrument-step-rail",
+ ".pflot-desktop-nav",".dqc-reference-layout > .dqc-view-switch",
+ ".qv-test-layout .poc-selector-section",".ops-handout-nav",
+ ".nc-pickup-labs",".workflow-step-rail"
+].join(",");
+function fitNavigationRails(){
+ const viewport=window.innerHeight||document.documentElement.clientHeight;
+ const topbar=document.querySelector(".topbar")?.getBoundingClientRect().bottom||0;
+ const measures=[];
+ for(const rail of document.querySelectorAll("#mainContent :is("+viewportRails+")")){
+  if(!rail.getClientRects().length)continue;
+  const style=getComputedStyle(rail);
+  if(style.visibility==="hidden")continue;
+  const rect=rail.getBoundingClientRect();
+  const top=Math.max(topbar,rect.top);
+  // A menu below the fold should still be usable when brought into view.
+  const available=Math.max(170,Math.floor(viewport-top-18));
+  measures.push([rail,available+"px"]);
+ }
+ for(const [rail,value] of measures){
+  if(rail.style.getPropertyValue("--lc-rail-available")!==value)
+   rail.style.setProperty("--lc-rail-available",value);
+ }
+}
+let railFitQueued=false;
+function scheduleRailFit(){
+ if(railFitQueued)return;
+ railFitQueued=true;
+ requestAnimationFrame(()=>{railFitQueued=false;fitNavigationRails();});
+}
+window.addEventListener("scroll",scheduleRailFit,{passive:true});
+const menuObserved=new Set();
+function hasLocalArrow(node,direction){
+ const frame=node.parentElement;
+ if(!frame?.classList.contains("lc-scroll-cue-frame"))return false;
+ const arrow=frame.querySelector(".lc-scroll-cue-"+direction);
+ return !!arrow&&!arrow.hidden&&arrow.getClientRects().length>0&&getComputedStyle(arrow).visibility==="visible";
+}
+function updateNavigationMenu(node){
+ const style=getComputedStyle(node);
+ const visible=node.getClientRects().length>0&&style.visibility!=="hidden";
+ const y=visible&&/^(auto|scroll)$/.test(style.overflowY)&&node.clientHeight>45&&node.scrollHeight>node.clientHeight+8;
+ const x=visible&&/^(auto|scroll)$/.test(style.overflowX)&&node.clientWidth>60&&node.scrollWidth>node.clientWidth+8;
+ const remaining=node.scrollHeight-node.clientHeight-node.scrollTop;
+ // Sticky positioning ends at the content edge, so include the menu padding.
+ // Hide just before the sticky footer reaches its natural end position.
+ const paddingBottom=parseFloat(style.paddingBottom)||0;
+ const paddingLeft=parseFloat(style.paddingLeft)||0;
+ const paddingRight=parseFloat(style.paddingRight)||0;
+ const gap=(style.display.includes("flex")||style.display.includes("grid"))?(parseFloat(style.rowGap)||0):0;
+ const clearance=node.scrollHeight-node.clientHeight>paddingBottom+gap+12?paddingBottom+gap:0;
+ const below=y&&remaining>clearance+(node.hasAttribute("data-lc-more-below")?4:12);
+ if(y){
+  for(const [name,value] of [["--lc-menu-pad-bottom",paddingBottom],["--lc-menu-pad-left",paddingLeft],["--lc-menu-pad-right",paddingRight]]){
+   const px=value+"px";
+   if(node.style.getPropertyValue(name)!==px)node.style.setProperty(name,px);
+  }
+ }
+ const right=x&&node.scrollWidth-node.clientWidth-node.scrollLeft>8&&!hasLocalArrow(node,"right");
+ const left=x&&node.scrollLeft>8&&!hasLocalArrow(node,"left");
+ const horizontal=right?"right":left?"left":"";
+ if(x&&style.position==="static")node.setAttribute("data-lc-menu-relative","");
+ if(!x)node.removeAttribute("data-lc-menu-relative");
+ node.toggleAttribute("data-lc-vertical-cue",y);
+ node.toggleAttribute("data-lc-more-below",below);
+ if(horizontal){
+  node.setAttribute("data-lc-more-side",horizontal);
+  node.style.setProperty("--lc-menu-side-x",Math.max(0,node.scrollLeft+(right?node.clientWidth-68:0))+"px");
+  node.style.setProperty("--lc-menu-side-y",Math.max(0,node.scrollTop)+"px");
+ }else{
+  node.removeAttribute("data-lc-more-side");
+  node.style.removeProperty("--lc-menu-side-x");
+  node.style.removeProperty("--lc-menu-side-y");
+ }
+ if((x||y)&&!node.hasAttribute("tabindex"))node.tabIndex=0;
+}
+const menuResize=typeof ResizeObserver!=="undefined"?new ResizeObserver(entries=>{
+ for(const {target} of entries)if(target.isConnected)updateNavigationMenu(target);
+ scheduleRailFit();
+}):null;
+function scanNavigationMenus(){
+ fitNavigationRails();
+ const current=new Set(document.querySelectorAll(navigationMenus));
+ for(const node of menuObserved){
+  if(!current.has(node)){menuResize?.unobserve(node);menuObserved.delete(node);}
+ }
+ for(const node of current){
+  if(!menuObserved.has(node)){menuObserved.add(node);menuResize?.observe(node);}
+  updateNavigationMenu(node);
+ }
+}
+document.addEventListener("scroll",function(e){
+ const node=e.target;
+ if(node instanceof Element&&node.matches(navigationMenus))updateNavigationMenu(node);
+},true);
 let scheduled=false;
 function scan(){
  if(scheduled)return;scheduled=true;
  requestAnimationFrame(()=>{
   scheduled=false;
   document.querySelectorAll(targets).forEach(setup);
-  updatePage();
+  scanNavigationMenus();
  });
 }
-window.addEventListener("scroll",updatePage,{passive:true});
 window.addEventListener("resize",scan,{passive:true});
 window.addEventListener("hashchange",scan);
 const root=document.getElementById("mainContent");
@@ -212,15 +305,11 @@ if(root&&typeof MutationObserver!=="undefined"){
  },true);
 }
 
-if(root&&typeof MutationObserver!=="undefined"){
- const observer=new MutationObserver(scan);
- observer.observe(root,{subtree:true,childList:true});
+if(typeof MutationObserver!=="undefined"){
+ const observer=new MutationObserver(()=>{fitNavigationRails();scan();});
+ observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["hidden","aria-expanded","open","aria-hidden"]});
 }
-// Recheck when images, expanded cards, and other asynchronous content change page height.
-if(root&&typeof ResizeObserver!=="undefined"){
- const pageObserver=new ResizeObserver(updatePage);
- pageObserver.observe(root);
-}
-window.addEventListener("load",scan,{once:true});
+window.addEventListener("load",()=>{scanNavigationMenus();scan();},{once:true});
+scanNavigationMenus();
 scan();
 })();

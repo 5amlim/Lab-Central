@@ -878,7 +878,7 @@
  .sendout-wide .workflow-filters :is(h2,legend) {font-weight:700;font-size:.95rem;color:var(--selector-ink)}
  .workflow-filter-optional {font-weight:450;color:var(--request-muted);white-space:nowrap}
  .sendout-wide .workflow-filters .workflow-filter-options {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
- .sendout-wide .workflow-filters fieldset:has([data-orders-role]) .workflow-filter-options {grid-template-columns:repeat(4,minmax(0,1fr))}
+ .sendout-wide .workflow-filters fieldset:has([data-orders-role]) .workflow-filter-options {grid-template-columns:repeat(5,minmax(0,1fr))}
  .sendout-wide .workflow-filters .workflow-filter-options > button {width:100%;min-height:43px;justify-content:center;text-align:center;gap:6px;padding:8px 7px;border-radius:11px;border:1px solid #dadde3;background:#fff;color:var(--selector-ink);font-size:.89rem;line-height:1.35;font-weight:650}
  .sendout-wide .workflow-filters .workflow-filter-options > button > svg {width:15px;height:15px;color:#677385}
  .sendout-wide .workflow-filters .order-workflow-tabs {grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
@@ -986,3 +986,103 @@
 .sendout-wide .workflow-filters .workflow-filter-options>button.workflow-market-pending:hover{border-color:#94a6b3!important;background:#e7edf1!important}
 .sendout-wide .workflow-filters .workflow-filter-options>button.workflow-market-pending[aria-pressed="true"]{border:1px solid #94a6b3!important;box-shadow:inset 0 0 0 1px #aab9c3!important;background:#e2e9ee!important}
 .sendout-wide .workflow-filters .workflow-filter-options>button.workflow-market-pending:focus-visible{outline:2px solid #64889d;outline-offset:3px}
+
+/* Specialty kit clinical polish */
+.specialty-kit .galleri-clinical{min-width:0;background:#fff;border:1px solid #e1e6ed;border-radius:14px;padding:clamp(16px,2vw,24px);color:#38546a;line-height:1.65}
+.galleri-clinical-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.galleri-kicker{display:block;color:#74638d;font-weight:750;font-size:10px;letter-spacing:.09em}
+.galleri-clinical-heading h3{margin:3px 0 0;color:#263f57;font-size:18px}
+.galleri-screening-tag{font-size:12px;font-weight:700;color:#65527e;background:#f2edf8;border-radius:6px;padding:4px 9px}
+.galleri-clinical>p{margin:0 0 12px}
+.galleri-eligibility{padding:11px 14px;background:#f6f7fa;border-radius:8px;border-left:3px solid #9e8ab7}
+.galleri-details{margin:14px 0;border:1px solid #e4e8ee;border-radius:9px;overflow:hidden}
+.galleri-details summary{cursor:pointer;padding:12px 14px;color:#354c65;font-weight:700;background:#f8fafc}
+.galleri-details summary:focus-visible,.galleri-pdf:focus-visible{outline:2px solid #78669a;outline-offset:2px}
+.galleri-details[open] summary{border-bottom:1px solid #e4e8ee}
+.galleri-details p,.galleri-details ul{margin:12px 16px}
+.galleri-details ul{padding-left:20px}
+.galleri-pdf{display:flex;align-items:center;gap:11px;text-decoration:none;border:1px solid #e3e4ec;border-radius:9px;padding:11px 13px;color:#394b69;background:#fff;max-width:430px}
+.galleri-pdf:hover{background:#f7f5fa;border-color:#bcb2d1}
+.galleri-pdf-icon{display:grid;place-items:center;width:38px;height:43px;border:1px solid #eadce1;border-radius:6px;background:#faf1f4;color:#a35270;font-size:11px;font-weight:800;flex:none}
+.galleri-pdf strong,.galleri-pdf small{display:block;line-height:1.45}
+.galleri-pdf small{color:#687b8e;font-size:11px}
+.galleri-pdf-arrow{margin-left:auto;color:#74638d;font-weight:700}
+.specialty-kit .specialty-timing{background:#f6faf8;padding:16px 18px}
+.specialty-kit .specialty-timing>ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;gap:0;margin-top:10px}
+.specialty-timing>ul>li{display:flex;gap:9px;padding:0 12px;align-items:flex-start;min-width:0}
+.specialty-timing>ul>li:first-child{padding-left:0}
+.specialty-timing>ul>li+li{border-left:1px solid #dbe9e2}
+.specialty-timing>ul>li b{display:block;margin-bottom:4px}
+.specialty-timing-icon{flex:none;width:26px;height:26px;color:#4b8273}
+.specialty-timing-icon svg{width:100%;height:100%}
+.specialty-kit .specialty-collection-steps>li{display:grid;grid-template-columns:auto minmax(0,1fr) 64px;align-items:start;gap:14px;padding-block:16px}
+.specialty-kit .specialty-step-art{display:grid;place-items:center;width:64px;height:58px;border:1px solid #e2e9ed;border-radius:10px;background:#f6f9fa;color:#587d8b}
+.specialty-step-art svg{width:36px;height:36px}
+.specialty-carrier-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:4px 0 13px;margin-bottom:8px;border-bottom:1px solid #eaf0f3}
+.specialty-method-content .specialty-carrier-bar .nc-pickup-portal{display:inline-flex;align-items:center;gap:5px;border:1px solid #d9e5ea;background:#f7fafb;padding:7px 12px;border-radius:8px;margin:0;text-decoration:none}
+.specialty-method-content .specialty-carrier-bar .nc-pickup-portal:hover{background:#eaf3f6}
+.specialty-carrier-bar .pickup-fedex-wordmark{font-size:23px;line-height:1}
+.specialty-usps-brand{font-weight:850;letter-spacing:.06em;color:#254b82;font-size:20px}
+@media(max-width:760px){.specialty-kit .specialty-timing>ul{grid-template-columns:1fr;gap:10px}.specialty-timing>ul>li,.specialty-timing>ul>li:first-child{padding:0}.specialty-timing>ul>li+li{border-left:0;border-top:1px solid #dbe9e2;padding-top:10px}}
+@media(max-width:480px){.specialty-kit .specialty-collection-steps>li{grid-template-columns:auto minmax(0,1fr) 42px;gap:8px}.specialty-kit .specialty-step-art{width:42px;height:44px}.specialty-step-art svg{width:28px;height:28px}}
+@media print{.specialty-kit .specialty-collection-steps>li,.galleri-clinical,.specialty-timing{break-inside:avoid}.specialty-carrier-bar{display:block}}
+
+/* Galleri overview illustration */
+.galleri-clinical .galleri-clinical-heading{position:relative;min-height:54px;flex-wrap:nowrap;align-items:center;margin-bottom:8px}
+.galleri-heading-side{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex:none}
+.galleri-overview-art{display:block;width:92px;height:62px;flex:none}
+.galleri-overview-art svg{width:100%;height:100%;display:block}
+@media(max-width:520px){.galleri-heading-side{gap:6px;flex-direction:column;align-items:flex-end}.galleri-overview-art{width:65px;height:44px}.galleri-clinical .galleri-screening-tag{font-size:10px;white-space:nowrap}.galleri-clinical .galleri-kicker{font-size:9px}}
+@media print{.galleri-overview-art{display:none}}
+
+/* Galleri instructional visuals */
+.specialty-kit .galleri-collection-steps>li{grid-template-columns:auto minmax(0,1fr) minmax(190px,235px);align-items:start;gap:16px}
+.galleri-instruction-visual{padding:11px 12px;border:1px solid #e1e7eb;background:#f8fafb;border-radius:10px;min-width:0;color:#456175;font-size:12px;line-height:1.4}
+.galleri-visual-checks{display:grid;gap:6px}
+.galleri-visual-check{display:flex;align-items:flex-start;gap:6px;font-size:11.5px}
+.galleri-visual-check svg{width:14px;height:14px;flex:none}
+.galleri-visual-note{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;row-gap:2px;border-top:1px solid #e1e7eb;padding-top:7px;margin-top:8px;font-size:11px}
+.galleri-visual-note b{font-size:12px;color:#355d68}
+.galleri-diagram{width:100%;height:76px;display:block}
+.galleri-draw-labels{display:grid;grid-template-columns:1fr 1fr;gap:5px;text-align:center;font-size:10px;margin-top:3px}
+.galleri-draw-labels b{display:block;color:#514369;font-size:12px}
+.galleri-packing-visual{display:block;text-decoration:none;color:#376d7b;font-size:11px;font-weight:650;text-align:center}
+.galleri-packing-visual img{display:block;max-width:100%;width:100%;height:100px;object-fit:contain;border-radius:5px;background:white;margin-bottom:4px}
+.galleri-delay-visual small{display:block;font-size:11px;margin-top:5px}
+@media(max-width:760px){.specialty-kit .galleri-collection-steps>li{grid-template-columns:auto minmax(0,1fr);gap:8px 12px}.galleri-collection-steps .galleri-instruction-visual{grid-column:2;max-width:320px;width:100%;box-sizing:border-box}}
+@media print{.specialty-kit .galleri-collection-steps>li{grid-template-columns:auto minmax(0,1fr) 160px;break-inside:avoid}.galleri-instruction-visual{grid-column:auto!important}}
+
+/* Galleri header document action */
+.galleri-clinical .galleri-clinical-heading{flex-wrap:wrap;align-items:center;gap:12px 18px;margin-bottom:16px}
+.galleri-heading-main{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 280px}
+.galleri-heading-copy{min-width:0}
+.galleri-title-line{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin-top:3px}
+.galleri-title-line h3{margin:0}
+.galleri-clinical .galleri-overview-art{width:76px;height:52px}
+.galleri-clinical-heading .galleri-pdf{flex:0 0 auto;max-width:100%;box-sizing:border-box;gap:10px;padding:9px 12px;border:1px solid #dcd3e8;background:#f8f5fb;border-radius:10px;color:#55436f;transition:background .15s,border-color .15s}
+.galleri-clinical-heading .galleri-pdf:hover{background:#f0eaf7;border-color:#b9aacd}
+.galleri-clinical-heading .galleri-pdf-icon{width:34px;height:36px;border:0;background:#eae2f3;color:#746094;border-radius:7px}
+.galleri-pdf-icon svg{width:21px;height:21px}
+.galleri-pdf-copy strong{font-size:13px;font-weight:750;color:inherit}
+.galleri-clinical-heading .galleri-pdf small{font-size:10.5px;color:#746882;white-space:nowrap}
+.galleri-clinical-heading .galleri-pdf-arrow{font-size:15px;margin-left:6px}
+@media(max-width:520px){.galleri-heading-main{gap:9px;flex-basis:100%}.galleri-clinical .galleri-overview-art{width:60px;height:42px}.galleri-clinical-heading .galleri-pdf{width:100%}.galleri-clinical-heading .galleri-pdf-arrow{margin-left:auto}}
+@media print{.galleri-clinical-heading .galleri-pdf{background:white}}
+
+/* Carrier links belong to the instruction column, not the navigation rail. */
+.specialty-method-content .instrument-step-content>.specialty-carrier-bar{margin:0;padding:4px 0 12px;align-self:start;min-width:0}
+.specialty-method-content .instrument-step-content>.specialty-carrier-bar+.nc-pickup-steps{margin-top:0}
+
+/* Wyndly specialty polish */
+.wyndly-clinical .galleri-kicker{color:#577ca1}
+.wyndly-clinical .galleri-screening-tag{background:#edf4fb;color:#41688e}
+.wyndly-clinical .galleri-clinical-heading .galleri-pdf{background:#f1f6fb;border-color:#d5e2ef;color:#385e84}
+.wyndly-clinical .galleri-clinical-heading .galleri-pdf:hover{background:#e7f0f9;border-color:#a6bfd7}
+.wyndly-clinical .galleri-clinical-heading .galleri-pdf-icon{background:#dfebf6;color:#537ca1}
+.wyndly-clinical .galleri-pdf small,.wyndly-clinical .galleri-pdf-arrow{color:#587896}
+.wyndly-registration{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;background:#f4f8fc;border-left-color:#87a9c7}
+.wyndly-registration p{margin:4px 0 0}
+.wyndly-registration .specialty-log-link{white-space:nowrap;text-decoration:none}
+.wyndly-instruction-visual .galleri-visual-note b{color:#426689}
+.wyndly-pack-sequence{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:10px;margin-top:8px}
+.wyndly-pack-sequence span:nth-child(odd){padding:3px 5px;border:1px solid #dce7f0;border-radius:4px;background:#fff}

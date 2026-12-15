@@ -176,7 +176,7 @@ function sofia(title,group){
 function hemocue(title,group){
  const t=title.toLowerCase(),g=String(group).toLowerCase(),id="hemocue";
  if(/turn on/.test(t))return figure("Power on HemoCue",device(id),"Confirm analyzer readiness before collecting a fingerstick specimen.");
- if(/quick tip|running-samples/.test(g))return figure("Fingerstick and microcuvette",A.mediaSvg?.("finger")||material(id,false),"Follow the manufacturer instructions to fill the disposable microcuvette without bubbles.");
+ if(/quick tip|running-samples/.test(g))return figure("Fingerstick and microcuvette",A.mediaSvg?.("finger")||material(id,false),"Fill the disposable microcuvette in one continuous action. Inspect the filled cuvette for air bubbles before loading; see the HemoCue patient-testing steps.");
  if(/microcuvette/.test(t))return figure("Single-use microcuvette",material(id,false),"Use one correct, in-date HemoCue microcuvette.");
  if(/lancet/.test(t))return figure("Fingerstick lancet",A.mediaSvg?.("finger")||device(id),"Use a single-use capillary lancet and approved fingerstick procedure.");
  if(/results|relaymed/.test(g)||/enter the results/.test(t))return figure("Report HemoCue result",menu("HEMOCUE",["Result displayed","Verify patient ID","Enter in Relaymed"],"Enter in Relaymed"),"Document using the correct patient record.");

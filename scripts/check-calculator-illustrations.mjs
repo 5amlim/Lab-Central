@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 const marketHandlers={};
 const marketAvailability={
  quest:['socal','norcal','fl','ny'],labcorp:['socal','norcal','fl','ny'],
- cedars:['socal'],pathmd:['socal','norcal','fl'],cpmc:['norcal'],
+ cedars:['socal'],pathmd:['socal','norcal','fl'],cpmc:['norcal'],stanford:['norcal'],
  galleri:['socal','norcal','fl','ny'],wyndly:['socal','norcal','fl','ny']
 };
 globalThis.window={LAB_MARKET:{get:()=>null,availability:marketAvailability}};
@@ -28,7 +28,7 @@ for(const lab of ['quest','labcorp']){
 // Verify the calculator selector lists every lab available in each market.
 for(const market of ['socal','norcal','fl','ny']){
  for(const handler of marketHandlers['labcentral:marketchange'])handler({detail:{market}});
- const categories={reference:['quest','labcorp'],hospital:['cedars','cpmc'],molecular:['pathmd'],kits:['galleri','wyndly']};
+ const categories={reference:['quest','labcorp'],hospital:['cedars','cpmc','stanford'],molecular:['pathmd'],kits:['galleri','wyndly']};
  const expected=Object.values(categories).flat().filter(id=>marketAvailability[id].includes(market));
  const markup=api.tabs();
  const expectedGroups=Object.keys(categories).filter(key=>categories[key].some(id=>expected.includes(id)));
@@ -48,4 +48,54 @@ for(const market of ['socal','norcal','fl','ny']){
  }
  for(const id of Object.keys(marketAvailability).filter(id=>!expected.includes(id)))assert.equal(api.selectLab(id),false);
 }
+// Pickup info opens a dedicated lab-scoped page.
+for(const market of ['socal','norcal','fl','ny']){
+ for(const handler of marketHandlers['labcentral:marketchange'])handler({detail:{market}});
+ for(const lab of ['quest','labcorp',...(market==='socal'?['cedars']:[])]){
+  assert.ok(api.selectLab(lab));
+  const markup=api.panel([{accent:lab,url:'https://example.com/calculator'}],'');
+  const selector=api.viewSelector(lab);
+  assert.ok(selector.includes('data-go="calculators" data-target-tab="'+lab+'/pickup"'));
+  assert.ok(!markup.includes('data-target-tab="'+lab+'/pickup"'),'Pickup selector must be outside calculator card');
+  assert.ok(!markup.includes('<details class="calc2-inline-pickup"'));
+  assert.ok(!markup.includes('data-go="sendout" data-target-tab="clinics"'));
+  assert.equal((selector.match(/aria-current="page"/g)||[]).length,1);
+  assert.ok(api.viewSelector(lab,'pickup').includes('data-target-tab="'+lab+'/pickup" aria-current="page"'));
+ }
+}
+for(const lab of ['cpmc','stanford','galleri','wyndly'])assert.ok(api.viewSelector(lab).includes('data-target-tab="'+lab+'/pickup"'));
+for(const lab of ['quest','labcorp','cedars','cpmc','stanford','galleri','wyndly']){
+ assert.ok(api.viewSelector(lab).includes('calc2-view-choice is-pickup"'));
+ assert.ok(api.viewSelector(lab,'pickup').includes('calc2-view-choice is-pickup is-selected"'));
+ assert.ok(api.viewSelector(lab).includes('calc2-view-pickup-arrow'));
+}
+assert.equal(api.viewSelector('pathmd'),'');
+assert.equal(api.pickupAction('cedars','ny'),'','Cedars pickup must stay SoCal-only');
+assert.equal(api.pickupAction('cedars',null),'');
+for(const handler of marketHandlers['labcentral:marketchange'])handler({detail:{market:'socal'}});
+assert.ok(api.selectLab('cedars'));
+const cedarsResources=api.nextActions();
+assert.ok(cedarsResources.includes('data-go="sendout-log"'));
+assert.ok(cedarsResources.includes('data-target-tab="labs/cedars"'));
+assert.ok(!cedarsResources.includes('Order &amp; upload'));
 console.log('Verified calculator/guide tabs and market restrictions for all four markets.');
+
+for(const handler of marketHandlers['labcentral:marketchange'])handler({detail:{market:null}});
+assert.equal(api.market(),null);
+assert.equal(api.count(),8);
+assert.deepEqual(Array.from(api.tabs().matchAll(/data-calc2-lab="([^"]+)"/g),m=>m[1]),["quest","labcorp","cedars","cpmc","stanford","pathmd","galleri","wyndly"]);
+for(const id of Object.keys(marketAvailability)){
+ assert.ok(api.selectLab(id),'All Markets missing '+id);
+ assert.match(api.tabs(),new RegExp('id="calc2-tab-'+id+'"[^>]*aria-selected="true"'));
+}
+assert.ok(api.tabs().includes('calc2-tab-market-tags'));
+assert.ok(api.tabs().includes('>All markets</span>'));
+assert.ok(api.tabs().includes('>NorCal</span>'));
+assert.equal(api.selector(),'','Do not duplicate the portal market selector');
+assert.ok(api.selectLab('stanford'));
+for(const handler of marketHandlers['labcentral:marketchange'])handler({detail:{market:'socal'}});
+assert.equal(api.selectLab('stanford'),false);
+assert.ok(!api.tabs().includes('data-calc2-lab="stanford"'));
+for(const handler of marketHandlers['labcentral:marketchange'])handler({detail:{market:null}});
+assert.ok(api.selectLab('stanford'));
+console.log('Verified all eight labs, market tags, selected lab state and regional filtering.');

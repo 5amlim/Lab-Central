@@ -19,7 +19,7 @@ const map=[
   {code:"GIP",title:"Gastrointestinal pathogens",catalogNumber:"GIP #369",samplesPerShipment:5,instrument:"BioFire TORCH",route:"torch",description:"Run the assigned gastrointestinal proficiency pouch and report only pathogen targets requested by the API event.",tests:["Gastrointestinal pathogen panel"]}
  ]},
  {id:"immunology",title:"Immunology",badge:"HV / CRP",machines:[["HIV Antigen/Antibody","hiv"],["Piccolo Xpress","piccolo"]],items:[
-  {code:"HV",title:"HIV antigen / antibody rapid test",catalogNumber:"HV #433",samplesPerShipment:2,instrument:"HIV Antigen/Antibody",route:"hiv",description:"Use the approved rapid HIV test and its enrolled proficiency instructions; confirm the test-specific reporting format.",tests:["HIV Antigen/Antibody"]},
+  {code:"HV",title:"HIV antigen / antibody rapid test",catalogNumber:"HV #433",samplesPerShipment:2,instrument:"HIV Antigen/Antibody",route:"hiv",description:"API 2027 annual list price: #433 Rapid HIV, 2 samples per shipment (waived program, not CMS-scored), $260; #432 Rapid HIV, 5 samples per shipment, $509. Both cover anti-HIV-1/2 and HIV-1 p24 antigen, three shipments annually. Annual enrollment fee: $200 per account, separate from program pricing. API supplies serum PT material; use the kit-compatible serum procedure for PT only, not the fingerstick procedure. See the API 2027 price list and event instructions.",tests:["HIV Antigen/Antibody"]},
   {code:"CRP",title:"C-reactive protein",catalogNumber:"CRP #431",samplesPerShipment:2,instrument:"Piccolo Xpress",route:"piccolo",description:"Use the MetLyte Plus CRP disc for the separately assigned CRP sample and confirm the actual reporting units and program on the event sheet.",tests:["MetLyte + CRP"]}
  ]}
 ];
@@ -102,13 +102,13 @@ function groups(sec){
    {id:"testing",title:"Run verification",blocks:[
     ...step("Run the low verification level","Process low or near-zero material under the locally approved verification protocol and correct analyzer mode."),
     ...step("Run the midpoint level","Process midpoint material in the same manner; verify traceability and specimen handling."),
-    ...step("Run the high verification level","Process material near the upper end of the analyzer reportable range. Use additional points if required for the assay."),
+    ...step("Run the high verification level","Process material near the upper end of the analyzer reportable range. Add levels if the low, middle and high concentrations do not cover the reportable range."),
     ...step("Complete the prescribed replicates","The previous local guide specifies three runs per level, nine runs per panel. Confirm the active procedure because CLIA itself does not universally mandate three replicates."),
     ...step("Review results against limits","For each analyte/level, compare measured to expected values using the laboratory’s accepted limits and mark pass/fail. Do not automatically release a failed test system.")
    ]},
    {id:"filing",title:"Review & document",blocks:[
     ...step("Print or export verification results","Collect all low, midpoint and high results and printouts; include the calibration verification report or worksheet."),
-    ...step("Document any failure and remediation","Notify appropriate medical/lab leadership for results outside limits, take corrective action and repeat/review verification as required before reporting patient results."),
+    ...step("Document any failure and remediation","For any result outside the documented limits, stop reporting the affected assay, notify the Lab Supervisor and medical leadership, record the failure and corrective action, and obtain acceptance of repeat verification before resuming reporting."),
     ...step("File in calibration verification binder","Retain the completed record with date, analyzer/panel, assigned values, observed values, acceptance limits, operator review, corrective action and signature.")
    ]}
   ];
@@ -163,7 +163,7 @@ function calverOverview(){
  '<div class="quality-cal-summary"><article><span>FREQUENCY</span><strong>At least every 6 months</strong><p>Also repeat when required by applicable maintenance, reagent changes, unresolved QC shifts or established policy.</p></article>'+
  '<article><span>PICCOLO XPRESS</span><strong>MetLac 12 / MetLyte + CRP</strong><p>Confirm which chemistry analytes are included on the site’s verification plan.</p></article>'+
  '<article><span>TRIAGE METERPRO</span><strong>Troponin I / D-dimer</strong><p>Use the correct quantitative assay material and units.</p></article></div>'+
- '<div class="quality-followup"><strong>Before returning to testing</strong><p>Compare each result with predefined acceptability limits, document out-of-limit findings and have the appropriate reviewer approve the verification. The former local guide specified three replicates per level; follow your currently approved procedure.</p></div></section>';
+ '<div class="quality-followup"><strong>Before returning to testing</strong><p>Compare each result with predefined acceptability limits, document out-of-limit findings and have the appropriate reviewer approve the verification. The former local guide specified three replicates per level. Obtain the current replicate count and acceptance limits from the Lab Supervisor before starting.</p></div></section>';
 }
 
 

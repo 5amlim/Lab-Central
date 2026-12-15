@@ -323,7 +323,7 @@ function renderStep(title,group){
    return show(title,actionPanel("Print, document, then eject",
     ["Press the physical Print key if a paper result is required.",
      "Confirm the result is recorded in the correct patient chart / approved interface.",
-     "Return to the Main Menu and press Exit to eject the used cassette. Discard it per policy."],
+     "Return to the Main Menu and press Exit to eject the used cassette. Discard the used cassette in biohazard waste."],
     "Do not pull the device out manually. Eject only through the meter's documented controls."),
     "The Print key is highlighted; the meter has a separate Exit key for ejection.","result");
  }
@@ -358,7 +358,7 @@ function renderStep(title,group){
      "Electronic QC in progress; display is a schematic, not a numeric report.","reading");
   if(/verify qc device pass/.test(t))
    return show(title,actionPanel("Check the daily QC result",
-     ["Confirm QC DEVICE PASS on the meter.","Use the physical Print key for the daily QC report if required.","Record the result; troubleshoot or escalate any failed QC."],
+     ["Confirm QC DEVICE PASS on the meter.","Use the physical Print key to print the daily QC report.","Record the result; troubleshoot or escalate any failed QC."],
      "Do not proceed to patient testing until the required QC passes."),
      "QC result schematic. Never treat a synthetic PASS label as a real result.","qcresult");
   if(/eject and return the reusable/.test(t))

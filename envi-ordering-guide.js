@@ -308,7 +308,7 @@ var steps=[
   "action": "LOG ORDER IF REQUIRED",
   "scene": "sheet",
   "body": "<strong>If your market requires it:</strong> enter the order number, clinic, date and other required fields in the designated <strong>ordering spreadsheet</strong>.",
-  "note": "Use your local spreadsheet. Do not assume every market uses the same tracker.",
+  "note": "If the tracker link is not available, ask the Lab Supervisor for the clinic’s spreadsheet before entering the PO.",
   "kind": "market",
   "id": "step-31"
  }
@@ -462,14 +462,14 @@ function visual(which){
   '<div class="ev-handoff-po"><small>PURCHASE ORDER</small><strong>PO number</strong><b class="ev-target" data-ev-target="true">[Actual PO #]</b><span>Verify the generated PO and status.</span></div></div>';
  if(which==='notify')return '<div class="ev-handoff-picture ev-handoff-reference" aria-label="Illustrative notification checklist">'+
   '<div class="ev-handoff-po"><small>MARKET DEPENDENT</small><strong>Lab Inventory group</strong>'+
-  '<span>Send the order number using the approved channel.</span>'+
+  '<span>Send the clinic name and PO number to the Lab Inventory group.</span>'+
   '<div class="ev-notification-example"><b>Clinic</b><span>[Clinic name]</span>'+
   '<b>PO #</b><span class="ev-target" data-ev-target="true">[Actual PO number]</span></div></div></div>';
  if(which==='sheet')return '<div class="ev-handoff-picture ev-handoff-reference" aria-label="Illustrative spreadsheet only">'+
   '<div class="ev-demo-tracker"><div class="ev-demo-tracker-top"><strong>ORDER TRACKER</strong><small>LOCAL FORMAT MAY VARY</small></div>'+
   '<div class="ev-demo-tracker-table"><b>Date</b><b>Clinic</b><b>Order #</b><b>Status</b>'+
   '<span>[Date]</span><span>[Clinic]</span><span class="ev-target" data-ev-target="true">[PO #]</span><span>Pending</span></div>'+
-  '<p>Complete the local tracker if required by your market.</p></div></div>';
+  '<p>If your clinic uses an ordering tracker, enter the clinic, order date and PO number.</p></div></div>';
  return evFrame('Order Entry',evOrderDetails());
 }
 
@@ -500,7 +500,7 @@ function compactSop(){
   if(s.scene==='add-continue')h+='<div class="lc-sop-decision"><div class="lc-sop-decision-title"><span class="lc-sop-diamond">◇</span><strong>More items to order?</strong><span>SELECT ONE PATH</span></div><div class="lc-sop-branches"><div class="lc-sop-branch"><span class="lc-sop-branch-label">YES</span><div>Use Add &amp; Continue. Repeat search, item selection, and quantity entry for each additional SKU.</div></div><div class="lc-sop-branch"><span class="lc-sop-branch-label">NO</span><div>Use Add &amp; Go to Line Items, or open Line Items, and review the complete order.</div></div></div></div>';
   if(s.scene==='review')h+='<div class="lc-sop-decision"><div class="lc-sop-decision-title"><span class="lc-sop-diamond">◇</span><strong>Any incorrect quantity or item?</strong><span>SELECT ONE PATH</span></div><div class="lc-sop-branches"><div class="lc-sop-branch"><span class="lc-sop-branch-label">YES</span><div>Open line item, click Edit, correct quantity, Update, and review again.</div></div><div class="lc-sop-branch"><span class="lc-sop-branch-label">NO</span><div>Go to Details and choose Submit to PO.</div></div></div></div>';
  });
- h+='<div class="lc-sop-decision"><div class="lc-sop-decision-title"><span class="lc-sop-diamond">◇</span><strong>Market-specific follow-up required?</strong><span>FOLLOW LOCAL WORKFLOW</span></div><div class="lc-sop-branches"><div class="lc-sop-branch"><span class="lc-sop-branch-label">INVENTORY GROUP</span><div>If required, notify the designated Lab Inventory group of the generated PO number(s).</div></div><div class="lc-sop-branch"><span class="lc-sop-branch-label">ORDER TRACKER</span><div>If required, enter the order in your market’s approved spreadsheet.</div></div></div></div>'+
+ h+='<div class="lc-sop-decision"><div class="lc-sop-decision-title"><span class="lc-sop-diamond">◇</span><strong>Market-specific follow-up required?</strong><span>CHECK INVENTORY TRACKER</span></div><div class="lc-sop-branches"><div class="lc-sop-branch"><span class="lc-sop-branch-label">INVENTORY GROUP</span><div>If the clinic uses the Lab Inventory group, send the clinic name and generated PO number(s).</div></div><div class="lc-sop-branch"><span class="lc-sop-branch-label">ORDER TRACKER</span><div>If the clinic uses an ordering spreadsheet, enter the clinic, order date and PO number(s).</div></div></div></div>'+
  '<footer class="lc-sop-footer">Envi training reference. Check current market policies and Envi approval requirements. This document does not place purchase orders.</footer></div>';
  return h;
 }
