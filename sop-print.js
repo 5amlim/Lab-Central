@@ -368,6 +368,9 @@ function pathmd(root){
   const body=Array.from(copy.children).map(el=>el.matches('ul,ol')?bullet(...Array.from(el.querySelectorAll('li')).map(li=>Array.from(li.childNodes).map(c=>c.nodeType===1?c.outerHTML:E(c.textContent)).join(' '))):'<p>'+htmlText(el)+'</p>').join('');
   h+=step(nodeText(card.querySelector('h5')),body,'Lab personnel / RN',n++);
  }
+ for(const card of content.querySelectorAll('.pmd-supply-directory .pmd-pickup-location')){
+  h+=section('PathMD supply locations',nodeText(card.querySelector('.pmd-pickup-clinic')))+bullet(...Array.from(card.querySelectorAll('.pmd-supply-list > div')).map(row=>'<b>'+htmlText(row.querySelector('dt'))+':</b> '+htmlText(row.querySelector('dd'))));
+ }
  for(const item of content.querySelectorAll('.pmd-steps > li'))h+=step(nodeText(item.querySelector('strong')),'<p>'+htmlText(item.querySelector('p'))+'</p>','Lab personnel / RN',n++);
  for(const item of content.querySelectorAll('.pmd-critical,.pmd-inline-note,.pmd-aftercare-note'))h+=note(nodeText(item.querySelector('strong'))||'Important',htmlText(item),item.classList.contains('pmd-critical'));
  for(const item of content.querySelectorAll('.pmd-aftercare-card'))h+=step(nodeText(item.querySelector('h5')),'<p>'+htmlText(item.querySelector('p'))+'</p>','Lab personnel / RN',n++);
