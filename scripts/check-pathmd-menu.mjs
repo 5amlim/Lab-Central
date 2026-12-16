@@ -255,21 +255,46 @@ for(const market of ['norcal','fl']){
  const guide=api.procedureForPrint();
  assert.match(guide,/Collection & FedEx shipping/);
  assert.match(guide,/Prepare the FedEx package/);
- assert.match(guide,/Schedule FedEx pickup/);
- assert.match(guide,/Document FedEx handoff/);
+ if(market==='fl'){
+  assert.match(guide,/Schedule FedEx pickup/);
+  assert.match(guide,/Document FedEx handoff/);
+  assert.doesNotMatch(guide,/pmd-clinic-pickup-route--sf|pmd-clinic-pickup-route--pa/);
+ }else{
+  assert.match(guide,/FDC: Arrange pickup/);
+  assert.match(guide,/pmd-clinic-pickup-route--sf/);
+  assert.match(guide,/Every day, 4:00–6:30 PM/);
+  assert.match(guide,/pmd-clinic-pickup-route--pa/);
+  assert.match(guide,/Group text required/);
+  assert.match(guide,/Alexa Antone/);
+  assert.match(guide,/Turquoise Glenn/);
+  assert.match(guide,/Text the pickup location only/);
+  assert.match(guide,/FDC: Verify actual pickup/);
+  assert.doesNotMatch(guide,/Schedule FedEx pickup|Document FedEx handoff|package count and ready time/);
+ }
  assert.doesNotMatch(guide,/Use only when FedEx shipping is the approved routing|Verify service activation|Confirm transport procedure/);
 }
 api.setLocation('socal',null);
 assert.match(api.procedureForPrint(),/Automatic local courier pickup/);
 assert.doesNotMatch(api.procedureForPrint(),/Schedule FedEx pickup|FedEx packaging reference/);
-console.log('Verified explicit FedEx instructions in NorCal and Florida only.');
+console.log('Verified Florida FedEx pickup, NorCal clinic-specific pickup, and SoCal automatic courier pickup.');
+for(const [clinic,expected,excluded] of [['sf','sf','pa'],['pa','pa','sf']]){
+ api.setLocation('norcal',clinic);
+ const guide=api.procedureForPrint();
+ assert.ok(guide.includes('pmd-clinic-pickup-route--'+expected));
+ assert.ok(!guide.includes('pmd-clinic-pickup-route--'+excluded));
+ assert.equal((guide.match(/class="pmd-supply-art"/g)||[]).length,3);
+ assert.equal(guide.includes('Text the pickup location only'),clinic==='pa');
+ assert.equal(guide.includes('Every day, 4:00–6:30 PM'),clinic==='sf');
+}
+console.log('Verified SF and PA pickup and supply locations respect the selected clinic.');
 
 for(const market of ['socal','norcal','fl']){
  const ref=api.workflowReference(market);
  assert.match(ref,/Order in Athena/);
  assert.match(ref,/Results will not automatically match/);
  assert.equal((ref.match(/class="pmd-suggested-icd"/g)||[]).length,11);
- assert.equal(ref.includes('Schedule FedEx pickup'),market!=='socal');
+ assert.equal(ref.includes('Schedule FedEx pickup'),market==='fl');
+ assert.equal(ref.includes('FDC: Arrange pickup'),market==='norcal');
  assert.equal(ref.includes('Automatic local courier pickup'),market==='socal');
 }
 assert.equal(api.workflowReference('ny'),'');
@@ -356,11 +381,11 @@ console.log('Verified expanded reference documents with distinct PDF icons.');
 for(const market of ['norcal','fl','socal']){
  api.setLocation(market,null);
  for(const markup of [api.procedureForPrint(),api.workflowReference(market)]){
-  assert.equal(markup.includes('tel:+18004633339'),market!=='socal');
-  assert.equal(markup.includes('Call for pickup required'),market!=='socal');
+  assert.equal(markup.includes('tel:+18004633339'),market==='fl');
+  assert.equal(markup.includes('Call for pickup required'),market==='fl');
  }
 }
-console.log('Verified identical FedEx phone pickup requirements for NorCal and Florida; SoCal unchanged.');
+console.log('Verified FedEx phone pickup requirements only in Florida; NorCal clinic-specific pickup and SoCal unchanged.');
 
 assert.match(defaultMenu,/Nail clipping: sterile cup/);
 assert.match(defaultMenu,/Place nail clippings directly into a sterile cup/);

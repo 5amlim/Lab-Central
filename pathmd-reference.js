@@ -125,7 +125,8 @@ function pmdPicture(kind){
  const tube='<rect x="76" y="31" width="38" height="65" rx="8" fill="#fff" stroke="#93abba" stroke-width="2"/><path d="M81 71h28v18a5 5 0 0 1-5 5H86a5 5 0 0 1-5-5z" fill="#d9f3ee"/><rect x="71" y="22" width="48" height="18" rx="5" fill="#fff" stroke="#839dab" stroke-width="2"/><path d="M79 26v10m8-10v10m8-10v10m8-10v10m8-10v10" stroke="#d9e2e8" stroke-width="1.5"/>';
  const swab='<path d="M43 22L101 74" stroke="#b8a38a" stroke-width="5" stroke-linecap="round"/><ellipse cx="105" cy="78" rx="7" ry="10" transform="rotate(-41 105 78)" fill="#fff" stroke="#9cafbf" stroke-width="2"/>';
  let art='';
- if(kind==="urine-cup")art=urine+'<path d="M87 16v13" stroke="#c6a64b" stroke-width="3" stroke-linecap="round"/><path d="M82 23l5 6 5-6" fill="none" stroke="#c6a64b" stroke-width="2"/>';
+ if(kind==="supply-tubes-swabs")art='<g transform="translate(-54 -4)">'+tube+'</g><g transform="translate(7 10) scale(.85)">'+tube+'</g><g transform="translate(115 15) rotate(12 7 44)"><path d="M7 0v61" stroke="#b8a38a" stroke-width="3" stroke-linecap="round"/><ellipse cx="7" cy="72" rx="7" ry="12" fill="#fff" stroke="#9cafbf" stroke-width="1.7"/></g><g transform="translate(145 15) rotate(-10 4 44)"><path d="M4 0v65" stroke="#b8a38a" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="4" cy="73" rx="3.5" ry="8" fill="#fff" stroke="#9cafbf" stroke-width="1.5"/></g>';
+ else if(kind==="urine-cup")art=urine+'<path d="M87 16v13" stroke="#c6a64b" stroke-width="3" stroke-linecap="round"/><path d="M82 23l5 6 5-6" fill="none" stroke="#c6a64b" stroke-width="2"/>';
  else if(kind==="urine-mix")art=urine+'<g class="lc-demo-mix"><path d="M83 22l17 63" stroke="#b8a38a" stroke-width="5" stroke-linecap="round"/><ellipse cx="101" cy="87" rx="6" ry="8" fill="#fff" stroke="#abc0c9" stroke-width="1.5"/></g><path d="M110 52q19 11 2 27" stroke="#739fa8" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M117 78l-6 2 1-7" fill="#739fa8"/><rect x="124" y="11" width="52" height="25" rx="12" fill="#e6f3f1" stroke="#b6dcd4"/><text x="150" y="28" text-anchor="middle" fill="#24776b" font-family="Arial,sans-serif" font-size="13" font-weight="bold">× 10</text>';
  else if(kind==="nail-cup")art=cup+'<path d="M72 83q8 5 15-2l3 4q-8 9-18 3zM100 85q8 5 17-3l2 4q-10 9-19 3zM86 73q7 4 14-2l2 4q-7 8-16 3z" fill="#e9d7bb" stroke="#a5937b" stroke-width="1.3"/><rect x="47" y="25" width="96" height="13" rx="4" fill="#eaf0f4" stroke="#9eb5c4" stroke-width="2"/><path d="M55 29v5m10-5v5m10-5v5m10-5v5m10-5v5m10-5v5m10-5v5m10-5v5m10-5v5" stroke="#b0c0cc"/>';
  else if(kind==="stool-cup")art=stool+'<path d="M85 16v12" stroke="#9c7b5d" stroke-width="2.5" stroke-linecap="round"/><path d="M80 23l5 6 5-6" fill="none" stroke="#9c7b5d" stroke-width="2"/>';
@@ -380,7 +381,9 @@ function shippingArt(kind){
  const cold='<rect width="37" height="52" rx="7" fill="#b9ddea" stroke="#6398b2" stroke-width="1.6"/><path d="M18.5 12v28M6 19l25 14M6 33l25-14" stroke="#f8fdff" stroke-width="2.5" stroke-linecap="round"/>';
  const check='<circle r="12" fill="#e0f2e9" stroke="#95c6ae"/><path d="m-5 0 4 4 7-9" fill="none" stroke="#328166" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
  let art='';
- if(kind==='cold')art='<rect x="20" y="14" width="150" height="91" rx="9" fill="#e5eaf0" stroke="#93a7b4" stroke-width="2"/><rect x="26" y="21" width="138" height="77" rx="5" fill="#f9fcfd" stroke="#b7c5cf" stroke-dasharray="4 3"/><g transform="translate(37 24) scale(.85)">'+bag+'<g transform="translate(21 19) scale(.9)">'+tube+'</g></g><g transform="translate(105 34)">'+cold+'</g><path d="M89 55h12" stroke="#879cab" stroke-width="1.5" stroke-dasharray="3 2"/>';
+ if(kind==='supply-bags-labels')art='<path d="M22 22h98l-3 72q0 7-7 7H32q-7 0-7-7z" fill="#dbe2eb" stroke="#92a6b8" stroke-width="2"/><rect x="28" y="29" width="86" height="64" rx="4" fill="#eef2f6" stroke="#bccbd5" stroke-dasharray="4 3"/><path d="M23 22h96m-91 13h86" stroke="#94a7b6" stroke-width="2.4"/><g transform="translate(103 31)"><rect width="65" height="67" rx="4" fill="#fff" stroke="#a0afbd" stroke-width="1.7"/><text x="8" y="17" fill="#523883" font-size="12" font-family="Arial,sans-serif" font-weight="700">Fed<tspan fill="#ca672b">Ex</tspan></text><path d="M8 23h48M8 29h40M8 36h48" stroke="#a4b3c1" stroke-width="1.7"/><path d="M9 45v13m4-13v13m3-13v13m6-13v13m4-13v13m5-13v13m3-13v13m6-13v13m5-13v13m6-13v13" stroke="#506474" stroke-width="2"/></g>';
+ else if(kind==='supply-cold-packs')art='<g transform="translate(43 25) rotate(-9 18.5 26) scale(1.35)">'+cold+'</g><g transform="translate(99 22) rotate(10 18.5 26) scale(1.35)">'+cold+'</g>';
+ else if(kind==='cold')art='<rect x="20" y="14" width="150" height="91" rx="9" fill="#e5eaf0" stroke="#93a7b4" stroke-width="2"/><rect x="26" y="21" width="138" height="77" rx="5" fill="#f9fcfd" stroke="#b7c5cf" stroke-dasharray="4 3"/><g transform="translate(37 24) scale(.85)">'+bag+'<g transform="translate(21 19) scale(.9)">'+tube+'</g></g><g transform="translate(105 34)">'+cold+'</g><path d="M89 55h12" stroke="#879cab" stroke-width="1.5" stroke-dasharray="3 2"/>';
  else if(kind==='dry')art='<rect x="10" y="15" width="170" height="87" rx="8" fill="#fdfefe" stroke="#a1b3c2" stroke-width="1.6"/><path d="M15 24h160" stroke="#a1b3c2" stroke-width="2"/><rect x="19" y="32" width="73" height="61" rx="6" fill="#e3e8ee" stroke="#95a9b7" stroke-width="1.6"/><g transform="translate(36 37) scale(.9)">'+cold+'</g><g transform="translate(109 29) scale(.8)">'+bag+'<g transform="translate(7 14) scale(.9)">'+slip+'</g></g><g transform="translate(157 92)">'+check+'</g>';
  else if(kind==='bag')art='<g transform="translate(45 17)">'+bag+'<g transform="translate(21 17)">'+tube+'</g></g><g transform="translate(112 31)">'+slip+'</g><g transform="translate(156 88)">'+check+'</g>';
  else if(kind==='conditions')art='<rect x="29" y="24" width="90" height="74" rx="9" fill="#e5edf3" stroke="#9badbb" stroke-width="1.6"/><path d="M29 43h90" stroke="#a6b8c5" stroke-width="2"/><path d="M54 20v-7h40v7" fill="none" stroke="#819aa9" stroke-width="2"/><rect x="136" y="24" width="9" height="46" rx="4.5" fill="#fff" stroke="#829ba9" stroke-width="2"/><circle cx="140.5" cy="78" r="10" fill="#e6f0f5" stroke="#829ba9" stroke-width="2"/><path d="M140.5 42v34" stroke="#6398b2" stroke-width="4" stroke-linecap="round"/><g transform="translate(103 87)">'+check+'</g>';
@@ -404,13 +407,25 @@ function shippingSpecimenProcessing(mode,expanded=false){
  const heading='<span class="pmd-processing-main"><strong class="pmd-specimen-badge">'+e(label)+'</strong><span class="pmd-processing-tags"><span class="pmd-processing-panel">'+e(panels)+'</span></span></span>'+(tags.length?'<span class="pmd-processing-tags pmd-processing-notes">'+tags.map(tag=>'<span>'+e(tag)+'</span>').join('')+'</span>':'');
  return '<details class="pmd-shipping-processing pmd-processing-'+mode+'" aria-label="'+e(label)+' preparation"'+(expanded?' open':'')+'><summary class="pmd-processing-heading"><span class="pmd-processing-summary-copy">'+heading+'</span><span class="pmd-processing-tags pmd-processing-container-group"><span class="pmd-processing-container">'+pmdSpecimenIcon(mode==='nail'?'cup':'tube')+e(container)+'</span></span><span class="pmd-processing-toggle" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="none"><path d="m5 8 5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary><div class="pmd-processing-body">'+pmdStepCards(mode,true)+'</div></details>';
 }
+function shippingStepBody(kind,body){
+ if(typeof body==="string")return '<p>'+(kind==='label'?e(body).replace('actual specimen source','<strong>actual specimen source</strong>')+'<span class="pmd-label-source"><strong>Source:</strong> Write the actual source on the label (e.g., urine, throat, NP swab, rectal swab).</span>':e(body))+'</p>';
+ if(body.clinics){
+  const contacts=rows=>'<div class="pmd-handoff-contact-grid">'+rows.map(([name,phone])=>'<div class="pmd-handoff-contact"><span>'+e(name)+'</span><b>'+e(phone)+'</b></div>').join('')+'</div>';
+  return '<div class="pmd-handoff-content"><p class="pmd-handoff-common"><strong>First:</strong> Complete the Sendout Log.</p><div class="pmd-clinic-pickup-routes">'+body.clinics.map(c=>'<section class="pmd-clinic-pickup-route pmd-clinic-pickup-route--'+e(c.id)+'"><div class="pmd-clinic-pickup-heading"><span class="pmd-clinic-pickup-site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>'+e(c.name)+'</span><strong>'+e(c.method)+'</strong></div><p class="pmd-clinic-pickup-instruction">'+(c.time?'<strong class="pmd-clinic-pickup-time">'+e(c.time)+'</strong> ':'')+e(c.instruction)+'</p>'+(c.contacts?contacts(c.contacts)+'<p class="pmd-pickup-text-only"><strong>Text the pickup location only.</strong> No patient information.</p>':'')+'</section>').join('')+'</div><p class="pmd-handoff-common">Keep specimens at the required temperature until handoff.</p></div>';
+ }
+ const actionList=items=>'<ul class="pmd-handoff-actions">'+items.map(([label,detail])=>'<li><strong>'+e(label)+'</strong>'+(detail?' <span>'+e(detail)+'</span>':'')+'</li>').join('')+'</ul>';
+ return '<div class="pmd-handoff-content">'+(body.before?.length?actionList(body.before):'')+
+ (body.contacts?'<div class="pmd-handoff-contacts"><strong>'+e(body.contactLabel||'Group text both contacts')+'</strong><div class="pmd-handoff-contact-grid">'+body.contacts.map(([name,phone])=>'<div class="pmd-handoff-contact"><span>'+e(name)+'</span><b>'+e(phone)+'</b></div>').join('')+'</div></div>':'')+
+ (body.actions?.length?actionList(body.actions):'')+
+ (body.note?'<div class="pmd-handoff-note'+(body.confirmed?' pmd-handoff-note--confirmed':'')+'"><strong>'+e(body.note[0])+'</strong> '+e(body.note[1])+'</div>':'')+'</div>';
+}
 function illustratedShipping(steps,local,coldPacking){
  const packingEnd=coldPacking?5:4;
  const phases=[['Collection',steps.slice(0,3),['collect','specimen-processing','label']],['Packing',steps.slice(3,packingEnd),coldPacking?['cold','dry']:['bag']],['Transport & handoff',steps.slice(packingEnd),local?['log','courier']:coldPacking?['parcel','transport','log']:['activation','transport','log']]];
  let number=0;
  return '<div class="pmd-shipping-guide"><div class="pmd-shipping-phases">'+phases.map(([phase,rows,kinds],phaseIndex)=>'<section class="pmd-shipping-phase" data-pmd-phase="'+e(phase)+'"><h5><span>0'+(phaseIndex+1)+'</span>'+e(phase)+'</h5><ol class="pmd-shipping-grid" start="'+(number+1)+'">'+rows.map(([title,body,detail],i)=>{
   const n=++number,kind=kinds[i],specimen=kind==='specimen-processing';
-  return '<li class="pmd-shipping-step'+(detail&&kind!=='transport'?' has-detail':'')+(kind==='cold'||kind==='dry'?' is-packing':'')+'" data-pmd-shipping-art="'+kind+'"><div class="pmd-shipping-step-main">'+(specimen?'':'<div class="pmd-shipping-art">'+shippingArt(kind)+'</div>')+'<div class="pmd-shipping-copy"><span class="pmd-shipping-number">STEP '+String(n).padStart(2,'0')+'</span><strong>'+e(title)+'</strong><p>'+(kind==='label'?e(body).replace('actual specimen source','<strong>actual specimen source</strong>')+'<span class="pmd-label-source"><strong>Source:</strong> Write the actual source on the label (e.g., urine, throat, NP swab, rectal swab).</span>':e(body))+'</p>'+(kind==='transport'?(detail||''):'')+'</div></div>'+(kind==='transport'?'':(detail||''))+'</li>';
+  return '<li class="pmd-shipping-step'+(detail&&kind!=='transport'?' has-detail':'')+(kind==='cold'||kind==='dry'?' is-packing':'')+'" data-pmd-shipping-art="'+kind+'"><div class="pmd-shipping-step-main">'+(specimen?'':'<div class="pmd-shipping-art">'+shippingArt(kind)+'</div>')+'<div class="pmd-shipping-copy"><span class="pmd-shipping-number">STEP '+String(n).padStart(2,'0')+'</span><strong>'+e(title)+'</strong>'+shippingStepBody(kind,body)+(kind==='transport'?(detail||''):'')+'</div></div>'+(kind==='transport'?'':(detail||''))+'</li>';
  }).join('')+'</ol></section>').join('')+'</div></div>';
 }
 function regionalPacking(market){
@@ -423,6 +438,9 @@ function regionalPacking(market){
 function pickupClosedNotice(text){
  const days=text.replace(/^No pickup\s*/i,'').replace(/\s*\(clinic closed\)\.?$/i,'').replace(/\.$/,'');
  return '<span class="pmd-pickup-closed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-12 4 6 4m0-4-6 4"/></svg><span><strong>No pickup: '+e(days)+'</strong><small>Clinic closed</small></span></span>';
+}
+function pmdSupplyArt(kind){
+ return '<span class="pmd-supply-art" aria-hidden="true">'+(kind===0?pmdPicture('supply-tubes-swabs'):shippingArt(kind===1?'supply-bags-labels':'supply-cold-packs'))+'</span>';
 }
 function norcalSupplyLocations(market,clinic){
  if(market!=="norcal")return "";
@@ -438,7 +456,15 @@ function norcalSupplyLocations(market,clinic){
  ];
  const selected=locations.filter(row=>row[0]===clinic);
  const visible=selected.length?selected:locations;
- return '<section class="pmd-pickup-directory pmd-supply-directory" aria-label="PathMD supply locations"><div class="pmd-pickup-dir-head"><strong>Where to find PathMD supplies</strong></div><div class="pmd-pickup-grid'+(visible.length===1?' pmd-supply-single':'')+'">'+visible.map(([id,name,supplies])=>'<article class="pmd-pickup-location" data-pmd-supply-clinic="'+e(id)+'"><div class="pmd-pickup-clinic"><strong>'+e(name)+'</strong></div><dl class="pmd-supply-list">'+supplies.map(([label,location])=>'<div><dt>'+e(label)+'</dt><dd>'+e(location)+'</dd></div>').join('')+'</dl></article>').join('')+'</div></section>';
+ return '<section class="pmd-pickup-directory pmd-supply-directory" aria-label="PathMD supply locations"><div class="pmd-pickup-dir-head"><strong>Where to find PathMD supplies</strong></div><div class="pmd-pickup-grid'+(visible.length===1?' pmd-supply-single':'')+'">'+visible.map(([id,name,supplies])=>'<article class="pmd-pickup-location" data-pmd-supply-clinic="'+e(id)+'"><div class="pmd-pickup-clinic"><strong>'+e(name)+'</strong></div><dl class="pmd-supply-list">'+supplies.map(([label,location],i)=>'<div><dt>'+pmdSupplyArt(i)+e(label)+'</dt><dd>'+e(location)+'</dd></div>').join('')+'</dl></article>').join('')+'</div></section>';
+}
+function norcalPickupStep(clinic){
+ const routes=[
+  {id:"sf",name:"San Francisco",method:"Scheduled daily pickup",time:"Every day, 4:00–6:30 PM",instruction:"No routine pickup request needed."},
+  {id:"pa",name:"Palo Alto",method:"Group text required",instruction:"Send one group text to both contacts.",contacts:[["Alexa Antone","(510) 703-7045"],["Turquoise Glenn","(469) 722-1906"]]}
+ ];
+ const selected=routes.filter(r=>r.id===clinic);
+ return ["FDC: Arrange pickup",{clinics:selected.length?selected:routes}];
 }
 function shipping(market=selectedMarket,clinic=selectedClinic,includeSchedules=true){
  const local=market==="socal";
@@ -467,9 +493,21 @@ function shipping(market=selectedMarket,clinic=selectedClinic,includeSchedules=t
   ["Complete the Lab Sendout Log","Document the receiving lab and packed specimen bag in the Lab Sendout Log before placing specimens for pickup."],
   ["Automatic local courier pickup","No pickup request is needed. Place specimens in the designated pickup area on your clinic’s scheduled operating days. La Cienega has no weekend pickup; Manhattan Beach has no Sunday pickup.",includeSchedules?pickupDirectory:""]
  ]):packing.length?base.concat([
-  ["Prepare the FedEx package","Place the insulated PathMD bag and protected printed lab slip inside the outer FedEx shipping bag. Seal the outer bag and attach the correct PathMD FedEx shipping label."],
-  market==="norcal"?["FDC: Schedule pickup by group text","FDC completes the Sendout Log. Send a group text to Alexa Antone at (510) 703-7045 and Turquoise Glenn at (469) 722-1906. Include the clinic, pickup location, package count and ready time. Confirm the pickup window. Do not include patient information. Keep specimens at the required temperature until handoff."]:["Schedule FedEx pickup","Call FedEx and say ‘Schedule a pickup.’ Have the shipping label or tracking number, clinic address, package count, ready time and closing time available. Confirm the pickup window and keep the specimen at the required temperature until handoff.",'<div class="pmd-fedex-phone"><span class="pickup-fedex-wordmark" aria-hidden="true"><span>Fed</span><span>Ex</span></span><span>Call for pickup required</span><a href="tel:+18004633339">800-463-3339</a></div>'],
-  market==="norcal"?["FDC: Verify actual pickup","Record the pickup confirmation in the Sendout Log. Check that the courier actually collected the specimens before clinic closing. If not, follow up in the group text. React with ✅ in the NorCal Sendout Log group chat only after verifying pickup."]:["Document FedEx handoff","Record the FedEx tracking number and pickup confirmation in the Sendout Log."]
+  market==="norcal"?["Prepare the FedEx package",{actions:[
+   ["Place inside the outer FedEx bag:","Insulated PathMD bag and protected printed lab slip."],
+   ["Seal the outer bag."],
+   ["Attach the correct PathMD FedEx shipping label."]
+  ]}]:["Prepare the FedEx package","Place the insulated PathMD bag and protected printed lab slip inside the outer FedEx shipping bag. Seal the outer bag and attach the correct PathMD FedEx shipping label."],
+  market==="norcal"?norcalPickupStep(clinic):["Schedule FedEx pickup","Call FedEx and say ‘Schedule a pickup.’ Have the shipping label or tracking number, clinic address, package count, ready time and closing time available. Confirm the pickup window and keep the specimen at the required temperature until handoff.",'<div class="pmd-fedex-phone"><span class="pickup-fedex-wordmark" aria-hidden="true"><span>Fed</span><span>Ex</span></span><span>Call for pickup required</span><a href="tel:+18004633339">800-463-3339</a></div>'],
+  market==="norcal"?["FDC: Verify actual pickup",{
+   actions:[
+    ["Record the pickup confirmation","in the Sendout Log."],
+    ["Check that the courier collected the specimens","before clinic closing."],
+    ["If pickup has not occurred,",clinic==="sf"?"group text Alexa Antone (510) 703-7045 and Turquoise Glenn (469) 722-1906 to follow up.":"follow up in the group text."]
+   ],
+   note:["✅ Only after confirming actual pickup:","React to the corresponding entry in the NorCal Sendout Log group chat."],
+   confirmed:true
+  }]:["Document FedEx handoff","Record the FedEx tracking number and pickup confirmation in the Sendout Log."]
  ]):base.concat([
   ["Verify service activation","Confirm whether PathMD and the courier service are activated at this clinic."],
   ["Confirm transport procedure","Follow the local authorized shipping or pickup procedure; no pickup window is configured here."],
@@ -479,7 +517,7 @@ function shipping(market=selectedMarket,clinic=selectedClinic,includeSchedules=t
   '<div class="pmd-vendor-price-note">The supplied PathMD Quick Guide describes a silver temperature-control bag with two frozen ice packs, placed inside a labeled FedEx bag. Keep the printed lab slip outside the insulated bag and dry.</div></details>':'';
  return '<div class="pmd-critical"><strong>Critical specimen labeling</strong><p>The vendor quick guide states that specimens missing the patient first and last name or date of birth directly on the tube are automatically rejected. Label sterile cups directly as well.</p></div>'+
  '<div class="pmd-section-lead"><h4>'+(local?"Collection & local courier":packing.length?"Collection & FedEx shipping":"Collection & transport")+'</h4><p>'+(packing.length?'Pack the specimen for FedEx shipping and protect the printed lab slip from moisture.':local?'Follow your clinic’s automatic pickup schedule. No scheduling is required.':'Verify collection requirements and use the approved route for your clinic.')+'</p></div>'+
- '<div class="pmd-shipping-route"><span>'+e(local?'SoCal':market==='norcal'?'NorCal':market==='fl'?'Florida':'Select market')+'</span><strong>'+e(local?'Automatic local courier pickup':market==='norcal'?'Group text · Pickup request required':packing.length?'FedEx shipping · Call for pickup required':'Clinic-approved transport')+'</strong></div>'+norcalSupplyLocations(market,clinic)+illustratedShipping(steps,local,packing.length>0)+
+ '<div class="pmd-shipping-route"><span>'+e(local?'SoCal':market==='norcal'?'NorCal':market==='fl'?'Florida':'Select market')+'</span><strong>'+e(local?'Automatic local courier pickup':market==='norcal'?(clinic==='sf'?'Daily pickup · 4:00–6:30 PM':clinic==='pa'?'Group text · Pickup request required':'SF: Daily pickup · PA: Group text'):packing.length?'FedEx shipping · Call for pickup required':'Clinic-approved transport')+'</strong></div>'+norcalSupplyLocations(market,clinic)+illustratedShipping(steps,local,packing.length>0)+
  '<div class="pmd-inline-note pmd-shipping-final"><strong>Before sending:</strong> '+(packing.length?'Check the cold pack, dry paperwork, sealed FedEx bag and shipping label. Record the tracking number and pickup confirmation.':local?'Complete the Lab Sendout Log before staging specimens for automatic pickup.':'Confirm the current PathMD kit, specimen handling and clinic-specific transport procedure. Record the handoff.')+'</div>'+
  optional;
 }

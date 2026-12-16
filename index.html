@@ -208,7 +208,7 @@ html[data-lc-print=compact] #lcCompactPrintDocument{display:block!important;posi
 <link rel="stylesheet" href="api-submission.css?v=20261104" media="all">
 <link rel="stylesheet" href="lab-calculators-guide.css?v=20261215-branded-description" media="all">
   <link rel="stylesheet" href="cedars-test-directory.css?v=20261204-gallery-photos" media="all">
-<link rel="stylesheet" href="pathmd-reference.css?v=20261216-norcal-supplies" media="all">
+<link rel="stylesheet" href="pathmd-reference.css?v=20261216-pickup-timing" media="all">
   <link rel="stylesheet" href="qc-guide.css?v=20261125-sysmex-mock-barcodes" media="all">
   <link rel="stylesheet" href="biofire-visual.css?v=20261125-spotfire-manual-ui" media="all">
   <link rel="stylesheet" href="biofire-polished-steps.css?v=20261104" media="all">
@@ -740,7 +740,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="cedars-test-data.js?v=20261109-cedars-v1"></script>
   <script src="cedars-test-directory.js?v=20261204-gallery-photos"></script>
   <script src="lab-calculators-guide.js?v=20261215-instruction-clarity"></script>
-<script src="pathmd-reference.js?v=20261216-norcal-supplies"></script>
+<script src="pathmd-reference.js?v=20261216-pickup-timing"></script>
 <script src="operations-guides.js?v=20261215-instruction-clarity"></script>
 <script src="socal-daily-checklist.js?v=20261215-instruction-clarity"></script>
 <script src="training-competency.js?v=20261215-instruction-clarity"></script>
@@ -775,7 +775,7 @@ window.LAB_TUBE_IMAGES={"image8.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhE
 <script src="biofire-step-refinement.js?v=20261104"></script>
 <script src="biofire-polished-steps.js?v=20261104"></script>
 <script src="biofire-reference-polish.js?v=20261215-instruction-clarity"></script>
-<script src="sendout-market-guide.js?v=20261216-norcal-fdc-pickup"></script>
+<script src="sendout-market-guide.js?v=20261216-pickup-timing"></script>
 <script src="assay-catalog.js?v=20261215-instruction-clarity"></script>
 <script src="instrument-troubleshooting.js?v=20261215-instruction-clarity"></script>
 <script src="triage-meterpro-visual.js?v=20261215-instruction-clarity"></script>
@@ -3588,8 +3588,9 @@ const norcalPickupLabs=[
    'Place specimen bags in the designated drop-off bin.']}}},
  {id:'labcorp',name:'Labcorp',sub:'Routine pickups',method:'Online or phone',modes:{
   main:{method:'Online or phone',...window.LAB_SENDOUT_MARKETS.labcorpPickupContact('norcal'),url:'https://link.labcorp.com/dashboard',steps:['Call 800-859-7001 and ask for specimen pickup / Logistics, or sign in to Labcorp Link using the approved clinic account.','Click Specimen Pickup.','Verify the pickup location and details, then click Submit Request.']}}},
- {id:'pathmd',name:'PathMD',sub:'Group text · Pickup request required',method:'Group text',modes:{
-  main:{method:'Group text to schedule pickup',ready:['Clinic address and pickup location','Package count, ready time and closing time'],steps:['FDC completes the Sendout Log after lab personnel or RN have packed the specimens.','Send a group text to Alexa Antone at (510) 703-7045 and Turquoise Glenn at (469) 722-1906. Include the clinic, pickup location, package count and ready time. Confirm the pickup window. Do not include patient information.','Record the pickup confirmation in the Sendout Log. Check that the courier actually collected the specimens before clinic closing. If not, follow up in the group text.']}}},
+ {id:'pathmd',name:'PathMD',sub:'SF: Daily pickup · PA: Group text',method:'Pickup by clinic',modes:{
+  sf:{label:'San Francisco',method:'Standing daily pickup',steps:['FDC completes the Sendout Log after lab personnel or RN have packed the specimens.','Pickup is scheduled every day from 4:00–6:30 PM. No routine pickup request is needed. Keep specimens at the required temperature until handoff.','Check that the courier actually collected the specimens before clinic closing. If pickup is missed, group text Alexa Antone at (510) 703-7045 and Turquoise Glenn at (469) 722-1906 to follow up.']},
+  pa:{label:'Palo Alto',method:'Group text to schedule pickup',ready:['Pickup location'],steps:['FDC completes the Sendout Log after lab personnel or RN have packed the specimens.','Send a group text to Alexa Antone at (510) 703-7045 and Turquoise Glenn at (469) 722-1906. Include the pickup location only. Do not include patient information.','Record the pickup confirmation in the Sendout Log. Check that the courier actually collected the specimens before clinic closing. If not, follow up in the group text.']}}},
  ...window.LAB_SENDOUT_MARKETS.kitPickupLabs('norcal')
 ];
 const regionalPickupSelections=Object.fromEntries(['socal','norcal','fl','ny'].map(region=>[region,{lab:null,modes:{quest:'routine',cpmc:'routine',labcorp:'routine',cedars:'weekday'}}]));
