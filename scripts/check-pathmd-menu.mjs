@@ -195,7 +195,7 @@ for(const market of ['socal','norcal','fl']){
  assert.ok(example.includes(byId['gi-plus'].order));
  assert.doesNotMatch(example,/data-pmd-copy|Copy order/);
  assert.equal((rendered.match(/class="pmd-shipping-phase"/g)||[]).length,3);
- assert.equal((rendered.match(/data-pmd-shipping-art=/g)||[]).length,market==='socal'?6:8);
+ assert.equal((rendered.match(/data-pmd-shipping-art=/g)||[]).length,market==='socal'?6:market==='norcal'?9:8);
  assert.equal(rendered.includes('data-pmd-shipping-art="cold"'),market!=='socal');
  assert.equal(rendered.includes('data-pmd-shipping-art="dry"'),market!=='socal');
  assert.equal(rendered.includes('data-pmd-shipping-art="courier"'),market==='socal');
@@ -260,7 +260,11 @@ for(const market of ['norcal','fl']){
   assert.match(guide,/Document FedEx handoff/);
   assert.doesNotMatch(guide,/pmd-clinic-pickup-route--sf|pmd-clinic-pickup-route--pa/);
  }else{
-  assert.match(guide,/FDC: Arrange pickup/);
+  assert.match(guide,/STEP 06<\/span><strong>Lab Personnel \/ RN: Complete the Sendout Log/);
+  assert.match(guide,/STEP 07<\/span><strong>FDC: Prepare the FedEx package/);
+  assert.match(guide,/STEP 08<\/span><strong>FDC: Arrange pickup/);
+  assert.match(guide,/STEP 09<\/span><strong>FDC: Verify actual pickup/);
+  assert.doesNotMatch(guide,/<strong>First:<\/strong> Complete the Sendout Log/);
   assert.match(guide,/pmd-clinic-pickup-route--sf/);
   assert.match(guide,/Every day, 4:00–6:30 PM/);
   assert.match(guide,/pmd-clinic-pickup-route--pa/);
@@ -283,10 +287,24 @@ for(const [clinic,expected,excluded] of [['sf','sf','pa'],['pa','pa','sf']]){
  assert.ok(guide.includes('pmd-clinic-pickup-route--'+expected));
  assert.ok(!guide.includes('pmd-clinic-pickup-route--'+excluded));
  assert.equal((guide.match(/class="pmd-supply-art"/g)||[]).length,3);
+ const firstStep=guide.slice(guide.indexOf('data-pmd-shipping-art="collect"'),guide.indexOf('data-pmd-shipping-art="specimen-processing"'));
+ assert.match(firstStep,/<details class="pmd-supply-disclosure"><summary>/);
+ assert.match(firstStep,/Where to find PathMD supplies/);
+ assert.doesNotMatch(firstStep,/<details class="pmd-supply-disclosure"[^>]* open/);
  assert.equal(guide.includes('Text the pickup location only'),clinic==='pa');
+ assert.equal(guide.includes('scheduled PathMD pickup'),clinic==='pa');
+ assert.equal(guide.includes('Sollis cell phone'),clinic==='pa');
+ assert.equal(guide.includes('No additional text needed.'),clinic==='pa');
+ assert.equal(guide.includes('Text for next-day pickup.'),clinic==='pa');
  assert.equal(guide.includes('Every day, 4:00–6:30 PM'),clinic==='sf');
 }
 console.log('Verified SF and PA pickup and supply locations respect the selected clinic.');
+const pickupCards=api.norcalPickupCards();
+assert.match(pickupCards,/pmd-clinic-pickup-route--sf/);
+assert.match(pickupCards,/pmd-clinic-pickup-route--pa/);
+assert.match(pickupCards,/Every day, 4:00–6:30 PM/);
+assert.match(pickupCards,/scheduled PathMD pickup/);
+assert.doesNotMatch(pickupCards,/data-nc-pickup-mode|nc-pickup-seg/);
 
 for(const market of ['socal','norcal','fl']){
  const ref=api.workflowReference(market);

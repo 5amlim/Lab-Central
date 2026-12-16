@@ -1254,21 +1254,106 @@
 /* Site-specific PathMD pickup instructions, separated by a subtle rule. */
 .pmd-handoff-common{margin:0;font-size:13px;line-height:1.5;color:#39576c}
 .pmd-handoff-common strong{color:#294b63;font-weight:750}
-.pmd-clinic-pickup-routes{display:grid;gap:0;padding:0}
-.pmd-clinic-pickup-route{display:grid;gap:8px;min-width:0;padding:11px 0 13px}
-.pmd-clinic-pickup-route+.pmd-clinic-pickup-route{border-top:1px solid #dce4eb;padding-top:15px;margin-top:2px}
+.pmd-clinic-pickup-routes{display:grid;gap:12px;padding:0}
+.pmd-clinic-pickup-route{display:grid;gap:8px;min-width:0;padding:14px 16px;border:1px solid #dce5e8;border-radius:10px;background:#fbfdfc}
+.pmd-clinic-pickup-route--sf{background:#f6faf8;border-color:#d3e5dc}
+.pmd-clinic-pickup-route--pa{background:#f8f9fc;border-color:#dce2ee}
 .pmd-clinic-pickup-heading{display:flex;align-items:center;gap:7px 12px;flex-wrap:wrap;justify-content:space-between}
-.pmd-clinic-pickup-site{display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:800;color:#244357}
-.pmd-clinic-pickup-site svg{width:19px;height:19px;flex:0 0 19px;color:#688597}
-.pmd-clinic-pickup-route--sf .pmd-clinic-pickup-site svg{color:#43886b}
-.pmd-clinic-pickup-route--pa .pmd-clinic-pickup-site svg{color:#697eaa}
+.pmd-clinic-pickup-site{display:inline-flex;align-items:center;gap:9px;font-size:16px;font-weight:800;color:#244357}
+.pmd-clinic-pickup-site svg{width:31px;height:31px;flex:0 0 31px;padding:6px;border-radius:8px;box-sizing:border-box;color:#688597;background:#edf3f5}
+.pmd-clinic-pickup-route--sf .pmd-clinic-pickup-site svg{color:#43886b;background:#e4f0e9}
+.pmd-clinic-pickup-route--pa .pmd-clinic-pickup-site svg{color:#697eaa;background:#e8edf7}
 .pmd-clinic-pickup-heading>strong{font-size:12px;font-weight:700;line-height:1.4;color:#547184}
-.pmd-clinic-pickup-route--sf .pmd-clinic-pickup-heading>strong{color:#357254}
-.pmd-clinic-pickup-route--pa .pmd-clinic-pickup-heading>strong{color:#526a98}
+.pmd-clinic-pickup-route--sf .pmd-clinic-pickup-heading>strong{color:#357254;background:#e9f3ed;border-radius:5px;padding:4px 8px}
+.pmd-clinic-pickup-route--pa .pmd-clinic-pickup-heading>strong{color:#526a98;background:#edf0f8;border-radius:5px;padding:4px 8px}
 .pmd-clinic-pickup-route>p{margin:0;font-size:13px;line-height:1.5;color:#39576c}
 .pmd-clinic-pickup-time{display:block;font-size:15px;font-weight:800;color:#294b63;line-height:1.5;margin:0 0 3px}
 .pmd-clinic-pickup-route .pmd-handoff-contact{background:#f8fafc;border-color:#dce4eb}
 .pmd-clinic-pickup-route .pmd-pickup-text-only{font-size:12px;color:#4e5e78}
 .pmd-clinic-pickup-route .pmd-pickup-text-only strong{font-weight:750;color:#344c73}
-@media(max-width:620px){.pmd-clinic-pickup-route{padding:9px 0}.pmd-clinic-pickup-site{font-size:14px}.pmd-clinic-pickup-heading>strong{font-size:11px}}
-@media print{.pmd-clinic-pickup-route{break-inside:avoid;padding:6px 0}.pmd-clinic-pickup-route>p,.pmd-handoff-common{font-size:10px}.pmd-clinic-pickup-time{font-size:11px}}
+@media(max-width:620px){.pmd-clinic-pickup-route{padding:11px 12px}.pmd-clinic-pickup-site{font-size:14px}.pmd-clinic-pickup-heading>strong{font-size:11px}}
+@media print{.pmd-clinic-pickup-route{break-inside:avoid;padding:6px 9px}.pmd-clinic-pickup-route>p,.pmd-handoff-common{font-size:10px}.pmd-clinic-pickup-time{font-size:11px}}
+
+/* Step 1: optional supply-location reference */
+.pmd-supply-disclosure{margin-top:13px;border:1px solid #cbdde6;border-radius:8px;background:#f7fafc;overflow:hidden}
+.pmd-supply-disclosure>summary{list-style:none;display:flex;align-items:center;gap:9px;padding:11px 13px;cursor:pointer;color:#31566c}
+.pmd-supply-disclosure>summary::-webkit-details-marker{display:none}
+.pmd-supply-disclosure>summary:hover{background:#edf4f8}
+.pmd-supply-disclosure>summary:focus-visible{outline:2px solid #477c9a;outline-offset:-3px}
+.pmd-supply-disclosure-title{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.pmd-supply-disclosure-title svg{width:19px;height:19px;flex:0 0 19px;color:#48778a}
+.pmd-supply-disclosure-title strong{font-size:13px;line-height:1.4;font-weight:750}
+.pmd-supply-disclosure-site{font-size:11px;font-weight:650;color:#627d8d;white-space:nowrap}
+.pmd-supply-chevron{display:grid;place-items:center;width:24px;height:24px;border-radius:5px;color:#426d83;background:#e8f0f4;flex:0 0 24px}
+.pmd-supply-chevron svg{width:16px;height:16px;transition:transform .16s}
+.pmd-supply-disclosure[open] .pmd-supply-chevron svg{transform:rotate(180deg)}
+.pmd-supply-disclosure[open]>summary{border-bottom:1px solid #dce7ed}
+.pmd-shipping-step.has-detail .pmd-supply-disclosure .pmd-supply-directory{margin:0;border:0;border-radius:0;padding:11px;background:#f3f7f9}
+@media(max-width:450px){.pmd-supply-disclosure>summary{padding:9px}.pmd-supply-disclosure-title strong{font-size:12px}.pmd-supply-disclosure-site{display:none}}
+@media print{.pmd-supply-disclosure>summary{padding:5px 7px}.pmd-supply-chevron{display:none}.pmd-supply-disclosure .pmd-supply-directory{display:block!important}}
+
+/* The NorCal PathMD handoff panel uses the same clinic-specific visual hierarchy as its collection guide. */
+.nc-pathmd-clinic-panel .pmd-handoff-content{margin:4px 0 12px;gap:11px}
+.nc-pathmd-clinic-panel .pmd-clinic-pickup-routes{gap:10px}
+.nc-pathmd-clinic-panel .pmd-clinic-pickup-route{padding:12px 14px}
+.nc-pathmd-clinic-panel .pmd-clinic-pickup-site{font-size:14px}
+.nc-pathmd-clinic-panel .pmd-clinic-pickup-time{font-size:14px}
+.nc-pathmd-clinic-panel .pmd-handoff-contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nc-pathmd-clinic-panel .nc-pathmd-pickup-verification{margin-bottom:13px}
+@media(max-width:700px){.nc-pathmd-clinic-panel .pmd-handoff-contact-grid{grid-template-columns:minmax(0,1fr)}.nc-pathmd-clinic-panel .pmd-clinic-pickup-route{padding:11px 12px}}
+
+/* PA pickup: compact contact details and the required group-chat update. */
+.pmd-clinic-pickup-route .pmd-handoff-contact-grid{gap:8px}
+.pmd-clinic-pickup-route .pmd-handoff-contact{padding:8px 10px;gap:3px;background:transparent;border:0;border-bottom:1px solid #e0e6ee;border-radius:0}
+.pmd-clinic-pickup-route .pmd-handoff-contact span{font-size:12px;color:#3c5870;font-weight:650}
+.pmd-clinic-pickup-route .pmd-handoff-contact b{font-size:12px;color:#5b6e81;font-weight:500;letter-spacing:0}
+.pmd-pickup-chat-note{display:flex;align-items:flex-start;gap:8px;background:#edf4f0;border:1px solid #d2e3da;border-radius:7px;padding:10px 11px;color:#385d4b;font-size:12px;line-height:1.45}
+.pmd-pickup-chat-note>svg{width:18px;height:18px;flex:0 0 18px;margin-top:1px;color:#54866c}
+.pmd-pickup-chat-note>div{display:grid;gap:5px;min-width:0}
+.pmd-pickup-chat-message{display:block;color:#244c39;font-size:13px;font-weight:750}
+@media print{.pmd-pickup-chat-note,.pmd-pickup-chat-message{font-size:10px}}
+
+/* The existing Pickup by clinic list is the reference for PathMD on both entry points. */
+.pmd-clinic-pickup-routes{gap:0;padding:12px 16px;background:#f6f9fa;border:1px solid #d9e5eb;border-radius:9px}
+.pmd-clinic-pickup-list-title{font-size:14px;line-height:1.4;color:#38566b;font-weight:750;margin:0 0 5px}
+.pmd-clinic-pickup-routes .pmd-clinic-pickup-route{background:transparent;border:0;border-radius:0;padding:12px 0 14px;gap:7px}
+.pmd-clinic-pickup-route+.pmd-clinic-pickup-route{border-top:1px solid #dce5eb;padding-top:15px}
+.pmd-clinic-pickup-route:last-child{padding-bottom:3px}
+.pmd-clinic-pickup-site{font-size:15px;gap:7px;color:#294a5e;font-weight:750}
+.pmd-clinic-pickup-route .pmd-clinic-pickup-site svg{width:17px;height:17px;flex:0 0 17px;padding:0;border-radius:0;background:transparent;color:#658091}
+.pmd-clinic-pickup-route .pmd-clinic-pickup-heading>strong{font-size:11px;padding:3px 6px;background:transparent;border-radius:0}
+.pmd-clinic-pickup-route>p,.pmd-clinic-pickup-route>.pmd-handoff-contact-grid,.pmd-clinic-pickup-route>.pmd-pickup-chat-note{margin-left:24px}
+.pmd-clinic-pickup-route>p{color:#506b7b;font-size:13px}
+.pmd-clinic-pickup-time{font-size:14px;font-weight:750;color:#294a5e;margin-bottom:2px}
+.pmd-clinic-pickup-route .pmd-handoff-contact{padding:5px 0 7px;border-bottom:0}
+.pmd-clinic-pickup-route>.pmd-handoff-contact-grid{gap:12px}
+.pmd-clinic-pickup-route>.pmd-pickup-chat-note{padding:8px 10px}
+.pmd-shipping-guide .pmd-clinic-pickup-routes{border-color:#cbdde6;background:#f2f7f9}
+.pmd-shipping-guide .pmd-clinic-pickup-site{font-size:16px}
+.pmd-shipping-guide .pmd-clinic-pickup-time{font-size:15px}
+.nc-pathmd-clinic-panel .pmd-clinic-pickup-routes{padding:13px 0 0;border:0;border-top:1px solid #dce7ed;border-radius:0;background:transparent;gap:0}
+.nc-pathmd-clinic-panel .pmd-clinic-pickup-route{padding:12px 0 14px}
+.nc-pathmd-clinic-panel .pmd-clinic-pickup-route:last-child{padding-bottom:3px}
+.nc-pathmd-clinic-panel .pmd-clinic-pickup-site{font-size:14px}
+@media(max-width:620px){.pmd-clinic-pickup-routes{padding:10px 12px}.pmd-clinic-pickup-route>.pmd-handoff-contact-grid{gap:7px}.pmd-clinic-pickup-route>p,.pmd-clinic-pickup-route>.pmd-handoff-contact-grid,.pmd-clinic-pickup-route>.pmd-pickup-chat-note{margin-left:24px}}
+
+.pmd-sendout-log-link{display:inline-flex;align-items:center;gap:7px;margin:9px 0 0;justify-self:start}
+
+
+/* PA pickup exceptions: concise, unboxed reminders. */
+.pmd-pickup-decisions{margin:0 0 4px 24px;padding-left:16px;display:grid;gap:3px;color:#506b7b;font-size:12px;line-height:1.45}
+.pmd-pickup-decisions li::marker{color:#7894a3}
+.pmd-pickup-decisions strong{color:#36566a;font-weight:700}
+
+.pmd-clinic-address{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;margin-left:24px;color:#5c7380;font-size:12px;line-height:1.45}
+.pmd-clinic-address>span:first-child{flex:1 1 210px;min-width:0;overflow-wrap:anywhere}
+.pmd-clinic-address button{flex:0 0 auto;font:inherit;font-size:11px;font-weight:600;color:#235f70;background:#fff;border:1px solid #d1dfe5;border-radius:6px;padding:4px 8px;cursor:pointer}
+.pmd-clinic-address button:hover{background:#edf5f7}
+.pmd-clinic-address .nc-pickup-status:empty{display:none}
+.pmd-clinic-address .nc-pickup-status{font-size:11px;color:#357254}
+
+.pmd-clinic-pickup-instruction--action{display:flex;align-items:flex-start;gap:7px}
+.pmd-clinic-pickup-instruction--action>svg{width:18px;height:18px;flex:0 0 18px;margin-top:1px;color:#397e91}
+
+.pmd-clinic-pickup-route--sf .pmd-clinic-pickup-heading>strong{display:inline-flex;align-items:center;gap:6px}
+.pmd-clinic-pickup-route--sf .pmd-clinic-pickup-heading>strong::before{content:"";display:inline-block;width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#42966d;box-shadow:0 0 0 3px #e4f0e9}
