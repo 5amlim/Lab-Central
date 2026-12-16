@@ -802,9 +802,9 @@ function febridxCollectionGuide(){
    not cartridge/reagent shelf life. Current installed US IFU/SOP governs. */
 const collectionTestWindows={
  sysmex:"EDTA blood: preferably test ≤4 h; ≤8 h at room temp or ≤24 h refrigerated (2–8°C). Warm and mix before testing.",
- piccolo:"Whole blood: ≤60 min at room temp; do not refrigerate. Separated serum/plasma: ≤5 h room temp or ≤48 h refrigerated (2–8°C). Start disc ≤10 min after filling.",
- pathfast:"Whole blood: ≤4 h (2–25°C). Heparin plasma: ≤24 h (2–25°C). Run immediately after loading cartridges.",
- triage:"Troponin I / D-dimer: EDTA blood or plasma ≤1 h after collection. BNP: follow its assay IFU.",
+ piccolo:"Lactate (MetLac 12): Run as soon as possible after collection; if testing is delayed, promptly separate lithium-heparin plasma using the approved nonwaived workflow. Do not apply the 60-minute limit to lactate. Routine whole blood: Run within 60 min at room temperature; do not refrigerate. Delays can raise potassium and lower glucose. Keep tubes capped until ready to test; total CO₂ can decrease after exposure to air. Separated plasma/serum: Use only specimens allowed by the exact disc and test complexity. General manual limits for most analytes are 5 h at room temperature after separation or 48 h at 2–8°C; these are not universal disc or lactate limits. Loaded disc: Start within 10 min of filling. Reject / recollect: Visible clots, wrong anticoagulant, insufficient volume or expired specimen stability. Do not use delayed whole blood for lactate without review.",
+ pathfast:"hs-Troponin I: Lithium-heparin whole blood within 4 h; lithium-heparin plasma within 24 h (US FDA clearance documentation). NT-proBNP / D-dimer: Existing guide limits are whole blood within 4 h and heparin plasma within 24 h at 2–25°C; do not extend these limits. Verify against the current US kit insert before using stored specimens. Loaded cartridge: Start immediately after dispensing; do not let filled cartridges sit. Reject / recollect: Do not test visibly clotted, wrong-tube, insufficient or expired specimens for patient reporting. For suspected interference, notify the provider and contact the Lab Supervisor before any same-tube plasma investigation.",
+ triage:"Operational timing: Run promptly; continue the existing one-hour limit for troponin and D-dimer until any change is approved. Manufacturer reference limits below are not permission to extend local testing deadlines. Troponin I (Cardiac Panel): 4 h from collection; if longer storage is needed, separate plasma and freeze at −20°C (manufacturer quick guide). BNP (98000XR): EDTA whole blood or plasma within 24 h at room temperature or chilled (2018 insert). D-dimer: EDTA whole blood within 24 h; if longer storage is needed, separate plasma and freeze at −20°C (2020 insert). Before testing: Bring chilled specimens to room temperature; remix gently. Reject / recollect: Clotted, severely hemolyzed, wrong-tube, underfilled or expired specimens. Confirm current kit catalog and insert before using stored plasma or extending local deadlines.",
  clinitek:"Urinalysis: ≤2 h. hCG urine: ≤2 h or refrigerate ≤72 h (2–8°C); bring to room temp before testing.",
  torch:"GI stool in Cary-Blair: ≤4 days at room temp (15–25°C) or refrigerated (2–8°C).",
  spotfire:"Respiratory swab (UTM/VTM): ≤4 h at 15–25°C, ≤3 days refrigerated (2–8°C), or ≤30 days frozen (−15°C or colder). Throat eSwab (1 mL liquid Amies): ≤4 h at 15–25°C, ≤3 days refrigerated (2–8°C), or ≤30 days frozen (−15°C or colder). Use panel-specific transport medium.",
@@ -817,9 +817,9 @@ const collectionTestWindows={
 };
 const collectionStabilitySources={
  sysmex:[["Procedure reference","https://www.scribd.com/document/981273870/Lab-3A-Sysmex-PocH-100i-Operations-Manual-1-1"]],
- piccolo:[["Operator manual (manufacturer library)","https://www.abaxis.com/resources/category/manuals-and-drivers/"],["2024 operator manual PDF","https://www.abaxis.com/sites/default/files/resource-files/Piccolo_Xpress_Operators_Manual.pdf"]],
- pathfast:[["Manufacturer assay IFUs","https://www.phchd.com/eu/ivd/pathfast/ifu/english"]],
- triage:[["Triage D-dimer product insert (PDF)","https://imgcdn.mckesson.com/CumulusWeb/Click_and_learn/Quidel_Triage_D-Dimer_Test_Product_Insert.pdf"]],
+ piccolo:[["MetLac 12 IFU · specimen collection","https://piccolo-xpress.sirv.com/instructions-for-use/piccolo-xpress-metlac-12-panel-ifu-en.pdf"],["Operator manual (manufacturer library)","https://www.abaxis.com/resources/category/manuals-and-drivers/"],["Operator manual · sample requirements","https://www.activeforever.com/pdf/chemistry-analyzer-owner-manual.pdf"]],
+ pathfast:[["US FDA hs-Troponin I stability comparison","https://www.accessdata.fda.gov/cdrh_docs/pdf24/K240984.pdf"],["Manufacturer assay IFUs (EU reference)","https://www.phchd.com/eu/ivd/pathfast/ifu/english"],["US customer resources","https://info.polymedco.com/customer-portal"]],
+ triage:[["BNP 98000XR insert","https://imgcdn.mckesson.com/CumulusWeb/Click_and_learn/Quidel_Triage_BNP_Test_Product_Insert.pdf"],["D-dimer insert","https://imgcdn.mckesson.com/CumulusWeb/Click_and_learn/Quidel_Triage_D-Dimer_Test_Product_Insert.pdf"],["Cardiac Panel quick guide","https://www.cliawaived.com/amfile/file/download/file/1830/product/4892/"]],
  clinitek:[["Siemens hCG instructions","https://www.siemens-healthineers.com/en-us/point-of-care-testing/featured-topics-in-poct/urinalysis-featured-topics/clinitest-hcg-proper-testing"]],
  torch:[["GI panel IFU","https://dgs.virginia.gov/content/dam/site-assets/dcls/MRG%20Documents/RFIT-PRT-0143%20FilmArray%20GI%20Panel%20IVD%20Instruction%20Booklet%20EN.pdf"]],
  spotfire:[["FDA specimen study","https://www.accessdata.fda.gov/cdrh_docs/clia_waivers/CW240014.pdf"]],
@@ -832,9 +832,9 @@ const collectionStabilitySources={
    Keep the source sentences intact and change only the HTML presentation. */
 const collectionStabilityLabels={
  sysmex:["EDTA blood:"],
- piccolo:["Whole blood:","Separated serum/plasma:"],
- pathfast:["Whole blood:","Heparin plasma:"],
- triage:["Troponin I / D-dimer:","BNP:"],
+ piccolo:["Lactate (MetLac 12):","Routine whole blood:","Separated plasma/serum:","Loaded disc:","Reject / recollect:"],
+ pathfast:["hs-Troponin I:","NT-proBNP / D-dimer:","Loaded cartridge:","Reject / recollect:"],
+ triage:["Operational timing:","Troponin I (Cardiac Panel):","BNP (98000XR):","D-dimer:","Before testing:","Reject / recollect:"],
  clinitek:["Urinalysis:","hCG urine:"],
  torch:["GI stool in Cary-Blair:"],
  spotfire:["Respiratory swab (UTM/VTM):","Throat eSwab (1 mL liquid Amies):"],
