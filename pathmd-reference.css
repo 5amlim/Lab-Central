@@ -1211,3 +1211,14 @@
  @media(max-width:550px){.pmd-shipping-processing>summary.pmd-processing-heading{grid-template-columns:minmax(0,1fr) auto;gap:6px 8px}.pmd-processing-summary-copy{grid-column:1/-1}.pmd-processing-container-group{justify-self:end;grid-column:1}.pmd-processing-toggle{grid-column:2}}
 }
 @media print{.pmd-shipping-processing>summary.pmd-processing-heading{grid-template-columns:minmax(0,1fr) auto}}
+
+/* NorCal PathMD supply locations */
+.pmd-supply-directory{margin:0 0 18px;padding:14px;background:#f3f7f9}
+.pmd-supply-directory .pmd-pickup-dir-head strong{font-size:14px}
+.pmd-supply-directory .pmd-pickup-location{gap:0}
+.pmd-supply-directory .pmd-pickup-grid.pmd-supply-single{grid-template-columns:minmax(0,1fr)}
+.pmd-supply-list{margin:0}
+.pmd-supply-list>div{padding:10px 0;border-bottom:1px solid #e7edf1}
+.pmd-supply-list>div:last-child{padding-bottom:2px;border-bottom:0}
+.pmd-supply-list dt{font-size:12px;font-weight:750;line-height:1.4;color:#35566c;margin:0 0 3px}
+.pmd-supply-list dd{font-size:13px;line-height:1.5;color:#304e67;margin:0;overflow-wrap:anywhere}
