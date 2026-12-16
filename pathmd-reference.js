@@ -424,6 +424,22 @@ function pickupClosedNotice(text){
  const days=text.replace(/^No pickup\s*/i,'').replace(/\s*\(clinic closed\)\.?$/i,'').replace(/\.$/,'');
  return '<span class="pmd-pickup-closed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-12 4 6 4m0-4-6 4"/></svg><span><strong>No pickup: '+e(days)+'</strong><small>Clinic closed</small></span></span>';
 }
+function norcalSupplyLocations(market,clinic){
+ if(market!=="norcal")return "";
+ const locations=[
+  ["sf","San Francisco",[
+   ["Tubes and swabs (thick and thin)","Three blue bins on the wall, where the HTRX swabs used to be."],
+   ["Insulated bags and FedEx labels","Black cabinet under the centrifuge."],
+   ["Cold packs","Bin at the bottom of the freezer."]]],
+  ["pa","Palo Alto",[
+   ["Tubes and swabs (thick and thin)","Above the sink, where the HTRX swabs used to be."],
+   ["Insulated bags and FedEx labels","Bottom drawer next to the sink."],
+   ["Cold packs","Middle shelf of the freezer."]]]
+ ];
+ const selected=locations.filter(row=>row[0]===clinic);
+ const visible=selected.length?selected:locations;
+ return '<section class="pmd-pickup-directory pmd-supply-directory" aria-label="PathMD supply locations"><div class="pmd-pickup-dir-head"><strong>Where to find PathMD supplies</strong></div><div class="pmd-pickup-grid'+(visible.length===1?' pmd-supply-single':'')+'">'+visible.map(([id,name,supplies])=>'<article class="pmd-pickup-location" data-pmd-supply-clinic="'+e(id)+'"><div class="pmd-pickup-clinic"><strong>'+e(name)+'</strong></div><dl class="pmd-supply-list">'+supplies.map(([label,location])=>'<div><dt>'+e(label)+'</dt><dd>'+e(location)+'</dd></div>').join('')+'</dl></article>').join('')+'</div></section>';
+}
 function shipping(market=selectedMarket,clinic=selectedClinic,includeSchedules=true){
  const local=market==="socal";
  const packing=regionalPacking(market);
@@ -463,7 +479,7 @@ function shipping(market=selectedMarket,clinic=selectedClinic,includeSchedules=t
   '<div class="pmd-vendor-price-note">The supplied PathMD Quick Guide describes a silver temperature-control bag with two frozen ice packs, placed inside a labeled FedEx bag. Keep the printed lab slip outside the insulated bag and dry.</div></details>':'';
  return '<div class="pmd-critical"><strong>Critical specimen labeling</strong><p>The vendor quick guide states that specimens missing the patient first and last name or date of birth directly on the tube are automatically rejected. Label sterile cups directly as well.</p></div>'+
  '<div class="pmd-section-lead"><h4>'+(local?"Collection & local courier":packing.length?"Collection & FedEx shipping":"Collection & transport")+'</h4><p>'+(packing.length?'Pack the specimen for FedEx shipping and protect the printed lab slip from moisture.':local?'Follow your clinic’s automatic pickup schedule. No scheduling is required.':'Verify collection requirements and use the approved route for your clinic.')+'</p></div>'+
- '<div class="pmd-shipping-route"><span>'+e(local?'SoCal':market==='norcal'?'NorCal':market==='fl'?'Florida':'Select market')+'</span><strong>'+e(local?'Automatic local courier pickup':market==='norcal'?'Group text · Pickup request required':packing.length?'FedEx shipping · Call for pickup required':'Clinic-approved transport')+'</strong></div>'+illustratedShipping(steps,local,packing.length>0)+
+ '<div class="pmd-shipping-route"><span>'+e(local?'SoCal':market==='norcal'?'NorCal':market==='fl'?'Florida':'Select market')+'</span><strong>'+e(local?'Automatic local courier pickup':market==='norcal'?'Group text · Pickup request required':packing.length?'FedEx shipping · Call for pickup required':'Clinic-approved transport')+'</strong></div>'+norcalSupplyLocations(market,clinic)+illustratedShipping(steps,local,packing.length>0)+
  '<div class="pmd-inline-note pmd-shipping-final"><strong>Before sending:</strong> '+(packing.length?'Check the cold pack, dry paperwork, sealed FedEx bag and shipping label. Record the tracking number and pickup confirmation.':local?'Complete the Lab Sendout Log before staging specimens for automatic pickup.':'Confirm the current PathMD kit, specimen handling and clinic-specific transport procedure. Record the handoff.')+'</div>'+
  optional;
 }
