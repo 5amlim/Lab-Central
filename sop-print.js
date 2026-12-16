@@ -168,25 +168,25 @@ function pickupBody(market){
 function pickupRole(market){return market==='norcal'?'FDC':'Lab Personnel / RN · FDC (Galleri / Wyndly)';}
 function pickupStepLabel(market){return 'Schedule specimen pickup'+(['socal','ny'].includes(market)?' (if applicable)':'');}
 function norcalConfirmation(){
- return bullet('React with a ⏰ to each corresponding entry in the <b>NoCal Sendout Log</b> group chat once pickup is scheduled.','Reply to the bot with the tracking or pickup confirmation number when the carrier provides one.','React with a ✅ to each corresponding entry once specimens are picked up.');
+ return bullet('React with a ⏰ to each corresponding entry in the <b>NorCal Sendout Log</b> group chat once pickup is scheduled.','Reply to the bot with the tracking or pickup confirmation number when the carrier provides one.','Check that the specimens were actually picked up before clinic closing; follow up with the pickup contacts if they have not been collected.','React with a ✅ to each corresponding entry only after verifying pickup.');
 }
 function handoff(start,pickupOnly=false){
+ const market=window.LAB_MARKET?.get();
  const steps=[
  ['Collect specimens', 'RN / Collector',bullet('Use the LAB FLOWSHEET for <b>tubes, volumes and order of draw</b>.','Label every tube with patient identifiers, collection <b>date, time and collector initials</b>.','Collect all required specimen types.')],
  ['Document and hand off','RN',bullet('Document in Athena using the approved <b>.rn</b> workflow.','Hand off labeled specimens, requisition and LAB FLOWSHEET to lab personnel.')],
  ['Process specimens','Lab personnel',bullet('Verify all labels against the requisition and chart.','Follow the LAB FLOWSHEET for centrifugation, aliquoting, temperature and special handling; confirm using the current lab directory.')],
  ['Separate transport bags','Lab personnel',bullet('Use <b>separate bags by receiving lab and temperature</b>: room temperature, refrigerated and frozen.','Keep STAT and routine or special-handling requests separated when required; include appropriate paperwork in the bag sleeve.')],
  ['Check billing paperwork','Lab personnel',bullet('Confirm insurance information is included with the requisition.','<b>If insurance information is missing,</b> attach the patient facesheet.')],
- ['Complete the Sendout Log','Lab personnel',bullet('For the Sendout Log, capture the required images of the labeled specimens, requisition and transport bags using the clinic’s internal workflow.','Scan the QR code for the correct regional Microsoft Form and complete the Sendout Log, including pickup confirmation or carrier tracking when applicable.')],
+ ['Complete the Sendout Log',market==='norcal'?'FDC · Lab personnel / RN':'Lab personnel',bullet('For the Sendout Log, capture the required images of the labeled specimens, requisition and transport bags using the clinic’s internal workflow.','Scan the QR code for the correct regional Microsoft Form and complete the Sendout Log, including pickup confirmation or carrier tracking when applicable.',...(market==='norcal'?['FDC completes the log using the photos and information from lab personnel or RN. Verify the receiving lab and pickup details.']:[]))],
  ['Place bags for pickup','Lab personnel',bullet('Use a refrigerated sleeve for refrigerated specimens and a frozen sleeve for frozen specimens as listed on the collection plan. Keep ambient specimens separate.','Lockbox pickup (if applicable): use the lockbox only when the selected clinic and receiving lab list a confirmed lockbox pickup that maintains the required temperature. Until then, hold bags in the approved pickup area at the required temperature.','For pickup inside the lab, place sealed bags in the correct receiving-lab collection bin. Place refrigerated bags in the refrigerator and frozen bags in the freezer until pickup.','For special courier pickups or shipped kits, open the receiving lab’s Pickup info or Shipping section. Confirm pickup and record tracking or confirmation in the Sendout Log.')]
  ];
- const market=window.LAB_MARKET?.get();
  if(pickupPoints(market).length)steps.push([pickupStepLabel(market),pickupRole(market),pickupBody(market)]);
  if(market==='norcal'){
   steps.push(['Confirm specimen pickup','FDC',bullet(
-  'Once pickup has been scheduled, react with a ⏰ to each corresponding entry in the <b>NoCal Sendout Log</b> group chat.',
+  'Once pickup has been scheduled, react with a ⏰ to each corresponding entry in the <b>NorCal Sendout Log</b> group chat.',
   'Reply to the bot with the tracking or pickup confirmation number when the carrier provides one.',
-  'Once specimens have been picked up, react with a ✅ to each corresponding entry in the <b>NoCal Sendout Log</b> group chat.'
+  'Check that specimens were actually picked up before clinic closing. Follow up with pickup contacts if they have not been collected.','React with a ✅ to each corresponding entry in the <b>NorCal Sendout Log</b> group chat only after verifying pickup.'
  )]);
  }
  if(pickupOnly)steps.splice(0,5);
