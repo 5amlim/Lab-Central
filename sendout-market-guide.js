@@ -67,7 +67,7 @@ function selection(mode="guide"){
 function receivingLabSteps(l,region){
  const steps=labs[l].steps;
  const packing=l==="pathmd"?window.LAB_PATHMD_REFERENCE?.regionalPacking(region)||[]:[];
- return packing.length?[...steps.slice(0,-1),...packing.map(([title,body])=>title+": "+body),"Seal the insulated bag and protected lab slip inside the outer FedEx bag. Apply the PathMD shipping label, call FedEx at 800-463-3339 to schedule pickup, and record the tracking number and confirmation in the Sendout Log.",steps.at(-1).replace("Apply the patient’s Dymo label with name and DOB to the specimen container. Record collection date and time, actual specimen source, and collector initials. Follow the approved clinic courier workflow and document handoff. ","")]:l==="pathmd"&&region==="socal"?steps.map(t=>t.replace("Apply the patient’s Dymo label with name and DOB to the specimen container. Record collection date and time, actual specimen source, and collector initials. Follow the approved clinic courier workflow and document handoff.","Complete the Lab Sendout Log before placing specimens in the designated pickup area for the automatic local courier; no pickup request is needed. Follow the clinic operating-day schedule.")):steps;
+ return packing.length?[...steps.slice(0,-1),...packing.map(([title,body])=>title+": "+body),region==="norcal"?"Seal the insulated bag and protected lab slip inside the outer FedEx bag. Apply the PathMD shipping label. FDC completes the Sendout Log and sends a group text to Alexa Antone at (510) 703-7045 and Turquoise Glenn at (469) 722-1906 to schedule pickup. Record the confirmation and verify that the specimens were actually picked up.":"Seal the insulated bag and protected lab slip inside the outer FedEx bag. Apply the PathMD shipping label, call FedEx at 800-463-3339 to schedule pickup, and record the tracking number and confirmation in the Sendout Log.",steps.at(-1).replace("Apply the patient’s Dymo label with name and DOB to the specimen container. Record collection date and time, actual specimen source, and collector initials. Follow the approved clinic courier workflow and document handoff. ","")]:l==="pathmd"&&region==="socal"?steps.map(t=>t.replace("Apply the patient’s Dymo label with name and DOB to the specimen container. Record collection date and time, actual specimen source, and collector initials. Follow the approved clinic courier workflow and document handoff.","Complete the Lab Sendout Log before placing specimens in the designated pickup area for the automatic local courier; no pickup request is needed. Follow the clinic operating-day schedule.")):steps;
 }
 function receivingLabReference(l,region=market,clinic=site){
  const m=labs[l];if(!m)return null;
@@ -426,10 +426,10 @@ function pickupSchedulingHtml(region){
 function pickupConfirmation(){
  if(market!=="norcal")return "";
  return '<div class="lc-site-note lc-norcal-pickup" data-norcal-pickup="true"><strong>FDC · Pickup confirmation (NorCal only)</strong>'+
- '<p>After the Sendout Log is submitted, update each entry as pickup progresses:</p>'+
+ '<p>FDC completes the Sendout Log and updates each entry as pickup progresses:</p>'+
  '<ol><li>React with a ⏰ to each corresponding entry in the <strong>NorCal Sendout Log</strong> group chat once pickup has been scheduled.</li>'+
  '<li>Reply to the bot with the tracking or pickup confirmation number when the carrier provides one.</li>'+
- '<li>React with a ✅ to each corresponding entry in the <strong>NorCal Sendout Log</strong> group chat for the specimens that were picked up.</li></ol></div>';
+ '<li>Check that the specimens were actually picked up before clinic closing. Follow up with the pickup contacts if they have not been collected.</li><li>React with a ✅ to each corresponding entry in the <strong>NorCal Sendout Log</strong> group chat only after verifying pickup.</li></ol></div>';
 }
 function guide(){
  const l=markets[market].labs;
